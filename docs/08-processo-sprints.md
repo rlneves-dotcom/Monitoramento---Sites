@@ -29,6 +29,9 @@ Reprovação técnica ou de produto retorna a `EM_IMPLEMENTAÇÃO`, seguida de n
 
 ## Controle mínimo
 
+A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é obrigatória para todas as atividades. Iniciar pelo resumo `13-memoria-operacional.md` e consultar as fontes específicas conforme necessário; preservar os gates acima.
+
 | Sprint | Objetivo | Estado | Dívida técnica |
 |---|---|---|---|
-| [SPRINT-001](09-sprint-001-fundacao.md) | Fundação do produto | PROPOSTA | Nenhuma registrada; confirmar com Cursor |
+| [SPRINT-001](09-sprint-001-fundacao.md) | Fundação do produto | CONCLUÍDA (aceite local, 05/12/2026) | Associação à organização ativa; rate limit de login; idempotência do handoff; avaliação major Prisma |
+| [SPRINT-002](14-sprint-002-saneamento.md) | Saneamento e eficiência operacional | PROPOSTA | Resolver dívidas da Sprint 001; aplicar política de uso de IA |

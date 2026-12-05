@@ -19,6 +19,10 @@ Esta pasta é a fonte de verdade do projeto. Antes de propor mudanças ou implem
 | [08-processo-sprints.md](08-processo-sprints.md) | Processo obrigatório, autonomia, gates de QA/SegInfo e dívida técnica |
 | [09-sprint-001-fundacao.md](09-sprint-001-fundacao.md) | Primeira sprint proposta para revisão conjunta |
 | [10-design-sprint-001.md](10-design-sprint-001.md) | Direção visual, fluxos, wireframes funcionais e microcopy da fundação |
+| [11-evidencia-sprint-001.md](11-evidencia-sprint-001.md) | Evidência do encerramento técnico da fundação |
+| [12-politica-uso-ia.md](12-politica-uso-ia.md) | Política permanente de eficiência no consumo de IA |
+| [13-memoria-operacional.md](13-memoria-operacional.md) | Contexto compacto para retomada do trabalho |
+| [14-sprint-002-saneamento.md](14-sprint-002-saneamento.md) | Sprint de saneamento técnico e eficiência operacional |
 
 ## Decisões consolidadas
 

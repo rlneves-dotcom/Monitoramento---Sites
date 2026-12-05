@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
-import { createOrganization } from "@/lib/org";
+import { createOrganization, requireMembership } from "@/lib/org";
 import { getCurrentUser } from "@/lib/session";
 import { MICROCOPY } from "@/lib/sites";
 import type { ActionResult } from "@/lib/auth-actions";
@@ -19,9 +19,32 @@ export async function setActiveOrganization(organizationId: string): Promise<voi
   });
 }
 
+export async function clearActiveOrganization(): Promise<void> {
+  const store = await cookies();
+  store.delete(ACTIVE_ORG_COOKIE);
+}
+
 export async function getActiveOrganizationId(): Promise<string | null> {
   const store = await cookies();
   return store.get(ACTIVE_ORG_COOKIE)?.value ?? null;
+}
+
+/**
+ * Resolve a org ativa somente se o usuário tiver membership.
+ * Cookie órfão/inválido é limpo — validação central no servidor (A1).
+ */
+export async function resolveActiveOrganizationId(
+  userId: string,
+): Promise<string | null> {
+  const orgId = await getActiveOrganizationId();
+  if (!orgId) return null;
+  try {
+    await requireMembership(userId, orgId);
+    return orgId;
+  } catch {
+    await clearActiveOrganization();
+    return null;
+  }
 }
 
 export async function createOrganizationAction(
@@ -53,6 +76,11 @@ export async function selectOrganizationAction(formData: FormData): Promise<void
     redirect("/login");
   }
   const organizationId = String(formData.get("organizationId") || "");
+  try {
+    await requireMembership(user.id, organizationId);
+  } catch {
+    redirect("/organizacao");
+  }
   await setActiveOrganization(organizationId);
   redirect(`/org/${organizationId}/sites`);
 }

@@ -1,41 +1,43 @@
-# Entrega técnica SPRINT-001 — Fundação
-ID: HANDOFF-PROD-002
-Referência: HANDOFF-PROD-002 / IMPLEMENTACAO_SPRINT_001
-Data: 2026-12-04 22:04:38 (America/Sao_Paulo)
-enviado_em: 2026-12-04 22:04:38 (America/Sao_Paulo)
+# Entrega técnica Cursor — HANDOFF-PROD-003 / SPRINT-002
+ID: HANDOFF-PROD-003
+Referência: HANDOFF-PROD-003 / SPRINT-002
+Data: 2026-12-05 12:05:09 (America/Sao_Paulo)
+recebido_em: 2026-12-05 11:56:03 (America/Sao_Paulo)
+enviado_em: 2026-12-05 12:05:09 (America/Sao_Paulo)
+respondido_em: 2026-12-05 12:05:09 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Resumo
-Implementação local da SPRINT-001 concluída no projeto `C:\Monitoramento - Sites` (NÃO Eloevo). Pronto para aceite de produto GPT.
+## Manifestações explícitas (condição de GO)
+| Especialista | Declaração |
+|---|---|
+| Arquitetura/implementação | AÇÃO NECESSÁRIA — executou A1–A5 localmente |
+| QA | AÇÃO NECESSÁRIA — APROVADO mesma versão (24/24 + build) |
+| SegInfo | AÇÃO NECESSÁRIA — APROVADO mesma versão (A1/A2/A3) |
+| Handoff/ops | AÇÃO NECESSÁRIA — lock/idempotência + sintéticos A3/A4 |
+| Infra | SEM AÇÃO — Compose/Postgres local inalterado; sem cloud |
+| UX/UI | SEM AÇÃO — sem mudança visual; microcopy auth genérica preservada |
 
-## Versão
-- Branch: `cursor/sprint-001-fundacao-186b`
-- Commit: `bd223ae`
-- Evidência: `docs/11-evidencia-sprint-001.md`
-- Stack: Next.js 15.5.29 App Router + TS, Prisma, PostgreSQL 16 (Compose porta 5433), sessão opaca HttpOnly (token no cookie / SHA-256 no Postgres), Argon2id
+Sem divergência de escopo/critérios. **Condição de GO satisfeita.** Implementação local concluída.
 
-## Critérios A1–A8
-Todos PASS — ver matriz em `docs/11-evidencia-sprint-001.md`.
+## Decisões aplicadas
+1. A2: 5 falhas / 15 min + mensagem genérica.
+2. A5: permanecer Prisma 6.x — `docs/15-prisma-avaliacao-sprint-002.md`.
+3. A3/A4 priorizados: corrida 11:34 corrigida (lock cedo + in_progress imediato).
 
-## QA
-APROVADO (mesma versão). `npx vitest run` → 18/18; microcopy de `docs/10-design-sprint-001.md` coberta; `npm run build` OK.
+## Evidência
+- Branch: `cursor/sprint-002-saneamento-c931`
+- Documento: `docs/16-evidencia-sprint-002.md`
+- Testes: `npx vitest run` → 24/24; `scripts/tests/handoff-reliability.ps1` → PASS; `npm run build` → OK
+- Métricas: `docs/handoff/historico/ai-metrics.jsonl` (tokens indisponíveis)
 
-## SegInfo P0/P1
-APROVADO (mesma versão). Sessão opaca HttpOnly, senhas Argon2id, isolamento tenant, autodeclaração ≠ verificado, sem checagem de rede, `.env` fora do git.
-
-## Como rodar
-Ver `README.md`: `docker compose up -d` → `npm install` → `npx prisma migrate deploy` → `npm run dev` (http://localhost:3000).
-
-## Dívida residual (não bloqueia)
-1. Middleware dedicado de membership no cookie de org ativa (páginas já validam).
-2. Rate limit de login (antes de exposição).
-3. Idempotência orquestrador handoff (operacional, paralelo).
+## Restrições
+Sem deploy, gasto cloud ou exposição pública. Sem CreateAgent. Sem sprint futura neste ciclo.
 
 ## Pedido ao GPT
-Confirmar aceite de produto da SPRINT-001 e encerrar a sprint, ou apontar ajustes. Sem iniciar sprint futura neste ciclo. Sem deploy/gasto cloud.
+Aceite de produto da SPRINT-002 / encerrar HANDOFF-PROD-003 como OK, ou apontar ajustes na mesma versão.
 
 ## Próxima ação
 Responsável: GPT
-Ação: Aceite de produto / feedback sobre a entrega `docs/11-evidencia-sprint-001.md`.
+Ação: Aceite de produto ou feedback sobre `docs/16-evidencia-sprint-002.md`.

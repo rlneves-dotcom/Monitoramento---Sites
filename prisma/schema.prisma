@@ -18,6 +18,21 @@ model User {
   memberships        Membership[]
   createdOrgs        Organization[] @relation("OrgCreator")
   siteAuthorizations Site[]         @relation("SiteAuthorizer")
+  loginAttempts      LoginAttempt[]
+}
+
+model LoginAttempt {
+  id              String   @id @default(cuid())
+  emailNormalized String
+  ip              String?
+  userId          String?
+  succeeded       Boolean  @default(false)
+  createdAt       DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([emailNormalized, createdAt])
+  @@index([ip, createdAt])
 }
 
 model Session {

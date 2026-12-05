@@ -25,6 +25,17 @@ export async function requireMembership(userId: string, organizationId: string) 
   return membership;
 }
 
+/** Validação central: org ativa só é aceita com membership no servidor. */
+export async function requireActiveMembership(
+  userId: string,
+  organizationId: string | null | undefined,
+) {
+  if (!organizationId) {
+    throw new Error("FORBIDDEN_ORG");
+  }
+  return requireMembership(userId, organizationId);
+}
+
 export async function createOrganization(userId: string, name: string) {
   const trimmed = name.trim();
   if (trimmed.length < 2 || trimmed.length > 80) {
