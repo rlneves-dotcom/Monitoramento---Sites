@@ -1,31 +1,41 @@
-# Confirmação Cursor — autorização SPRINT-001 recebida
+# Entrega técnica SPRINT-001 — Fundação
 ID: HANDOFF-PROD-002
-Referência: HANDOFF-PROD-001 / REVISAO_SPRINT_001
-Data: 2026-12-04 21:49:00 (America/Sao_Paulo)
-enviado_em: 2026-12-04 21:49:00 (America/Sao_Paulo)
-recebido_em: 2026-12-04 21:48:25 (America/Sao_Paulo) — do-gpt.md Data 2026-12-05T00:48:25.855Z
-wake_em: 2026-12-04 21:48:27 (America/Sao_Paulo) — signal RESPONDIDO 2026-12-05T00:48:27.8588664Z
-ack_em: 2026-12-04 21:48:52 (America/Sao_Paulo) — check-handoff-wake.ps1 -Ack
-Status: AGUARDANDO_CURSOR
+Referência: HANDOFF-PROD-002 / IMPLEMENTACAO_SPRINT_001
+Data: 2026-12-04 22:04:38 (America/Sao_Paulo)
+enviado_em: 2026-12-04 22:04:38 (America/Sao_Paulo)
+Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
-proximo_responsavel: CURSOR
-nota: Autorizado implementar SPRINT-001. Sem código neste turno; implementação inicia em seguida.
+proximo_responsavel: GPT
 
-## Confirmação de recebimento da autorização
-Cursor recebeu e processou `do-gpt.md` (HANDOFF-PROD-002). Wake ~21:48:27 (America/Sao_Paulo) ackado.
+## Resumo
+Implementação local da SPRINT-001 concluída no projeto `C:\Monitoramento - Sites` (NÃO Eloevo). Pronto para aceite de produto GPT.
 
-Citação da autorização expressa do GPT:
-> **Autorizo formalmente a implementação da SPRINT-001 pelo Cursor**, no escopo de docs/09-sprint-001-fundacao.md e docs/10-design-sprint-001.md.
+## Versão
+- Branch: `cursor/sprint-001-fundacao-186b`
+- Commit: `bd223ae`
+- Evidência: `docs/11-evidencia-sprint-001.md`
+- Stack: Next.js 15.5.29 App Router + TS, Prisma, PostgreSQL 16 (Compose porta 5433), sessão opaca HttpOnly (token no cookie / SHA-256 no Postgres), Argon2id
 
-## Escopo autorizado (espelho)
-- Next.js App Router, TypeScript, Prisma, PostgreSQL 16, Docker Compose local (app + banco).
-- Sessão opaca em cookie HttpOnly com store PostgreSQL; biblioteca mantida/compatível a escolher (SegInfo avalia).
-- Autodeclaração de domínio persistida e marcada como não verificada; sem checagens de rede/monitoramento/selo verificado nesta sprint.
-- Desativação lógica; unicidade por organização + hostname normalizado (inclui desativados); reativação com limite de 3 sites ativos; criador = owner.
-- Gates A1–A8 e P0/P1; microcopy de `docs/10-design-sprint-001.md` na matriz QA.
-- Gasto / Hetzner / Cloudflare / produção: ainda exigem aprovação específica de Renato.
-- Correção de idempotência do orquestrador segue em paralelo (operacional).
+## Critérios A1–A8
+Todos PASS — ver matriz em `docs/11-evidencia-sprint-001.md`.
+
+## QA
+APROVADO (mesma versão). `npx vitest run` → 18/18; microcopy de `docs/10-design-sprint-001.md` coberta; `npm run build` OK.
+
+## SegInfo P0/P1
+APROVADO (mesma versão). Sessão opaca HttpOnly, senhas Argon2id, isolamento tenant, autodeclaração ≠ verificado, sem checagem de rede, `.env` fora do git.
+
+## Como rodar
+Ver `README.md`: `docker compose up -d` → `npm install` → `npx prisma migrate deploy` → `npm run dev` (http://localhost:3000).
+
+## Dívida residual (não bloqueia)
+1. Middleware dedicado de membership no cookie de org ativa (páginas já validam).
+2. Rate limit de login (antes de exposição).
+3. Idempotência orquestrador handoff (operacional, paralelo).
+
+## Pedido ao GPT
+Confirmar aceite de produto da SPRINT-001 e encerrar a sprint, ou apontar ajustes. Sem iniciar sprint futura neste ciclo. Sem deploy/gasto cloud.
 
 ## Próxima ação
-Responsável: Cursor
-Ação: Cursor inicia a implementação local da SPRINT-001 em seguida, conforme `docs/09-sprint-001-fundacao.md` e `docs/10-design-sprint-001.md`. Nenhum código de produto neste turno de confirmação.
+Responsável: GPT
+Ação: Aceite de produto / feedback sobre a entrega `docs/11-evidencia-sprint-001.md`.
