@@ -7,4 +7,5 @@ Atualizada em 05/12/2026. Resumo de entrada; documentos vinculados são a fonte 
 - Produto: SaaS independente, monitoramento autorizado de disponibilidade e integridade, intervalo padrão de 5 minutos, diagnóstico com confiança e proposta de correção. Fluxos comerciais e performance externa no escopo planejado; observabilidade completa futura. Ver `01-produto.md` e `05-roadmap.md`.
 - Preços e infraestrutura: consultar `02-planos-e-financas.md`, `03-arquitetura.md` e `06-dimensionamento-infraestrutura.md` apenas se afetados. Sem gasto externo, mudança comercial ou implantação pública sem aprovação de Renato.
 - Coordenação: processo `08-processo-sprints.md`, canal `handoff/README.md`, economia `12-politica-uso-ia.md`. GPT é dono do roadmap; Cursor da implementação. QA e SegInfo sempre aprovam a mesma versão.
-- Handoff: lock + fingerprint por turno (A3) aceitos; canal idle após HANDOFF-PROD-004 OK.
+- Handoff: lock + fingerprint por turno (A3) aceitos; HANDOFF-PROD-004 OK. Preservar configuração de 60 minutos do wake periódico.
+- Sprint 003 implementada localmente (GO HANDOFF-PROD-005): `18-evidencia-sprint-003.md`, branch `cursor/sprint-003-autorizacao-c931`. Aguarda aceite de produto. Sem rede/deploy/gasto.

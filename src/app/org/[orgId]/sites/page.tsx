@@ -3,6 +3,11 @@ import { redirect } from "next/navigation";
 import { AppHeader } from "@/components/AppHeader";
 import { ConfirmDeactivateButton } from "@/components/ConfirmDeactivateButton";
 import { ReactivateButton } from "@/components/ReactivateButton";
+import {
+  authorizationStatusLabel,
+  canRequestValidation,
+  MICROCOPY_AUTH,
+} from "@/lib/authorization";
 import { requireMembership } from "@/lib/org";
 import { setActiveOrganization } from "@/lib/org-actions";
 import { getCurrentUser } from "@/lib/session";
@@ -44,7 +49,15 @@ export default async function SitesPage({
           ? MICROCOPY.successDeactivate
           : query.ok === "reactivated"
             ? "Site reativado."
-            : null;
+            : query.ok === "auth_requested"
+              ? MICROCOPY.successAuthRequest
+              : query.ok === "auth_approved"
+                ? MICROCOPY.successAuthApprove
+                : query.ok === "auth_rejected"
+                  ? MICROCOPY.successAuthReject
+                  : query.ok === "auth_revoked"
+                    ? MICROCOPY.successAuthRevoke
+                    : null;
 
   return (
     <>
@@ -63,7 +76,11 @@ export default async function SitesPage({
           </div>
           <div className="actions">
             {stats.atLimit ? (
-              <span className="btn btn-primary" aria-disabled="true" style={{ opacity: 0.65 }}>
+              <span
+                className="btn btn-primary"
+                aria-disabled="true"
+                style={{ opacity: 0.65 }}
+              >
                 Adicionar site
               </span>
             ) : (
@@ -100,42 +117,59 @@ export default async function SitesPage({
           </div>
         ) : (
           <div className="site-list">
-            {sites.map((site) => (
-              <article key={site.id} className="site-item">
-                <div className="site-meta">
-                  <h2>{site.name}</h2>
-                  <p>{site.urlDisplay}</p>
-                  <p className={`badge ${site.active ? "" : "inactive"}`}>
-                    {site.active
-                      ? MICROCOPY.status
-                      : "Desativado — não conta no limite de ativos"}
-                  </p>
-                  {site.active ? (
-                    <p className="hint">{MICROCOPY.statusComplement}</p>
-                  ) : null}
-                </div>
-                <div className="actions">
-                  <Link
-                    className="btn btn-secondary"
-                    href={`/org/${orgId}/sites/${site.id}/editar`}
-                  >
-                    Editar
-                  </Link>
-                  {site.active ? (
-                    <ConfirmDeactivateButton
-                      organizationId={orgId}
-                      siteId={site.id}
-                    />
-                  ) : (
-                    <ReactivateButton
-                      organizationId={orgId}
-                      siteId={site.id}
-                      disabled={stats.atLimit}
-                    />
-                  )}
-                </div>
-              </article>
-            ))}
+            {sites.map((site) => {
+              const statusLabel = site.active
+                ? authorizationStatusLabel(site)
+                : "Desativado — não conta no limite de ativos";
+              return (
+                <article key={site.id} className="site-item">
+                  <div className="site-meta">
+                    <h2>{site.name}</h2>
+                    <p>{site.urlDisplay}</p>
+                    <p className={`badge ${site.active ? "" : "inactive"}`}>
+                      {statusLabel}
+                    </p>
+                    {site.active ? (
+                      <p className="hint">{MICROCOPY.statusComplement}</p>
+                    ) : null}
+                  </div>
+                  <div className="actions">
+                    <Link
+                      className="btn btn-secondary"
+                      href={`/org/${orgId}/sites/${site.id}`}
+                    >
+                      {MICROCOPY_AUTH.viewDetails}
+                    </Link>
+                    {site.active && canRequestValidation(site) ? (
+                      <Link
+                        className="btn btn-primary"
+                        href={`/org/${orgId}/sites/${site.id}`}
+                      >
+                        {MICROCOPY_AUTH.requestAction}
+                      </Link>
+                    ) : null}
+                    <Link
+                      className="btn btn-secondary"
+                      href={`/org/${orgId}/sites/${site.id}/editar`}
+                    >
+                      Editar
+                    </Link>
+                    {site.active ? (
+                      <ConfirmDeactivateButton
+                        organizationId={orgId}
+                        siteId={site.id}
+                      />
+                    ) : (
+                      <ReactivateButton
+                        organizationId={orgId}
+                        siteId={site.id}
+                        disabled={stats.atLimit}
+                      />
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         )}
       </main>

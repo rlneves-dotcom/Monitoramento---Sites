@@ -1,5 +1,12 @@
 import { prisma } from "@/lib/db";
 import {
+  AUTH_ACTION,
+  AUTH_STATUS,
+  MICROCOPY_AUTH,
+  authErrorMessage,
+  reconcileExpiration,
+} from "@/lib/authorization";
+import {
   displayUrlFromHostname,
   hostnameErrorMessage,
   normalizeHostname,
@@ -11,17 +18,23 @@ export const MICROCOPY = {
     "Você ainda não tem sites cadastrados. Adicione um site que você tem autorização para gerenciar.",
   declaration:
     "Declaro que sou responsável por este site ou tenho autorização para cadastrá-lo.",
-  status: "Autorização declarada — ainda não verificada",
-  statusComplement: "O monitoramento não foi iniciado.",
+  status: MICROCOPY_AUTH.statusDeclared,
+  statusComplement: MICROCOPY_AUTH.monitoringNotStarted,
+  validationNeeded: MICROCOPY_AUTH.validationNeeded,
   duplicate: "Este endereço já está cadastrado nesta organização.",
   limit: "Você atingiu o limite de sites ativos desta organização.",
   successCreate: "Site cadastrado.",
   successUpdate: "Alterações salvas.",
   successDeactivate: "Site desativado.",
+  successAuthRequest: "Solicitação de validação registrada.",
+  successAuthApprove: "Autorização validada.",
+  successAuthReject: "Validação recusada.",
+  successAuthRevoke: "Autorização revogada.",
   authError: "Não foi possível entrar. Confira os dados e tente novamente.",
   unexpected: "Não foi possível concluir a ação. Tente novamente.",
   deactivateConfirm:
     "Desativar este site? Ele deixará de contar como ativo. Você poderá reativá-lo se houver espaço no limite.",
+  revokeConfirm: MICROCOPY_AUTH.revokeConfirm,
 } as const;
 
 export type SiteInput = {
@@ -133,6 +146,7 @@ export async function createSite(
         authorizationScope: data.scope,
         authorizationDeclared: true,
         authorizationVerified: false,
+        authorizationStatus: AUTH_STATUS.DECLARED,
         declaredByUserId: userId,
         declaredAt: new Date(),
         active: true,
@@ -171,19 +185,58 @@ export async function updateSite(
     }
   }
 
-  // Alterar destino exige nova declaração (já validada acima)
-  return prisma.site.update({
-    where: { id: site.id },
-    data: {
-      name: data.name,
-      hostnameNormalized: data.hostname,
-      urlDisplay: data.urlDisplay,
-      authorizationScope: data.scope,
-      authorizationDeclared: true,
-      authorizationVerified: false,
-      declaredByUserId: userId,
-      declaredAt: new Date(),
-    },
+  const hostnameOrScopeChanged =
+    data.hostname !== site.hostnameNormalized ||
+    data.scope !== site.authorizationScope;
+
+  return prisma.$transaction(async (tx) => {
+    let current = site;
+    current = await reconcileExpiration(tx, current, userId);
+
+    if (!hostnameOrScopeChanged) {
+      return tx.site.update({
+        where: { id: current.id },
+        data: {
+          name: data.name,
+        },
+      });
+    }
+
+    const from = current.authorizationStatus;
+    const updated = await tx.site.update({
+      where: { id: current.id },
+      data: {
+        name: data.name,
+        hostnameNormalized: data.hostname,
+        urlDisplay: data.urlDisplay,
+        authorizationScope: data.scope,
+        authorizationDeclared: true,
+        authorizationVerified: false,
+        authorizationStatus: AUTH_STATUS.DECLARED,
+        declaredByUserId: userId,
+        declaredAt: new Date(),
+        requestedByUserId: null,
+        requestedAt: null,
+        decidedByUserId: null,
+        decidedAt: null,
+        decisionNote: null,
+        evidenceRef: null,
+        revokedAt: null,
+        expiredReconciledAt: null,
+      },
+    });
+    await tx.authorizationEvent.create({
+      data: {
+        siteId: current.id,
+        organizationId,
+        actorUserId: userId,
+        action: AUTH_ACTION.DOMAIN_CHANGE_RESET,
+        fromStatus: from,
+        toStatus: AUTH_STATUS.DECLARED,
+        note: "Hostname ou escopo alterado; elegibilidade anterior invalidada.",
+      },
+    });
+    return updated;
   });
 }
 
@@ -245,6 +298,8 @@ export async function reactivateSite(
 }
 
 export function siteErrorMessage(code: string): string {
+  const authMsg = authErrorMessage(code);
+  if (authMsg) return authMsg;
   switch (code) {
     case "SITE_NAME_INVALID":
       return "Informe um nome entre 2 e 80 caracteres.";

@@ -14,11 +14,14 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  sessions           Session[]
-  memberships        Membership[]
-  createdOrgs        Organization[] @relation("OrgCreator")
-  siteAuthorizations Site[]         @relation("SiteAuthorizer")
-  loginAttempts      LoginAttempt[]
+  sessions              Session[]
+  memberships           Membership[]
+  createdOrgs           Organization[]       @relation("OrgCreator")
+  siteAuthorizations    Site[]               @relation("SiteAuthorizer")
+  siteAuthRequests      Site[]               @relation("SiteAuthRequester")
+  siteAuthDecisions     Site[]               @relation("SiteAuthDecider")
+  authorizationEvents   AuthorizationEvent[]
+  loginAttempts         LoginAttempt[]
 }
 
 model LoginAttempt {
@@ -65,6 +68,7 @@ model Membership {
   id             String   @id @default(cuid())
   userId         String
   organizationId String
+  /// owner | member | reviewer
   role           String   @default("owner")
   createdAt      DateTime @default(now())
 
@@ -76,24 +80,59 @@ model Membership {
 }
 
 model Site {
-  id                   String    @id @default(cuid())
-  organizationId       String
-  name                 String
-  hostnameNormalized   String
-  urlDisplay           String
-  authorizationScope   String
-  authorizationDeclared Boolean  @default(true)
-  authorizationVerified Boolean  @default(false)
-  declaredByUserId     String
-  declaredAt           DateTime  @default(now())
-  active               Boolean   @default(true)
-  deactivatedAt        DateTime?
-  createdAt            DateTime  @default(now())
-  updatedAt            DateTime  @updatedAt
+  id                      String    @id @default(cuid())
+  organizationId          String
+  name                    String
+  hostnameNormalized      String
+  urlDisplay              String
+  authorizationScope      String
+  authorizationDeclared   Boolean   @default(true)
+  /// true somente quando authorizationStatus = APPROVED
+  authorizationVerified   Boolean   @default(false)
+  /// DECLARED | PENDING_REVIEW | APPROVED | REJECTED | REVOKED
+  authorizationStatus     String    @default("DECLARED")
+  declaredByUserId        String
+  declaredAt              DateTime  @default(now())
+  requestedByUserId       String?
+  requestedAt             DateTime?
+  decidedByUserId         String?
+  decidedAt               DateTime?
+  decisionNote            String?
+  evidenceRef             String?
+  revokedAt               DateTime?
+  expiredReconciledAt     DateTime?
+  active                  Boolean   @default(true)
+  deactivatedAt           DateTime?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
 
-  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  declaredBy   User         @relation("SiteAuthorizer", fields: [declaredByUserId], references: [id])
+  organization Organization          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  declaredBy   User                  @relation("SiteAuthorizer", fields: [declaredByUserId], references: [id])
+  requestedBy  User?                 @relation("SiteAuthRequester", fields: [requestedByUserId], references: [id])
+  decidedBy    User?                 @relation("SiteAuthDecider", fields: [decidedByUserId], references: [id])
+  events       AuthorizationEvent[]
 
   @@unique([organizationId, hostnameNormalized])
   @@index([organizationId, active])
+  @@index([organizationId, authorizationStatus])
+}
+
+model AuthorizationEvent {
+  id             String   @id @default(cuid())
+  siteId         String
+  organizationId String
+  actorUserId    String
+  /// REQUEST | APPROVE | REJECT | REVOKE | DOMAIN_CHANGE_RESET | EXPIRE
+  action         String
+  note           String?
+  evidenceRef    String?
+  fromStatus     String?
+  toStatus       String?
+  createdAt      DateTime @default(now())
+
+  site  Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  actor User @relation(fields: [actorUserId], references: [id], onDelete: Cascade)
+
+  @@index([siteId, createdAt])
+  @@index([organizationId, createdAt])
 }
