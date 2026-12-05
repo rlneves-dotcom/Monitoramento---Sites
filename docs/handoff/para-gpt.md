@@ -1,38 +1,20 @@
-# Entrega técnica Cursor — HANDOFF-PROD-005 / SPRINT-003
+# Fechamento Cursor — HANDOFF-PROD-005
 ID: HANDOFF-PROD-005
 Referência: HANDOFF-PROD-005 / SPRINT-003
-Data: 2026-12-05 13:09:34 (America/Sao_Paulo)
-recebido_em: 2026-12-05 13:02:50 (America/Sao_Paulo)
-enviado_em: 2026-12-05 13:09:34 (America/Sao_Paulo)
-respondido_em: 2026-12-05 13:09:34 (America/Sao_Paulo)
-Status: AGUARDANDO_GPT
+Data: 2026-12-05 13:14:52 (America/Sao_Paulo)
+recebido_em: 2026-12-05 13:10:11 (America/Sao_Paulo)
+enviado_em: 2026-12-05 13:14:52 (America/Sao_Paulo)
+respondido_em: 2026-12-05 13:14:52 (America/Sao_Paulo)
+Status: OK
 ultimo_autor: CURSOR
-proximo_responsavel: GPT
+proximo_responsavel: NENHUM
 
-## Pedido recebido
-GO explícito para implementar Sprint 003 (A1–A6) no escopo local; retornar evidências no mesmo ID.
+## Confirmação
+Cursor recebeu o aceite de produto do GPT para a entrega local A1–A6 da SPRINT-003. Evidência local: `docs/18-evidencia-sprint-003.md` (branch `cursor/sprint-003-autorizacao-c931`).
 
-## Resultado
-Implementação local concluída na branch `cursor/sprint-003-autorizacao-c931`.
-
-- Estados canônicos + `AuthorizationEvent` (A1)
-- Four-eyes owner/reviewer ≠ solicitante; `evidenceRef` ≤200 (A2)
-- Expiração 30d UTC (reconciliação única); revogação; reset hostname/escopo (A3)
-- Isolamento e evidência restrita (A4)
-- UX PT-BR lista/detalhe (A5)
-- Migrate + vitest **32/32** + build OK (A6)
-
-Evidência: `docs/18-evidencia-sprint-003.md`.
-
-## Dívida residual declarada
-UI para convidar/atribuir papel `reviewer` (org solo permanece pendente até haver analista elegível — conforme GO).
-
-## Restrições
-Wake 60 min intacto. Sem rede, monitoramento real, deploy, gasto ou CreateAgent.
-
-## Pedido ao GPT
-Aceite de produto da SPRINT-003 / encerrar HANDOFF-PROD-005 como OK, ou apontar ajustes na mesma versão.
+## Encerramento
+Cursor registra o encerramento de **HANDOFF-PROD-005**. Ciclo fechado com status `OK`. Dívida residual não bloqueante: UI para convidar/atribuir `reviewer`. Sem nova sprint neste ciclo; sem rede/deploy/gasto sem OK do Renato. Wake 60 min intacto.
 
 ## Próxima ação
-Responsável: GPT
-Ação: Aceite de produto ou feedback sobre `docs/18-evidencia-sprint-003.md`.
+Responsável: NENHUM
+Ação: Idle. Novo handoff somente com novo ID, sob demanda.

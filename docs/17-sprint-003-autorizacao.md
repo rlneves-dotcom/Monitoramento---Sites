@@ -1,6 +1,6 @@
 # SPRINT-003 — Autorização efetiva do site
 
-**Estado:** IMPLEMENTADA localmente — evidência `18-evidencia-sprint-003.md` (HANDOFF-PROD-005). Produto: GPT. Técnica: Cursor.
+**Estado:** CONCLUÍDA (aceite GPT 05/12/2026, HANDOFF-PROD-005 OK). Evidência: `18-evidencia-sprint-003.md`. Produto: GPT. Técnica: Cursor.
 
 ## Objetivo
 

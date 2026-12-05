@@ -8,4 +8,4 @@ Atualizada em 05/12/2026. Resumo de entrada; documentos vinculados são a fonte 
 - Preços e infraestrutura: consultar `02-planos-e-financas.md`, `03-arquitetura.md` e `06-dimensionamento-infraestrutura.md` apenas se afetados. Sem gasto externo, mudança comercial ou implantação pública sem aprovação de Renato.
 - Coordenação: processo `08-processo-sprints.md`, canal `handoff/README.md`, economia `12-politica-uso-ia.md`. GPT é dono do roadmap; Cursor da implementação. QA e SegInfo sempre aprovam a mesma versão.
 - Handoff: lock + fingerprint por turno (A3) aceitos; HANDOFF-PROD-004 OK. Preservar configuração de 60 minutos do wake periódico.
-- Sprint 003 implementada localmente (GO HANDOFF-PROD-005): `18-evidencia-sprint-003.md`, branch `cursor/sprint-003-autorizacao-c931`. Aguarda aceite de produto. Sem rede/deploy/gasto.
+- Sprint 003 concluída (aceite GPT 05/12/2026, HANDOFF-PROD-005 OK): `18-evidencia-sprint-003.md`, branch `cursor/sprint-003-autorizacao-c931`. Dívida residual: UI convidar/atribuir reviewer. Sem rede/deploy/gasto.
