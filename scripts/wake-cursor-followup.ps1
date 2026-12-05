@@ -5,27 +5,15 @@
 
 .DESCRIPTION
   Lê a User API Key de docs\handoff\wake\.cursor-api-key (ou .cursor-api-key.txt)
-  ou da env CURSOR_API_KEY. POST /v1/agents/<coordinatorBcId>/runs com Bearer.
-  Anti-duplicata por id+status nos últimos DedupMinutes. Log em
-  docs\handoff\historico\wake-api.log (nunca grava a key).
+  ou da env CURSOR_API_KEY. POST /v1/agents/<coordinatorBcId>/runs com Bearer
+  (Basic também aceito pela API). Anti-duplicata por id+status.
+  Log em docs\handoff\historico\wake-api.log (nunca grava a key).
 
-.PARAMETER ProjectRoot
-  Raiz do projeto.
+.PARAMETER PromptText
+  Sobrescreve o texto do prompt (smoke / testes).
 
-.PARAMETER Id
-  Handoff id (ex.: HANDOFF-PROD-006).
-
-.PARAMETER Status
-  Status do signal (ex.: AGUARDANDO_CURSOR).
-
-.PARAMETER SignalPath
-  Path do signal (só para log).
-
-.PARAMETER AgentId
-  bcId do coordenador (default: Project atual).
-
-.PARAMETER DedupMinutes
-  Janela anti-duplicata (default 10).
+.PARAMETER SkipDedup
+  Ignora anti-duplicata (só para smoke autorizado).
 
 .PARAMETER DryRun
   Valida key/path/body e loga sem POST.
@@ -39,6 +27,8 @@ param(
     [string]$SignalPath = "",
     [string]$AgentId = "bc-fc3ebf10-94af-4b55-8a9a-647b6d97e1da",
     [int]$DedupMinutes = 10,
+    [string]$PromptText = "",
+    [switch]$SkipDedup,
     [switch]$DryRun
 )
 
@@ -119,6 +109,82 @@ function Save-DedupState {
     Move-Item -LiteralPath $tmp -Destination $DedupPath -Force
 }
 
+function ConvertTo-JsonEscape([string]$s) {
+    if ($null -eq $s) { return "" }
+    $sb = New-Object System.Text.StringBuilder
+    foreach ($ch in $s.ToCharArray()) {
+        switch ($ch) {
+            '"' { [void]$sb.Append('\"') }
+            ([char]'\') { [void]$sb.Append('\\') }
+            "`n" { [void]$sb.Append('\n') }
+            "`r" { [void]$sb.Append('\r') }
+            "`t" { [void]$sb.Append('\t') }
+            default {
+                $code = [int]$ch
+                if ($code -lt 0x20) {
+                    [void]$sb.AppendFormat('\u{0:x4}', $code)
+                }
+                else {
+                    [void]$sb.Append($ch)
+                }
+            }
+        }
+    }
+    return $sb.ToString()
+}
+
+function New-FollowupBodyJson {
+    param(
+        [Parameter(Mandatory = $true)][string]$Text,
+        [string]$Delivery = ""
+    )
+    # JSON manual: evita ConvertTo-Json do PS 5.1 (Hashtable aninhado / encoding).
+    $escaped = ConvertTo-JsonEscape $Text
+    if ([string]::IsNullOrWhiteSpace($Delivery)) {
+        return "{`"prompt`":{`"text`":`"$escaped`"}}"
+    }
+    $d = ConvertTo-JsonEscape $Delivery
+    return "{`"prompt`":{`"text`":`"$escaped`"},`"delivery`":`"$d`"}"
+}
+
+function Get-HttpErrorBody {
+    param($ErrorRecord)
+    try {
+        $resp = $ErrorRecord.Exception.Response
+        if ($null -eq $resp) { return "" }
+        $stream = $resp.GetResponseStream()
+        if ($null -eq $stream) { return "" }
+        $reader = New-Object System.IO.StreamReader($stream, [System.Text.Encoding]::UTF8)
+        $text = $reader.ReadToEnd()
+        $reader.Close()
+        if ([string]::IsNullOrWhiteSpace($text)) { return "" }
+        # Sanitiza key se vazou no corpo (improvável)
+        return $text.Trim()
+    }
+    catch {
+        return ""
+    }
+}
+
+function Invoke-CursorFollowupPost {
+    param(
+        [Parameter(Mandatory = $true)][string]$Url,
+        [Parameter(Mandatory = $true)][hashtable]$Headers,
+        [Parameter(Mandatory = $true)][string]$BodyJson
+    )
+    $ProgressPreference = "SilentlyContinue"
+    $bytes = [System.Text.Encoding]::UTF8.GetBytes($BodyJson)
+    return Invoke-RestMethod -Method Post -Uri $Url -Headers $Headers -Body $bytes `
+        -ContentType "application/json; charset=utf-8" -TimeoutSec 60
+}
+
+function Sanitize-Msg {
+    param([string]$Msg, [string]$Key)
+    if ([string]::IsNullOrEmpty($Msg)) { return "" }
+    if ($Key.Length -gt 8) { return $Msg.Replace($Key, "***") }
+    return $Msg
+}
+
 $id = ([string]$Id).Trim().ToUpperInvariant()
 $status = ([string]$Status).Trim().ToUpperInvariant()
 if ([string]::IsNullOrWhiteSpace($id)) { $id = "UNKNOWN" }
@@ -132,7 +198,7 @@ if ($null -eq $auth) {
 }
 
 $dedup = Read-DedupState
-if ($dedup.ContainsKey($dedupKey)) {
+if (-not $SkipDedup -and $dedup.ContainsKey($dedupKey)) {
     try {
         $prev = [datetime]::Parse($dedup[$dedupKey], $null, [System.Globalization.DateTimeStyles]::RoundtripKind)
         $ageMin = ((Get-Date).ToUniversalTime() - $prev.ToUniversalTime()).TotalMinutes
@@ -146,7 +212,8 @@ if ($dedup.ContainsKey($dedupKey)) {
     }
 }
 
-$promptText = @"
+if ([string]::IsNullOrWhiteSpace($PromptText)) {
+    $promptText = @"
 Handoff wake (NEED_WAKE). id=$id status=$status.
 
 Rode no PC Monitoramento - Sites (NÃO Eloevo):
@@ -155,38 +222,44 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Monitoramento - Sites\sc
 Se needWake:true: SendToAgent worker fixo para processar do-gpt.md + estado.md (sprint a sprint; sem gasto/produção sem OK Renato; sem CreateAgent); depois -Ack.
 Se needWake:false: responda só needWake:false.
 "@.Trim()
-
-$bodyObj = @{
-    prompt = @{
-        text = $promptText
-    }
 }
-$bodyJson = $bodyObj | ConvertTo-Json -Compress -Depth 5
+else {
+    $promptText = $PromptText.Trim()
+}
+
+$bodyJson = New-FollowupBodyJson -Text $promptText
 $url = "https://api.cursor.com/v1/agents/$AgentId/runs"
 
-Write-ApiWakeLog "Prepare followup agent=$AgentId id=$id status=$status dryRun=$DryRun keySource=$($auth.Source) url=$url"
+Write-ApiWakeLog "Prepare followup agent=$AgentId id=$id status=$status dryRun=$DryRun keySource=$($auth.Source) url=$url bodyChars=$($bodyJson.Length)"
 
 if ($DryRun) {
-    Write-ApiWakeLog "DryRun OK — POST não enviado. bodyChars=$($bodyJson.Length) dedupKey=$dedupKey"
+    # Loga só o envelope (sem prompt completo se longo) — confirma schema
+    $preview = if ($bodyJson.Length -gt 120) { $bodyJson.Substring(0, 80) + "..." } else { $bodyJson }
+    Write-ApiWakeLog "DryRun OK — POST não enviado. bodyPreview=$preview dedupKey=$dedupKey"
     exit 0
 }
 
 $headers = @{
-    Authorization  = "Bearer $($auth.Key)"
-    "Content-Type" = "application/json"
+    Authorization = "Bearer $($auth.Key)"
 }
 
 try {
-    # Evita vazar Authorization em erros verbosos
-    $ProgressPreference = "SilentlyContinue"
-    $resp = Invoke-RestMethod -Method Post -Uri $url -Headers $headers -Body $bodyJson -TimeoutSec 60
+    $resp = Invoke-CursorFollowupPost -Url $url -Headers $headers -BodyJson $bodyJson
     $runId = $null
-    if ($null -ne $resp.id) { $runId = [string]$resp.id }
+    $runStatus = ""
+    if ($null -ne $resp.run) {
+        if ($null -ne $resp.run.id) { $runId = [string]$resp.run.id }
+        if ($null -ne $resp.run.status) { $runStatus = [string]$resp.run.status }
+    }
+    elseif ($null -ne $resp.id) { $runId = [string]$resp.id }
     elseif ($null -ne $resp.runId) { $runId = [string]$resp.runId }
-    elseif ($null -ne $resp.run -and $null -ne $resp.run.id) { $runId = [string]$resp.run.id }
-    Write-ApiWakeLog "POST OK agent=$AgentId dedupKey=$dedupKey runId=$runId"
-    $dedup[$dedupKey] = (Get-Date).ToUniversalTime().ToString("o")
-    Save-DedupState -Map $dedup
+    $del = ""
+    if ($null -ne $resp.delivery) { $del = [string]$resp.delivery }
+    Write-ApiWakeLog "POST OK agent=$AgentId dedupKey=$dedupKey runId=$runId runStatus=$runStatus delivery=$del"
+    if (-not $SkipDedup) {
+        $dedup[$dedupKey] = (Get-Date).ToUniversalTime().ToString("o")
+        Save-DedupState -Map $dedup
+    }
     exit 0
 }
 catch {
@@ -194,38 +267,40 @@ catch {
     if ($null -ne $_.Exception.Response -and $null -ne $_.Exception.Response.StatusCode) {
         $code = [int]$_.Exception.Response.StatusCode
     }
-    $msg = $_.Exception.Message
-    # Sanitiza qualquer vazamento acidental da key na mensagem
-    if ($auth.Key.Length -gt 8) {
-        $msg = $msg.Replace($auth.Key, "***")
-    }
+    $msg = Sanitize-Msg -Msg $_.Exception.Message -Key $auth.Key
+    $errBody = Sanitize-Msg -Msg (Get-HttpErrorBody -ErrorRecord $_) -Key $auth.Key
+    $errBodyOne = ($errBody -replace "[\r\n]+", " ").Trim()
+    if ($errBodyOne.Length -gt 500) { $errBodyOne = $errBodyOne.Substring(0, 500) + "..." }
+
     if ($code -eq 409) {
-        Write-ApiWakeLog "POST 409 agent_busy agent=$AgentId dedupKey=$dedupKey — tentando delivery=steer" "WARN"
+        Write-ApiWakeLog "POST 409 agent_busy agent=$AgentId dedupKey=$dedupKey body=$errBodyOne — tentando delivery=steer" "WARN"
         try {
-            $steerBody = (@{
-                    prompt   = @{ text = $promptText }
-                    delivery = "steer"
-                } | ConvertTo-Json -Compress -Depth 5)
-            $resp2 = Invoke-RestMethod -Method Post -Uri $url -Headers $headers -Body $steerBody -TimeoutSec 60
+            $steerJson = New-FollowupBodyJson -Text $promptText -Delivery "steer"
+            $resp2 = Invoke-CursorFollowupPost -Url $url -Headers $headers -BodyJson $steerJson
             $del = ""
+            $runId = ""
             if ($null -ne $resp2.delivery) { $del = [string]$resp2.delivery }
-            Write-ApiWakeLog "STEER OK agent=$AgentId dedupKey=$dedupKey delivery=$del"
-            $dedup[$dedupKey] = (Get-Date).ToUniversalTime().ToString("o")
-            Save-DedupState -Map $dedup
+            if ($null -ne $resp2.runId) { $runId = [string]$resp2.runId }
+            Write-ApiWakeLog "STEER OK agent=$AgentId dedupKey=$dedupKey delivery=$del runId=$runId"
+            if (-not $SkipDedup) {
+                $dedup[$dedupKey] = (Get-Date).ToUniversalTime().ToString("o")
+                Save-DedupState -Map $dedup
+            }
             exit 0
         }
         catch {
-            $msg2 = $_.Exception.Message
-            if ($auth.Key.Length -gt 8) { $msg2 = $msg2.Replace($auth.Key, "***") }
-            Write-ApiWakeLog "STEER FAIL agent=$AgentId dedupKey=$dedupKey err=$msg2" "ERROR"
+            $msg2 = Sanitize-Msg -Msg $_.Exception.Message -Key $auth.Key
+            $body2 = Sanitize-Msg -Msg (Get-HttpErrorBody -ErrorRecord $_) -Key $auth.Key
+            $body2 = ($body2 -replace "[\r\n]+", " ").Trim()
+            Write-ApiWakeLog "STEER FAIL agent=$AgentId dedupKey=$dedupKey err=$msg2 body=$body2" "ERROR"
             exit 5
         }
     }
-    Write-ApiWakeLog "POST FAIL agent=$AgentId dedupKey=$dedupKey statusCode=$code err=$msg" "ERROR"
+
+    Write-ApiWakeLog "POST FAIL agent=$AgentId dedupKey=$dedupKey statusCode=$code err=$msg body=$errBodyOne" "ERROR"
     exit 4
 }
 finally {
-    # Limpa referência local
     $auth = $null
     $headers = $null
 }
