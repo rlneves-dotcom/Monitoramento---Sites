@@ -1,6 +1,6 @@
 # SPRINT-006 — Estado de saúde e histórico de disponibilidade
 
-**Estado:** EM_VALIDAÇÃO (entrega local; aguarda aceite GPT). Produto: GPT. Técnica: Cursor.
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-008 OK). Produto: GPT. Técnica: Cursor.
 
 ## Objetivo
 
