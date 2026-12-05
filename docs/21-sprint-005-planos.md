@@ -1,6 +1,6 @@
 # SPRINT-005 — Catálogo de planos e limites internos
 
-**Estado:** EM_VALIDAÇÃO (entrega local; aguarda aceite GPT). Produto: GPT. Técnica: Cursor.
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-007 OK). Produto: GPT. Técnica: Cursor.
 
 ## Objetivo
 

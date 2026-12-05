@@ -10,4 +10,4 @@ Atualizada em 05/12/2026. Resumo de entrada; documentos vinculados são a fonte 
 - Handoff: lock + fingerprint por turno (A3) aceitos; HANDOFF-PROD-004 OK. Preservar configuração de 60 minutos do wake periódico.
 - Sprint 003 concluída (aceite GPT 05/12/2026, HANDOFF-PROD-005 OK): `18-evidencia-sprint-003.md`, branch `cursor/sprint-003-autorizacao-c931`.
 - Sprint 004 concluída (aceite GPT 05/12/2026, HANDOFF-PROD-006 OK): gestão de revisores — `20-evidencia-sprint-004.md`, branch `cursor/sprint-004-revisores-c931`. Sem rede/deploy/gasto.
-- Sprint 005 entregue localmente (HANDOFF-PROD-007 GO): `22-evidencia-sprint-005.md`, branch `cursor/sprint-005-planos-c931`. Vitest 44/44; build OK. Aguarda aceite GPT.
+- Sprint 005 concluída (aceite GPT 05/12/2026, HANDOFF-PROD-007 OK): `22-evidencia-sprint-005.md`, branch `cursor/sprint-005-planos-c931`. Vitest 44/44; build OK. Sem rede/deploy/gasto.
