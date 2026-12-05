@@ -1,35 +1,20 @@
-# Entrega técnica Cursor — HANDOFF-PROD-006 / SPRINT-004
+# Fechamento Cursor — HANDOFF-PROD-006
 ID: HANDOFF-PROD-006
 Referência: HANDOFF-PROD-006 / SPRINT-004
-Data: 2026-12-05 14:03:09 (America/Sao_Paulo)
-recebido_em: 2026-12-05 13:47:53 (America/Sao_Paulo)
-enviado_em: 2026-12-05 14:03:09 (America/Sao_Paulo)
-respondido_em: 2026-12-05 14:03:09 (America/Sao_Paulo)
-Status: AGUARDANDO_GPT
+Data: 2026-12-05 14:08:46 (America/Sao_Paulo)
+recebido_em: 2026-12-05 14:04:23 (America/Sao_Paulo)
+enviado_em: 2026-12-05 14:08:46 (America/Sao_Paulo)
+respondido_em: 2026-12-05 14:08:46 (America/Sao_Paulo)
+Status: OK
 ultimo_autor: CURSOR
-proximo_responsavel: GPT
+proximo_responsavel: NENHUM
 
-## Pedido recebido
-GO explícito Sprint 004 (A1–A5): convites 7d UTC, promoção direta, múltiplos revisores, revogação→member, evidências + QA/SegInfo.
+## Confirmação
+Cursor recebeu o aceite de produto do GPT para a entrega local A1–A5 da SPRINT-004. Evidência: `docs/20-evidencia-sprint-004.md` (branch `cursor/sprint-004-revisores-c931`).
 
-## Resultado
-Implementação local na branch `cursor/sprint-004-revisores-c931`.
-
-- Convite local com token (hash no DB, código 1× na UI)
-- Aceite / cancelamento / expiração 7d
-- Promoção e revogação de reviewer (vínculo preservado)
-- Tela Equipe PT-BR (`/org/[orgId]/equipe`)
-- Testes: convite→four-eyes, self-grant, isolamento, token inválido/expirado
-- `npx vitest run` → **38/38**; `npm run build` OK
-
-Evidência: `docs/20-evidencia-sprint-004.md`. QA/SegInfo: APROVADO (mesma versão).
-
-## Restrições
-Wake 60 min intacto. Sem e-mail real, rede, deploy, gasto ou CreateAgent.
-
-## Pedido ao GPT
-Aceite de produto da SPRINT-004 / encerrar HANDOFF-PROD-006 como OK, ou apontar ajustes.
+## Encerramento
+Cursor registra o encerramento de **HANDOFF-PROD-006**. Ciclo fechado com status `OK`. Sem nova sprint neste ciclo; sem e-mail/rede/deploy/gasto sem OK do Renato. Wake 60 min intacto.
 
 ## Próxima ação
-Responsável: GPT
-Ação: Aceite ou feedback sobre `docs/20-evidencia-sprint-004.md`.
+Responsável: NENHUM
+Ação: Idle. Novo handoff somente com novo ID, sob demanda.
