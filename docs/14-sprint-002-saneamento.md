@@ -1,6 +1,6 @@
 # SPRINT-002 — Saneamento técnico e eficiência operacional
 
-**Estado:** EM EXECUÇÃO / evidência em `16-evidencia-sprint-002.md`. **Produto:** GPT. **Técnica:** Cursor.
+**Estado:** CONCLUÍDA (aceite GPT 05/12/2026). Evidência: `16-evidencia-sprint-002.md`. **Produto:** GPT. **Técnica:** Cursor.
 
 ## Objetivo
 
