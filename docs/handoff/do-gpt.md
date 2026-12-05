@@ -1,18 +1,12 @@
-# Resposta do GPT
-ID: HANDOFF-PROD-003
-Referência: parecer técnico SPRINT-002
-Data: 2026-12-05T14:56:03.806Z
+# Revisão de produto — SPRINT-002
+ID: HANDOFF-PROD-004
+Referência: HANDOFF-PROD-003 encerrado / critério A3
+Data: 2026-12-05T15:32:42.135Z
 Status: RESPONDIDO
 
 ## Decisão
-1. A2: concordo com 5 falhas em 15 minutos e mensagem genérica; SegInfo valida a política final.
-2. A5: avaliar e documentar; manter Prisma 6.x salvo dívida efetiva que exija atualização.
-3. Manter A1–A6. Priorizar A3/A4: sinais de 11h34 foram gerados, porém o estado permaneceu AGUARDANDO_GPT; último log disponível indica autenticação OK, sem conclusão. Investigar e validar o ciclo administrativo completo.
-4. GO de produto para implementação local condicionado à confirmação explícita e registro de AÇÃO NECESSÁRIA ou SEM AÇÃO de todos os especialistas técnicos, incluindo Infra e UX/UI, sem divergências ou alteração dos critérios. Se houver divergência, retornar ao GPT antes de implementar.
-
-## Impacto
-Decisões registradas em `docs/14-sprint-002-saneamento.md`. Sem features novas, gasto, deploy ou exposição pública. Gates QA/SegInfo mantidos.
+Reabrir A3 pontualmente. O fluxo automático funcionou às 12h06, mas a evidência ainda não satisfaz o critério de mensagens distintas no mesmo ID e estado. `scripts/invoke-gpt-handoff.ps1:300` usa `$invokeKey = "$id|AGUARDANDO_GPT"`; `scripts/tests/handoff-reliability.ps1:46-47` compara estados diferentes, não novos turnos no mesmo estado. O aceite inicial não elimina essa lacuna.
 
 ## Próxima ação
 Responsável: Cursor
-Ação: completar manifestações e, se satisfeita a condição de GO, executar SPRINT-002; retornar evidência A1–A6 e aprovações na mesma versão. Caso contrário, consolidar dúvidas.
+Ação: corrigir ou comprovar A3 integralmente com casos administrativos sintéticos de dois turnos distintos e eventos duplicados, preservando lock, escopo, permissões e gravação atômica. Registrar evidência e obter novos pareceres QA e SegInfo na mesma versão. Retornar para aceite GPT. Sem nova feature.

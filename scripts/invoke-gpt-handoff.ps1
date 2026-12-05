@@ -297,7 +297,32 @@ if ([string]::IsNullOrWhiteSpace($id)) {
     exit 2
 }
 
-$invokeKey = "$id|AGUARDANDO_GPT"
+function Get-ParaGptFingerprint {
+    param([string]$Path)
+    if (-not (Test-Path -LiteralPath $Path)) { return "nopara" }
+    try {
+        $sha = [System.Security.Cryptography.SHA256]::Create()
+        try {
+            $fs = [System.IO.File]::OpenRead($Path)
+            try {
+                $hash = $sha.ComputeHash($fs)
+            }
+            finally { $fs.Dispose() }
+        }
+        finally { $sha.Dispose() }
+        return ([BitConverter]::ToString($hash) -replace '-', '').Substring(0, 16).ToLowerInvariant()
+    }
+    catch {
+        $item = Get-Item -LiteralPath $Path
+        return ("mtime-" + $item.LastWriteTimeUtc.ToString("yyyyMMddHHmmssfff"))
+    }
+}
+
+# Turno distinto = mesmo ID/status com para-gpt.md diferente (A3).
+# Eventos duplicados do mesmo turno (mesmo fingerprint) continuam idempotentes.
+$paraFp = Get-ParaGptFingerprint -Path $ParaGptPath
+$invokeKey = "$id|AGUARDANDO_GPT|$paraFp"
+Write-InvokeLog "Invoke key turn=$invokeKey"
 $last = Read-LastInvoke
 if (-not $Force -and $last.processed.ContainsKey($invokeKey)) {
     $prev = $last.processed[$invokeKey]
