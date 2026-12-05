@@ -1,0 +1,144 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { AppHeader } from "@/components/AppHeader";
+import { ConfirmDeactivateButton } from "@/components/ConfirmDeactivateButton";
+import { ReactivateButton } from "@/components/ReactivateButton";
+import { requireMembership } from "@/lib/org";
+import { setActiveOrganization } from "@/lib/org-actions";
+import { getCurrentUser } from "@/lib/session";
+import { getOrgSiteStats, listSitesForOrg, MICROCOPY } from "@/lib/sites";
+
+export default async function SitesPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ orgId: string }>;
+  searchParams: Promise<{ ok?: string }>;
+}) {
+  const { orgId } = await params;
+  const query = await searchParams;
+  const user = await getCurrentUser();
+  if (!user) {
+    redirect("/login");
+  }
+
+  let membership;
+  try {
+    membership = await requireMembership(user.id, orgId);
+  } catch {
+    redirect("/organizacao");
+  }
+
+  await setActiveOrganization(orgId);
+  const [sites, stats] = await Promise.all([
+    listSitesForOrg(user.id, orgId),
+    getOrgSiteStats(orgId),
+  ]);
+
+  const successMessage =
+    query.ok === "created"
+      ? MICROCOPY.successCreate
+      : query.ok === "updated"
+        ? MICROCOPY.successUpdate
+        : query.ok === "deactivated"
+          ? MICROCOPY.successDeactivate
+          : query.ok === "reactivated"
+            ? "Site reativado."
+            : null;
+
+  return (
+    <>
+      <AppHeader
+        email={user.email}
+        organizationName={membership.organization.name}
+        organizationId={orgId}
+      />
+      <main className="container page">
+        <div className="page-head">
+          <div>
+            <h1>Seus sites</h1>
+            <p className="counter">
+              {stats.activeCount} de {stats.maxSites} sites ativos
+            </p>
+          </div>
+          <div className="actions">
+            {stats.atLimit ? (
+              <span className="btn btn-primary" aria-disabled="true" style={{ opacity: 0.65 }}>
+                Adicionar site
+              </span>
+            ) : (
+              <Link className="btn btn-primary" href={`/org/${orgId}/sites/novo`}>
+                Adicionar site
+              </Link>
+            )}
+            <Link className="btn btn-secondary" href="/organizacao">
+              Trocar organização
+            </Link>
+          </div>
+        </div>
+
+        {successMessage ? (
+          <div className="alert alert-success" role="status">
+            {successMessage}
+          </div>
+        ) : null}
+
+        {stats.atLimit ? (
+          <div className="alert alert-warning" role="status">
+            {MICROCOPY.limit}
+          </div>
+        ) : null}
+
+        {sites.length === 0 ? (
+          <div className="empty-state" role="status">
+            <p>{MICROCOPY.empty}</p>
+            <div className="stack-actions">
+              <Link className="btn btn-primary" href={`/org/${orgId}/sites/novo`}>
+                Adicionar site
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div className="site-list">
+            {sites.map((site) => (
+              <article key={site.id} className="site-item">
+                <div className="site-meta">
+                  <h2>{site.name}</h2>
+                  <p>{site.urlDisplay}</p>
+                  <p className={`badge ${site.active ? "" : "inactive"}`}>
+                    {site.active
+                      ? MICROCOPY.status
+                      : "Desativado — não conta no limite de ativos"}
+                  </p>
+                  {site.active ? (
+                    <p className="hint">{MICROCOPY.statusComplement}</p>
+                  ) : null}
+                </div>
+                <div className="actions">
+                  <Link
+                    className="btn btn-secondary"
+                    href={`/org/${orgId}/sites/${site.id}/editar`}
+                  >
+                    Editar
+                  </Link>
+                  {site.active ? (
+                    <ConfirmDeactivateButton
+                      organizationId={orgId}
+                      siteId={site.id}
+                    />
+                  ) : (
+                    <ReactivateButton
+                      organizationId={orgId}
+                      siteId={site.id}
+                      disabled={stats.atLimit}
+                    />
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </main>
+    </>
+  );
+}

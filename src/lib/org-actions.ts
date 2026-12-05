@@ -1,0 +1,58 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
+import { createOrganization } from "@/lib/org";
+import { getCurrentUser } from "@/lib/session";
+import { MICROCOPY } from "@/lib/sites";
+import type { ActionResult } from "@/lib/auth-actions";
+import { ACTIVE_ORG_COOKIE } from "@/lib/org-constants";
+
+export async function setActiveOrganization(organizationId: string): Promise<void> {
+  const store = await cookies();
+  store.set(ACTIVE_ORG_COOKIE, organizationId, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 30,
+  });
+}
+
+export async function getActiveOrganizationId(): Promise<string | null> {
+  const store = await cookies();
+  return store.get(ACTIVE_ORG_COOKIE)?.value ?? null;
+}
+
+export async function createOrganizationAction(
+  _prev: ActionResult,
+  formData: FormData,
+): Promise<ActionResult> {
+  const user = await getCurrentUser();
+  if (!user) {
+    return { ok: false, error: MICROCOPY.authError };
+  }
+
+  const name = String(formData.get("name") || "");
+  try {
+    const org = await createOrganization(user.id, name);
+    await setActiveOrganization(org.id);
+    redirect(`/org/${org.id}/sites`);
+  } catch (e) {
+    const code = e instanceof Error ? e.message : "UNKNOWN";
+    if (code === "ORG_NAME_INVALID") {
+      return { ok: false, error: "Informe um nome entre 2 e 80 caracteres." };
+    }
+    return { ok: false, error: MICROCOPY.unexpected };
+  }
+}
+
+export async function selectOrganizationAction(formData: FormData): Promise<void> {
+  const user = await getCurrentUser();
+  if (!user) {
+    redirect("/login");
+  }
+  const organizationId = String(formData.get("organizationId") || "");
+  await setActiveOrganization(organizationId);
+  redirect(`/org/${organizationId}/sites`);
+}

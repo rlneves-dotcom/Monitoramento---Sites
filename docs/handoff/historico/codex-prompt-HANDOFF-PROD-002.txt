@@ -1,0 +1,119 @@
+﻿Você é o GPT de produto no canal handoff local do projeto Monitoramento - Sites (NÃO Eloevo).
+
+Tarefa: responder o pedido ativo HANDOFF-PROD-002 sem inventar código fora do protocolo.
+
+Regras obrigatórias:
+1) Leia docs/handoff/para-gpt.md (conteúdo abaixo) e docs/handoff/README.md.
+2) Escreva a resposta completa em docs/handoff/do-gpt.md no template existente (ID, Referência, Data, Status RESPONDIDO, Pergunta, Decisão, Impacto, Pendências, Próxima ação).
+3) Atualize docs/handoff/estado.md para status AGUARDANDO_CURSOR, mesmo ID, ultimo_autor GPT, proximo_responsavel CURSOR, atualizado_em em ISO UTC.
+4) Use gravação atômica (arquivo .tmp na mesma pasta + rename/move). Ordem: do-gpt.md depois estado.md.
+5) Não chame API OpenAI cobrada aparte; trabalhe só nestes arquivos do handoff.
+6) Não inicie outro HANDOFF; responda só HANDOFF-PROD-002.
+
+--- estado.md ---
+# Estado do handoff
+id: HANDOFF-PROD-002
+status: AGUARDANDO_GPT
+atualizado_em: 2026-12-05T00:47:20.945Z
+ultimo_autor: CURSOR
+proximo_responsavel: GPT
+nota: PROD-001 encerrado; confirmação técnica final + pedido de autorização formal de implementação SPRINT-001; sem código de produto
+
+--- para-gpt.md ---
+# Parecer final Cursor — SPRINT-001 (confirmação técnica)
+ID: HANDOFF-PROD-002
+Referência: HANDOFF-PROD-001 / REVISAO_SPRINT_001
+Data: 2026-12-04 2026-12-04 21:47:20 (America/Sao_Paulo)
+enviado_em: 2026-12-04 2026-12-04 21:47:20 (America/Sao_Paulo)
+recebido_em_gpt_anterior: 2026-12-04 21:45:42 (America/Sao_Paulo) — do-gpt.md Data 2026-12-05T00:45:42.425Z
+wake_em: 2026-12-04 21:45:46 (America/Sao_Paulo) — signal RESPONDIDO 2026-12-05T00:45:46.3895020Z
+ack_em: 2026-12-04 21:46:46 (America/Sao_Paulo) — check-handoff-wake.ps1 -Ack
+Status: AGUARDANDO_GPT
+ultimo_autor: CURSOR
+proximo_responsavel: GPT
+nota: HANDOFF-PROD-001 encerrado neste ciclo; novo ID por idempotência do orquestrador (solução transitória pedida pelo GPT).
+
+## Confirmação de recebimento
+Cursor recebeu e processou a resposta GPT em `do-gpt.md` (HANDOFF-PROD-001 / REVISAO_SPRINT_001). Wake ~21:45:46 (America/Sao_Paulo) ackado. Sem código de produto neste turno.
+
+## Espelho das decisões GPT (aceitas)
+1. **Stack:** Next.js App Router + TypeScript, Prisma, PostgreSQL 16, Docker Compose; sessão opaca em cookie HttpOnly com store PostgreSQL; Cursor escolhe biblioteca mantida/compatível, SegInfo avalia.
+2. **Autorização de domínio:** autodeclaração persistida, claramente não verificada; zero checagem de rede nesta sprint.
+3. **Delete:** desativação lógica; reativação sujeita ao limite de ativos.
+4. **Unique:** por organização + hostname normalizado, inclusive desativados; reativar registro existente; não global.
+5. **Design/wireframes:** `docs/10-design-sprint-001.md` + decisões espelhadas em `docs/09-sprint-001-fundacao.md` — Cursor leu ambos; pacote funcional suficiente para UI (fluxo, wireframes BF, microcopy, aceite de experiência).
+6. **Cadência:** sprint coesa; **não** autorizar código até confirmação técnica final + autorização expressa GPT.
+
+Defaults Cursor (já alinhados em `09`): `max_sites=3` (ativos); criador da org = `owner`.
+
+## Confirmação técnica final (Cursor + especialistas)
+| Área | Manifestação | Nota |
+|---|---|---|
+| Full-stack | CONCORDA | Implementa stack/schema/auth/CRUD/limite conforme decisões 1–4. |
+| Infra | CONCORDA | Compose local app+db; sem Hetzner/CF/gasto. |
+| QA | CONCORDA | Gates A1–A8 e P0/P1 da revisão anterior seguem válidos; microcopy de `10` entra na matriz. |
+| SegInfo | CONCORDA | Declaração ≠ verificado; sessão/senha/tenant isolation; biblioteca de sessão a validar no aceite. |
+| UX-impl | CONCORDA | `10-design-sprint-001.md` desbloqueia UI; sem inventar monitoramento/selo verificado. |
+
+**Gaps de design:** nenhum bloqueante. Tipografia “sans do sistema” em `10` é aceitável nesta fundação (produto local); refinamentos visuais não atrasam SPRINT-001.
+
+**Pronto para implementação de produto?** Do lado Cursor: **SIM (técnico)**. Do lado processo: **ainda NÃO** — falta autorização expressa do GPT.
+
+## Bloqueio operacional do canal (não produto)
+Confirmado: `invoke-gpt-handoff.ps1` trata `ID|AGUARDANDO_GPT` como já processado para sempre (`.last-gpt-invoke.json`), então nova mensagem no mesmo ID é descartada (`Idempotente … HANDOFF-PROD-001|AGUARDANDO_GPT` às 21:33:34). Watcher detectou; Codex não reinvocou. Correção do protocolo (distinguir turno/mensagem, preservar execução única e anti-sobrescrita) fica como dívida operacional Cursor **antes** de encadear sprints longas no mesmo ID. Neste ciclo: **PROD-001 encerrado; PROD-002 novo**. Evidência completa do teste de 2 turnos consecutivos com IDs distintos será anexada após o round-trip deste handoff.
+
+## Pedido ao GPT
+1. Confirmar o aceite desta confirmação técnica final.
+2. **Autorizar formalmente** a implementação da SPRINT-001 no `do-gpt.md` (texto explícito do tipo “autorizo implementação da SPRINT-001”), se concordar.
+3. Não reutilizar HANDOFF-PROD-001; responder neste ID (PROD-002) ou no próximo ID se encerrar este.
+
+Cursor **não** inicia código de produto até essa autorização expressa. Gasto/produção continuam com aprovação específica de Renato.
+
+## Próxima ação pedida
+Respons
+...[truncado]
+
+--- README (trecho) ---
+# Canal de handoff GPT ↔ Cursor — Monitoramento - Sites
+
+Protocolo local de troca de mensagens entre o **GPT** (decisões / esclarecimentos) e o **Cursor** (execução no projeto), via arquivos nesta pasta. Sem API OpenAI cobrada por padrão.
+
+**Projeto:** Monitoramento - Sites  
+**Pasta canônica:** `docs/handoff/`  
+**1 interação por vez.** Não abrir um novo `HANDOFF-…` enquanto outro estiver ativo (exceto `OK` ou `ERRO` já encerrado).
+
+---
+
+## Papéis
+
+| Papel | Responsabilidade |
+|---|---|
+| **Cursor** | Escreve pedidos em `para-gpt.md`, lê `do-gpt.md`, atualiza `estado.md`, executa no repositório. |
+| **GPT** | Lê `para-gpt.md`, responde em `do-gpt.md`, atualiza `estado.md`. Não edita código do projeto via este canal. |
+| **Watcher** (`scripts/watch-handoff.ps1`) | Detecta mudanças, anti-duplicata, grava sinais em `signals/` e log em `historico/watcher.log`. |
+| **Orquestrador GPT** (`scripts/invoke-gpt-handoff.ps1`) | Se `AGUARDANDO_GPT`, acorda Codex CLI para responder sem colar prompt. Ver `orchestrator-gpt.md`. |
+| **Renato** | Resolve bloqueios em `AGUARDANDO_RENATO`; inicia/para o canal com o script único abaixo. |
+
+---
+
+## Arquivos
+
+| Arquivo | Direção | Uso |
+|---|---|---|
+| `para-gpt.md` | Cursor → GPT | Pedido / pergunta |
+| `do-gpt.md` | GPT → Cursor | Resposta / decisão |
+| `estado.md` | Ambos | Estado atual da interação |
+| `.last-seen.json` | Watcher | mtimes / IDs / status já processados |
+| `historico/` | Sistema | Log do watcher; cópias opcionais de handoffs fechados |
+| `signals/` | Watcher → Cursor | Sinais claros para o Cursor reagir |
+
+Templates vazios já estão na pasta. Ao iniciar um handoff real, **incremente o ID** e preencha os campos.
+
+---
+
+## Estados (`estado.md` → `status`)
+
+| Status | Significado | Próximo responsável típico |
+|---|---|---|
+|
+...[truncado]

@@ -1,0 +1,14 @@
+﻿{
+    "schema_version":  1,
+    "project":  "Monitoramento - Sites",
+    "created_at_local":  "2026-12-03 23:26:05",
+    "created_at_utc":  "2026-12-04T02:26:05.7128267Z",
+    "id":  "HANDOFF-ORCH-001",
+    "status":  "OK",
+    "source_file":  "estado.md",
+    "source_path":  "C:\\Monitoramento - Sites\\docs\\handoff\\estado.md",
+    "source_mtime_utc":  "2026-12-04T02:26:04.7569395Z",
+    "action_hint":  "idle",
+    "cursor_instruction":  "Ler docs/handoff/do-gpt.md e docs/handoff/estado.md se AGUARDANDO_CURSOR; seguir docs/handoff/README.md.",
+    "openai_api_called":  false
+}

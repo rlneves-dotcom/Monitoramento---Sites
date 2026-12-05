@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions           Session[]
+  memberships        Membership[]
+  createdOrgs        Organization[] @relation("OrgCreator")
+  siteAuthorizations Site[]         @relation("SiteAuthorizer")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Organization {
+  id        String   @id @default(cuid())
+  name      String
+  maxSites  Int      @default(3)
+  createdBy String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  creator     User         @relation("OrgCreator", fields: [createdBy], references: [id])
+  memberships Membership[]
+  sites       Site[]
+}
+
+model Membership {
+  id             String   @id @default(cuid())
+  userId         String
+  organizationId String
+  role           String   @default("owner")
+  createdAt      DateTime @default(now())
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organizationId])
+  @@index([organizationId])
+}
+
+model Site {
+  id                   String    @id @default(cuid())
+  organizationId       String
+  name                 String
+  hostnameNormalized   String
+  urlDisplay           String
+  authorizationScope   String
+  authorizationDeclared Boolean  @default(true)
+  authorizationVerified Boolean  @default(false)
+  declaredByUserId     String
+  declaredAt           DateTime  @default(now())
+  active               Boolean   @default(true)
+  deactivatedAt        DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  declaredBy   User         @relation("SiteAuthorizer", fields: [declaredByUserId], references: [id])
+
+  @@unique([organizationId, hostnameNormalized])
+  @@index([organizationId, active])
+}

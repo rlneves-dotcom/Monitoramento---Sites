@@ -1,0 +1,191 @@
+﻿[2026-12-03 22:39:28] [INFO] Wake enfileirado id=HANDOFF-001 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-001-AGUARDANDO_CURSOR-20261203-223545983.json
+[2026-12-03 22:39:29] [INFO] Dup skip id=HANDOFF-001 status=AGUARDANDO_CURSOR
+[2026-12-03 22:39:29] [INFO] Wake enfileirado id=HANDOFF-001 status=RESPONDIDO signal=signals/signal-HANDOFF-001-RESPONDIDO-20261203-223546026.json
+[2026-12-03 22:39:30] [INFO] Skip wake id=HANDOFF-000 status=AGUARDANDO_GPT proximo=
+[2026-12-03 22:39:53] [INFO] Dup skip id=HANDOFF-001 status=AGUARDANDO_CURSOR
+[2026-12-03 22:39:55] [INFO] Skip wake id=HANDOFF-WAKE-SMOKE status=OK proximo=
+[2026-12-03 22:39:58] [INFO] Wake enfileirado id=HANDOFF-WAKE-SMOKE status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-WAKE-SMOKE-AGUARDANDO_CURSOR-20261203-223957543.json
+[2026-12-03 22:40:00] [INFO] Dup skip id=HANDOFF-001 status=AGUARDANDO_CURSOR
+[2026-12-03 22:40:10] [INFO] Wake enfileirado id=HANDOFF-WAKE-SMOKE status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-WAKE-SMOKE-AGUARDANDO_CURSOR-20261203-223957543.json
+[2026-12-03 23:00:23] [INFO] Wake enfileirado id=HANDOFF-AUTO-001 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-AUTO-001-AGUARDANDO_CURSOR-20261203-230022865.json
+[2026-12-03 23:00:23] [INFO] Wake enfileirado id=HANDOFF-AUTO-001 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-AUTO-001-AGUARDANDO_CURSOR-20261203-230022881.json
+[2026-12-03 23:00:24] [INFO] Wake enfileirado id=HANDOFF-AUTO-001 status=RESPONDIDO signal=signals/signal-HANDOFF-AUTO-001-RESPONDIDO-20261203-230023843.json
+[2026-12-03 23:00:24] [INFO] Wake enfileirado id=HANDOFF-AUTO-001 status=RESPONDIDO signal=signals/signal-HANDOFF-AUTO-001-RESPONDIDO-20261203-230023853.json
+[2026-12-03 23:15:14] [INFO] Skip wake id=HANDOFF-AUTO-001 status=AGUARDANDO_GPT proximo=
+[2026-12-03 23:15:15] [INFO] Skip wake id=HANDOFF-AUTO-001 status=AGUARDANDO_GPT proximo=
+[2026-12-03 23:17:13] [INFO] Wake enfileirado id=HANDOFF-AUTO-001 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-AUTO-001-AGUARDANDO_CURSOR-20261203-231712924.json
+[2026-12-03 23:17:13] [INFO] Dup skip id=HANDOFF-AUTO-001 status=AGUARDANDO_CURSOR
+[2026-12-03 23:17:14] [INFO] Wake enfileirado id=HANDOFF-AUTO-001 status=RESPONDIDO signal=signals/signal-HANDOFF-AUTO-001-RESPONDIDO-20261203-231713619.json
+[2026-12-03 23:17:14] [INFO] Dup skip id=HANDOFF-AUTO-001 status=RESPONDIDO
+[2026-12-03 23:18:43] [INFO] Skip wake id=HANDOFF-AUTO-001 status=OK proximo=
+[2026-12-03 23:19:01] [INFO] Skip wake id=HANDOFF-AUTO-001 status=OK proximo=
+[2026-12-03 23:19:01] [INFO] Skip wake id=HANDOFF-AUTO-001 status=OK proximo=
+[2026-12-03 23:24:13] [INFO] GPT orchestrator background id=HANDOFF-ORCH-001 status=AGUARDANDO_GPT
+[2026-12-03 23:24:13] [INFO] GPT orchestrator background id=HANDOFF-ORCH-001 status=AGUARDANDO_GPT
+[2026-12-03 23:24:13] [INFO] Skip wake (GPT já disparado) id=HANDOFF-ORCH-001 status=AGUARDANDO_GPT
+[2026-12-03 23:24:13] [INFO] Skip wake (GPT já disparado) id=HANDOFF-ORCH-001 status=AGUARDANDO_GPT
+[2026-12-03 23:24:14] [INFO] GPT orchestrator background id=HANDOFF-ORCH-001 status=AGUARDANDO_GPT
+[2026-12-03 23:24:14] [INFO] GPT orchestrator background id=HANDOFF-ORCH-001 status=AGUARDANDO_GPT
+[2026-12-03 23:24:14] [INFO] Skip wake (GPT já disparado) id=HANDOFF-ORCH-001 status=AGUARDANDO_GPT
+[2026-12-03 23:24:14] [INFO] Skip wake (GPT já disparado) id=HANDOFF-ORCH-001 status=AGUARDANDO_GPT
+[2026-12-03 23:24:26] [INFO] Skip wake/gpt id=HANDOFF-ORCH-001 status=PROCESSANDO_GPT proximo=
+[2026-12-03 23:24:26] [INFO] Skip wake/gpt id=HANDOFF-ORCH-001 status=PROCESSANDO_GPT proximo=
+[2026-12-03 23:24:38] [INFO] GPT orchestrator background id=HANDOFF-ORCH-001 status=AGUARDANDO_GPT
+[2026-12-03 23:24:38] [INFO] GPT orchestrator background id=HANDOFF-ORCH-001 status=AGUARDANDO_GPT
+[2026-12-03 23:24:38] [INFO] Skip wake (GPT já disparado) id=HANDOFF-ORCH-001 status=AGUARDANDO_GPT
+[2026-12-03 23:24:39] [INFO] Skip wake (GPT já disparado) id=HANDOFF-ORCH-001 status=AGUARDANDO_GPT
+[2026-12-03 23:24:46] [INFO] Skip wake/gpt id=HANDOFF-ORCH-001 status=PROCESSANDO_GPT proximo=
+[2026-12-03 23:24:46] [INFO] Skip wake/gpt id=HANDOFF-ORCH-001 status=PROCESSANDO_GPT proximo=
+[2026-12-03 23:25:49] [ERROR] Falha ao ler signal (C:\Monitoramento - Sites\docs\handoff\signals\signal-HANDOFF-ORCH-001-AGUARDANDO_CURSOR-20261203-232548584.json): JSON primitivo inválido: 
+    "schema_version":  1,
+    "project":  "Monitoramento - Sites",
+    "created_at_local":  "2026-12-03 23:25:48",
+    "created_at_utc":  "2026-12-04T02:25:48.5857622Z",
+    "id":  "HANDOFF-ORCH-001",
+    "status":  "AGUARDANDO_CURSOR",
+    "source_file":  "estado.md",
+    "source_path":  "C:\\Monitoramento - Sites\\docs\\handoff\\estado.md",
+    "source_mtime_utc":  "2026-12-04T02:25:47.6361820Z",
+    "action_hint":  "process_gpt_reply",
+    "cursor_instruction":  "Ler docs/handoff/do-gpt.md e docs/handoff/estado.md se AGUARDANDO_CURSOR; seguir docs/handoff/README.md.",
+    "openai_api_called":  false
+}
+.
+[2026-12-03 23:25:49] [INFO] Wake enfileirado id=HANDOFF-ORCH-001 status=RESPONDIDO signal=signals/signal-HANDOFF-ORCH-001-RESPONDIDO-20261203-232548618.json
+[2026-12-03 23:25:49] [INFO] Dup skip id=HANDOFF-ORCH-001 status=RESPONDIDO
+[2026-12-03 23:26:06] [INFO] Skip wake/gpt id=HANDOFF-ORCH-001 status=OK proximo=
+[2026-12-03 23:26:06] [INFO] Skip wake/gpt id=HANDOFF-ORCH-001 status=OK proximo=
+[2026-12-04 08:55:47] [INFO] Wake enfileirado id=HANDOFF-AUTO-002 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-AUTO-002-AGUARDANDO_CURSOR-20261204-085546642.json
+[2026-12-04 08:55:47] [INFO] Wake enfileirado id=HANDOFF-AUTO-002 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-AUTO-002-AGUARDANDO_CURSOR-20261204-085546692.json
+[2026-12-04 08:55:47] [INFO] Wake enfileirado id=HANDOFF-AUTO-002 status=RESPONDIDO signal=signals/signal-HANDOFF-AUTO-002-RESPONDIDO-20261204-085547374.json
+[2026-12-04 08:55:48] [INFO] Wake enfileirado id=HANDOFF-AUTO-002 status=RESPONDIDO signal=signals/signal-HANDOFF-AUTO-002-RESPONDIDO-20261204-085547361.json
+[2026-12-04 09:00:47] [INFO] GPT orchestrator background id=HANDOFF-AUTO-002 status=AGUARDANDO_GPT
+[2026-12-04 09:00:47] [INFO] GPT orchestrator background id=HANDOFF-AUTO-002 status=AGUARDANDO_GPT
+[2026-12-04 09:00:47] [INFO] Skip wake (GPT já disparado) id=HANDOFF-AUTO-002 status=AGUARDANDO_GPT
+[2026-12-04 09:00:47] [INFO] Skip wake (GPT já disparado) id=HANDOFF-AUTO-002 status=AGUARDANDO_GPT
+[2026-12-04 09:00:48] [INFO] GPT orchestrator background id=HANDOFF-AUTO-002 status=AGUARDANDO_GPT
+[2026-12-04 09:00:48] [INFO] GPT orchestrator background id=HANDOFF-AUTO-002 status=AGUARDANDO_GPT
+[2026-12-04 09:00:48] [INFO] Skip wake (GPT já disparado) id=HANDOFF-AUTO-002 status=AGUARDANDO_GPT
+[2026-12-04 09:00:48] [INFO] Skip wake (GPT já disparado) id=HANDOFF-AUTO-002 status=AGUARDANDO_GPT
+[2026-12-04 09:06:15] [ERROR] Falha ao ler signal (C:\Monitoramento - Sites\docs\handoff\signals\signal-HANDOFF-AUTO-002-PROCESSANDO_GPT-20261204-090615198.json): JSON primitivo inválido: 
+    "schema_version":  1,
+    "project":  "Monitoramento - Sites",
+    "created_at_local":  "2026-12-04 09:06:15",
+    "created_at_utc":  "2026-12-04T12:06:15.1983449Z",
+    "id":  "HANDOFF-AUTO-002",
+    "status":  "PROCESSANDO_GPT",
+    "source_file":  "estado.md",
+    "source_path":  "C:\\Monitoramento - Sites\\docs\\handoff\\estado.md",
+    "source_mtime_utc":  "2026-12-04T12:06:14.2310978Z",
+    "action_hint":  "gpt_in_progress",
+    "cursor_instruction":  "Ler docs/handoff/do-gpt.md e docs/handoff/estado.md se AGUARDANDO_CURSOR; seguir docs/handoff/README.md.",
+    "openai_api_called":  false
+}
+.
+[2026-12-04 09:06:47] [INFO] Wake enfileirado id=HANDOFF-AUTO-002 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-AUTO-002-AGUARDANDO_CURSOR-20261204-090646630.json
+[2026-12-04 09:06:47] [INFO] Wake enfileirado id=HANDOFF-AUTO-002 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-AUTO-002-AGUARDANDO_CURSOR-20261204-090646692.json
+[2026-12-04 09:06:47] [INFO] Wake enfileirado id=HANDOFF-AUTO-002 status=RESPONDIDO signal=signals/signal-HANDOFF-AUTO-002-RESPONDIDO-20261204-090647286.json
+[2026-12-04 09:06:47] [INFO] Dup skip id=HANDOFF-AUTO-002 status=RESPONDIDO
+[2026-12-04 09:09:10] [INFO] Skip wake/gpt id=HANDOFF-AUTO-002 status=OK proximo=
+[2026-12-04 09:09:10] [INFO] Skip wake/gpt id=HANDOFF-AUTO-002 status=OK proximo=
+[2026-12-04 09:09:11] [INFO] Skip wake/gpt id=HANDOFF-AUTO-002 status=OK proximo=
+[2026-12-04 09:14:56] [INFO] Wake enfileirado id=HANDOFF-AUTO-003 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-AUTO-003-AGUARDANDO_CURSOR-20261204-091455948.json
+[2026-12-04 09:14:56] [INFO] Dup skip id=HANDOFF-AUTO-003 status=AGUARDANDO_CURSOR
+[2026-12-04 09:14:57] [INFO] Wake enfileirado id=HANDOFF-AUTO-003 status=RESPONDIDO signal=signals/signal-HANDOFF-AUTO-003-RESPONDIDO-20261204-091456649.json
+[2026-12-04 09:14:57] [INFO] Dup skip id=HANDOFF-AUTO-003 status=RESPONDIDO
+[2026-12-04 09:35:22] [INFO] Skip wake/gpt id=HANDOFF-AUTO-003 status=OK proximo=
+[2026-12-04 09:35:22] [INFO] Wake enfileirado id=HANDOFF-AUTO-003 status=RESPONDIDO signal=signals/signal-HANDOFF-AUTO-003-RESPONDIDO-20261204-093522327.json
+[2026-12-04 09:35:23] [INFO] Skip wake/gpt id=HANDOFF-AUTO-003 status=OK proximo=
+[2026-12-04 09:35:57] [INFO] Wake enfileirado id=HANDOFF-AUTO-004 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-AUTO-004-AGUARDANDO_CURSOR-20261204-093557222.json
+[2026-12-04 09:35:58] [INFO] Wake enfileirado id=HANDOFF-AUTO-004 status=RESPONDIDO signal=signals/signal-HANDOFF-AUTO-004-RESPONDIDO-20261204-093557804.json
+[2026-12-04 09:39:15] [INFO] GPT orchestrator background id=HANDOFF-AUTO-004 status=AGUARDANDO_GPT
+[2026-12-04 09:39:15] [INFO] Skip wake (GPT já disparado) id=HANDOFF-AUTO-004 status=AGUARDANDO_GPT
+[2026-12-04 09:39:16] [INFO] GPT orchestrator background id=HANDOFF-AUTO-004 status=AGUARDANDO_GPT
+[2026-12-04 09:39:16] [INFO] Skip wake (GPT já disparado) id=HANDOFF-AUTO-004 status=AGUARDANDO_GPT
+[2026-12-04 09:39:18] [INFO] Skip wake/gpt id=HANDOFF-AUTO-004 status=PROCESSANDO_GPT proximo=
+[2026-12-04 09:40:11] [INFO] Wake enfileirado id=HANDOFF-AUTO-004 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-AUTO-004-AGUARDANDO_CURSOR-20261204-094010511.json
+[2026-12-04 09:40:11] [INFO] Wake enfileirado id=HANDOFF-AUTO-004 status=RESPONDIDO signal=signals/signal-HANDOFF-AUTO-004-RESPONDIDO-20261204-094011053.json
+[2026-12-04 09:40:41] [INFO] Skip wake/gpt id=HANDOFF-AUTO-004 status=OK proximo=
+[2026-12-04 09:40:42] [INFO] Skip wake/gpt id=HANDOFF-AUTO-004 status=OK proximo=
+[2026-12-04 20:13:14] [INFO] Wake enfileirado id=HANDOFF-AUTO-005 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-AUTO-005-AGUARDANDO_CURSOR-20261204-201314282.json
+[2026-12-04 20:13:15] [INFO] Wake enfileirado id=HANDOFF-AUTO-005 status=RESPONDIDO signal=signals/signal-HANDOFF-AUTO-005-RESPONDIDO-20261204-201315006.json
+[2026-12-04 20:14:05] [INFO] GPT orchestrator background id=HANDOFF-AUTO-005 status=AGUARDANDO_GPT
+[2026-12-04 20:14:05] [INFO] Skip wake (GPT já disparado) id=HANDOFF-AUTO-005 status=AGUARDANDO_GPT
+[2026-12-04 20:14:06] [INFO] GPT orchestrator background id=HANDOFF-AUTO-005 status=AGUARDANDO_GPT
+[2026-12-04 20:14:06] [INFO] Skip wake (GPT já disparado) id=HANDOFF-AUTO-005 status=AGUARDANDO_GPT
+[2026-12-04 20:14:10] [INFO] Skip wake/gpt id=HANDOFF-AUTO-005 status=PROCESSANDO_GPT proximo=
+[2026-12-04 20:14:57] [INFO] Wake enfileirado id=HANDOFF-AUTO-005 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-AUTO-005-AGUARDANDO_CURSOR-20261204-201456796.json
+[2026-12-04 20:14:57] [INFO] Wake enfileirado id=HANDOFF-AUTO-005 status=RESPONDIDO signal=signals/signal-HANDOFF-AUTO-005-RESPONDIDO-20261204-201457407.json
+[2026-12-04 20:16:00] [INFO] Skip wake/gpt id=HANDOFF-AUTO-005 status=OK proximo=
+[2026-12-04 20:56:36] [INFO] Wake enfileirado id=HANDOFF-AUTO-006 status=RESPONDIDO signal=signals/signal-HANDOFF-AUTO-006-RESPONDIDO-20261204-205635907.json
+[2026-12-04 20:56:37] [INFO] Wake enfileirado id=HANDOFF-AUTO-006 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-AUTO-006-AGUARDANDO_CURSOR-20261204-205636806.json
+[2026-12-04 20:58:02] [INFO] GPT orchestrator background id=HANDOFF-AUTO-006 status=AGUARDANDO_GPT
+[2026-12-04 20:58:02] [INFO] Skip wake (GPT já disparado) id=HANDOFF-AUTO-006 status=AGUARDANDO_GPT
+[2026-12-04 20:58:02] [INFO] GPT orchestrator background id=HANDOFF-AUTO-006 status=AGUARDANDO_GPT
+[2026-12-04 20:58:03] [INFO] Skip wake (GPT já disparado) id=HANDOFF-AUTO-006 status=AGUARDANDO_GPT
+[2026-12-04 20:58:04] [INFO] Skip wake/gpt id=HANDOFF-AUTO-006 status=PROCESSANDO_GPT proximo=
+[2026-12-04 20:58:52] [INFO] Wake enfileirado id=HANDOFF-AUTO-006 status=RESPONDIDO signal=signals/signal-HANDOFF-AUTO-006-RESPONDIDO-20261204-205851825.json
+[2026-12-04 20:58:53] [INFO] Wake enfileirado id=HANDOFF-AUTO-006 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-AUTO-006-AGUARDANDO_CURSOR-20261204-205852586.json
+[2026-12-04 20:59:48] [INFO] Skip wake/gpt id=HANDOFF-AUTO-006 status=OK proximo=
+[2026-12-04 21:00:05] [INFO] Wake enfileirado id=HANDOFF-AUTO-008 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-AUTO-008-AGUARDANDO_CURSOR-20261204-210004795.json
+[2026-12-04 21:00:05] [INFO] Wake enfileirado id=HANDOFF-AUTO-008 status=RESPONDIDO signal=signals/signal-HANDOFF-AUTO-008-RESPONDIDO-20261204-210005324.json
+[2026-12-04 21:01:22] [INFO] GPT orchestrator background id=HANDOFF-AUTO-008 status=AGUARDANDO_GPT
+[2026-12-04 21:01:22] [INFO] Skip wake (GPT já disparado) id=HANDOFF-AUTO-008 status=AGUARDANDO_GPT
+[2026-12-04 21:01:22] [INFO] GPT orchestrator background id=HANDOFF-AUTO-008 status=AGUARDANDO_GPT
+[2026-12-04 21:01:22] [INFO] Skip wake (GPT já disparado) id=HANDOFF-AUTO-008 status=AGUARDANDO_GPT
+[2026-12-04 21:01:24] [INFO] Skip wake/gpt id=HANDOFF-AUTO-008 status=PROCESSANDO_GPT proximo=
+[2026-12-04 21:02:03] [INFO] Wake enfileirado id=HANDOFF-AUTO-008 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-AUTO-008-AGUARDANDO_CURSOR-20261204-210202726.json
+[2026-12-04 21:02:03] [INFO] Wake enfileirado id=HANDOFF-AUTO-008 status=RESPONDIDO signal=signals/signal-HANDOFF-AUTO-008-RESPONDIDO-20261204-210203264.json
+[2026-12-04 21:02:43] [INFO] GPT orchestrator background id=HANDOFF-AUTO-009 status=AGUARDANDO_GPT
+[2026-12-04 21:02:43] [INFO] Skip wake (GPT já disparado) id=HANDOFF-AUTO-009 status=AGUARDANDO_GPT
+[2026-12-04 21:02:44] [INFO] GPT orchestrator background id=HANDOFF-AUTO-009 status=AGUARDANDO_GPT
+[2026-12-04 21:02:44] [INFO] Skip wake (GPT já disparado) id=HANDOFF-AUTO-009 status=AGUARDANDO_GPT
+[2026-12-04 21:02:46] [INFO] Skip wake/gpt id=HANDOFF-AUTO-009 status=PROCESSANDO_GPT proximo=
+[2026-12-04 21:03:40] [INFO] Wake enfileirado id=HANDOFF-AUTO-009 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-AUTO-009-AGUARDANDO_CURSOR-20261204-210340086.json
+[2026-12-04 21:03:41] [INFO] Wake enfileirado id=HANDOFF-AUTO-009 status=RESPONDIDO signal=signals/signal-HANDOFF-AUTO-009-RESPONDIDO-20261204-210340681.json
+[2026-12-04 21:04:55] [INFO] Skip wake/gpt id=HANDOFF-AUTO-009 status=OK proximo=
+[2026-12-04 21:06:43] [INFO] GPT orchestrator background id=HANDOFF-AUTO-010 status=AGUARDANDO_GPT
+[2026-12-04 21:06:43] [INFO] Skip wake (GPT já disparado) id=HANDOFF-AUTO-010 status=AGUARDANDO_GPT
+[2026-12-04 21:06:43] [INFO] GPT orchestrator background id=HANDOFF-AUTO-010 status=AGUARDANDO_GPT
+[2026-12-04 21:06:44] [INFO] Skip wake (GPT já disparado) id=HANDOFF-AUTO-010 status=AGUARDANDO_GPT
+[2026-12-04 21:06:45] [INFO] Skip wake/gpt id=HANDOFF-AUTO-010 status=PROCESSANDO_GPT proximo=
+[2026-12-04 21:07:19] [INFO] Wake enfileirado id=HANDOFF-AUTO-010 status=RESPONDIDO signal=signals/signal-HANDOFF-AUTO-010-RESPONDIDO-20261204-210719370.json
+[2026-12-04 21:07:20] [INFO] Wake enfileirado id=HANDOFF-AUTO-010 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-AUTO-010-AGUARDANDO_CURSOR-20261204-210720201.json
+[2026-12-04 21:07:47] [INFO] Skip wake/gpt id=HANDOFF-AUTO-010 status=OK proximo=
+[2026-12-04 21:17:14] [INFO] Wake enfileirado id=HANDOFF-PROD-001 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-PROD-001-AGUARDANDO_CURSOR-20261204-211713758.json
+[2026-12-04 21:17:14] [INFO] Wake enfileirado id=HANDOFF-PROD-001 status=RESPONDIDO signal=signals/signal-HANDOFF-PROD-001-RESPONDIDO-20261204-211714378.json
+[2026-12-04 21:18:27] [INFO] GPT orchestrator background id=HANDOFF-PROD-001 status=AGUARDANDO_GPT
+[2026-12-04 21:18:27] [INFO] Skip wake (GPT já disparado) id=HANDOFF-PROD-001 status=AGUARDANDO_GPT
+[2026-12-04 21:18:28] [INFO] GPT orchestrator background id=HANDOFF-PROD-001 status=AGUARDANDO_GPT
+[2026-12-04 21:18:28] [INFO] Skip wake (GPT já disparado) id=HANDOFF-PROD-001 status=AGUARDANDO_GPT
+[2026-12-04 21:18:29] [INFO] Skip wake/gpt id=HANDOFF-PROD-001 status=PROCESSANDO_GPT proximo=
+[2026-12-04 21:19:57] [INFO] Wake enfileirado id=HANDOFF-PROD-001 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-PROD-001-AGUARDANDO_CURSOR-20261204-211957121.json
+[2026-12-04 21:19:58] [INFO] Wake enfileirado id=HANDOFF-PROD-001 status=RESPONDIDO signal=signals/signal-HANDOFF-PROD-001-RESPONDIDO-20261204-211957614.json
+[2026-12-04 21:21:24] [INFO] GPT orchestrator background id=HANDOFF-PROD-001 status=AGUARDANDO_GPT
+[2026-12-04 21:21:24] [INFO] Skip wake (GPT já disparado) id=HANDOFF-PROD-001 status=AGUARDANDO_GPT
+[2026-12-04 21:21:25] [INFO] GPT orchestrator background id=HANDOFF-PROD-001 status=AGUARDANDO_GPT
+[2026-12-04 21:21:25] [INFO] Skip wake (GPT já disparado) id=HANDOFF-PROD-001 status=AGUARDANDO_GPT
+[2026-12-04 21:28:19] [INFO] Wake enfileirado id=HANDOFF-PROD-001 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-PROD-001-AGUARDANDO_CURSOR-20261204-212818471.json
+[2026-12-04 21:28:19] [INFO] Wake enfileirado id=HANDOFF-PROD-001 status=RESPONDIDO signal=signals/signal-HANDOFF-PROD-001-RESPONDIDO-20261204-212819037.json
+[2026-12-04 21:29:22] [INFO] Skip wake/gpt id=HANDOFF-PROD-001 status=OK proximo=
+[2026-12-04 21:29:22] [INFO] Skip wake/gpt id=HANDOFF-PROD-001 status=OK proximo=
+[2026-12-04 21:32:06] [INFO] Wake enfileirado id=HANDOFF-PROD-001 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-PROD-001-AGUARDANDO_CURSOR-20261204-213206278.json
+[2026-12-04 21:32:07] [INFO] Dup skip id=HANDOFF-PROD-001 status=AGUARDANDO_CURSOR
+[2026-12-04 21:33:33] [INFO] GPT orchestrator background id=HANDOFF-PROD-001 status=AGUARDANDO_GPT
+[2026-12-04 21:33:33] [INFO] Skip wake (GPT já disparado) id=HANDOFF-PROD-001 status=AGUARDANDO_GPT
+[2026-12-04 21:33:33] [INFO] GPT orchestrator background id=HANDOFF-PROD-001 status=AGUARDANDO_GPT
+[2026-12-04 21:33:34] [INFO] Skip wake (GPT já disparado) id=HANDOFF-PROD-001 status=AGUARDANDO_GPT
+[2026-12-04 21:45:45] [INFO] Wake enfileirado id=HANDOFF-PROD-001 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-PROD-001-AGUARDANDO_CURSOR-20261204-214545354.json
+[2026-12-04 21:45:46] [INFO] Wake enfileirado id=HANDOFF-PROD-001 status=RESPONDIDO signal=signals/signal-HANDOFF-PROD-001-RESPONDIDO-20261204-214545916.json
+[2026-12-04 21:47:22] [INFO] GPT orchestrator background id=HANDOFF-PROD-002 status=AGUARDANDO_GPT
+[2026-12-04 21:47:22] [INFO] Skip wake (GPT já disparado) id=HANDOFF-PROD-002 status=AGUARDANDO_GPT
+[2026-12-04 21:47:23] [INFO] GPT orchestrator background id=HANDOFF-PROD-002 status=AGUARDANDO_GPT
+[2026-12-04 21:47:23] [INFO] Skip wake (GPT já disparado) id=HANDOFF-PROD-002 status=AGUARDANDO_GPT
+[2026-12-04 21:47:26] [INFO] GPT orchestrator background id=HANDOFF-PROD-002 status=AGUARDANDO_GPT
+[2026-12-04 21:47:26] [INFO] Skip wake (GPT já disparado) id=HANDOFF-PROD-002 status=AGUARDANDO_GPT
+[2026-12-04 21:47:27] [INFO] GPT orchestrator background id=HANDOFF-PROD-002 status=AGUARDANDO_GPT
+[2026-12-04 21:47:27] [INFO] Skip wake (GPT já disparado) id=HANDOFF-PROD-002 status=AGUARDANDO_GPT
+[2026-12-04 21:48:27] [INFO] Wake enfileirado id=HANDOFF-PROD-002 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-PROD-002-AGUARDANDO_CURSOR-20261204-214826894.json
+[2026-12-04 21:48:27] [INFO] Wake enfileirado id=HANDOFF-PROD-002 status=RESPONDIDO signal=signals/signal-HANDOFF-PROD-002-RESPONDIDO-20261204-214827441.json
+[2026-12-04 21:49:07] [INFO] Wake enfileirado id=HANDOFF-PROD-002 status=AGUARDANDO_CURSOR signal=signals/signal-HANDOFF-PROD-002-AGUARDANDO_CURSOR-20261204-214907376.json
+[2026-12-04 21:49:08] [INFO] Dup skip id=HANDOFF-PROD-002 status=AGUARDANDO_CURSOR

@@ -1,0 +1,84 @@
+﻿{
+    "version":  1,
+    "updated_at":  "2026-12-05T00:48:31.5511668Z",
+    "last_id":  "HANDOFF-PROD-002",
+    "last_key":  "HANDOFF-PROD-002|AGUARDANDO_GPT",
+    "processed":  {
+                      "HANDOFF-ORCH-001|AGUARDANDO_GPT":  {
+                                                              "at":  "2026-12-04T02:25:55.5184408Z",
+                                                              "result":  "ok",
+                                                              "exit_code":  0,
+                                                              "codex":  "C:\\Users\\Usuario\\AppData\\Local\\Microsoft\\WinGet\\Packages\\OpenAI.Codex_Microsoft.Winget.Source_8wekyb3d8bbwe\\codex.exe",
+                                                              "last_msg":  "C:\\Monitoramento - Sites\\docs\\handoff\\historico\\codex-last-message-HANDOFF-ORCH-001.txt"
+                                                          },
+                      "HANDOFF-ORCH-001|AGUARDANDO_GPT|dry-run":  {
+                                                                      "at":  "2026-12-04T02:24:24.5551743Z",
+                                                                      "result":  "dry-run",
+                                                                      "exit_code":  0,
+                                                                      "codex":  "C:\\Users\\Usuario\\AppData\\Local\\Microsoft\\WinGet\\Packages\\OpenAI.Codex_Microsoft.Winget.Source_8wekyb3d8bbwe\\codex.exe"
+                                                                  },
+                      "HANDOFF-AUTO-008|AGUARDANDO_GPT":  {
+                                                              "at":  "2026-12-05T00:02:06.6247061Z",
+                                                              "result":  "ok",
+                                                              "exit_code":  0,
+                                                              "codex":  "C:\\Users\\Usuario\\AppData\\Local\\Microsoft\\WinGet\\Packages\\OpenAI.Codex_Microsoft.Winget.Source_8wekyb3d8bbwe\\codex.exe",
+                                                              "last_msg":  "C:\\Monitoramento - Sites\\docs\\handoff\\historico\\codex-last-message-HANDOFF-AUTO-008.txt"
+                                                          },
+                      "HANDOFF-AUTO-005|AGUARDANDO_GPT":  {
+                                                              "at":  "2026-12-04T23:15:09.4974585Z",
+                                                              "result":  "ok",
+                                                              "exit_code":  0,
+                                                              "codex":  "C:\\Users\\Usuario\\AppData\\Local\\Microsoft\\WinGet\\Packages\\OpenAI.Codex_Microsoft.Winget.Source_8wekyb3d8bbwe\\codex.exe",
+                                                              "last_msg":  "C:\\Monitoramento - Sites\\docs\\handoff\\historico\\codex-last-message-HANDOFF-AUTO-005.txt"
+                                                          },
+                      "HANDOFF-PROD-002|AGUARDANDO_GPT":  {
+                                                              "at":  "2026-12-05T00:48:31.5483892Z",
+                                                              "result":  "ok",
+                                                              "exit_code":  0,
+                                                              "codex":  "C:\\Users\\Usuario\\AppData\\Local\\Microsoft\\WinGet\\Packages\\OpenAI.Codex_Microsoft.Winget.Source_8wekyb3d8bbwe\\codex.exe",
+                                                              "last_msg":  "C:\\Monitoramento - Sites\\docs\\handoff\\historico\\codex-last-message-HANDOFF-PROD-002.txt"
+                                                          },
+                      "HANDOFF-AUTO-006|AGUARDANDO_GPT":  {
+                                                              "at":  "2026-12-04T23:58:56.0313551Z",
+                                                              "result":  "ok",
+                                                              "exit_code":  0,
+                                                              "codex":  "C:\\Users\\Usuario\\AppData\\Local\\Microsoft\\WinGet\\Packages\\OpenAI.Codex_Microsoft.Winget.Source_8wekyb3d8bbwe\\codex.exe",
+                                                              "last_msg":  "C:\\Monitoramento - Sites\\docs\\handoff\\historico\\codex-last-message-HANDOFF-AUTO-006.txt"
+                                                          },
+                      "HANDOFF-AUTO-010|AGUARDANDO_GPT":  {
+                                                              "at":  "2026-12-05T00:07:23.5034677Z",
+                                                              "result":  "ok",
+                                                              "exit_code":  0,
+                                                              "codex":  "C:\\Users\\Usuario\\AppData\\Local\\Microsoft\\WinGet\\Packages\\OpenAI.Codex_Microsoft.Winget.Source_8wekyb3d8bbwe\\codex.exe",
+                                                              "last_msg":  "C:\\Monitoramento - Sites\\docs\\handoff\\historico\\codex-last-message-HANDOFF-AUTO-010.txt"
+                                                          },
+                      "HANDOFF-PROD-001|AGUARDANDO_GPT":  {
+                                                              "at":  "2026-12-05T00:20:02.3053240Z",
+                                                              "result":  "ok",
+                                                              "exit_code":  0,
+                                                              "codex":  "C:\\Users\\Usuario\\AppData\\Local\\Microsoft\\WinGet\\Packages\\OpenAI.Codex_Microsoft.Winget.Source_8wekyb3d8bbwe\\codex.exe",
+                                                              "last_msg":  "C:\\Monitoramento - Sites\\docs\\handoff\\historico\\codex-last-message-HANDOFF-PROD-001.txt"
+                                                          },
+                      "HANDOFF-AUTO-002|AGUARDANDO_GPT":  {
+                                                              "at":  "2026-12-04T12:06:55.3358097Z",
+                                                              "result":  "ok",
+                                                              "exit_code":  0,
+                                                              "codex":  "C:\\Users\\Usuario\\AppData\\Local\\Microsoft\\WinGet\\Packages\\OpenAI.Codex_Microsoft.Winget.Source_8wekyb3d8bbwe\\codex.exe",
+                                                              "last_msg":  "C:\\Monitoramento - Sites\\docs\\handoff\\historico\\codex-last-message-HANDOFF-AUTO-002.txt"
+                                                          },
+                      "HANDOFF-AUTO-009|AGUARDANDO_GPT":  {
+                                                              "at":  "2026-12-05T00:03:44.3368664Z",
+                                                              "result":  "ok",
+                                                              "exit_code":  0,
+                                                              "codex":  "C:\\Users\\Usuario\\AppData\\Local\\Microsoft\\WinGet\\Packages\\OpenAI.Codex_Microsoft.Winget.Source_8wekyb3d8bbwe\\codex.exe",
+                                                              "last_msg":  "C:\\Monitoramento - Sites\\docs\\handoff\\historico\\codex-last-message-HANDOFF-AUTO-009.txt"
+                                                          },
+                      "HANDOFF-AUTO-004|AGUARDANDO_GPT":  {
+                                                              "at":  "2026-12-04T12:40:14.8219324Z",
+                                                              "result":  "ok",
+                                                              "exit_code":  0,
+                                                              "codex":  "C:\\Users\\Usuario\\AppData\\Local\\Microsoft\\WinGet\\Packages\\OpenAI.Codex_Microsoft.Winget.Source_8wekyb3d8bbwe\\codex.exe",
+                                                              "last_msg":  "C:\\Monitoramento - Sites\\docs\\handoff\\historico\\codex-last-message-HANDOFF-AUTO-004.txt"
+                                                          }
+                  }
+}

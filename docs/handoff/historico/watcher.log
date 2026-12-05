@@ -1,0 +1,336 @@
+﻿[2026-12-03 22:16:39] [INFO] Watcher iniciado. Root=C:\Monitoramento - Sites Handoff=C:\Monitoramento - Sites\docs\handoff DebounceMs=800
+[2026-12-03 22:16:39] [INFO] API OpenAI: desligada por padrão (somente signal local).
+[2026-12-03 22:16:39] [INFO] Signal criado: signal-HANDOFF-000-AGUARDANDO_GPT-20261203-221639854.json (id=HANDOFF-000 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-03 22:16:39] [INFO] Signal criado: signal-HANDOFF-000-RESPONDIDO-20261203-221639917.json (id=HANDOFF-000 status=RESPONDIDO file=do-gpt.md)
+[2026-12-03 22:16:39] [INFO] Signal criado: signal-HANDOFF-000-OK-20261203-221639932.json (id=HANDOFF-000 status=OK file=estado.md)
+[2026-12-03 22:16:39] [INFO] Modo -Once: encerrando após scan.
+[2026-12-03 22:17:48] [INFO] Watcher iniciado. Root=C:\Monitoramento - Sites Handoff=C:\Monitoramento - Sites\docs\handoff DebounceMs=800
+[2026-12-03 22:17:48] [INFO] API OpenAI: desligada por padrão (somente signal local).
+[2026-12-03 22:17:48] [DEBUG] Anti-duplicata: já processado HANDOFF-000|AGUARDANDO_GPT|para-gpt.md|2026-12-04T01:16:00.9804976Z
+[2026-12-03 22:17:48] [DEBUG] Anti-duplicata: já processado HANDOFF-000|RESPONDIDO|do-gpt.md|2026-12-04T01:16:00.9804976Z
+[2026-12-03 22:17:48] [DEBUG] Anti-duplicata: já processado HANDOFF-000|OK|estado.md|2026-12-04T01:16:01.1211366Z
+[2026-12-03 22:17:48] [INFO] FileSystemWatcher ativo. Ctrl+C para parar.
+[2026-12-03 22:19:00] [INFO] Watcher iniciado. Root=C:\Monitoramento - Sites Handoff=C:\Monitoramento - Sites\docs\handoff DebounceMs=800
+[2026-12-03 22:19:00] [INFO] API OpenAI: desligada por padrão (somente signal local).
+[2026-12-03 22:19:00] [DEBUG] Ignorado para-gpt.md: ID/status ausente (id='' status='AGUARDANDO_GPT')
+[2026-12-03 22:19:00] [DEBUG] Anti-duplicata: já processado HANDOFF-000|RESPONDIDO|do-gpt.md|2026-12-04T01:16:00.9804976Z
+[2026-12-03 22:19:01] [DEBUG] Ignorado estado.md: ID/status ausente (id='' status='AGUARDANDO_GPT')
+[2026-12-03 22:19:01] [INFO] Modo -Once: encerrando após scan.
+=== SMOKE-RETEST-MARKER 2026-12-03T22:19:42.9262747-03:00 ===
+[2026-12-03 22:19:43] [INFO] Watcher iniciado. Root=C:\Monitoramento - Sites Handoff=C:\Monitoramento - Sites\docs\handoff DebounceMs=800
+[2026-12-03 22:19:43] [INFO] API OpenAI: desligada por padrão (somente signal local).
+[2026-12-03 22:19:43] [INFO] Signal criado: signal-HANDOFF-SMOKE-001-AGUARDANDO_GPT-20261203-221943506.json (id=HANDOFF-SMOKE-001 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-03 22:19:43] [DEBUG] Anti-duplicata: já processado HANDOFF-000|RESPONDIDO|do-gpt.md|2026-12-04T01:16:00.9804976Z
+[2026-12-03 22:19:43] [INFO] Signal criado: signal-HANDOFF-SMOKE-001-AGUARDANDO_GPT-20261203-221943563.json (id=HANDOFF-SMOKE-001 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-03 22:19:43] [INFO] FileSystemWatcher ativo. Ctrl+C para parar.
+=== FSW-FIX-MARKER 2026-12-03T22:20:35.6705994-03:00 ===
+[2026-12-03 22:21:04] [INFO] Watcher iniciado. Root=C:\Monitoramento - Sites Handoff=C:\Monitoramento - Sites\docs\handoff DebounceMs=800
+[2026-12-03 22:21:04] [INFO] API OpenAI: desligada por padrão (somente signal local).
+[2026-12-03 22:21:04] [INFO] Signal criado: signal-HANDOFF-001-AGUARDANDO_GPT-20261203-222104783.json (id=HANDOFF-001 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-03 22:21:04] [DEBUG] Anti-duplicata: já processado HANDOFF-000|RESPONDIDO|do-gpt.md|2026-12-04T01:16:00.9804976Z
+[2026-12-03 22:21:04] [INFO] Signal criado: signal-HANDOFF-001-AGUARDANDO_GPT-20261203-222104831.json (id=HANDOFF-001 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-03 22:21:04] [INFO] Modo -Once: encerrando após scan.
+=== FSW-CONT-MARKER 2026-12-03T22:21:18.7089712-03:00 ===
+[2026-12-03 22:21:19] [INFO] Watcher iniciado. Root=C:\Monitoramento - Sites Handoff=C:\Monitoramento - Sites\docs\handoff DebounceMs=800
+[2026-12-03 22:21:19] [INFO] API OpenAI: desligada por padrão (somente signal local).
+[2026-12-03 22:21:19] [DEBUG] Anti-duplicata: já processado HANDOFF-001|AGUARDANDO_GPT|para-gpt.md|2026-12-04T01:20:49.8083902Z
+[2026-12-03 22:21:19] [DEBUG] Anti-duplicata: já processado HANDOFF-000|RESPONDIDO|do-gpt.md|2026-12-04T01:16:00.9804976Z
+[2026-12-03 22:21:19] [DEBUG] Anti-duplicata: já processado HANDOFF-001|AGUARDANDO_GPT|estado.md|2026-12-04T01:20:50.0907330Z
+[2026-12-03 22:21:19] [INFO] FileSystemWatcher ativo. Ctrl+C para parar.
+=== FSW-SHARED-MARKER 2026-12-03T22:22:03.4129854-03:00 ===
+[2026-12-03 22:22:03] [INFO] Watcher iniciado. Root=C:\Monitoramento - Sites Handoff=C:\Monitoramento - Sites\docs\handoff DebounceMs=800
+[2026-12-03 22:22:03] [INFO] API OpenAI: desligada por padrão (somente signal local).
+[2026-12-03 22:22:04] [INFO] Signal criado: signal-HANDOFF-001-AGUARDANDO_GPT-20261203-222204006.json (id=HANDOFF-001 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-03 22:22:04] [DEBUG] Anti-duplicata: já processado HANDOFF-000|RESPONDIDO|do-gpt.md|2026-12-04T01:16:00.9804976Z
+[2026-12-03 22:22:04] [INFO] Signal criado: signal-HANDOFF-001-AGUARDANDO_GPT-20261203-222204068.json (id=HANDOFF-001 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-03 22:22:04] [INFO] FileSystemWatcher ativo. Ctrl+C para parar.
+[2026-12-03 22:22:05] [INFO] Signal criado: signal-HANDOFF-001-AGUARDANDO_GPT-20261203-222205283.json (id=HANDOFF-001 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-03 22:22:05] [INFO] Signal criado: signal-HANDOFF-001-AGUARDANDO_GPT-20261203-222205724.json (id=HANDOFF-001 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-03 22:22:27] [INFO] Signal criado: signal-HANDOFF-001-AGUARDANDO_GPT-20261203-222227188.json (id=HANDOFF-001 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-03 22:22:27] [INFO] Signal criado: signal-HANDOFF-001-AGUARDANDO_GPT-20261203-222227634.json (id=HANDOFF-001 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-03 22:35:46] [INFO] Signal criado: signal-HANDOFF-001-AGUARDANDO_CURSOR-20261203-223545983.json (id=HANDOFF-001 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-03 22:35:46] [INFO] Signal criado: signal-HANDOFF-001-RESPONDIDO-20261203-223546026.json (id=HANDOFF-001 status=RESPONDIDO file=do-gpt.md)
+[2026-12-03 22:39:25] [INFO] Watcher iniciado. Root=C:\Monitoramento - Sites Handoff=C:\Monitoramento - Sites\docs\handoff DebounceMs=800
+[2026-12-03 22:39:25] [INFO] API OpenAI: desligada por padrão (somente signal local).
+[2026-12-03 22:39:25] [DEBUG] Anti-duplicata: já processado HANDOFF-001|AGUARDANDO_GPT|para-gpt.md|2026-12-04T01:22:26.2878295Z
+[2026-12-03 22:39:25] [DEBUG] Anti-duplicata: já processado HANDOFF-001|RESPONDIDO|do-gpt.md|2026-12-04T01:35:43.7810692Z
+[2026-12-03 22:39:25] [DEBUG] Anti-duplicata: já processado HANDOFF-001|AGUARDANDO_CURSOR|estado.md|2026-12-04T01:35:44.0467757Z
+[2026-12-03 22:39:25] [INFO] FileSystemWatcher ativo. Ctrl+C para parar.
+[2026-12-03 22:39:55] [INFO] Signal criado: signal-HANDOFF-WAKE-SMOKE-OK-20261203-223955565.json (id=HANDOFF-WAKE-SMOKE status=OK file=estado.md)
+[2026-12-03 22:39:55] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 22:39:57] [INFO] Signal criado: signal-HANDOFF-WAKE-SMOKE-AGUARDANDO_CURSOR-20261203-223957543.json (id=HANDOFF-WAKE-SMOKE status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-03 22:39:57] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 22:40:00] [INFO] Signal criado: signal-HANDOFF-001-AGUARDANDO_CURSOR-20261203-224000560.json (id=HANDOFF-001 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-03 22:40:00] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 22:59:34] [INFO] Watcher iniciado. Root=C:\Monitoramento - Sites Handoff=C:\Monitoramento - Sites\docs\handoff DebounceMs=800
+[2026-12-03 22:59:34] [INFO] API OpenAI: desligada por padrão (somente signal local).
+[2026-12-03 22:59:34] [DEBUG] Anti-duplicata: já processado HANDOFF-001|AGUARDANDO_GPT|para-gpt.md|2026-12-04T01:22:26.2878295Z
+[2026-12-03 22:59:34] [DEBUG] Anti-duplicata: já processado HANDOFF-001|RESPONDIDO|do-gpt.md|2026-12-04T01:35:43.7810692Z
+[2026-12-03 22:59:34] [DEBUG] Anti-duplicata: já processado HANDOFF-001|AGUARDANDO_CURSOR|estado.md|2026-12-04T01:39:59.6822326Z
+[2026-12-03 22:59:34] [INFO] FileSystemWatcher ativo. Ctrl+C para parar.
+[2026-12-03 23:00:22] [INFO] Signal criado: signal-HANDOFF-AUTO-001-AGUARDANDO_CURSOR-20261203-230022865.json (id=HANDOFF-AUTO-001 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-03 23:00:22] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:00:22] [INFO] Signal criado: signal-HANDOFF-AUTO-001-AGUARDANDO_CURSOR-20261203-230022881.json (id=HANDOFF-AUTO-001 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-03 23:00:22] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:00:23] [INFO] Signal criado: signal-HANDOFF-AUTO-001-RESPONDIDO-20261203-230023843.json (id=HANDOFF-AUTO-001 status=RESPONDIDO file=do-gpt.md)
+[2026-12-03 23:00:23] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:00:23] [INFO] Signal criado: signal-HANDOFF-AUTO-001-RESPONDIDO-20261203-230023853.json (id=HANDOFF-AUTO-001 status=RESPONDIDO file=do-gpt.md)
+[2026-12-03 23:00:23] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:15:13] [INFO] Signal criado: signal-HANDOFF-AUTO-001-AGUARDANDO_GPT-20261203-231513619.json (id=HANDOFF-AUTO-001 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-03 23:15:13] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:15:14] [INFO] Signal criado: signal-HANDOFF-AUTO-001-AGUARDANDO_GPT-20261203-231514542.json (id=HANDOFF-AUTO-001 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-03 23:15:14] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:15:24] [INFO] Watcher iniciado. Root=C:\Monitoramento - Sites Handoff=C:\Monitoramento - Sites\docs\handoff DebounceMs=800
+[2026-12-03 23:15:24] [INFO] API OpenAI: desligada por padrão (somente signal local).
+[2026-12-03 23:15:24] [DEBUG] Anti-duplicata: já processado HANDOFF-AUTO-001|AGUARDANDO_GPT|para-gpt.md|2026-12-04T02:15:12.6438785Z
+[2026-12-03 23:15:24] [DEBUG] Anti-duplicata: já processado HANDOFF-AUTO-001|RESPONDIDO|do-gpt.md|2026-12-04T02:00:20.5922291Z
+[2026-12-03 23:15:24] [DEBUG] Anti-duplicata: já processado HANDOFF-AUTO-001|AGUARDANDO_GPT|estado.md|2026-12-04T02:15:12.9417746Z
+[2026-12-03 23:15:24] [INFO] FileSystemWatcher ativo. Ctrl+C para parar.
+[2026-12-03 23:17:12] [INFO] Signal criado: signal-HANDOFF-AUTO-001-AGUARDANDO_CURSOR-20261203-231712924.json (id=HANDOFF-AUTO-001 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-03 23:17:12] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:17:13] [INFO] Signal criado: signal-HANDOFF-AUTO-001-AGUARDANDO_CURSOR-20261203-231713085.json (id=HANDOFF-AUTO-001 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-03 23:17:13] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:17:13] [INFO] Signal criado: signal-HANDOFF-AUTO-001-RESPONDIDO-20261203-231713619.json (id=HANDOFF-AUTO-001 status=RESPONDIDO file=do-gpt.md)
+[2026-12-03 23:17:13] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:17:13] [INFO] Signal criado: signal-HANDOFF-AUTO-001-RESPONDIDO-20261203-231713691.json (id=HANDOFF-AUTO-001 status=RESPONDIDO file=do-gpt.md)
+[2026-12-03 23:17:13] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:18:42] [INFO] Signal criado: signal-HANDOFF-AUTO-001-OK-20261203-231842957.json (id=HANDOFF-AUTO-001 status=OK file=estado.md)
+[2026-12-03 23:18:42] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:18:42] [INFO] Signal criado: signal-HANDOFF-AUTO-001-OK-20261203-231842974.json (id=HANDOFF-AUTO-001 status=OK file=estado.md)
+[2026-12-03 23:18:42] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:19:01] [INFO] Signal criado: signal-HANDOFF-AUTO-001-OK-20261203-231901107.json (id=HANDOFF-AUTO-001 status=OK file=estado.md)
+[2026-12-03 23:19:01] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:19:01] [INFO] Signal criado: signal-HANDOFF-AUTO-001-OK-20261203-231901139.json (id=HANDOFF-AUTO-001 status=OK file=estado.md)
+[2026-12-03 23:19:01] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:24:12] [INFO] Signal criado: signal-HANDOFF-ORCH-001-AGUARDANDO_GPT-20261203-232412760.json (id=HANDOFF-ORCH-001 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-03 23:24:12] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:24:12] [INFO] Signal criado: signal-HANDOFF-ORCH-001-AGUARDANDO_GPT-20261203-232412797.json (id=HANDOFF-ORCH-001 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-03 23:24:12] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:24:13] [INFO] Signal criado: signal-HANDOFF-ORCH-001-AGUARDANDO_GPT-20261203-232413553.json (id=HANDOFF-ORCH-001 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-03 23:24:13] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:24:13] [INFO] Signal criado: signal-HANDOFF-ORCH-001-AGUARDANDO_GPT-20261203-232413624.json (id=HANDOFF-ORCH-001 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-03 23:24:13] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:24:26] [INFO] Signal criado: signal-HANDOFF-ORCH-001-PROCESSANDO_GPT-20261203-232426377.json (id=HANDOFF-ORCH-001 status=PROCESSANDO_GPT file=estado.md)
+[2026-12-03 23:24:26] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:24:26] [INFO] Signal criado: signal-HANDOFF-ORCH-001-PROCESSANDO_GPT-20261203-232426457.json (id=HANDOFF-ORCH-001 status=PROCESSANDO_GPT file=estado.md)
+[2026-12-03 23:24:26] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:24:38] [INFO] Signal criado: signal-HANDOFF-ORCH-001-AGUARDANDO_GPT-20261203-232438313.json (id=HANDOFF-ORCH-001 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-03 23:24:38] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:24:38] [INFO] Signal criado: signal-HANDOFF-ORCH-001-AGUARDANDO_GPT-20261203-232438392.json (id=HANDOFF-ORCH-001 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-03 23:24:38] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:24:45] [INFO] Signal criado: signal-HANDOFF-ORCH-001-PROCESSANDO_GPT-20261203-232445370.json (id=HANDOFF-ORCH-001 status=PROCESSANDO_GPT file=estado.md)
+[2026-12-03 23:24:45] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:24:45] [INFO] Signal criado: signal-HANDOFF-ORCH-001-PROCESSANDO_GPT-20261203-232445400.json (id=HANDOFF-ORCH-001 status=PROCESSANDO_GPT file=estado.md)
+[2026-12-03 23:24:45] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:25:48] [ERROR] Erro ao processar estado.md : O processo não pode acessar o arquivo porque ele está sendo usado por outro processo.
+[2026-12-03 23:25:48] [INFO] Signal criado: signal-HANDOFF-ORCH-001-AGUARDANDO_CURSOR-20261203-232548584.json (id=HANDOFF-ORCH-001 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-03 23:25:48] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:25:48] [INFO] Signal criado: signal-HANDOFF-ORCH-001-RESPONDIDO-20261203-232548618.json (id=HANDOFF-ORCH-001 status=RESPONDIDO file=do-gpt.md)
+[2026-12-03 23:25:48] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:25:49] [INFO] Signal criado: signal-HANDOFF-ORCH-001-RESPONDIDO-20261203-232549207.json (id=HANDOFF-ORCH-001 status=RESPONDIDO file=do-gpt.md)
+[2026-12-03 23:25:49] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:26:05] [INFO] Signal criado: signal-HANDOFF-ORCH-001-OK-20261203-232605701.json (id=HANDOFF-ORCH-001 status=OK file=estado.md)
+[2026-12-03 23:26:05] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-03 23:26:05] [INFO] Signal criado: signal-HANDOFF-ORCH-001-OK-20261203-232605751.json (id=HANDOFF-ORCH-001 status=OK file=estado.md)
+[2026-12-03 23:26:05] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 08:55:04] [INFO] Watcher iniciado. Root=C:\Monitoramento - Sites Handoff=C:\Monitoramento - Sites\docs\handoff DebounceMs=800
+[2026-12-04 08:55:04] [INFO] API OpenAI: desligada por padrão (somente signal local).
+[2026-12-04 08:55:04] [DEBUG] Anti-duplicata: já processado HANDOFF-ORCH-001|AGUARDANDO_GPT|para-gpt.md|2026-12-04T02:24:11.9099173Z
+[2026-12-04 08:55:04] [DEBUG] Anti-duplicata: já processado HANDOFF-ORCH-001|RESPONDIDO|do-gpt.md|2026-12-04T02:25:13.4849561Z
+[2026-12-04 08:55:04] [DEBUG] Anti-duplicata: já processado HANDOFF-ORCH-001|OK|estado.md|2026-12-04T02:26:04.7569395Z
+[2026-12-04 08:55:04] [INFO] FileSystemWatcher ativo. Ctrl+C para parar.
+[2026-12-04 08:55:46] [INFO] Signal criado: signal-HANDOFF-AUTO-002-AGUARDANDO_CURSOR-20261204-085546642.json (id=HANDOFF-AUTO-002 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 08:55:46] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 08:55:46] [INFO] Signal criado: signal-HANDOFF-AUTO-002-AGUARDANDO_CURSOR-20261204-085546692.json (id=HANDOFF-AUTO-002 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 08:55:46] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 08:55:47] [INFO] Signal criado: signal-HANDOFF-AUTO-002-RESPONDIDO-20261204-085547361.json (id=HANDOFF-AUTO-002 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 08:55:47] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 08:55:47] [INFO] Signal criado: signal-HANDOFF-AUTO-002-RESPONDIDO-20261204-085547374.json (id=HANDOFF-AUTO-002 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 08:55:47] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:00:46] [INFO] Signal criado: signal-HANDOFF-AUTO-002-AGUARDANDO_GPT-20261204-090046671.json (id=HANDOFF-AUTO-002 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-04 09:00:46] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:00:46] [INFO] Signal criado: signal-HANDOFF-AUTO-002-AGUARDANDO_GPT-20261204-090046722.json (id=HANDOFF-AUTO-002 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-04 09:00:46] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:00:47] [INFO] Signal criado: signal-HANDOFF-AUTO-002-AGUARDANDO_GPT-20261204-090047433.json (id=HANDOFF-AUTO-002 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-04 09:00:47] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:00:47] [INFO] Signal criado: signal-HANDOFF-AUTO-002-AGUARDANDO_GPT-20261204-090047467.json (id=HANDOFF-AUTO-002 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-04 09:00:47] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:06:15] [ERROR] Erro ao processar estado.md : O processo não pode acessar o arquivo porque ele está sendo usado por outro processo.
+[2026-12-04 09:06:15] [INFO] Signal criado: signal-HANDOFF-AUTO-002-PROCESSANDO_GPT-20261204-090615198.json (id=HANDOFF-AUTO-002 status=PROCESSANDO_GPT file=estado.md)
+[2026-12-04 09:06:15] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:06:46] [INFO] Signal criado: signal-HANDOFF-AUTO-002-AGUARDANDO_CURSOR-20261204-090646630.json (id=HANDOFF-AUTO-002 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 09:06:46] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:06:46] [INFO] Signal criado: signal-HANDOFF-AUTO-002-AGUARDANDO_CURSOR-20261204-090646692.json (id=HANDOFF-AUTO-002 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 09:06:46] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:06:47] [INFO] Signal criado: signal-HANDOFF-AUTO-002-RESPONDIDO-20261204-090647286.json (id=HANDOFF-AUTO-002 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 09:06:47] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:06:47] [INFO] Signal criado: signal-HANDOFF-AUTO-002-RESPONDIDO-20261204-090647328.json (id=HANDOFF-AUTO-002 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 09:06:47] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:09:10] [INFO] Signal criado: signal-HANDOFF-AUTO-002-OK-20261204-090910233.json (id=HANDOFF-AUTO-002 status=OK file=para-gpt.md)
+[2026-12-04 09:09:10] [ERROR] Erro ao processar para-gpt.md : O fluxo não era legível.
+[2026-12-04 09:09:10] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:09:10] [INFO] Signal criado: signal-HANDOFF-AUTO-002-OK-20261204-090910265.json (id=HANDOFF-AUTO-002 status=OK file=estado.md)
+[2026-12-04 09:09:10] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:09:11] [INFO] Signal criado: signal-HANDOFF-AUTO-002-OK-20261204-090911019.json (id=HANDOFF-AUTO-002 status=OK file=estado.md)
+[2026-12-04 09:09:11] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:14:55] [INFO] Signal criado: signal-HANDOFF-AUTO-003-AGUARDANDO_CURSOR-20261204-091455948.json (id=HANDOFF-AUTO-003 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 09:14:55] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:14:56] [INFO] Signal criado: signal-HANDOFF-AUTO-003-AGUARDANDO_CURSOR-20261204-091456058.json (id=HANDOFF-AUTO-003 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 09:14:56] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:14:56] [INFO] Signal criado: signal-HANDOFF-AUTO-003-RESPONDIDO-20261204-091456649.json (id=HANDOFF-AUTO-003 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 09:14:56] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:14:56] [INFO] Signal criado: signal-HANDOFF-AUTO-003-RESPONDIDO-20261204-091456715.json (id=HANDOFF-AUTO-003 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 09:14:56] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:17:11] [ERROR] Erro ao processar para-gpt.md : O processo não pode acessar o arquivo porque ele está sendo usado por outro processo.
+[2026-12-04 09:17:11] [INFO] Signal criado: signal-HANDOFF-AUTO-003-AGUARDANDO_GPT-20261204-091711573.json (id=HANDOFF-AUTO-003 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-04 09:35:21] [INFO] Watcher iniciado. Root=C:\Monitoramento - Sites Handoff=C:\Monitoramento - Sites\docs\handoff DebounceMs=800
+[2026-12-04 09:35:21] [INFO] API OpenAI: desligada por padrão (somente signal local).
+[2026-12-04 09:35:21] [INFO] Signal criado: signal-HANDOFF-AUTO-003-OK-20261204-093521811.json (id=HANDOFF-AUTO-003 status=OK file=para-gpt.md)
+[2026-12-04 09:35:21] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:35:22] [INFO] Signal criado: signal-HANDOFF-AUTO-003-RESPONDIDO-20261204-093522327.json (id=HANDOFF-AUTO-003 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 09:35:22] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:35:22] [INFO] Signal criado: signal-HANDOFF-AUTO-003-OK-20261204-093522823.json (id=HANDOFF-AUTO-003 status=OK file=estado.md)
+[2026-12-04 09:35:22] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:35:23] [INFO] FileSystemWatcher ativo. Ctrl+C para parar.
+[2026-12-04 09:35:57] [INFO] Signal criado: signal-HANDOFF-AUTO-004-AGUARDANDO_CURSOR-20261204-093557222.json (id=HANDOFF-AUTO-004 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 09:35:57] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:35:57] [INFO] Signal criado: signal-HANDOFF-AUTO-004-RESPONDIDO-20261204-093557804.json (id=HANDOFF-AUTO-004 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 09:35:57] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:39:15] [INFO] Signal criado: signal-HANDOFF-AUTO-004-AGUARDANDO_GPT-20261204-093915318.json (id=HANDOFF-AUTO-004 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-04 09:39:15] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:39:15] [INFO] Signal criado: signal-HANDOFF-AUTO-004-AGUARDANDO_GPT-20261204-093915990.json (id=HANDOFF-AUTO-004 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-04 09:39:16] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:39:18] [INFO] Signal criado: signal-HANDOFF-AUTO-004-PROCESSANDO_GPT-20261204-093918017.json (id=HANDOFF-AUTO-004 status=PROCESSANDO_GPT file=estado.md)
+[2026-12-04 09:39:18] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:40:10] [INFO] Signal criado: signal-HANDOFF-AUTO-004-AGUARDANDO_CURSOR-20261204-094010511.json (id=HANDOFF-AUTO-004 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 09:40:10] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:40:11] [INFO] Signal criado: signal-HANDOFF-AUTO-004-RESPONDIDO-20261204-094011053.json (id=HANDOFF-AUTO-004 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 09:40:11] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:40:41] [INFO] Signal criado: signal-HANDOFF-AUTO-004-OK-20261204-094041409.json (id=HANDOFF-AUTO-004 status=OK file=para-gpt.md)
+[2026-12-04 09:40:41] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 09:40:41] [INFO] Signal criado: signal-HANDOFF-AUTO-004-OK-20261204-094041885.json (id=HANDOFF-AUTO-004 status=OK file=estado.md)
+[2026-12-04 09:40:41] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 20:13:14] [INFO] Signal criado: signal-HANDOFF-AUTO-005-AGUARDANDO_CURSOR-20261204-201314282.json (id=HANDOFF-AUTO-005 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 20:13:14] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 20:13:15] [INFO] Signal criado: signal-HANDOFF-AUTO-005-RESPONDIDO-20261204-201315006.json (id=HANDOFF-AUTO-005 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 20:13:15] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 20:14:05] [INFO] Signal criado: signal-HANDOFF-AUTO-005-AGUARDANDO_GPT-20261204-201405350.json (id=HANDOFF-AUTO-005 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-04 20:14:05] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 20:14:05] [INFO] Signal criado: signal-HANDOFF-AUTO-005-AGUARDANDO_GPT-20261204-201405941.json (id=HANDOFF-AUTO-005 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-04 20:14:05] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 20:14:09] [INFO] Signal criado: signal-HANDOFF-AUTO-005-PROCESSANDO_GPT-20261204-201409590.json (id=HANDOFF-AUTO-005 status=PROCESSANDO_GPT file=estado.md)
+[2026-12-04 20:14:09] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 20:14:56] [INFO] Signal criado: signal-HANDOFF-AUTO-005-AGUARDANDO_CURSOR-20261204-201456796.json (id=HANDOFF-AUTO-005 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 20:14:56] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 20:14:57] [INFO] Signal criado: signal-HANDOFF-AUTO-005-RESPONDIDO-20261204-201457407.json (id=HANDOFF-AUTO-005 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 20:14:57] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 20:16:00] [INFO] Signal criado: signal-HANDOFF-AUTO-005-OK-20261204-201600108.json (id=HANDOFF-AUTO-005 status=OK file=estado.md)
+[2026-12-04 20:16:00] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 20:56:35] [INFO] Signal criado: signal-HANDOFF-AUTO-006-RESPONDIDO-20261204-205635907.json (id=HANDOFF-AUTO-006 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 20:56:35] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 20:56:36] [INFO] Signal criado: signal-HANDOFF-AUTO-006-AGUARDANDO_CURSOR-20261204-205636806.json (id=HANDOFF-AUTO-006 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 20:56:36] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 20:58:01] [INFO] Signal criado: signal-HANDOFF-AUTO-006-AGUARDANDO_GPT-20261204-205801425.json (id=HANDOFF-AUTO-006 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-04 20:58:01] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 20:58:02] [INFO] Signal criado: signal-HANDOFF-AUTO-006-AGUARDANDO_GPT-20261204-205802304.json (id=HANDOFF-AUTO-006 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-04 20:58:02] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 20:58:04] [INFO] Signal criado: signal-HANDOFF-AUTO-006-PROCESSANDO_GPT-20261204-205804237.json (id=HANDOFF-AUTO-006 status=PROCESSANDO_GPT file=estado.md)
+[2026-12-04 20:58:04] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 20:58:51] [INFO] Signal criado: signal-HANDOFF-AUTO-006-RESPONDIDO-20261204-205851825.json (id=HANDOFF-AUTO-006 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 20:58:51] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 20:58:52] [INFO] Signal criado: signal-HANDOFF-AUTO-006-AGUARDANDO_CURSOR-20261204-205852586.json (id=HANDOFF-AUTO-006 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 20:58:52] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 20:59:48] [INFO] Signal criado: signal-HANDOFF-AUTO-006-OK-20261204-205948315.json (id=HANDOFF-AUTO-006 status=OK file=estado.md)
+[2026-12-04 20:59:48] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:00:04] [INFO] Signal criado: signal-HANDOFF-AUTO-008-AGUARDANDO_CURSOR-20261204-210004795.json (id=HANDOFF-AUTO-008 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 21:00:04] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:00:05] [INFO] Signal criado: signal-HANDOFF-AUTO-008-RESPONDIDO-20261204-210005324.json (id=HANDOFF-AUTO-008 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 21:00:05] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:01:21] [INFO] Signal criado: signal-HANDOFF-AUTO-008-AGUARDANDO_GPT-20261204-210121583.json (id=HANDOFF-AUTO-008 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-04 21:01:21] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:01:22] [INFO] Signal criado: signal-HANDOFF-AUTO-008-AGUARDANDO_GPT-20261204-210122225.json (id=HANDOFF-AUTO-008 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-04 21:01:22] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:01:24] [INFO] Signal criado: signal-HANDOFF-AUTO-008-PROCESSANDO_GPT-20261204-210124013.json (id=HANDOFF-AUTO-008 status=PROCESSANDO_GPT file=estado.md)
+[2026-12-04 21:01:24] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:02:02] [INFO] Signal criado: signal-HANDOFF-AUTO-008-AGUARDANDO_CURSOR-20261204-210202726.json (id=HANDOFF-AUTO-008 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 21:02:02] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:02:03] [INFO] Signal criado: signal-HANDOFF-AUTO-008-RESPONDIDO-20261204-210203264.json (id=HANDOFF-AUTO-008 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 21:02:03] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:02:43] [INFO] Signal criado: signal-HANDOFF-AUTO-009-AGUARDANDO_GPT-20261204-210243101.json (id=HANDOFF-AUTO-009 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-04 21:02:43] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:02:43] [INFO] Signal criado: signal-HANDOFF-AUTO-009-AGUARDANDO_GPT-20261204-210243771.json (id=HANDOFF-AUTO-009 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-04 21:02:43] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:02:45] [INFO] Signal criado: signal-HANDOFF-AUTO-009-PROCESSANDO_GPT-20261204-210245538.json (id=HANDOFF-AUTO-009 status=PROCESSANDO_GPT file=estado.md)
+[2026-12-04 21:02:45] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:03:40] [INFO] Signal criado: signal-HANDOFF-AUTO-009-AGUARDANDO_CURSOR-20261204-210340086.json (id=HANDOFF-AUTO-009 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 21:03:40] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:03:40] [INFO] Signal criado: signal-HANDOFF-AUTO-009-RESPONDIDO-20261204-210340681.json (id=HANDOFF-AUTO-009 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 21:03:40] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:04:54] [INFO] Signal criado: signal-HANDOFF-AUTO-009-OK-20261204-210454788.json (id=HANDOFF-AUTO-009 status=OK file=estado.md)
+[2026-12-04 21:04:54] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:06:42] [INFO] Signal criado: signal-HANDOFF-AUTO-010-AGUARDANDO_GPT-20261204-210642658.json (id=HANDOFF-AUTO-010 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-04 21:06:42] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:06:43] [INFO] Signal criado: signal-HANDOFF-AUTO-010-AGUARDANDO_GPT-20261204-210643372.json (id=HANDOFF-AUTO-010 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-04 21:06:43] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:06:45] [INFO] Signal criado: signal-HANDOFF-AUTO-010-PROCESSANDO_GPT-20261204-210645144.json (id=HANDOFF-AUTO-010 status=PROCESSANDO_GPT file=estado.md)
+[2026-12-04 21:06:45] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:07:19] [INFO] Signal criado: signal-HANDOFF-AUTO-010-RESPONDIDO-20261204-210719370.json (id=HANDOFF-AUTO-010 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 21:07:19] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:07:20] [INFO] Signal criado: signal-HANDOFF-AUTO-010-AGUARDANDO_CURSOR-20261204-210720201.json (id=HANDOFF-AUTO-010 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 21:07:20] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:07:46] [INFO] Signal criado: signal-HANDOFF-AUTO-010-OK-20261204-210746962.json (id=HANDOFF-AUTO-010 status=OK file=estado.md)
+[2026-12-04 21:07:46] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:17:13] [INFO] Signal criado: signal-HANDOFF-PROD-001-AGUARDANDO_CURSOR-20261204-211713758.json (id=HANDOFF-PROD-001 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 21:17:13] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:17:14] [INFO] Signal criado: signal-HANDOFF-PROD-001-RESPONDIDO-20261204-211714378.json (id=HANDOFF-PROD-001 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 21:17:14] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:18:26] [INFO] Signal criado: signal-HANDOFF-PROD-001-AGUARDANDO_GPT-20261204-211826862.json (id=HANDOFF-PROD-001 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-04 21:18:26] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:18:27] [INFO] Signal criado: signal-HANDOFF-PROD-001-AGUARDANDO_GPT-20261204-211827496.json (id=HANDOFF-PROD-001 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-04 21:18:27] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:18:29] [INFO] Signal criado: signal-HANDOFF-PROD-001-PROCESSANDO_GPT-20261204-211829190.json (id=HANDOFF-PROD-001 status=PROCESSANDO_GPT file=estado.md)
+[2026-12-04 21:18:29] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:19:57] [INFO] Signal criado: signal-HANDOFF-PROD-001-AGUARDANDO_CURSOR-20261204-211957121.json (id=HANDOFF-PROD-001 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 21:19:57] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:19:57] [INFO] Signal criado: signal-HANDOFF-PROD-001-RESPONDIDO-20261204-211957614.json (id=HANDOFF-PROD-001 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 21:19:57] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:21:23] [INFO] Signal criado: signal-HANDOFF-PROD-001-AGUARDANDO_GPT-20261204-212123765.json (id=HANDOFF-PROD-001 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-04 21:21:23] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:21:24] [INFO] Signal criado: signal-HANDOFF-PROD-001-AGUARDANDO_GPT-20261204-212124361.json (id=HANDOFF-PROD-001 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-04 21:21:24] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:28:18] [INFO] Signal criado: signal-HANDOFF-PROD-001-AGUARDANDO_CURSOR-20261204-212818471.json (id=HANDOFF-PROD-001 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 21:28:18] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:28:19] [INFO] Signal criado: signal-HANDOFF-PROD-001-RESPONDIDO-20261204-212819037.json (id=HANDOFF-PROD-001 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 21:28:19] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:29:21] [INFO] Signal criado: signal-HANDOFF-PROD-001-OK-20261204-212921592.json (id=HANDOFF-PROD-001 status=OK file=para-gpt.md)
+[2026-12-04 21:29:21] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:29:22] [INFO] Signal criado: signal-HANDOFF-PROD-001-OK-20261204-212922266.json (id=HANDOFF-PROD-001 status=OK file=estado.md)
+[2026-12-04 21:29:22] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:32:06] [INFO] Signal criado: signal-HANDOFF-PROD-001-AGUARDANDO_CURSOR-20261204-213206278.json (id=HANDOFF-PROD-001 status=AGUARDANDO_CURSOR file=para-gpt.md)
+[2026-12-04 21:32:06] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:32:06] [INFO] Signal criado: signal-HANDOFF-PROD-001-AGUARDANDO_CURSOR-20261204-213206836.json (id=HANDOFF-PROD-001 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 21:32:06] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:33:32] [INFO] Signal criado: signal-HANDOFF-PROD-001-AGUARDANDO_GPT-20261204-213332850.json (id=HANDOFF-PROD-001 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-04 21:33:32] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:33:33] [INFO] Signal criado: signal-HANDOFF-PROD-001-AGUARDANDO_GPT-20261204-213333453.json (id=HANDOFF-PROD-001 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-04 21:33:33] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:45:45] [INFO] Signal criado: signal-HANDOFF-PROD-001-AGUARDANDO_CURSOR-20261204-214545354.json (id=HANDOFF-PROD-001 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 21:45:45] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:45:45] [INFO] Signal criado: signal-HANDOFF-PROD-001-RESPONDIDO-20261204-214545916.json (id=HANDOFF-PROD-001 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 21:45:45] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:47:21] [INFO] Signal criado: signal-HANDOFF-PROD-002-AGUARDANDO_GPT-20261204-214721880.json (id=HANDOFF-PROD-002 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-04 21:47:21] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:47:22] [INFO] Signal criado: signal-HANDOFF-PROD-002-AGUARDANDO_GPT-20261204-214722650.json (id=HANDOFF-PROD-002 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-04 21:47:22] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:47:26] [INFO] Signal criado: signal-HANDOFF-PROD-002-AGUARDANDO_GPT-20261204-214726292.json (id=HANDOFF-PROD-002 status=AGUARDANDO_GPT file=para-gpt.md)
+[2026-12-04 21:47:26] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:47:26] [INFO] Signal criado: signal-HANDOFF-PROD-002-AGUARDANDO_GPT-20261204-214726856.json (id=HANDOFF-PROD-002 status=AGUARDANDO_GPT file=estado.md)
+[2026-12-04 21:47:26] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:48:26] [INFO] Signal criado: signal-HANDOFF-PROD-002-AGUARDANDO_CURSOR-20261204-214826894.json (id=HANDOFF-PROD-002 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 21:48:26] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:48:27] [INFO] Signal criado: signal-HANDOFF-PROD-002-RESPONDIDO-20261204-214827441.json (id=HANDOFF-PROD-002 status=RESPONDIDO file=do-gpt.md)
+[2026-12-04 21:48:27] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:49:07] [INFO] Signal criado: signal-HANDOFF-PROD-002-AGUARDANDO_CURSOR-20261204-214907376.json (id=HANDOFF-PROD-002 status=AGUARDANDO_CURSOR file=para-gpt.md)
+[2026-12-04 21:49:07] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1
+[2026-12-04 21:49:08] [INFO] Signal criado: signal-HANDOFF-PROD-002-AGUARDANDO_CURSOR-20261204-214908180.json (id=HANDOFF-PROD-002 status=AGUARDANDO_CURSOR file=estado.md)
+[2026-12-04 21:49:08] [INFO] Hook local: C:\Monitoramento - Sites\scripts\hooks\on-handoff-signal.ps1

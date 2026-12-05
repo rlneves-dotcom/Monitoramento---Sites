@@ -1,0 +1,42 @@
+# Monitoramento e diagnóstico de sites
+
+**Estado:** planejamento aprovado; implementação e validação pendentes.  
+**Data-base:** 03/12/2026.  
+**Responsável pelo produto:** Renato Lucena Neves.
+
+Esta pasta é a fonte de verdade do projeto. Antes de propor mudanças ou implementar funcionalidades, consultar estes arquivos. Decisões futuras devem ser registradas aqui, preservando o histórico das premissas e distinguindo estimativas de resultados medidos.
+
+| Documento | Conteúdo |
+|---|---|
+| [01-produto.md](01-produto.md) | Objetivo, escopo, experiência do cliente e regras de classificação |
+| [02-planos-e-financas.md](02-planos-e-financas.md) | Planos aprovados, custos, margens e premissas |
+| [03-arquitetura.md](03-arquitetura.md) | Infraestrutura, conectores, integrações, segurança e estratégia de custo |
+| [04-concorrencia.md](04-concorrencia.md) | Benchmark comercial e posicionamento |
+| [05-roadmap.md](05-roadmap.md) | MVP, critérios de aceite, indicadores e decisões pendentes |
+| [06-dimensionamento-infraestrutura.md](06-dimensionamento-infraestrutura.md) | Cenários de carga, retenção, custos, escalabilidade e parecer técnico solicitado |
+| [07-prospeccao-interna.md](07-prospeccao-interna.md) | Uso comercial interno, execução local e separação dos ambientes |
+| [agents/README.md](agents/README.md) | Papéis GPT e Cursor, divisão de responsabilidades e coordenação |
+| [08-processo-sprints.md](08-processo-sprints.md) | Processo obrigatório, autonomia, gates de QA/SegInfo e dívida técnica |
+| [09-sprint-001-fundacao.md](09-sprint-001-fundacao.md) | Primeira sprint proposta para revisão conjunta |
+| [10-design-sprint-001.md](10-design-sprint-001.md) | Direção visual, fluxos, wireframes funcionais e microcopy da fundação |
+
+## Decisões consolidadas
+
+- Projeto independente, com nome comercial ainda a definir. Não há vinculação a outros produtos ou marcas.
+- Prospecção comercial interna, exclusivamente local, separada do produto vendável e sem consumo de recursos de produção. Ver documento 07.
+
+- Frequência padrão das verificações de disponibilidade: 5 minutos. Não oferecer monitoramento a cada minuto no lançamento; reavaliar somente na expansão para mercados críticos e observabilidade mais ampla.
+- Monitoramento de fluxos comerciais autorizado e performance externa integram o escopo; frequência e franquias pendentes de validação. Observabilidade completa própria permanece fora do MVP.
+
+- SaaS de monitoramento da disponibilidade e integridade de websites autorizados, com diagnóstico assistido por IA e propostas de manutenção de código sob revisão humana.
+- Entrada agressiva por preço; planos de R$ 0 a R$ 349,90/mês, além de Enterprise sob consulta.
+- Hetzner + Cloudflare no início. DigitalOcean não será contratado inicialmente, mas a arquitetura deve aceitar novos provedores e regiões sem reescrever o núcleo.
+- GitHub com leitura de repositórios autorizados; logs e metadados de deploy complementam o diagnóstico. A ausência de evidência suficiente deve reduzir a confiança, nunca produzir uma falsa conclusão.
+- Integrações de logs independentes do motor do produto; preferência por consulta sob demanda e padrões abertos, como OpenTelemetry.
+- Orçamento inicial de infraestrutura fixa: R$ 105/mês. Custo médio de referência por investigação e proposta: R$ 2,00. São hipóteses, não medições.
+- Meta de margem líquida: 60%; margem de contribuição positiva é requisito de sustentabilidade comercial, não sinônimo de lucro líquido.
+- Nenhuma alteração automática em produção no MVP. As recomendações passam pela revisão do responsável pelo sistema.
+
+## Regra de continuidade
+
+Não tratar recursos planejados como já implementados. Não alterar os preços aprovados, escopo ou arquitetura sem registrar a decisão e seus impactos. Atualizar as estimativas financeiras após testes de carga, consumo de IA ou alterações relevantes de fornecedores.

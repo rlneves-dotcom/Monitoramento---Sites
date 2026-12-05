@@ -1,0 +1,14 @@
+﻿{
+    "schema_version":  1,
+    "project":  "Monitoramento - Sites",
+    "created_at_local":  "2026-12-04 09:00:47",
+    "created_at_utc":  "2026-12-04T12:00:47.4336751Z",
+    "id":  "HANDOFF-AUTO-002",
+    "status":  "AGUARDANDO_GPT",
+    "source_file":  "estado.md",
+    "source_path":  "C:\\Monitoramento - Sites\\docs\\handoff\\estado.md",
+    "source_mtime_utc":  "2026-12-04T12:00:45.7864229Z",
+    "action_hint":  "wait_for_gpt",
+    "cursor_instruction":  "Ler docs/handoff/do-gpt.md e docs/handoff/estado.md se AGUARDANDO_CURSOR; seguir docs/handoff/README.md.",
+    "openai_api_called":  false
+}

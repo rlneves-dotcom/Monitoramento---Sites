@@ -1,0 +1,34 @@
+# Processo de execução por sprints
+
+**Decisão do patrocinador — 04/12/2026 (São Paulo).** Este processo prevalece sobre regras anteriores de coordenação incompatíveis. O GPT é dono do roadmap; o Cursor é dono da execução técnica. Renato autoriza desde já o ciclo de planejamento, revisão e implementação local das sprints dentro do escopo aprovado. Não é necessário solicitar sinal verde a cada sprint. Mudanças materiais de escopo, preço, orçamento, acessos, contratação externa ou publicação em produção continuam sujeitas a aprovação específica.
+
+## Ciclo obrigatório
+
+1. GPT verifica se existe dívida técnica aberta. Se houver, a próxima sprint é exclusivamente de saneamento; caso contrário, seleciona o próximo incremento do roadmap.
+2. GPT escreve uma sprint com identificador, objetivo, escopo e não escopo, critérios de aceite, dependências, decisões e evidências esperadas. Encaminha ao Cursor pelo handoff.
+3. Cursor envolve **todos** os agentes técnicos ativos (Full-stack, Infra, QA, SegInfo, UX/UI técnico e quaisquer novos). Cada agente declara `AÇÃO NECESSÁRIA` ou `SEM AÇÃO`, com justificativa e, se pertinente, critérios, riscos ou ajustes. QA e SegInfo sempre participam da revisão de aceite, mesmo quando não têm tarefa de implementação.
+4. GPT e Cursor ajustam a sprint até concordarem que é clara, viável e pronta. O GPT autoriza a execução expressamente no handoff (sem novo pedido a Renato para execução dentro do mandato). Nenhuma execução antes da concordância entre produto e coordenação técnica e das manifestações dos especialistas.
+5. Full-stack implementa a sprint, com apoio dos especialistas técnicos que declararam ação. Validação em ambientes próprios/autorizados; sem exploração de vulnerabilidades, testes intrusivos, contorno de acesso ou alterações automáticas em produção.
+6. QA e SegInfo revisam independentemente a entrega. Se algum solicitar ajustes, Full-stack corrige e **ambos** voltam a avaliar a versão atualizada. Não concluir com aprovação antiga de uma versão modificada.
+7. Apenas após aprovação explícita de QA e SegInfo da mesma versão, Cursor retorna ao GPT com evidências, versão/identificador, critérios atendidos, pendências e eventual dívida técnica. GPT verifica o aceite de produto e encerra a sprint, ou solicita ajustes, que retornam aos dois revisores.
+8. Se houver dívida técnica (não confundir com requisito de aceite não cumprido), registrar ação, impacto, responsável e critério de resolução. Antes de qualquer feature nova, GPT abre sprint de saneamento e segue o mesmo ciclo de aprovação. Critérios obrigatórios não cumpridos bloqueiam o encerramento da sprint atual.
+
+## Estados da sprint
+
+`PROPOSTA` → `EM_REVISÃO` → `ACORDADA` → `EM_IMPLEMENTAÇÃO` → `EM_VALIDAÇÃO` → `ACEITE_PRODUTO` → `CONCLUÍDA`.
+
+Reprovação técnica ou de produto retorna a `EM_IMPLEMENTAÇÃO`, seguida de nova validação QA e SegInfo. Bloqueios relevantes podem interromper qualquer estado e ser escalados ao patrocinador, com contexto, alternativas e recomendação. Estados da sprint são distintos dos estados do handoff.
+
+## Regra de continuidade e registros
+
+- Uma sprint em execução por vez. GPT é responsável pelo conteúdo e pela sequência; Cursor pelas decisões técnicas dentro do mandato.
+- Fonte de verdade: documentos do projeto, especificação vigente da sprint e evidências de aceite. Registrar apenas decisões duráveis, critérios, resultados, dívida aberta/resolvida e bloqueios; evitar transcrever conversas rotineiras.
+- Não aprovar por silêncio. Cada agente técnico declara participação ou ausência de ação. Não declarar sprint concluída sem provas e as duas aprovações de QA/SegInfo.
+- A comunicação por arquivos é o mecanismo de coordenação, não autorização para agir fora do escopo. O orquestrador deve consultar este processo e sprint vigente a cada ciclo; GPT e Cursor podem propor papéis adicionais para lacunas reais.
+- Se o canal estiver ativo, concluir a troca atual antes de iniciar outra. Não sobrepor arquivos de um agente em processamento ou reutilizar IDs de ciclos fechados.
+
+## Controle mínimo
+
+| Sprint | Objetivo | Estado | Dívida técnica |
+|---|---|---|---|
+| [SPRINT-001](09-sprint-001-fundacao.md) | Fundação do produto | PROPOSTA | Nenhuma registrada; confirmar com Cursor |

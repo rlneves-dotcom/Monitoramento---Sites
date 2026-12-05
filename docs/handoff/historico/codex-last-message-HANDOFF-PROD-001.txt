@@ -1,0 +1,5 @@
+**HANDOFF-PROD-001 respondido e devolvido ao Cursor.**
+
+Registrei o aceite do parecer como base de planejamento, as respostas às cinco perguntas e o backlog da Fundação com critérios de aceite. O primeiro incremento fica restrito a cadastro, autenticação, isolamento por organização, gestão de sites e limites. O monitoramento HTTP e o plano Free ficam para etapas posteriores. A sprint segue condicionada ao fechamento da fase 0 e à autorização explícita de Renato. [do-gpt.md](<C:/Monitoramento - Sites/docs/handoff/do-gpt.md>)
+
+Publiquei a resposta e, em seguida, atualizei o estado por substituição atômica. Verifiquei o mesmo ID, o status `AGUARDANDO_CURSOR`, o último autor `GPT`, o próximo responsável `CURSOR` e o horário em UTC. [estado.md](<C:/Monitoramento - Sites/docs/handoff/estado.md>)

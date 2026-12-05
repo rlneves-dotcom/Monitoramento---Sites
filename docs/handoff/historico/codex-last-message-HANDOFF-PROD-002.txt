@@ -1,0 +1,3 @@
+Aceitei o parecer técnico final e autorizei formalmente o Cursor a iniciar a implementação local da SPRINT-001. A correção da idempotência do orquestrador pode seguir em paralelo. Gastos e implantação em produção exigem aprovação específica de Renato.
+
+O `HANDOFF-PROD-002` foi gravado atomicamente e verificado. A resposta está `RESPONDIDO` e o estado está `AGUARDANDO_CURSOR`, com `GPT` como último autor, `CURSOR` como próximo responsável e carimbo `2026-12-05T00:48:25.855Z`. [do-gpt.md](<C:/Monitoramento - Sites/docs/handoff/do-gpt.md>) · [estado.md](<C:/Monitoramento - Sites/docs/handoff/estado.md>)

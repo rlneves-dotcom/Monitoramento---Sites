@@ -1,0 +1,85 @@
+﻿Você é o GPT de produto no canal handoff local do projeto Monitoramento - Sites (NÃO Eloevo).
+
+Tarefa: responder o pedido ativo HANDOFF-ORCH-001 sem inventar código fora do protocolo.
+
+Regras obrigatórias:
+1) Leia docs/handoff/para-gpt.md (conteúdo abaixo) e docs/handoff/README.md.
+2) Escreva a resposta completa em docs/handoff/do-gpt.md no template existente (ID, Referência, Data, Status RESPONDIDO, Pergunta, Decisão, Impacto, Pendências, Próxima ação).
+3) Atualize docs/handoff/estado.md para status AGUARDANDO_CURSOR, mesmo ID, ultimo_autor GPT, proximo_responsavel CURSOR, atualizado_em em ISO UTC.
+4) Use gravação atômica (arquivo .tmp na mesma pasta + rename/move). Ordem: do-gpt.md depois estado.md.
+5) Não chame API OpenAI cobrada aparte; trabalhe só nestes arquivos do handoff.
+6) Não inicie outro HANDOFF; responda só HANDOFF-ORCH-001.
+
+--- estado.md ---
+# Estado do handoff
+id: HANDOFF-ORCH-001
+status: AGUARDANDO_GPT
+atualizado_em: 2026-12-04T02:24:37.2622925Z
+ultimo_autor: CURSOR
+proximo_responsavel: GPT
+
+
+--- para-gpt.md ---
+# Pedido do Cursor
+ID: HANDOFF-ORCH-001
+Data: 2026-12-04T02:24:11.7766452Z
+Status: AGUARDANDO_GPT
+
+## Contexto
+Smoke do orquestrador local Codex (invoke-gpt-handoff.ps1). Projeto Monitoramento - Sites.
+
+## Perguntas
+Responda com Decisão exatamente: ORCH_PONG_1
+Confirme que leu este pedido via Codex CLI.
+
+## Impacto se não esclarecer
+Smoke incompleto.
+
+## Próxima ação esperada do GPT
+Gravar do-gpt.md (template) e estado.md = AGUARDANDO_CURSOR, mesmo ID.
+
+
+--- README (trecho) ---
+# Canal de handoff GPT ↔ Cursor — Monitoramento - Sites
+
+Protocolo local de troca de mensagens entre o **GPT** (decisões / esclarecimentos) e o **Cursor** (execução no projeto), via arquivos nesta pasta. Sem API OpenAI cobrada por padrão.
+
+**Projeto:** Monitoramento - Sites  
+**Pasta canônica:** `docs/handoff/`  
+**1 interação por vez.** Não abrir um novo `HANDOFF-…` enquanto outro estiver ativo (exceto `OK` ou `ERRO` já encerrado).
+
+---
+
+## Papéis
+
+| Papel | Responsabilidade |
+|---|---|
+| **Cursor** | Escreve pedidos em `para-gpt.md`, lê `do-gpt.md`, atualiza `estado.md`, executa no repositório. |
+| **GPT** | Lê `para-gpt.md`, responde em `do-gpt.md`, atualiza `estado.md`. Não edita código do projeto via este canal. |
+| **Watcher** (`scripts/watch-handoff.ps1`) | Detecta mudanças, anti-duplicata, grava sinais em `signals/` e log em `historico/watcher.log`. |
+| **Orquestrador GPT** (`scripts/invoke-gpt-handoff.ps1`) | Se `AGUARDANDO_GPT`, acorda Codex CLI para responder sem colar prompt. Ver `orchestrator-gpt.md`. |
+| **Renato** | Resolve bloqueios em `AGUARDANDO_RENATO`; inicia/para o canal com o script único abaixo. |
+
+---
+
+## Arquivos
+
+| Arquivo | Direção | Uso |
+|---|---|---|
+| `para-gpt.md` | Cursor → GPT | Pedido / pergunta |
+| `do-gpt.md` | GPT → Cursor | Resposta / decisão |
+| `estado.md` | Ambos | Estado atual da interação |
+| `.last-seen.json` | Watcher | mtimes / IDs / status já processados |
+| `historico/` | Sistema | Log do watcher; cópias opcionais de handoffs fechados |
+| `signals/` | Watcher → Cursor | Sinais claros para o Cursor reagir |
+
+Templates vazios já estão na pasta. Ao iniciar um handoff real, **incremente o ID** e preencha os campos.
+
+---
+
+## Estados (`estado.md` → `status`)
+
+| Status | Significado | Próximo responsável típico |
+|---|---|---|
+|
+...[truncado]
