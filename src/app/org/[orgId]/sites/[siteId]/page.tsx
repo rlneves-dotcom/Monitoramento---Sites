@@ -12,6 +12,14 @@ import {
   isPendingExpired,
   isReviewerRole,
 } from "@/lib/authorization";
+import {
+  MICROCOPY_HEALTH,
+  classificationLabel,
+  classificationTone,
+  getSiteHealthSummary,
+  listIncidentsForSite,
+  listObservationsForSite,
+} from "@/lib/health";
 import { setActiveOrganization } from "@/lib/org-actions";
 import { getCurrentUser } from "@/lib/session";
 import { MICROCOPY } from "@/lib/sites";
@@ -45,6 +53,12 @@ export default async function SiteDetailPage({
         select: { name: true },
       })
     )?.name ?? "Organização";
+
+  const [health, observations, incidents] = await Promise.all([
+    getSiteHealthSummary(user.id, orgId, site),
+    listObservationsForSite(user.id, orgId, siteId),
+    listIncidentsForSite(user.id, orgId, siteId),
+  ]);
 
   const expired = isPendingExpired(site);
   const statusLabel = authorizationStatusLabel(site);
@@ -83,7 +97,105 @@ export default async function SiteDetailPage({
           </div>
         </div>
 
-        <section className="form-panel">
+        <section className="form-panel" aria-label="Saúde do site">
+          <p className="hint">
+            <strong>{MICROCOPY_HEALTH.syntheticBadge}.</strong>{" "}
+            {MICROCOPY_HEALTH.noExternal}
+          </p>
+          {!health.eligible ? (
+            <div className="alert alert-warning" role="status">
+              {MICROCOPY_HEALTH.notEligible}
+            </div>
+          ) : null}
+          {health.latest ? (
+            <>
+              <p
+                className={`health-pill health-${classificationTone(health.latest.classification)}`}
+              >
+                Estado: {classificationLabel(health.latest.classification)}
+              </p>
+              <p>
+                <strong>Última observação:</strong>{" "}
+                {health.latest.observedAt.toLocaleString("pt-BR", {
+                  timeZone: "America/Sao_Paulo",
+                })}{" "}
+                (America/Sao_Paulo)
+              </p>
+              {health.latest.durationMs != null ? (
+                <p>
+                  <strong>Duração:</strong> {health.latest.durationMs} ms
+                </p>
+              ) : null}
+              {health.latest.note ? (
+                <p className="hint">{health.latest.note}</p>
+              ) : null}
+            </>
+          ) : (
+            <p className="hint" role="status">
+              {MICROCOPY_HEALTH.empty}
+            </p>
+          )}
+
+          <h2 style={{ fontSize: "1.1rem", marginTop: "1.25rem" }}>
+            Histórico de observações
+          </h2>
+          {observations.length === 0 ? (
+            <p className="hint">{MICROCOPY_HEALTH.empty}</p>
+          ) : (
+            <ol className="timeline">
+              {observations.map((o) => (
+                <li key={o.id}>
+                  <time dateTime={o.observedAt.toISOString()}>
+                    {o.observedAt.toLocaleString("pt-BR", {
+                      timeZone: "America/Sao_Paulo",
+                    })}
+                  </time>
+                  <span
+                    className={`health-pill health-${classificationTone(o.classification)}`}
+                  >
+                    {classificationLabel(o.classification)} · {o.availabilityResult} ·{" "}
+                    {o.source}
+                  </span>
+                  {o.note ? <p className="hint">{o.note}</p> : null}
+                </li>
+              ))}
+            </ol>
+          )}
+
+          <h2 style={{ fontSize: "1.1rem", marginTop: "1.25rem" }}>
+            Incidentes
+          </h2>
+          {incidents.length === 0 ? (
+            <p className="hint">Nenhum incidente registrado.</p>
+          ) : (
+            <ol className="timeline">
+              {incidents.map((inc) => (
+                <li key={inc.id}>
+                  <p>
+                    <strong>{inc.condition}</strong> — {inc.status}
+                  </p>
+                  <p className="hint">
+                    Início:{" "}
+                    {inc.startedAt.toLocaleString("pt-BR", {
+                      timeZone: "America/Sao_Paulo",
+                    })}
+                    {inc.confirmedAt
+                      ? ` · Confirmação: ${inc.confirmedAt.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}`
+                      : ""}
+                    {inc.recoveredAt
+                      ? ` · Recuperação: ${inc.recoveredAt.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}`
+                      : ""}
+                  </p>
+                  {inc.uncertaintyNote ? (
+                    <p className="hint">{inc.uncertaintyNote}</p>
+                  ) : null}
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+
+        <section className="form-panel" style={{ marginTop: "1rem" }}>
           <p className="badge">{statusLabel}</p>
           <p className="hint">{MICROCOPY.statusComplement}</p>
           <p className="hint">{MICROCOPY_AUTH.eligibilityNote}</p>

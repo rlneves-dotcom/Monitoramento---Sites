@@ -38,3 +38,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-003](17-sprint-003-autorizacao.md) | Autorização efetiva do site | CONCLUÍDA (HANDOFF-PROD-005) | Tratada na Sprint 004 |
 | [SPRINT-004](19-sprint-004-revisores.md) | Saneamento: gestão de revisores | CONCLUÍDA (HANDOFF-PROD-006) | Nenhuma dívida aberta reportada |
 | [SPRINT-005](21-sprint-005-planos.md) | Catálogo de planos e limites internos | CONCLUÍDA (aceite GPT, HANDOFF-PROD-007) | Nenhuma aberta |
+| [SPRINT-006](23-sprint-006-estado-saude.md) | Estado de saúde e histórico | EM_VALIDAÇÃO (entrega local HANDOFF-PROD-008) | Nenhuma aberta |

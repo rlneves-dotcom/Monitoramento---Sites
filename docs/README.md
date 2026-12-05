@@ -26,6 +26,8 @@ Esta pasta é a fonte de verdade do projeto. Antes de propor mudanças ou implem
 | [17-sprint-003-autorizacao.md](17-sprint-003-autorizacao.md) | Autorização efetiva do site e elegibilidade futura |
 | [19-sprint-004-revisores.md](19-sprint-004-revisores.md) | Saneamento da gestão de revisores |
 | [21-sprint-005-planos.md](21-sprint-005-planos.md) | Catálogo e limites de planos locais |
+| [23-sprint-006-estado-saude.md](23-sprint-006-estado-saude.md) | Estado de saúde e histórico sintético de disponibilidade |
+| [24-evidencia-sprint-006.md](24-evidencia-sprint-006.md) | Evidência local SPRINT-006 |
 | [22-evidencia-sprint-005.md](22-evidencia-sprint-005.md) | Evidência local SPRINT-005 |
 
 ## Decisões consolidadas

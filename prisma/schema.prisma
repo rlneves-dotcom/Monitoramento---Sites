@@ -189,10 +189,55 @@ model Site {
   requestedBy  User?                 @relation("SiteAuthRequester", fields: [requestedByUserId], references: [id])
   decidedBy    User?                 @relation("SiteAuthDecider", fields: [decidedByUserId], references: [id])
   events       AuthorizationEvent[]
+  observations SiteObservation[]
+  incidents    SiteIncident[]
 
   @@unique([organizationId, hostnameNormalized])
   @@index([organizationId, active])
   @@index([organizationId, authorizationStatus])
+}
+
+/// Observação de disponibilidade — nesta sprint origem sempre SYNTHETIC
+model SiteObservation {
+  id                 String   @id @default(cuid())
+  siteId             String
+  organizationId     String
+  observedAt         DateTime
+  /// UP | DOWN | RESTRICTED | TIMEOUT_AMBIGUOUS
+  availabilityResult String
+  durationMs         Int?
+  /// SYNTHETIC (obrigatório nesta sprint)
+  source             String   @default("SYNTHETIC")
+  /// HEALTHY | SUSPECT_PENDING | CONFIRMED_FAILURE | INCONCLUSIVE | RECOVERED
+  classification     String
+  note               String?
+  createdAt          DateTime @default(now())
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([siteId, observedAt])
+  @@index([organizationId, observedAt])
+}
+
+model SiteIncident {
+  id             String    @id @default(cuid())
+  siteId         String
+  organizationId String
+  /// AVAILABILITY_FAILURE
+  condition      String    @default("AVAILABILITY_FAILURE")
+  /// OPEN | CONFIRMED | RECOVERED
+  status         String    @default("OPEN")
+  startedAt      DateTime
+  confirmedAt    DateTime?
+  recoveredAt    DateTime?
+  uncertaintyNote String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([siteId, status])
+  @@index([organizationId, startedAt])
 }
 
 model AuthorizationEvent {

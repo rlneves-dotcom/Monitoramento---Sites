@@ -298,6 +298,56 @@ button:disabled {
   background: #98a2b3;
 }
 
+.health-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+}
+
+.health-pill::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #98a2b3;
+}
+
+.health-ok::before {
+  background: var(--success);
+}
+
+.health-warn::before {
+  background: #f5a524;
+}
+
+.health-bad::before {
+  background: var(--danger);
+}
+
+.health-muted::before {
+  background: #98a2b3;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.timeline li {
+  border-left: 2px solid var(--border);
+  padding: 0.5rem 0 0.5rem 0.85rem;
+  margin-left: 0.25rem;
+}
+
+.timeline time {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 .actions {
   display: flex;
   gap: 0.5rem;
