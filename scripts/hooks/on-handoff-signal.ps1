@@ -30,6 +30,7 @@ $PendingPath = Join-Path $WakeDir "pending.jsonl"
 $NeedWakePath = Join-Path $WakeDir "NEED_WAKE"
 $LogPath = Join-Path $HistoricoDir "wake-hook.log"
 $InvokeScript = Join-Path $ProjectRoot "scripts\invoke-gpt-handoff.ps1"
+$WakeApiScript = Join-Path $ProjectRoot "scripts\wake-cursor-followup.ps1"
 
 foreach ($dir in @($WakeDir, $HistoricoDir)) {
     if (-not (Test-Path -LiteralPath $dir)) {
@@ -170,4 +171,20 @@ Add-Content -LiteralPath $PendingPath -Value $jsonLine -Encoding UTF8
 Set-Content -LiteralPath $NeedWakePath -Value $id -Encoding UTF8 -NoNewline
 
 Write-WakeLog "Wake enfileirado id=$id status=$status signal=$signalRel"
+
+# Follow-up API no coordenador (não bloqueia Codex / watcher)
+if (Test-Path -LiteralPath $WakeApiScript) {
+    try {
+        $apiArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$WakeApiScript`" -ProjectRoot `"$ProjectRoot`" -Id `"$id`" -Status `"$status`" -SignalPath `"$SignalPath`""
+        Start-Process -FilePath "powershell.exe" -ArgumentList $apiArgs -WorkingDirectory $ProjectRoot -WindowStyle Hidden | Out-Null
+        Write-WakeLog "Wake API followup disparado em background id=$id status=$status"
+    }
+    catch {
+        Write-WakeLog "Falha ao iniciar wake-cursor-followup: $($_.Exception.Message)" "ERROR"
+    }
+}
+else {
+    Write-WakeLog "Wake API script ausente: $WakeApiScript" "WARN"
+}
+
 exit 0
