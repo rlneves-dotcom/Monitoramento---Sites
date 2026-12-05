@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { AppHeader } from "@/components/AppHeader";
+import { OrgAppHeader } from "@/components/OrgAppHeader";
 import { ConfirmDeactivateButton } from "@/components/ConfirmDeactivateButton";
 import { ReactivateButton } from "@/components/ReactivateButton";
 import {
@@ -69,8 +69,9 @@ export default async function SitesPage({
 
   return (
     <>
-      <AppHeader
+      <OrgAppHeader
         email={user.email}
+        userId={user.id}
         organizationName={membership.organization.name}
         organizationId={orgId}
       />

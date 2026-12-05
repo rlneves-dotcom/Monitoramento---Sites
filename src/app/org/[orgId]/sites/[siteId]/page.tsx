@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { AppHeader } from "@/components/AppHeader";
+import { OrgAppHeader } from "@/components/OrgAppHeader";
 import { AuthorizationActions } from "@/components/AuthorizationActions";
 import {
   AUTH_STATUS,
@@ -73,8 +73,9 @@ export default async function SiteDetailPage({
 
   return (
     <>
-      <AppHeader
+      <OrgAppHeader
         email={user.email}
+        userId={user.id}
         organizationName={orgName}
         organizationId={orgId}
       />

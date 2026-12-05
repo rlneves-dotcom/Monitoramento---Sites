@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AcceptInviteForm } from "@/components/AcceptInviteForm";
-import { AppHeader } from "@/components/AppHeader";
+import { OrgAppHeader } from "@/components/OrgAppHeader";
 import { TeamInviteForm } from "@/components/TeamInviteForm";
 import {
   CancelInviteButton,
@@ -54,8 +54,9 @@ export default async function EquipePage({
 
   return (
     <>
-      <AppHeader
+      <OrgAppHeader
         email={user.email}
+        userId={user.id}
         organizationName={membership.organization.name}
         organizationId={orgId}
       />

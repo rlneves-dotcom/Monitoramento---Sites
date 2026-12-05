@@ -27,6 +27,8 @@ Esta pasta é a fonte de verdade do projeto. Antes de propor mudanças ou implem
 | [19-sprint-004-revisores.md](19-sprint-004-revisores.md) | Saneamento da gestão de revisores |
 | [21-sprint-005-planos.md](21-sprint-005-planos.md) | Catálogo e limites de planos locais |
 | [23-sprint-006-estado-saude.md](23-sprint-006-estado-saude.md) | Estado de saúde e histórico sintético de disponibilidade |
+| [25-sprint-007-alertas.md](25-sprint-007-alertas.md) | Alertas internos e preferências |
+| [26-evidencia-sprint-007.md](26-evidencia-sprint-007.md) | Evidência local SPRINT-007 |
 | [24-evidencia-sprint-006.md](24-evidencia-sprint-006.md) | Evidência local SPRINT-006 |
 | [22-evidencia-sprint-005.md](22-evidencia-sprint-005.md) | Evidência local SPRINT-005 |
 

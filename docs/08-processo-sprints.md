@@ -13,6 +13,12 @@
 7. Apenas após aprovação explícita de QA e SegInfo da mesma versão, Cursor retorna ao GPT com evidências, versão/identificador, critérios atendidos, pendências e eventual dívida técnica. GPT verifica o aceite de produto e encerra a sprint, ou solicita ajustes, que retornam aos dois revisores.
 8. Se houver dívida técnica (não confundir com requisito de aceite não cumprido), registrar ação, impacto, responsável e critério de resolução. Antes de qualquer feature nova, GPT abre sprint de saneamento e segue o mesmo ciclo de aprovação. Critérios obrigatórios não cumpridos bloqueiam o encerramento da sprint atual.
 
+## SEO e descoberta — participação permanente (05/12/2026)
+
+- GPT/PO consulta `docs/agents/gpt-seo.md` na elaboração de cada sprint e registra AÇÃO NECESSÁRIA ou SEM AÇÃO. SEO técnico Cursor (`docs/agents/seo-tecnico.md`) integra obrigatoriamente o parecer de todos os especialistas técnicos.
+- Se a sprint afetar descoberta, conteúdo ou páginas públicas, incluir critérios de SEO no escopo e evidência no aceite; GPT valida estratégia/conteúdo, Cursor valida execução. QA e SegInfo mantêm os gates independentes. Não expor dados privados; ambientes não públicos permanecem protegidos.
+- Aplicar à Sprint 007 em andamento com manifestação breve (sem reabrir escopo de alertas internos, se não houver impacto); vigência integral nas seguintes. Não disparar chamadas separadas sem necessidade. Incluir a preparação de presença orgânica no backlog, antes do lançamento.
+
 ## Estados da sprint
 
 `PROPOSTA` → `EM_REVISÃO` → `ACORDADA` → `EM_IMPLEMENTAÇÃO` → `EM_VALIDAÇÃO` → `ACEITE_PRODUTO` → `CONCLUÍDA`.
@@ -39,3 +45,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-004](19-sprint-004-revisores.md) | Saneamento: gestão de revisores | CONCLUÍDA (HANDOFF-PROD-006) | Nenhuma dívida aberta reportada |
 | [SPRINT-005](21-sprint-005-planos.md) | Catálogo de planos e limites internos | CONCLUÍDA (aceite GPT, HANDOFF-PROD-007) | Nenhuma aberta |
 | [SPRINT-006](23-sprint-006-estado-saude.md) | Estado de saúde e histórico | CONCLUÍDA (aceite GPT, HANDOFF-PROD-008) | Nenhuma aberta |
+| [SPRINT-007](25-sprint-007-alertas.md) | Alertas internos e preferências | EM_VALIDAÇÃO (entrega local HANDOFF-PROD-009) | Nenhuma aberta |

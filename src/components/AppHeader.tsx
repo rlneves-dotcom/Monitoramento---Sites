@@ -5,10 +5,12 @@ export function AppHeader({
   email,
   organizationName,
   organizationId,
+  unreadAlerts = 0,
 }: {
   email: string;
   organizationName?: string;
   organizationId?: string;
+  unreadAlerts?: number;
 }) {
   return (
     <header className="app-header">
@@ -22,6 +24,14 @@ export function AppHeader({
               <Link href={`/org/${organizationId}/sites`}>Sites</Link>
               <Link href={`/org/${organizationId}/plano`}>Plano</Link>
               <Link href={`/org/${organizationId}/equipe`}>Equipe</Link>
+              <Link href={`/org/${organizationId}/avisos`}>
+                Avisos
+                {unreadAlerts > 0 ? (
+                  <span className="unread-badge" aria-label={`${unreadAlerts} não lidos`}>
+                    {unreadAlerts}
+                  </span>
+                ) : null}
+              </Link>
             </nav>
           ) : null}
         </div>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { AppHeader } from "@/components/AppHeader";
+import { OrgAppHeader } from "@/components/OrgAppHeader";
 import { PlanAssignForm } from "@/components/PlanAssignForm";
 import { requireMembership } from "@/lib/org";
 import { setActiveOrganization } from "@/lib/org-actions";
@@ -37,8 +37,9 @@ export default async function PlanoPage({
 
   return (
     <>
-      <AppHeader
+      <OrgAppHeader
         email={user.email}
+        userId={user.id}
         organizationName={membership.organization.name}
         organizationId={orgId}
       />

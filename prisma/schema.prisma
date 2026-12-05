@@ -26,6 +26,9 @@ model User {
   invitesSent           OrganizationInvite[] @relation("InviteSender")
   invitesAccepted       OrganizationInvite[] @relation("InviteAcceptor")
   loginAttempts         LoginAttempt[]
+  internalAlerts        InternalAlert[]
+  alertPreferences      AlertPreference[]
+  alertEmissions        AlertEmission[]
 }
 
 model LoginAttempt {
@@ -73,8 +76,11 @@ model Organization {
   memberships  Membership[]
   sites        Site[]
   invites      OrganizationInvite[]
-  memberEvents MembershipEvent[]
-  planEvents   PlanChangeEvent[]
+  memberEvents     MembershipEvent[]
+  planEvents       PlanChangeEvent[]
+  internalAlerts   InternalAlert[]
+  alertPreferences AlertPreference[]
+  alertEmissions   AlertEmission[]
 }
 
 model PlanChangeEvent {
@@ -258,4 +264,57 @@ model AuthorizationEvent {
 
   @@index([siteId, createdAt])
   @@index([organizationId, createdAt])
+}
+
+/// Aviso interno in-app (SPRINT-007) — origem sempre SYNTHETIC nesta sprint
+model InternalAlert {
+  id             String    @id @default(cuid())
+  organizationId String
+  siteId         String
+  incidentId     String
+  userId         String
+  /// INCIDENT_CONFIRMED | INCIDENT_RECOVERED
+  kind           String
+  /// incidentId|kind
+  dedupeKey      String
+  source         String    @default("SYNTHETIC")
+  readAt         DateTime?
+  createdAt      DateTime  @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, dedupeKey])
+  @@index([organizationId, userId, readAt])
+  @@index([userId, createdAt])
+}
+
+model AlertPreference {
+  id              String   @id @default(cuid())
+  organizationId  String
+  userId          String
+  notifyConfirmed Boolean  @default(true)
+  notifyRecovered Boolean  @default(true)
+  updatedAt       DateTime @updatedAt
+  createdAt       DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId])
+}
+
+/// Tombstone de emissão — impede recriar aviso após purge de retenção
+model AlertEmission {
+  id             String   @id @default(cuid())
+  organizationId String
+  userId         String
+  dedupeKey      String
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, dedupeKey])
+  @@index([organizationId])
 }

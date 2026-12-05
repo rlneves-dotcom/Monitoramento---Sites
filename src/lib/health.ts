@@ -1,4 +1,5 @@
-import type { Site, SiteIncident, SiteObservation } from "@prisma/client";
+import type { Prisma, Site, SiteIncident, SiteObservation } from "@prisma/client";
+import { ALERT_KIND, emitInternalAlertsForIncident } from "@/lib/alerts";
 import { AUTH_STATUS } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
 import { requireMembership } from "@/lib/org";
@@ -141,7 +142,7 @@ export function classifyObservation(
   return CLASSIFICATION.SUSPECT_PENDING;
 }
 
-async function enforceRetention(tx: typeof prisma, siteId: string) {
+async function enforceRetention(tx: Prisma.TransactionClient, siteId: string) {
   const keep = await tx.siteObservation.findMany({
     where: { siteId },
     orderBy: [{ observedAt: "desc" }, { id: "desc" }],
@@ -156,7 +157,7 @@ async function enforceRetention(tx: typeof prisma, siteId: string) {
 }
 
 async function syncIncident(
-  tx: typeof prisma,
+  tx: Prisma.TransactionClient,
   site: Site,
   observedAt: Date,
   classification: Classification,
@@ -188,6 +189,8 @@ async function syncIncident(
   }
 
   if (classification === CLASSIFICATION.CONFIRMED_FAILURE) {
+    let incidentId: string | null = null;
+    let newlyConfirmed = false;
     if (open) {
       if (open.status !== INCIDENT_STATUS.CONFIRMED) {
         await tx.siteIncident.update({
@@ -199,9 +202,11 @@ async function syncIncident(
               "Falha confirmada por duas observações DOWN sintéticas consecutivas.",
           },
         });
+        incidentId = open.id;
+        newlyConfirmed = true;
       }
     } else {
-      await tx.siteIncident.create({
+      const created = await tx.siteIncident.create({
         data: {
           siteId: site.id,
           organizationId: site.organizationId,
@@ -212,6 +217,16 @@ async function syncIncident(
           uncertaintyNote:
             "Falha confirmada (fixture); incidente aberto já confirmado.",
         },
+      });
+      incidentId = created.id;
+      newlyConfirmed = true;
+    }
+    if (newlyConfirmed && incidentId) {
+      await emitInternalAlertsForIncident(tx, {
+        organizationId: site.organizationId,
+        siteId: site.id,
+        incidentId,
+        kind: ALERT_KIND.INCIDENT_CONFIRMED,
       });
     }
     return;
@@ -224,6 +239,12 @@ async function syncIncident(
         status: INCIDENT_STATUS.RECOVERED,
         recoveredAt: observedAt,
       },
+    });
+    await emitInternalAlertsForIncident(tx, {
+      organizationId: site.organizationId,
+      siteId: site.id,
+      incidentId: open.id,
+      kind: ALERT_KIND.INCIDENT_RECOVERED,
     });
   }
 }
@@ -275,8 +296,8 @@ export async function recordSyntheticObservation(
       },
     });
 
-    await syncIncident(tx as unknown as typeof prisma, site, input.observedAt, classification);
-    await enforceRetention(tx as unknown as typeof prisma, siteId);
+    await syncIncident(tx, site, input.observedAt, classification);
+    await enforceRetention(tx, siteId);
     return obs;
   });
 }
