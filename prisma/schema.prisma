@@ -21,6 +21,9 @@ model User {
   siteAuthRequests      Site[]               @relation("SiteAuthRequester")
   siteAuthDecisions     Site[]               @relation("SiteAuthDecider")
   authorizationEvents   AuthorizationEvent[]
+  membershipEvents      MembershipEvent[]
+  invitesSent           OrganizationInvite[] @relation("InviteSender")
+  invitesAccepted       OrganizationInvite[] @relation("InviteAcceptor")
   loginAttempts         LoginAttempt[]
 }
 
@@ -59,9 +62,11 @@ model Organization {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  creator     User         @relation("OrgCreator", fields: [createdBy], references: [id])
+  creator     User                 @relation("OrgCreator", fields: [createdBy], references: [id])
   memberships Membership[]
   sites       Site[]
+  invites     OrganizationInvite[]
+  memberEvents MembershipEvent[]
 }
 
 model Membership {
@@ -77,6 +82,50 @@ model Membership {
 
   @@unique([userId, organizationId])
   @@index([organizationId])
+}
+
+model OrganizationInvite {
+  id               String    @id @default(cuid())
+  organizationId   String
+  emailNormalized  String
+  /// reviewer (único papel convidável nesta sprint)
+  role             String    @default("reviewer")
+  tokenHash        String    @unique
+  /// PENDING | ACCEPTED | CANCELLED | EXPIRED
+  status           String    @default("PENDING")
+  invitedByUserId  String
+  expiresAt        DateTime
+  acceptedAt       DateTime?
+  acceptedByUserId String?
+  cancelledAt      DateTime?
+  expiredReconciledAt DateTime?
+  createdAt        DateTime  @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  invitedBy    User         @relation("InviteSender", fields: [invitedByUserId], references: [id], onDelete: Cascade)
+  acceptedBy   User?        @relation("InviteAcceptor", fields: [acceptedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, status])
+  @@index([emailNormalized, status])
+}
+
+model MembershipEvent {
+  id             String   @id @default(cuid())
+  organizationId String
+  actorUserId    String
+  targetUserId   String?
+  inviteId       String?
+  /// INVITE_CREATE | INVITE_ACCEPT | INVITE_CANCEL | INVITE_EXPIRE | ASSIGN_REVIEWER | REVOKE_REVIEWER
+  action         String
+  fromRole       String?
+  toRole         String?
+  note           String?
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  actor        User         @relation(fields: [actorUserId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, createdAt])
 }
 
 model Site {

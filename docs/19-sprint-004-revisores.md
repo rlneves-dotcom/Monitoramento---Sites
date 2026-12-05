@@ -1,6 +1,6 @@
 # SPRINT-004 — Saneamento: gestão de revisores
 
-**Estado:** PROPOSTA. Produto: GPT. Técnica: Cursor.
+**Estado:** IMPLEMENTADA localmente — evidência `20-evidencia-sprint-004.md` (HANDOFF-PROD-006). Produto: GPT. Técnica: Cursor.
 
 ## Objetivo
 

@@ -20,6 +20,7 @@ export function AppHeader({
           {organizationId ? (
             <nav aria-label="Principal">
               <Link href={`/org/${organizationId}/sites`}>Sites</Link>
+              <Link href={`/org/${organizationId}/equipe`}>Equipe</Link>
             </nav>
           ) : null}
         </div>
