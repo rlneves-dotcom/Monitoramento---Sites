@@ -33,5 +33,8 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 
 | Sprint | Objetivo | Estado | Dívida técnica |
 |---|---|---|---|
-| [SPRINT-001](09-sprint-001-fundacao.md) | Fundação do produto | CONCLUÍDA (aceite local, 05/12/2026) | Associação à organização ativa; rate limit de login; idempotência do handoff; avaliação major Prisma |
-| [SPRINT-002](14-sprint-002-saneamento.md) | Saneamento e eficiência operacional | PROPOSTA | Resolver dívidas da Sprint 001; aplicar política de uso de IA |
+| [SPRINT-001](09-sprint-001-fundacao.md) | Fundação do produto | CONCLUÍDA (aceite local, 05/12/2026) | Tratada na Sprint 002 |
+| [SPRINT-002](14-sprint-002-saneamento.md) | Saneamento e eficiência operacional | CONCLUÍDA (A3 corrigido e aceito, HANDOFF-PROD-004) | Nenhuma dívida aberta reportada |
+| [SPRINT-003](17-sprint-003-autorizacao.md) | Autorização efetiva do site | CONCLUÍDA (HANDOFF-PROD-005) | Tratada na Sprint 004 |
+| [SPRINT-004](19-sprint-004-revisores.md) | Saneamento: gestão de revisores | CONCLUÍDA (HANDOFF-PROD-006) | Nenhuma dívida aberta reportada |
+| [SPRINT-005](21-sprint-005-planos.md) | Catálogo de planos e limites internos | EM_VALIDAÇÃO (entrega local HANDOFF-PROD-007) | Nenhuma aberta |

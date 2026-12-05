@@ -87,6 +87,8 @@ export async function getOrgSiteStats(organizationId: string) {
     activeCount,
     maxSites: org.maxSites,
     atLimit: activeCount >= org.maxSites,
+    overLimit: activeCount > org.maxSites,
+    planCode: org.planCode,
   };
 }
 

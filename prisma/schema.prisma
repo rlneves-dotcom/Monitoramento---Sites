@@ -22,6 +22,7 @@ model User {
   siteAuthDecisions     Site[]               @relation("SiteAuthDecider")
   authorizationEvents   AuthorizationEvent[]
   membershipEvents      MembershipEvent[]
+  planChangeEvents      PlanChangeEvent[]
   invitesSent           OrganizationInvite[] @relation("InviteSender")
   invitesAccepted       OrganizationInvite[] @relation("InviteAcceptor")
   loginAttempts         LoginAttempt[]
@@ -55,18 +56,46 @@ model Session {
 }
 
 model Organization {
-  id        String   @id @default(cuid())
-  name      String
-  maxSites  Int      @default(3)
-  createdBy String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id                         String   @id @default(cuid())
+  name                       String
+  /// Código do catálogo (FREE, ESSENTIAL, …, ENTERPRISE, CUSTOM_LEGACY)
+  planCode                   String   @default("DEVELOPER")
+  maxSites                   Int      @default(3)
+  /// Limite mensal de investigações (catálogo); sem enforcement de consumo nesta sprint
+  maxInvestigationsPerMonth  Int      @default(10)
+  /// true quando o limite efetivo não bate com o catálogo padrão (legado)
+  planLegacyCustom           Boolean  @default(false)
+  createdBy                  String
+  createdAt                  DateTime @default(now())
+  updatedAt                  DateTime @updatedAt
 
-  creator     User                 @relation("OrgCreator", fields: [createdBy], references: [id])
-  memberships Membership[]
-  sites       Site[]
-  invites     OrganizationInvite[]
+  creator      User                 @relation("OrgCreator", fields: [createdBy], references: [id])
+  memberships  Membership[]
+  sites        Site[]
+  invites      OrganizationInvite[]
   memberEvents MembershipEvent[]
+  planEvents   PlanChangeEvent[]
+}
+
+model PlanChangeEvent {
+  id             String   @id @default(cuid())
+  organizationId String
+  actorUserId    String
+  /// ASSIGN_PLAN | MIGRATE_PLAN | ENTERPRISE_PARAMS
+  action         String
+  fromPlanCode   String?
+  toPlanCode     String?
+  fromMaxSites   Int?
+  toMaxSites     Int?
+  fromMaxInvestigations Int?
+  toMaxInvestigations   Int?
+  note           String?
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  actor        User         @relation(fields: [actorUserId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, createdAt])
 }
 
 model Membership {

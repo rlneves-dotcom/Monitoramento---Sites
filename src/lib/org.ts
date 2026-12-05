@@ -1,4 +1,8 @@
 import { prisma } from "@/lib/db";
+import {
+  DEFAULT_PLAN_CODE,
+  getPlanDefinition,
+} from "@/lib/plans/catalog";
 
 export async function listOrganizationsForUser(userId: string) {
   return prisma.membership.findMany({
@@ -42,13 +46,26 @@ export async function createOrganization(userId: string, name: string) {
     throw new Error("ORG_NAME_INVALID");
   }
 
-  const maxSites = Number(process.env.DEFAULT_MAX_SITES || 3);
+  const plan = getPlanDefinition(DEFAULT_PLAN_CODE)!;
+  const maxSites =
+    Number(process.env.DEFAULT_MAX_SITES || plan.maxSites || 3) ||
+    plan.maxSites ||
+    3;
+  // Novas orgs: plano Developer (GO SPRINT-005), salvo override env só de maxSites legado
+  const useCatalogDefault =
+    !process.env.DEFAULT_MAX_SITES ||
+    Number(process.env.DEFAULT_MAX_SITES) === plan.maxSites;
 
   return prisma.$transaction(async (tx) => {
     const org = await tx.organization.create({
       data: {
         name: trimmed,
+        planCode: useCatalogDefault ? DEFAULT_PLAN_CODE : "CUSTOM_LEGACY",
         maxSites,
+        maxInvestigationsPerMonth: useCatalogDefault
+          ? (plan.maxInvestigationsPerMonth ?? 10)
+          : 0,
+        planLegacyCustom: !useCatalogDefault,
         createdBy: userId,
       },
     });

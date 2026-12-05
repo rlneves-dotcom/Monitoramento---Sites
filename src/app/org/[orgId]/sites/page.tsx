@@ -11,6 +11,7 @@ import {
 import { requireMembership } from "@/lib/org";
 import { setActiveOrganization } from "@/lib/org-actions";
 import { getCurrentUser } from "@/lib/session";
+import { MICROCOPY_PLAN } from "@/lib/plans";
 import { getOrgSiteStats, listSitesForOrg, MICROCOPY } from "@/lib/sites";
 
 export default async function SitesPage({
@@ -72,9 +73,13 @@ export default async function SitesPage({
             <h1>Seus sites</h1>
             <p className="counter">
               {stats.activeCount} de {stats.maxSites} sites ativos
+              {stats.planCode ? ` · plano ${stats.planCode}` : ""}
             </p>
           </div>
           <div className="actions">
+            <Link className="btn btn-secondary" href={`/org/${orgId}/plano`}>
+              Plano
+            </Link>
             {stats.atLimit ? (
               <span
                 className="btn btn-primary"
@@ -100,7 +105,11 @@ export default async function SitesPage({
           </div>
         ) : null}
 
-        {stats.atLimit ? (
+        {stats.overLimit ? (
+          <div className="alert alert-warning" role="status">
+            {MICROCOPY_PLAN.overLimit}
+          </div>
+        ) : stats.atLimit ? (
           <div className="alert alert-warning" role="status">
             {MICROCOPY.limit}
           </div>
