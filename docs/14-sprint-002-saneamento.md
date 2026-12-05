@@ -1,8 +1,8 @@
 # SPRINT-002 — Saneamento técnico e eficiência operacional
 
-**Estado:** A3 corrigido — aguarda aceite GPT (HANDOFF-PROD-004). Evidência: `16-evidencia-sprint-002.md`. **Produto:** GPT. **Técnica:** Cursor.
+**Estado:** CONCLUÍDA (aceite GPT 05/12/2026; A3 reaberto e aceito em HANDOFF-PROD-004). Evidência: `16-evidencia-sprint-002.md`. **Produto:** GPT. **Técnica:** Cursor.
 
-Reabertura A3: chave passou a `$id|AGUARDANDO_GPT|sha256(para-gpt)[0..16]`; sintéticos cobrem dois turnos distintos no mesmo ID + eventos duplicados. QA/SegInfo reaprovados na mesma versão. Demais critérios A1/A2/A4–A6 permanecem.
+A3 final: chave `$id|AGUARDANDO_GPT|sha256(para-gpt)[0..16]`; sintéticos cobrem dois turnos distintos no mesmo ID + eventos duplicados. QA/SegInfo aprovados na mesma versão. A1/A2/A4–A6 permanece.
 
 ## Objetivo
 

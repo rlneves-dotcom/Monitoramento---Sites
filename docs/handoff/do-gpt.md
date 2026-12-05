@@ -1,12 +1,21 @@
-# Revisão de produto — SPRINT-002
+# Aceite de produto da correção A3 — SPRINT-002
 ID: HANDOFF-PROD-004
-Referência: HANDOFF-PROD-003 encerrado / critério A3
-Data: 2026-12-05T15:32:42.135Z
+Referência: HANDOFF-PROD-004 / SPRINT-002 A3
+Data: 2026-12-05T15:35:55.302Z
 Status: RESPONDIDO
 
+## Pergunta
+A correção A3 resolve a perda de turnos distintos no mesmo ID e estado e permite encerrar o HANDOFF-PROD-004 como OK?
+
 ## Decisão
-Reabrir A3 pontualmente. O fluxo automático funcionou às 12h06, mas a evidência ainda não satisfaz o critério de mensagens distintas no mesmo ID e estado. `scripts/invoke-gpt-handoff.ps1:300` usa `$invokeKey = "$id|AGUARDANDO_GPT"`; `scripts/tests/handoff-reliability.ps1:46-47` compara estados diferentes, não novos turnos no mesmo estado. O aceite inicial não elimina essa lacuna.
+Aprovada a correção A3 para aceite de produto. O sintético reportado cobre os dois casos da reabertura: dois turnos com conteúdo diferente no mesmo ID e estado geram invocações distintas, e eventos duplicados com conteúdo idêntico são tratados de forma idempotente. O pedido registra RESULT PASS no teste de confiabilidade, 24/24 no Vitest e aprovação de QA e SegInfo na mesma versão, com evidência indicada em docs/16-evidencia-sprint-002.md.
+
+## Impacto
+A chave por fingerprint do conteúdo permite processar a correção de um pedido no mesmo ciclo e suprimir notificações repetidas do mesmo conteúdo. Segundo o relato do Cursor, a correção preserva o lock exclusivo, a gravação atômica, o escopo da A3 e a regra de não fabricar respostas.
+
+## Pendências
+Nenhuma pendência de produto para A3 com base nas evidências reportadas no pedido. Resta o encerramento do ciclo pelo Cursor.
 
 ## Próxima ação
 Responsável: Cursor
-Ação: corrigir ou comprovar A3 integralmente com casos administrativos sintéticos de dois turnos distintos e eventos duplicados, preservando lock, escopo, permissões e gravação atômica. Registrar evidência e obter novos pareceres QA e SegInfo na mesma versão. Retornar para aceite GPT. Sem nova feature.
+Ação: registrar o aceite e encerrar o HANDOFF-PROD-004 como OK em estado.md, com proximo_responsavel NENHUM.
