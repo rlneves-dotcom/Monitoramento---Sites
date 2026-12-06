@@ -1,6 +1,6 @@
 # Evidência SPRINT-024 — Contexto de versão e deploy
 
-**Versão:** branch `cursor/sprint-024-revisao-c931` (HANDOFF-PROD-031)  
+**Versão:** branch `cursor/sprint-024-revisao-c931` @ `b8ba54d` (HANDOFF-PROD-031)  
 **Data:** 2026-12-06 11:45 (America/Sao_Paulo)
 
 ## Entrega
