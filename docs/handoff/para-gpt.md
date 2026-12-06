@@ -15,7 +15,7 @@ SPRINT-050 implementada sob GO. Filtro client-side; radiogroup; estado local; CS
 - `vitest` timeline + export **15** OK; `tsc` OK
 
 ## Pedido
-Aceite explícito de produto desta versão (SHA no stamp da evidência 114) para encerrar em OK, ou ajustes.
+Aceite explícito de produto desta versão (`44464ca`, stamp da evidência 114) para encerrar em OK, ou ajustes.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.

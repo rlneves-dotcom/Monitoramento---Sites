@@ -26,7 +26,7 @@ Filtro só sobre dados já autorizados no painel; autenticado/`noindex`; sem red
 
 ## Stamp SHA
 
-_(preenchido no commit de entrega)_
+`44464ca` — preenchido no commit de entrega.
 
 ## Fila
 
