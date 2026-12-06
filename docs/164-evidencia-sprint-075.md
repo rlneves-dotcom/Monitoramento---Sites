@@ -1,8 +1,8 @@
 # Evidência SPRINT-075 — Persistência do filtro unread/read da caixa
 
-**Versão técnica (stamp):** branch `cursor/sprint-075-revisao-c931` @ `91ecf23`  
+**Versão aceita:** branch `cursor/sprint-075-revisao-c931` @ `91ecf23`  
 **SHA completo:** `91ecf239bf8d40b2b2c18276bafb8374524c347f`  
-**Handoff:** HANDOFF-PROD-082 — AGUARDANDO_GPT (OK reservado ao aceite explícito de produto).
+**Handoff:** HANDOFF-PROD-082 — **OK**
 
 ## Artefatos
 
@@ -27,6 +27,10 @@ URL vence; restore só unread/read; all remove; inválido → all; isolamento po
 ## Parecer SegInfo — APROVADO @ `91ecf23`
 
 Só `sessionStorage`; valores all/unread/read; autenticado/`noindex`; try/catch; sem rede/probes/migration.
+
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `91ecf23` (`91ecf239bf8d40b2b2c18276bafb8374524c347f`) da evidência 164 (HANDOFF-PROD-082). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; código inalterado (`git diff 91ecf23 HEAD -- src tests` vazio). Sem divergência.
 
 ## Fila
 
