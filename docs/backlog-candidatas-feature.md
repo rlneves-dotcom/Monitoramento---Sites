@@ -55,10 +55,11 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Revisão dos rótulos acessíveis dos controles da lista autenticada | **Concluída** SPRINT-062 (HANDOFF-PROD-069 OK @ `fedc7c1`). |
 | — | Exportação CSV da lista autenticada de sites | **Concluída** SPRINT-063 (HANDOFF-PROD-070 OK @ `a985ef5`). |
 | — | Atalho local para comparar saúde a partir da lista de sites | **Concluída** SPRINT-064 (HANDOFF-PROD-071 OK @ `cb2eeb0`). |
-| — | Filtro da lista por atualidade da observação | **Promovida** a SPRINT-065 (HANDOFF-PROD-072, docs 143); EM_REVISÃO, sem GO. |
+| — | Filtro da lista por atualidade da observação | **Em validação** SPRINT-065 (HANDOFF-PROD-072, docs 143/144 @ `622dda6`); aceite pendente. |
 | 1 | Contagem de resultados visíveis após filtro e busca na lista | Exibir quantos sites permanecem visíveis após filtro/busca locais; sem rede nem novos probes. |
 | 2 | Indicador local de site com avisos silenciados na lista | Sinalizar na lista sites com mute local já gravado; sem rede nem novos probes. |
 | 3 | Ordenação alfabética local por nome na lista autenticada | Alternar/ordenar por nome já carregado, complementar à ordem por saúde; sem rede nem novos probes. |
+| 4 | Persistência local do último filtro de saúde na sessão | Lembrar o filtro de saúde da lista na sessão do navegador; sem rede nem novos probes. |
 
 ## Reposição antecipada
 
