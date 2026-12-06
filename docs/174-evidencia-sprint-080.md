@@ -1,8 +1,8 @@
 # Evidência SPRINT-080 — Indicador do filtro de leitura
 
-**Versão técnica (stamp):** branch `cursor/sprint-080-revisao-c931` @ `e4ccacb`  
+**Versão aceita:** branch `cursor/sprint-080-revisao-c931` @ `e4ccacb`  
 **SHA completo:** `e4ccacbec56076567338a4ffe7db1024bb0dec9a`  
-**Handoff:** HANDOFF-PROD-087 — AGUARDANDO_GPT (OK reservado ao aceite explícito de produto).
+**Handoff:** HANDOFF-PROD-087 — **OK**
 
 ## Artefatos
 
@@ -26,6 +26,10 @@ Três filtros; troca; lista vazia; um único `aria-current`; destaque tipográfi
 
 Só UI local; autenticado/`noindex`; sem rede/probes/migration.
 
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `e4ccacb` (`e4ccacbec56076567338a4ffe7db1024bb0dec9a`) da evidência 174 (HANDOFF-PROD-087). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; código inalterado (`git diff e4ccacb HEAD -- src tests` vazio). Sem divergência.
+
 ## Fila
 
-**3** candidatas (limiar). **Marco Renato:** repor ≥1 antes da próxima promoção (não bloqueou este GO).
+**3** candidatas (limiar). **Marco Renato (aberto):** repor ≥1 antes da próxima promoção.

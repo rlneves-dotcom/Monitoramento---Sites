@@ -70,7 +70,7 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Indicador local de filtro de site ativo na caixa de avisos | **Concluída** SPRINT-077 (HANDOFF-PROD-084 OK @ `b1773f8`). |
 | — | Atalho local para preferências de avisos a partir da caixa autenticada | **Concluída** SPRINT-078 (HANDOFF-PROD-085 OK @ `d93e3cc`). |
 | — | Resumo local da contagem de avisos na caixa autenticada | **Concluída** SPRINT-079 (HANDOFF-PROD-086 OK @ `ee44473`). |
-| — | Indicador local de filtro unread/read ativo na caixa de avisos | **Em entrega** SPRINT-080 (HANDOFF-PROD-087, docs 173/174); AGUARDANDO_GPT. |
+| — | Indicador local de filtro unread/read ativo na caixa de avisos | **Concluída** SPRINT-080 (HANDOFF-PROD-087 OK @ `e4ccacb`). |
 | 1 | Atalho local para o site a partir do aviso na caixa autenticada | Link local do aviso ao contexto do site; sem rede nem novos probes. (Reposição GO SPRINT-077) |
 | 2 | Filtro local por tipo de aviso (confirmado/recuperado) na caixa autenticada | Filtrar a lista da caixa por tipo já disponível localmente; sem rede nem novos probes. (Reposição GO SPRINT-078) |
 | 3 | Exportação CSV local da lista filtrada de avisos na caixa autenticada | Exportar a listagem já filtrada da caixa; sem rede nem novos probes. (Reposição GO SPRINT-079) |

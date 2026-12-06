@@ -6,4 +6,4 @@
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: **3** candidatas (no limiar ≤3). **Marco Renato:** repor ≥1 antes da próxima promoção. Backlog #1 = esta proposta. Em entrega: indicador filtro de leitura (SPRINT-080 @ `e4ccacb`).
+Fila atual: **3** candidatas (no limiar ≤3). **Marco Renato (aberto):** repor ≥1 antes da próxima promoção. Backlog #1 = esta proposta. Concluída: indicador filtro de leitura (SPRINT-080 @ `e4ccacb`).
