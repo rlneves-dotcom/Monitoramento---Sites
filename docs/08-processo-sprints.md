@@ -86,3 +86,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-034](81-sprint-034-administracao-comercial-local.md) | Administração comercial local | CONCLUÍDA (aceite GPT, HANDOFF-PROD-041) | Nenhuma aberta reportada |
 | [SPRINT-035](83-sprint-035-validacao-piloto.md) | Validação de piloto | CONCLUÍDA (aceite GPT, HANDOFF-PROD-042) | Nenhuma aberta reportada |
 | [SPRINT-036](85-sprint-036.md) | Alertas observacionais com deduplicação | CONCLUÍDA (aceite GPT, HANDOFF-PROD-043) | Nenhuma aberta reportada |
+| [SPRINT-037](87-sprint-037.md) | Hipóteses assistidas de diagnóstico | EM_REVISÃO (HANDOFF-PROD-044) | — |

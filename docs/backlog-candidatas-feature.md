@@ -27,11 +27,11 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Administração comercial local | **Concluída** SPRINT-034 (HANDOFF-PROD-041 OK @ `8539704`). |
 | — | Validação de piloto | **Concluída** SPRINT-035 (HANDOFF-PROD-042 OK @ `43a17e5`). |
 | — | Alertas observacionais com deduplicação | **Concluída** SPRINT-036 (HANDOFF-PROD-043 OK @ `0fa7957`). |
-| 1 | Hipóteses assistidas de diagnóstico | Sugerir hipóteses a partir de evidências já importadas; revisão humana obrigatória; sem alteração automática. |
-| 2 | Resumo de saúde na home autenticada | Visão condensada dos sites após login, só dados já calculados; sem novos probes nem rede. |
-| 3 | Exportação de evidências do incidente | Pacote local autenticado das evidências já anexadas; sem upload externo nem publicação. |
-| 4 | Inventário de conectores locais | Listar conectores configuráveis e estado sem ativar rede externa. |
-| 5 | Registro de decisões humanas do piloto | Histórico autenticado de vereditos de checklist, sem automação de go-live. |
+| — | Hipóteses assistidas de diagnóstico | **Promovida** a SPRINT-037 (HANDOFF-PROD-044, doc 87); EM_REVISÃO. |
+| 1 | Resumo de saúde na home autenticada | Visão condensada dos sites após login, só dados já calculados; sem novos probes nem rede. |
+| 2 | Exportação de evidências do incidente | Pacote local autenticado das evidências já anexadas; sem upload externo nem publicação. |
+| 3 | Inventário de conectores locais | Listar conectores configuráveis e estado sem ativar rede externa. |
+| 4 | Registro de decisões humanas do piloto | Histórico autenticado de vereditos de checklist, sem automação de go-live. |
 
 ## Reposição antecipada
 

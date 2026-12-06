@@ -77,6 +77,7 @@ Esta pasta é a fonte de verdade do projeto. Antes de propor mudanças ou implem
 | [84-evidencia-sprint-035.md](84-evidencia-sprint-035.md) | Evidência SPRINT-035 |
 | [85-sprint-036.md](85-sprint-036.md) | Alertas observacionais com deduplicação |
 | [86-evidencia-sprint-036.md](86-evidencia-sprint-036.md) | Evidência SPRINT-036 |
+| [87-sprint-037.md](87-sprint-037.md) | Hipóteses assistidas de diagnóstico (proposta) |
 | [26-evidencia-sprint-007.md](26-evidencia-sprint-007.md) | Evidência local SPRINT-007 |
 | [24-evidencia-sprint-006.md](24-evidencia-sprint-006.md) | Evidência local SPRINT-006 |
 | [22-evidencia-sprint-005.md](22-evidencia-sprint-005.md) | Evidência local SPRINT-005 |
