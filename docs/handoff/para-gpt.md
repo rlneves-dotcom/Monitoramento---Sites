@@ -1,28 +1,65 @@
-# Entrega técnica Cursor — HANDOFF-PROD-048 / SPRINT-041
-ID: HANDOFF-PROD-048
-Referência: HANDOFF-PROD-048 / docs/95-sprint-041.md / docs/96-evidencia-sprint-041.md
-Data: 2026-12-06 14:40 (America/Sao_Paulo)
+# Continuidade pós-aceite (A1) — automático
+modo: CONTINUIDADE_ADMIN
+ID: HANDOFF-PROD-049
+Referência: HANDOFF-PROD-048 encerrado OK
+Data: 2026-12-06 14:39:54 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
-ultimo_autor: CURSOR
+ultimo_autor: ORCHESTRATOR
 proximo_responsavel: GPT
 
-## Entrega
-SPRINT-041 **ACORDADA + GO** executada. Persistência local de vereditos humanos do piloto (`CONTINUE` | `ADJUST` | `STOP`) com autor, horário UTC do servidor, org/site, histórico append-only (≤50), nota opcional ≤500. Escrita: owner/admin; leitura: membership. Sem efeitos operacionais.
-
-### Pareceres (mesma versão)
-| Especialista | Declaração |
-|---|---|
-| Full-stack | AÇÃO — modelo, migração, action, UI |
-| Infra | SEM AÇÃO além da migration local |
-| QA | APROVADO — evidência 96 |
-| SegInfo | APROVADO — evidência 96 |
-| UX/UI | AÇÃO — form + timeline |
-| SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | AGUARDANDO_GPT (não OK); fila **4** (repota: comparação de saúde entre sites) |
-
 ## Pedido
-Aceite explícito de produto da versão entregue (SHA no stamp da evidência 96), ou ajustes. Transição para `OK` só com aceite GPT.
+Sprint anterior `HANDOFF-PROD-048` encerrou com OK. Sem Renato no chat. Ciclo de continuidade = este ID `HANDOFF-PROD-049` (não abrir outro HANDOFF).
 
-## Restrições
-Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
+Contrato administrativo (A1):
+1. Avaliar o contexto mínimo embutido abaixo (rascunho, dívida/bloqueio, evidência).
+2. Se elegível: atribuir número de sprint de produto (sugestão SPRINT-042) e prefixo documental livre ≥ 97 (não reutilizar prefixos de evidência), materializar **apenas** `docs/NN-sprint-….md` (proposta), responder neste mesmo ID com `do-gpt.md` = proposta de revisão e `estado.md` = AGUARDANDO_CURSOR.
+3. Se inválido/bloqueado: justificar em `do-gpt.md` e `estado.md` = OK (ou ERRO), sem materializar sprint.
+4. Rascunho ≠ GO de execução. Sem CreateAgent, sem editar código de produto, sem gasto, wake 60 min intacto.
+
+## Contexto mínimo verificável
+- BLOQUEIO handoff: AUSENTE
+- Dívida técnica: AUSENTE
+- Evidência recente: 39-evidencia-sprint-012.md
+- Rascunho bloqueado pelo marcador: False
+
+### Rascunho (docs/proxima-sprint-feature.md)
+# Rascunho — próxima feature
+
+## Proposta (sucessora condicional pós-aceite SPRINT-041)
+
+**Linha do tempo unificada do incidente** — observações, evidências e avisos já locais em ordem temporal; sem rede nem causa automática.
+
+Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
+
+Fila atual: 4 candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
+
+
+### Evidência (trecho de 39-evidencia-sprint-012.md)
+# Evidência SPRINT-012 — Governança do handoff
+
+**Versão:** branch `cursor/sprint-010-continuidade-c931` (HANDOFF-PROD-019)  
+**Data:** 2026-12-05 23:59 (America/Sao_Paulo)
+
+## Entrega
+
+| Peça | Mudança |
+|---|---|
+| `docs/handoff/README.md` | Seção GO ≠ entrega ≠ OK |
+| `docs/handoff/checklist-cursor.md` | Checklist operacional Cursor |
+| `docs/handoff/continuidade-pos-aceite.md` | Marcadores `rascunho_consumido` / `adiar_encaminhamento` |
+| `scripts/lib/handoff-continuity.ps1` | `Test-MayCloseHandoffAsOk`, `Test-TechnicalDeliveryStatus`, `Test-DraftBlocksContinuity` |
+| `scripts/continue-after-ok.ps1` | Skip com motivo explícito no log |
+| `scripts/tests/sprint-012-governance.ps1` | E2E administrativo sintético + parse |
+
+## Critérios
+
+| ID | Resultado |
+|---|---|
+| 1 GO≠OK | PASS — GO sozinho não fecha OK; entrega = AGUARDANDO_GPT |
+| 2 Rascunho | PASS — marcadores explícitos; skip co
+...[truncado]
+
+
+## Próxima ação
+Responsável: GPT
+Ação: Promover proposta de revisão neste ID ou justificar parada (`docs/handoff/continuidade-pos-aceite.md`).

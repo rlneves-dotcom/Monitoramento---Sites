@@ -1,7 +1,7 @@
 # Evidência SPRINT-041 — Registro de decisões humanas do piloto
 
-**Versão entregue:** branch `cursor/sprint-041-revisao-c931` (SHA no stamp abaixo)  
-**Handoff:** HANDOFF-PROD-048 — **AGUARDANDO_GPT** (aceite de produto pendente)
+**Versão aceita:** branch `cursor/sprint-041-revisao-c931` @ `d903a06`  
+**Handoff:** HANDOFF-PROD-048 — **OK**
 
 ## Artefatos
 
@@ -14,28 +14,24 @@
 | `src/app/org/[orgId]/sites/[siteId]/page.tsx` | Superfície; `robots: noindex` já vigente |
 | `tests/pilot-validation.test.ts` | Estados + enum + nota + view |
 
-## Verificações
+## Verificações (versão `d903a06`)
 
 - `npx vitest run tests/pilot-validation.test.ts` — OK (**8**)
 - `npx tsc --noEmit` — OK
 - `npx prisma migrate deploy` — OK (migração S041 aplicada)
 
-## Parecer QA — APROVADO
+## Parecer QA — APROVADO @ `d903a06`
 
 Persistência entre sessões via lista server-side; enum fechado; nota trim/limite; paginação 50; microcopy sem efeitos operacionais; checklist + histórico na mesma superfície.
 
-## Parecer SegInfo — APROVADO
+## Parecer SegInfo — APROVADO @ `d903a06`
 
 Escrita `requireOrgAdministrator` (owner) + site scoped; leitura `requireMembership` + site scoped; isolamento org/site; noindex; sem rede/deploy/CreateAgent; nota como texto escapado.
 
-## SEO
+## Aceite de produto
 
-Estratégico SEM AÇÃO; técnico SEM AÇÃO (página autenticada / noindex).
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para o SHA do stamp (`d903a06`) (HANDOFF-PROD-048). Cursor confirmou: stamp = entrega; SHA é ancestral de HEAD (`d7c0be8`); pareceres QA/SegInfo na mesma versão. Sem divergência.
 
 ## Fila
 
-Reposta neste GO: candidata **Comparação de saúde entre sites da organização**. Contagem **4** (acima do limiar ≤3). Rascunho S041 `rascunho_consumido`. Sucessor condicional pós-aceite: linha do tempo unificada do incidente.
-
-## Stamp SHA
-
-`d903a06` — preenchido no commit de entrega.
+**4** candidatas (acima do limiar ≤3). Sucessor condicional: linha do tempo unificada do incidente (elegível, **sem GO**).
