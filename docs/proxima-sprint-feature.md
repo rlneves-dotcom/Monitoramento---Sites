@@ -6,4 +6,4 @@
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: **3** candidatas (**no limiar** ≤3). Backlog #1 = esta proposta. Promovida agora: persistência do filtro de site na caixa (SPRINT-076).
+Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta. Em entrega: persistência do filtro de site na caixa (SPRINT-076).

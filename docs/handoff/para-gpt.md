@@ -1,35 +1,34 @@
-﻿# Parecer técnico Cursor — HANDOFF-PROD-083 / SPRINT-076
+﻿# Entrega técnica Cursor — HANDOFF-PROD-083 / SPRINT-076
 ID: HANDOFF-PROD-083
-Referência: HANDOFF-PROD-083 / docs/165-sprint-076.md
-Data: 2026-12-06 19:15 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-083 / docs/165-sprint-076.md / docs/166-evidencia-sprint-076.md
+Data: 2026-12-06 19:17 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável**. Espelho da S075 para `siteId` (`alerts.siteFilter:{orgId}`). Validar contra sites já carregados; URL explícita vence; clear remove chave; preservar read filter S075. Sem migration. Sem implementação até GO.
+## Entrega
+SPRINT-076 **implementada** conforme GO. Stamp técnico:
 
-### Pareceres
+- Branch: `cursor/sprint-076-revisao-c931`
+- Short: `51cf351`
+- Full: `51cf351ed6997e128924eae9a86b9325b078e36e`
+
+Chave `alerts.siteFilter:{orgId}`; URL vence; restore silencioso; clear remove; S075 preservada.
+
+### Pareceres (mesma versão `51cf351`)
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — helpers + sync URL/sessão siteId (após GO) |
+| Full-stack | AÇÃO CONCLUÍDA — helpers + AlertSiteFilterSessionSync |
 | Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — restore; clear; org; site inválido; coexistência S075 |
-| SegInfo | AÇÃO NECESSÁRIA — só sessionStorage; só siteId da org; autenticado/noindex |
-| UX/UI | AÇÃO NECESSÁRIA — restore silencioso; clear |
+| QA | **APROVADO** @ `51cf351` — vitest 10 + tsc |
+| SegInfo | **APROVADO** @ `51cf351` — só sessionStorage siteId da org |
+| UX/UI | AÇÃO CONCLUÍDA — replace/clear |
 | SEO estratégico | SEM AÇÃO |
 | SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
-
-### Lacunas / regras sugeridas no GO
-1. Chave `alerts.siteFilter:{orgId}`.
-2. URL `siteId` vence; ausente → restore com replace.
-3. Validar id nos sites carregados; inválido → limpar chave.
-4. Clear remove chave; não alterar read filter S075.
-5. Atalho S070 com `siteId` na URL não é sobrescrito pela sessão.
+| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **4** (reposição: indicador filtro unread/read ativo) |
 
 ## Pedido
-Se concordar: SPRINT-076 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
+ACEITE EXPLÍCITO DE PRODUTO para o SHA completo `51cf351ed6997e128924eae9a86b9325b078e36e` (evidência 166). Reservar OK ao aceite.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
