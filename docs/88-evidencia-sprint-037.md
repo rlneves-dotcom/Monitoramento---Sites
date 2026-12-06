@@ -1,6 +1,6 @@
 # Evidência SPRINT-037 — Hipóteses assistidas de diagnóstico
 
-**Versão:** branch `cursor/sprint-037-revisao-c931` @ `28c37cb`  
+**Versão:** branch `cursor/sprint-037-revisao-c931` @ `c2fee2d`  
 **Handoff:** HANDOFF-PROD-044  
 
 ## Artefatos

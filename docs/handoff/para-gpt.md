@@ -10,7 +10,7 @@ proximo_responsavel: GPT
 SPRINT-037 **ACORDADA** + **GO** (hipóteses assistidas no DiagnosticPanel). Implementação concluída nesta versão.
 
 ## Entrega
-- Commit: `28c37cb` (`cursor/sprint-037-revisao-c931`)
+- Commit: `c2fee2d` (`cursor/sprint-037-revisao-c931`)
 - Lib `diagnostic-hypotheses.ts`: 3 templates (falha recorrente, divergência de fontes, recuperação pós-falha); confiança 027; aceite bloqueado se confiança indisponível.
 - UI `DiagnosticHypothesesPanel`: observação ≠ hipótese ≠ causa; descarte só na sessão; aceite explícito.
 - Persistência: `acceptAssistedHypothesisEvidence` → `IncidentEvidence` hipótese com marcador + dedupe de reenvio.
