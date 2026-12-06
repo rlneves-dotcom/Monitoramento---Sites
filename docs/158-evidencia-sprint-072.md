@@ -1,8 +1,8 @@
 # Evidência SPRINT-072 — Persistência da busca por nome na sessão
 
-**Versão técnica (stamp):** branch `cursor/sprint-072-revisao-c931` @ `b831182`  
+**Versão aceita:** branch `cursor/sprint-072-revisao-c931` @ `b831182`  
 **SHA completo:** `b831182351f2c8c67e946aed00b14544114f6054`  
-**Handoff:** HANDOFF-PROD-079 — AGUARDANDO_GPT (OK reservado ao aceite explícito de produto).
+**Handoff:** HANDOFF-PROD-079 — **OK**
 
 ## Artefatos
 
@@ -25,6 +25,10 @@ Restore pós-mount sem regravação; limpar e reset removem chave; só espaços 
 ## Parecer SegInfo — APROVADO @ `b831182`
 
 Só `sessionStorage`; chave = orgId + valor = texto da busca (≤200); autenticado/`noindex`; try/catch; sem rede/probes/migration.
+
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `b831182` (`b831182351f2c8c67e946aed00b14544114f6054`) da evidência 158 (HANDOFF-PROD-079). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; código inalterado (`git diff b831182 HEAD -- src tests` vazio). Sem divergência.
 
 ## Fila
 
