@@ -125,8 +125,6 @@ export function SitesHealthFilter({
           {MICROCOPY_SITE_HEALTH_FILTER.legend}
         </legend>
         <div
-          role="radiogroup"
-          aria-label={MICROCOPY_SITE_HEALTH_FILTER.legend}
           className="actions"
           style={{ flexWrap: "wrap", gap: "0.5rem", marginTop: "0.35rem" }}
         >
@@ -164,7 +162,12 @@ export function SitesHealthFilter({
         >
           {MICROCOPY_SITE_NAME_SEARCH.label}
         </label>
-        <p className="hint" role="note" style={{ marginTop: 0 }}>
+        <p
+          id="sites-name-search-hint"
+          className="hint"
+          role="note"
+          style={{ marginTop: 0 }}
+        >
           {MICROCOPY_SITE_NAME_SEARCH.hint}
         </p>
         <div className="actions" style={{ flexWrap: "wrap", gap: "0.5rem" }}>
@@ -174,6 +177,7 @@ export function SitesHealthFilter({
             value={nameQuery}
             onChange={(e) => setNameQuery(e.target.value)}
             placeholder={MICROCOPY_SITE_NAME_SEARCH.placeholder}
+            aria-describedby="sites-name-search-hint"
             autoComplete="off"
             style={{ minWidth: "12rem", flex: "1 1 12rem" }}
           />
