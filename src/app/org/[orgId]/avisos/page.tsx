@@ -7,6 +7,7 @@ import { AlertMarkFalsePositiveButton } from "@/components/AlertMarkFalsePositiv
 import { AlertMarkReadButton } from "@/components/AlertMarkReadButton";
 import { AlertPreferenceHistoryPanel } from "@/components/AlertPreferenceHistoryPanel";
 import { AlertPreferencesForm } from "@/components/AlertPreferencesForm";
+import { AlertPrefsSectionHeading } from "@/components/AlertPrefsSectionHeading";
 import { AlertReadFilterSessionSync } from "@/components/AlertReadFilterSessionSync";
 import {
   AlertSiteFilterClearLink,
@@ -17,6 +18,7 @@ import { OrgAppHeader } from "@/components/OrgAppHeader";
 import {
   MICROCOPY_ALERTS,
   alertKindLabel,
+  alertPrefsSectionHref,
   buildAvisosHref,
   getAlertPreferences,
   isAlertFalsePositive,
@@ -109,6 +111,9 @@ export default async function AvisosPage({
             <p className="counter">{MICROCOPY_ALERTS.channelNote}</p>
           </div>
           <div className="actions">
+            <a className="btn btn-secondary" href={alertPrefsSectionHref()}>
+              {MICROCOPY_ALERTS.prefsShortcutLabel}
+            </a>
             <Link className="btn btn-secondary" href={`/org/${orgId}/sites`}>
               Sites
             </Link>
@@ -274,7 +279,9 @@ export default async function AvisosPage({
         </section>
 
         <section style={{ marginTop: "2rem" }} aria-label="Preferências">
-          <h2>Preferências de avisos</h2>
+          <AlertPrefsSectionHeading>
+            {MICROCOPY_ALERTS.prefsShortcutLabel}
+          </AlertPrefsSectionHeading>
           <p className="hint">{MICROCOPY_ALERTS.channelNote}</p>
           <AlertPreferencesForm
             organizationId={orgId}

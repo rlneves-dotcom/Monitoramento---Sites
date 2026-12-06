@@ -58,7 +58,16 @@ export const MICROCOPY_ALERTS = {
   siteUnmutedOk: "Avisos deste site reativados.",
   /** Atalho no card da lista (SPRINT-070). */
   siteListAlertsLink: "Ver avisos",
+  /** Atalho no cabeçalho da caixa → seção de preferências (SPRINT-078). */
+  prefsShortcutLabel: "Preferências de avisos",
 } as const;
+
+/** Fragmento estável da seção Preferências na caixa (SPRINT-078). */
+export const ALERT_PREFS_SECTION_ID = "preferencias-avisos";
+
+export function alertPrefsSectionHref(): string {
+  return `#${ALERT_PREFS_SECTION_ID}`;
+}
 
 /** Nome acessível: rótulo visível no início + nome do site. */
 export function siteListAlertsLinkLabel(siteName: string): string {
