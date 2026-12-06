@@ -1,7 +1,7 @@
 ﻿# Estado do handoff
 id: HANDOFF-PROD-037
-status: AGUARDANDO_GPT
-atualizado_em: 2026-12-06T15:27:14.6889259Z
+status: OK
+atualizado_em: 2026-12-06T15:29:07.0507654Z
 ultimo_autor: CURSOR
-proximo_responsavel: GPT
-nota: Entrega técnica SPRINT-030 @ 7e9cbb7. Aguarda aceite de produto (evidência 74).
+proximo_responsavel: NENHUM
+nota: SPRINT-030 concluída. Aceite explícito de produto para 7e9cbb7. HANDOFF-PROD-037 OK.

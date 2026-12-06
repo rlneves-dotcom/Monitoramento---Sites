@@ -1,7 +1,7 @@
 # Evidência SPRINT-030 — Consumo e franquias
 
 **Versão:** branch `cursor/sprint-030-revisao-c931` @ `7e9cbb7` (HANDOFF-PROD-037)  
-**Data:** 2026-12-06 12:27 (America/Sao_Paulo)
+**Data:** 2026-12-06 12:27 (America/Sao_Paulo); aceite produto 12:28 (America/Sao_Paulo)
 
 ## Entrega
 
@@ -37,8 +37,8 @@
 | SegInfo | **APROVADO** — owner-only; membership; sem pagamento/rede |
 | UX/UI | **APROVADO** — medição local ≠ cobrança |
 | Infra / SEO | SEM AÇÃO |
-| Produto (GPT) | Pendente — aceite explícito de `7e9cbb7` |
+| Produto (GPT) | **APROVADO** — aceite explícito HANDOFF-PROD-037 (commit `7e9cbb7`) |
 
 ## Restrições
 
-CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga/cobrança fora. Wake 60 min. Handoff **AGUARDANDO_GPT** (não OK). Fila: **5** candidatas (acima do limiar 3).
+CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga/cobrança fora. Wake 60 min. Handoff **OK**. Sucessor condicional pós-aceite: preferências de retenção e privacidade (fila). Fila: **5** candidatas (acima do limiar 3).

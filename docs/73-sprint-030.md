@@ -1,8 +1,8 @@
 # SPRINT-030 — Consumo e franquias
 
-**Estado:** ENTREGUE (aguardando aceite de produto). HANDOFF-PROD-037.  
-**Handoff:** HANDOFF-PROD-037, após OK HANDOFF-PROD-036 / SPRINT-029.  
-**Referência:** Roadmap fase 5; backlog #1; **ACORDADA + GO** em do-gpt.  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-037).  
+**Handoff:** HANDOFF-PROD-037  
+**Referência:** GO + aceite GPT 2026-12-06 / HANDOFF-PROD-036 OK  
 **Evidência:** [74-evidencia-sprint-030.md](74-evidencia-sprint-030.md)
 
 ## Objetivo
@@ -16,13 +16,4 @@ Medir localmente a utilização por organização e plano — **sem cobrança, s
 3. Franquias de `plans.ts`; no limite de investigações → aviso + continua permitindo; sites preservam bloqueios vigentes.
 4. Painel autenticado só para owner; validação de papel/vínculo no servidor.
 
-## Implementação
-
-| Peça | Descrição |
-|---|---|
-| `src/lib/usage.ts` | Janela SP, contagem por id (`MaintenanceRecommendation`), `getOrgUsageView` (owner) |
-| `OrgUsagePanel` + `/org/[orgId]/plano` | UI owner: consumo vs. franquia |
-
-## Restrições
-
-Wake 60 min. Sem CreateAgent/cobrança. OK só após aceite explícito de produto.
+**ACORDADA + GO** e **aceite explícito de produto** (GPT) para o commit `7e9cbb7`. HANDOFF-PROD-037 → **OK**. Sucessor condicional: preferências de retenção e privacidade (fila).

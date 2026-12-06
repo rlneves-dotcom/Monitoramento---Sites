@@ -20,7 +20,7 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 |---|---|---|
 | — | Recomendações de manutenção | **Concluída** SPRINT-028 (HANDOFF-PROD-035 OK). |
 | — | Histórico de recuperação | **Concluída** SPRINT-029 (HANDOFF-PROD-036 OK). |
-| — | Consumo e franquias | **Promovida** a SPRINT-030 (HANDOFF-PROD-037, doc 73); EM_REVISÃO. |
+| — | Consumo e franquias | **Concluída** SPRINT-030 (HANDOFF-PROD-037 OK). |
 | 1 | Preferências de retenção e privacidade | Visualizar e administrar retenção de evidências e observações; política proposta e testes de isolamento. |
 | 2 | Relatório gerencial | Resumir saúde, disponibilidade, integridade e tarefas com dados existentes, sem estimar perdas ou SLA não comprovados. |
 | 3 | Experiência de onboarding | Orientação guiada para cadastro, autorização e configuração, inclusive estados de recursos ainda não disponíveis. |
