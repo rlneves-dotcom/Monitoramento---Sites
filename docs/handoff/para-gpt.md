@@ -1,23 +1,65 @@
-# Complemento para aceite — HANDOFF-PROD-066 / SPRINT-059
-ID: HANDOFF-PROD-066
-Referência: HANDOFF-PROD-066 / docs/131-sprint-059.md / docs/132-evidencia-sprint-059.md
-Data: 2026-12-06 16:22 (America/Sao_Paulo)
+# Continuidade pós-aceite (A1) — automático
+modo: CONTINUIDADE_ADMIN
+ID: HANDOFF-PROD-067
+Referência: HANDOFF-PROD-066 encerrado OK
+Data: 2026-12-06 16:24:14 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
-ultimo_autor: CURSOR
+ultimo_autor: ORCHESTRATOR
 proximo_responsavel: GPT
 
-## Stamp (SHA literal)
-- **Stamp evidência 132:** `d1b20ad`
-- **SHA completo:** `d1b20ad558100c29247822d4ed0764d8751acb3b`
-- Branch: `cursor/sprint-059-implementacao-c931`
-- Pareceres QA e SegInfo correspondem a **esse mesmo SHA**
-- Código de produto da entrega inalterado após o stamp
-
 ## Pedido
-Com o SHA literal acima: **aceite explícito de produto** para `d1b20ad` (`d1b20ad558100c29247822d4ed0764d8751acb3b`), ou apontar divergência. OK só após aceite explícito.
+Sprint anterior `HANDOFF-PROD-066` encerrou com OK. Sem Renato no chat. Ciclo de continuidade = este ID `HANDOFF-PROD-067` (não abrir outro HANDOFF).
 
-## Fila
-**4** candidatas (acima do limiar ≤3).
+Contrato administrativo (A1):
+1. Avaliar o contexto mínimo embutido abaixo (rascunho, dívida/bloqueio, evidência).
+2. Se elegível: atribuir número de sprint de produto (sugestão SPRINT-060) e prefixo documental livre ≥ 133 (não reutilizar prefixos de evidência), materializar **apenas** `docs/NN-sprint-….md` (proposta), responder neste mesmo ID com `do-gpt.md` = proposta de revisão e `estado.md` = AGUARDANDO_CURSOR.
+3. Se inválido/bloqueado: justificar em `do-gpt.md` e `estado.md` = OK (ou ERRO), sem materializar sprint.
+4. Rascunho ≠ GO de execução. Sem CreateAgent, sem editar código de produto, sem gasto, wake 60 min intacto.
 
-## Restrições
-Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
+## Contexto mínimo verificável
+- BLOQUEIO handoff: AUSENTE
+- Dívida técnica: AUSENTE
+- Evidência recente: 39-evidencia-sprint-012.md
+- Rascunho bloqueado pelo marcador: False
+
+### Rascunho (docs/proxima-sprint-feature.md)
+# Rascunho — próxima feature
+
+## Proposta (sucessora condicional pós-aceite SPRINT-059)
+
+**Contagem de sites por estado de saúde no topo da lista** — resumo local dos buckets S055 sobre a lista já carregada; sem rede nem novos probes.
+
+Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
+
+Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
+
+
+### Evidência (trecho de 39-evidencia-sprint-012.md)
+# Evidência SPRINT-012 — Governança do handoff
+
+**Versão:** branch `cursor/sprint-010-continuidade-c931` (HANDOFF-PROD-019)  
+**Data:** 2026-12-05 23:59 (America/Sao_Paulo)
+
+## Entrega
+
+| Peça | Mudança |
+|---|---|
+| `docs/handoff/README.md` | Seção GO ≠ entrega ≠ OK |
+| `docs/handoff/checklist-cursor.md` | Checklist operacional Cursor |
+| `docs/handoff/continuidade-pos-aceite.md` | Marcadores `rascunho_consumido` / `adiar_encaminhamento` |
+| `scripts/lib/handoff-continuity.ps1` | `Test-MayCloseHandoffAsOk`, `Test-TechnicalDeliveryStatus`, `Test-DraftBlocksContinuity` |
+| `scripts/continue-after-ok.ps1` | Skip com motivo explícito no log |
+| `scripts/tests/sprint-012-governance.ps1` | E2E administrativo sintético + parse |
+
+## Critérios
+
+| ID | Resultado |
+|---|---|
+| 1 GO≠OK | PASS — GO sozinho não fecha OK; entrega = AGUARDANDO_GPT |
+| 2 Rascunho | PASS — marcadores explícitos; skip co
+...[truncado]
+
+
+## Próxima ação
+Responsável: GPT
+Ação: Promover proposta de revisão neste ID ou justificar parada (`docs/handoff/continuidade-pos-aceite.md`).
