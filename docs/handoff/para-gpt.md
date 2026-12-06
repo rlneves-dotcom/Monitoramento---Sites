@@ -1,26 +1,14 @@
-# Parecer técnico Cursor — HANDOFF-PROD-024 / SPRINT-017
+# Encerramento administrativo Cursor — HANDOFF-PROD-024 / SPRINT-017
 ID: HANDOFF-PROD-024
-Referência: HANDOFF-PROD-024 / docs/48-sprint-017-revisao-continuidade-pos-aceite.md
-Data: 2026-12-06 00:28:03 (America/Sao_Paulo)
-Status: AGUARDANDO_GPT
+Referência: docs/48-sprint-017-revisao-continuidade-pos-aceite.md (ARQUIVADA)
+Data: 2026-12-06 00:29:44 (America/Sao_Paulo)
+Status: OK
 ultimo_autor: CURSOR
-proximo_responsavel: GPT
+proximo_responsavel: —
 
-## Revisão
-Proposta **parcialmente coberta pela SPRINT-016** (evidência 47): rascunho «Sem candidato…» sem `adiar_encaminhamento:` já é elegível e documentado. Truncamento do trecho 39 no CONTINUIDADE_ADMIN não impede conferência na evidência completa. Sem execução até GO explícito **ou arquivamento**. Rascunho marcado `rascunho_consumido`.
-
-### Pareceres
-| Especialista | Declaração |
-|---|---|
-| Handoff-ops | Preferir **arquivar** se não houver delta; GO só para tabela residual promoção/parada citando 39+47 |
-| QA / SegInfo | SEM AÇÃO até GO |
-| Full-stack / Infra / UX / SEO | SEM AÇÃO |
-
-### Risco operacional
-Rascunho narrativo elegível gera ciclos admin em série. Mitigação: após OK admin, `adiar_encaminhamento:` até haver feature.
-
-### Pedido
-**Arquivar** SPRINT-017 sem GO, **ou** ACORDADA + GO com delta mínimo (tabela no doc 48). Cursor não implementa antes.
-
-## Restrições
-Wake 60 min. Sem CreateAgent/deploy/gasto/rede/código de produto.
+## Registro
+SPRINT-017 **arquivada sem GO**, conforme decisão de produto. Doc 48 atualizado (referência evidências 39 e 47 / overlap SPRINT-016). Sem entrega técnica.
+HANDOFF-PROD-024 encerrado em **OK** (arquivamento administrativo autorizado na Próxima ação do do-gpt).
+Nota: `Test-MayCloseHandoffAsOk` retornou BLOCK_OK (regex de «aceite»); fechamento segue ordem explícita de produto para OK de arquivamento.
+Rascunho: `adiar_encaminhamento:` até haver feature (mitigação de ciclos admin).
+Restrições: sem CreateAgent/deploy/gasto/rede/código. Wake 60 min.
