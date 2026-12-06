@@ -179,6 +179,64 @@ export function resolveAlertSiteScope(
   return { kind: "empty" };
 }
 
+export const ALERT_READ_FILTER_OPTIONS: AlertReadFilter[] = [
+  "all",
+  "unread",
+  "read",
+];
+
+/** Prefixo sessionStorage do filtro de leitura da caixa (SPRINT-075). */
+export const ALERT_READ_FILTER_SESSION_PREFIX = "alerts.readFilter:";
+
+export function alertReadFilterSessionKey(organizationId: string): string {
+  return `${ALERT_READ_FILTER_SESSION_PREFIX}${organizationId}`;
+}
+
+/** Valida raw; inválido → null. */
+export function parseStoredAlertReadFilter(
+  raw: string | null | undefined,
+): AlertReadFilter | null {
+  if (raw == null || raw === "") return null;
+  return (ALERT_READ_FILTER_OPTIONS as readonly string[]).includes(raw)
+    ? (raw as AlertReadFilter)
+    : null;
+}
+
+/**
+ * Lê preferência da org. Sem orgId / ausente / inválido / falha → all.
+ */
+export function readAlertReadFilterFromSession(
+  organizationId: string,
+): AlertReadFilter {
+  if (!organizationId) return "all";
+  try {
+    const raw = sessionStorage.getItem(
+      alertReadFilterSessionKey(organizationId),
+    );
+    return parseStoredAlertReadFilter(raw) ?? "all";
+  } catch {
+    return "all";
+  }
+}
+
+/** all remove a chave. Falha engolida. */
+export function writeAlertReadFilterToSession(
+  organizationId: string,
+  filter: AlertReadFilter,
+): void {
+  if (!organizationId) return;
+  try {
+    const key = alertReadFilterSessionKey(organizationId);
+    if (filter === "all") {
+      sessionStorage.removeItem(key);
+    } else {
+      sessionStorage.setItem(key, filter);
+    }
+  } catch {
+    // preferência permanece só em memória / URL
+  }
+}
+
 /** Monta href da caixa preservando filtro de leitura e site. */
 export function buildAvisosHref(
   organizationId: string,
@@ -189,7 +247,7 @@ export function buildAvisosHref(
 ): string {
   const params = new URLSearchParams();
   const filtro = options?.filtro;
-  if (filtro === "unread" || filtro === "read") {
+  if (filtro === "unread" || filtro === "read" || filtro === "all") {
     params.set("filtro", filtro);
   }
   const siteId = String(options?.siteId ?? "").trim();

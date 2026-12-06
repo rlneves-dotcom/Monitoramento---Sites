@@ -33,7 +33,7 @@ describe("SPRINT-043 alert site filter", () => {
       buildAvisosHref("org1", { filtro: "read", siteId: "s1" }),
     ).toBe("/org/org1/avisos?filtro=read&siteId=s1");
     expect(buildAvisosHref("org1", { filtro: "all", siteId: null })).toBe(
-      "/org/org1/avisos",
+      "/org/org1/avisos?filtro=all",
     );
   });
 

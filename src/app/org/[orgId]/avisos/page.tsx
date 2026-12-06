@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { AlertFalsePositiveSeal } from "@/components/AlertFalsePositiveSeal";
@@ -6,6 +7,7 @@ import { AlertMarkFalsePositiveButton } from "@/components/AlertMarkFalsePositiv
 import { AlertMarkReadButton } from "@/components/AlertMarkReadButton";
 import { AlertPreferenceHistoryPanel } from "@/components/AlertPreferenceHistoryPanel";
 import { AlertPreferencesForm } from "@/components/AlertPreferencesForm";
+import { AlertReadFilterSessionSync } from "@/components/AlertReadFilterSessionSync";
 import { OrgAppHeader } from "@/components/OrgAppHeader";
 import {
   MICROCOPY_ALERTS,
@@ -155,8 +157,17 @@ export default async function AvisosPage({
           ) : null}
         </form>
 
+        <Suspense fallback={null}>
+          <AlertReadFilterSessionSync organizationId={orgId} />
+        </Suspense>
+
         <p className="actions" style={{ marginBottom: "1rem" }}>
-          <Link href={buildAvisosHref(orgId, { siteId: activeSiteId })}>
+          <Link
+            href={buildAvisosHref(orgId, {
+              filtro: "all",
+              siteId: activeSiteId,
+            })}
+          >
             Todos
           </Link>
           {" · "}
