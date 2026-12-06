@@ -89,3 +89,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-037](87-sprint-037.md) | Hipóteses assistidas de diagnóstico | CONCLUÍDA (aceite GPT, HANDOFF-PROD-044) | Nenhuma aberta reportada |
 | [SPRINT-038](89-sprint-038.md) | Resumo de saúde na home autenticada | CONCLUÍDA (aceite GPT, HANDOFF-PROD-045) | Nenhuma aberta reportada |
 | [SPRINT-039](91-sprint-039.md) | Exportação de evidências do incidente | CONCLUÍDA (aceite GPT, HANDOFF-PROD-046) | Nenhuma aberta reportada |
+| [SPRINT-040](93-sprint-040.md) | Inventário de conectores locais | EM_REVISÃO (HANDOFF-PROD-047) | — |

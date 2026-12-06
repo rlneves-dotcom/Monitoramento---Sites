@@ -15,6 +15,6 @@ Atualizada em 06/12/2026. Resumo de entrada; documentos vinculados são a fonte 
 - Sprint 007 concluída (aceite GPT 05/12/2026, HANDOFF-PROD-009 OK): `26-evidencia-sprint-007.md`, branch `cursor/sprint-007-alertas-c931`. Vitest 51/51; build OK. Sem rede/deploy/gasto. Sem impacto público (SEO técnico).
 - Sprint 008 concluída (HANDOFF-PROD-010 OK): `28-evidencia-sprint-008.md`, 58/58 testes, SEO estratégico/técnico, QA e SegInfo aprovados. Sem publicação.
 - Sprint 009 concluída (HANDOFF-PROD-011 OK): `30-evidencia-sprint-009.md`; 74/74 testes.
-- Sprint 010–016 concluídas; 017 arquivada (PROD-024). SPRINT-018–039 OK (PROD-025–046). SPRINT-039 @ `59ca164` (exportação CSV de evidências). Fila: 4 candidatas (acima do limiar ≤3); rascunho sucessora elegível sem GO.
+- Sprint 010–016 concluídas; 017 arquivada (PROD-024). SPRINT-018–039 OK (PROD-025–046). SPRINT-040 EM_REVISÃO (PROD-047, doc 93): inventário de conectores locais; sem GO. Fila: 3 candidatas (**no limiar** ≤3).
 - Preparação antecipada: a cada GO, GPT prepara `proxima-sprint-feature.md`; se houver dívida, o rascunho aguarda saneamento. Uma única sprint em execução; ver `08-processo-sprints.md`.
 - Diretriz permanente: SEO/descoberta em Google, buscadores e IA desde a concepção. GPT estratégico `agents/gpt-seo.md`, Cursor técnico `agents/seo-tecnico.md`; manifestação por sprint e aceite quando aplicável. Comunicar ao Cursor no próximo handoff disponível; sem alterar wake 60 min.

@@ -30,10 +30,10 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Hipóteses assistidas de diagnóstico | **Concluída** SPRINT-037 (HANDOFF-PROD-044 OK @ `219cfdf`). |
 | — | Resumo de saúde na home autenticada | **Concluída** SPRINT-038 (HANDOFF-PROD-045 OK @ `dc4c0cb`). |
 | — | Exportação de evidências do incidente | **Concluída** SPRINT-039 (HANDOFF-PROD-046 OK @ `59ca164`). |
-| 1 | Inventário de conectores locais | Listar conectores configuráveis e estado sem ativar rede externa. |
-| 2 | Registro de decisões humanas do piloto | Histórico autenticado de vereditos de checklist, sem automação de go-live. |
-| 3 | Linha do tempo unificada do incidente | Observações, evidências e avisos já locais em ordem temporal; sem rede nem causa automática. |
-| 4 | Filtro de avisos por site na caixa autenticada | Restringir lista de avisos internos a um site do escopo; sem canal externo. |
+| — | Inventário de conectores locais | **Promovida** a SPRINT-040 (HANDOFF-PROD-047, doc 93); EM_REVISÃO. |
+| 1 | Registro de decisões humanas do piloto | Histórico autenticado de vereditos de checklist, sem automação de go-live. |
+| 2 | Linha do tempo unificada do incidente | Observações, evidências e avisos já locais em ordem temporal; sem rede nem causa automática. |
+| 3 | Filtro de avisos por site na caixa autenticada | Restringir lista de avisos internos a um site do escopo; sem canal externo. |
 
 ## Reposição antecipada
 
