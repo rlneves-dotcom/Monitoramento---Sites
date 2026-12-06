@@ -203,10 +203,71 @@ model Site {
   keywordExpectation   SiteKeywordExpectation?
   contentFixtures      LocalContentFixture[]
   keywordResults       KeywordIntegrityResult[]
+  syntheticJourneys    SyntheticCommerceJourney[]
+  syntheticSteps       SyntheticCommerceStep[]
+  syntheticStepResults SyntheticCommerceStepResult[]
 
   @@unique([organizationId, hostnameNormalized])
   @@index([organizationId, active])
   @@index([organizationId, authorizationStatus])
+}
+
+/// Jornada comercial sintética por site (SPRINT-022) — sem rede/credenciais
+model SyntheticCommerceJourney {
+  id             String   @id @default(cuid())
+  organizationId String
+  siteId         String
+  /// 1–80 chars (validado na aplicação)
+  label          String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  site  Site                     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  steps SyntheticCommerceStep[]
+
+  @@index([organizationId, siteId])
+}
+
+model SyntheticCommerceStep {
+  id             String   @id @default(cuid())
+  journeyId      String
+  organizationId String
+  siteId         String
+  stepOrder      Int
+  /// 1–80 chars
+  label          String
+  /// Valor sintético esperado (sem URL/segredo)
+  expectedValue  String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  journey SyntheticCommerceJourney @relation(fields: [journeyId], references: [id], onDelete: Cascade)
+  site    Site                     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@unique([journeyId, stepOrder])
+  @@index([organizationId, siteId])
+}
+
+/// Evidência por etapa — expected/observed só valores sintéticos aceitos
+model SyntheticCommerceStepResult {
+  id             String   @id @default(cuid())
+  organizationId String
+  siteId         String
+  journeyId      String
+  stepId         String
+  expected       String
+  observed       String?
+  /// PASSOU | FALHOU | NAO_AVALIADA
+  result         String
+  reason         String
+  /// Agregação da jornada no momento da avaliação
+  journeyResult  String
+  evaluatedAt    DateTime @default(now())
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([siteId, evaluatedAt])
+  @@index([organizationId, journeyId, evaluatedAt])
 }
 
 /// Palavra-chave esperada por site (SPRINT-019) — só fixtures locais

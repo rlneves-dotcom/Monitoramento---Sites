@@ -16,6 +16,7 @@ import { ObserveLocalButton } from "@/components/ObserveLocalButton";
 import { KeywordIntegrityPanel } from "@/components/KeywordIntegrityPanel";
 import { LocalProbeSchedulePanel } from "@/components/LocalProbeSchedulePanel";
 import { ScheduleTaskHistoryPanel } from "@/components/ScheduleTaskHistoryPanel";
+import { SyntheticCommercePanel } from "@/components/SyntheticCommercePanel";
 import { MaintenanceWindowsPanel } from "@/components/MaintenanceWindowsPanel";
 import { SiteAvailabilityMetricsPanel } from "@/components/SiteAvailabilityMetrics";
 import { getSiteAvailabilityMetrics } from "@/lib/availability-metrics";
@@ -35,6 +36,10 @@ import {
   listFixturesForSite,
   listKeywordResults,
 } from "@/lib/keyword-integrity";
+import {
+  listJourneysForSite,
+  listStepResultsForSite,
+} from "@/lib/synthetic-commerce";
 import {
   listMaintenanceWindowsForSite,
   MICROCOPY_MAINTENANCE,
@@ -107,6 +112,8 @@ export default async function SiteDetailPage({
     keywordExpectation,
     keywordFixtures,
     keywordResults,
+    commerceJourneys,
+    commerceResults,
     scheduleHistory,
   ] = await Promise.all([
     getSiteHealthSummary(user.id, orgId, site),
@@ -118,6 +125,8 @@ export default async function SiteDetailPage({
     getKeywordExpectation(user.id, orgId, siteId),
     listFixturesForSite(user.id, orgId, siteId),
     listKeywordResults(user.id, orgId, siteId),
+    listJourneysForSite(user.id, orgId, siteId).catch(() => []),
+    listStepResultsForSite(user.id, orgId, siteId).catch(() => []),
     localProbe
       ? getLatestScheduleHistoryView(user.id, orgId, siteId)
       : Promise.resolve({ schedule: null, live: null, signals: [] }),
@@ -231,6 +240,12 @@ export default async function SiteDetailPage({
             expectation={keywordExpectation}
             fixtures={keywordFixtures}
             results={keywordResults}
+          />
+          <SyntheticCommercePanel
+            organizationId={orgId}
+            siteId={site.id}
+            journeys={commerceJourneys}
+            results={commerceResults}
           />
           {!health.eligible ? (
             <div className="alert alert-warning" role="status">
