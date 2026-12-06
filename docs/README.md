@@ -69,7 +69,8 @@ Esta pasta é a fonte de verdade do projeto. Antes de propor mudanças ou implem
 | [76-evidencia-sprint-031.md](76-evidencia-sprint-031.md) | Evidência SPRINT-031 |
 | [77-sprint-032-relatorio-gerencial.md](77-sprint-032-relatorio-gerencial.md) | Relatório gerencial |
 | [78-evidencia-sprint-032.md](78-evidencia-sprint-032.md) | Evidência SPRINT-032 |
-| [79-sprint-033-onboarding.md](79-sprint-033-onboarding.md) | Experiência de onboarding (proposta) |
+| [79-sprint-033-onboarding.md](79-sprint-033-onboarding.md) | Experiência de onboarding |
+| [80-evidencia-sprint-033.md](80-evidencia-sprint-033.md) | Evidência SPRINT-033 |
 | [26-evidencia-sprint-007.md](26-evidencia-sprint-007.md) | Evidência local SPRINT-007 |
 | [24-evidencia-sprint-006.md](24-evidencia-sprint-006.md) | Evidência local SPRINT-006 |
 | [22-evidencia-sprint-005.md](22-evidencia-sprint-005.md) | Evidência local SPRINT-005 |

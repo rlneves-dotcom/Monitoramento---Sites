@@ -1,13 +1,21 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import type { Metadata } from "next";
 import { OrgAppHeader } from "@/components/OrgAppHeader";
 import { ConfirmDeactivateButton } from "@/components/ConfirmDeactivateButton";
+import { OnboardingChecklist } from "@/components/OnboardingChecklist";
 import { ReactivateButton } from "@/components/ReactivateButton";
 import {
   authorizationStatusLabel,
   canRequestValidation,
   MICROCOPY_AUTH,
 } from "@/lib/authorization";
+import {
+  MICROCOPY_ONBOARDING,
+  deriveOnboardingProgress,
+  onboardingUnavailable,
+  type OnboardingView,
+} from "@/lib/onboarding";
 import { requireMembership } from "@/lib/org";
 import { setActiveOrganization } from "@/lib/org-actions";
 import { getCurrentUser } from "@/lib/session";
@@ -21,6 +29,10 @@ import {
 import { ensureLocalProbeSiteAction } from "@/lib/health-actions";
 import { MICROCOPY_PLAN } from "@/lib/plans";
 import { getOrgSiteStats, listSitesForOrg, MICROCOPY } from "@/lib/sites";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function SitesPage({
   params,
@@ -44,11 +56,31 @@ export default async function SitesPage({
   }
 
   await setActiveOrganization(orgId);
-  const [sites, stats, healthMap] = await Promise.all([
-    listSitesForOrg(user.id, orgId),
-    getOrgSiteStats(orgId),
-    getOrgHealthSummaries(user.id, orgId),
-  ]);
+
+  let sites: Awaited<ReturnType<typeof listSitesForOrg>> = [];
+  let stats: Awaited<ReturnType<typeof getOrgSiteStats>> | null = null;
+  let healthMap: Awaited<ReturnType<typeof getOrgHealthSummaries>> = new Map();
+  let onboarding: OnboardingView = onboardingUnavailable();
+  let sitesLoadFailed = false;
+
+  try {
+    const loaded = await Promise.all([
+      listSitesForOrg(user.id, orgId),
+      getOrgSiteStats(orgId),
+      getOrgHealthSummaries(user.id, orgId),
+    ]);
+    sites = loaded[0];
+    stats = loaded[1];
+    healthMap = loaded[2];
+    onboarding = deriveOnboardingProgress({
+      organizationCount: 1,
+      siteCount: sites.length,
+    });
+  } catch {
+    sitesLoadFailed = true;
+    onboarding = onboardingUnavailable();
+  }
+
   const hasLocalProbe = sites.some((s) => isLocalProbeSite(s));
 
   const successMessage =
@@ -83,8 +115,11 @@ export default async function SitesPage({
           <div>
             <h1>Seus sites</h1>
             <p className="counter">
-              {stats.activeCount} de {stats.maxSites} sites ativos
-              {stats.planCode ? ` · plano ${stats.planCode}` : ""}
+              {stats
+                ? `${stats.activeCount} de ${stats.maxSites} sites ativos${
+                    stats.planCode ? ` · plano ${stats.planCode}` : ""
+                  }`
+                : "—"}
             </p>
           </div>
           <div className="actions">
@@ -97,7 +132,7 @@ export default async function SitesPage({
             <Link className="btn btn-secondary" href={`/org/${orgId}/plano`}>
               Plano
             </Link>
-            {stats.atLimit ? (
+            {stats?.atLimit ? (
               <span
                 className="btn btn-primary"
                 aria-disabled="true"
@@ -116,6 +151,12 @@ export default async function SitesPage({
           </div>
         </div>
 
+        <OnboardingChecklist
+          view={onboarding}
+          organizationId={orgId}
+          retryHref={`/org/${orgId}/sites`}
+        />
+
         {successMessage ? (
           <div className="alert alert-success" role="status">
             {successMessage}
@@ -129,7 +170,7 @@ export default async function SitesPage({
           de teste 127.0.0.1 — {MICROCOPY_HEALTH.localLimitations}
         </div>
 
-        {!hasLocalProbe ? (
+        {!sitesLoadFailed && !hasLocalProbe ? (
           <form
             action={ensureLocalProbeSiteAction.bind(null, orgId)}
             style={{ marginBottom: "1rem" }}
@@ -140,19 +181,19 @@ export default async function SitesPage({
           </form>
         ) : null}
 
-        {stats.overLimit ? (
+        {stats?.overLimit ? (
           <div className="alert alert-warning" role="status">
             {MICROCOPY_PLAN.overLimit}
           </div>
-        ) : stats.atLimit ? (
+        ) : stats?.atLimit ? (
           <div className="alert alert-warning" role="status">
             {MICROCOPY.limit}
           </div>
         ) : null}
 
-        {sites.length === 0 ? (
+        {sitesLoadFailed ? null : sites.length === 0 ? (
           <div className="empty-state" role="status">
-            <p>{MICROCOPY.empty}</p>
+            <p>{MICROCOPY_ONBOARDING.emptyNoSite}</p>
             <div className="stack-actions">
               <Link className="btn btn-primary" href={`/org/${orgId}/sites/novo`}>
                 Adicionar site
@@ -219,7 +260,7 @@ export default async function SitesPage({
                       <ReactivateButton
                         organizationId={orgId}
                         siteId={site.id}
-                        disabled={stats.atLimit}
+                        disabled={stats?.atLimit}
                       />
                     )}
                   </div>
