@@ -35,4 +35,4 @@ Reposta neste GO: candidata **Exportação CSV da linha do tempo do incidente**.
 
 ## Stamp SHA
 
-`SHA_PENDENTE` — preenchido no commit de entrega.
+`0a74a8f` — preenchido no commit de entrega.
