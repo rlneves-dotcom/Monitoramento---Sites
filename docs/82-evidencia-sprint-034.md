@@ -36,3 +36,7 @@ Meses com `organization.createdAt < fim do mês` são cobertos (recompute). Mese
 ## Fila
 
 Reposta neste GO: **5** candidatas (acima do limiar ≤3). Sucessor: validação de piloto.
+
+## Aceite
+
+GPT aceitou explicitamente a versão `8539704`. HANDOFF-PROD-041 encerrado com **OK**.

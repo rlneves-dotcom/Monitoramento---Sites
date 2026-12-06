@@ -1,6 +1,6 @@
 # SPRINT-034 — Administração comercial local
 
-**Estado:** EM_IMPLEMENTAÇÃO → ENTREGA (HANDOFF-PROD-041).  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-041 OK @ `8539704`).  
 **Handoff:** HANDOFF-PROD-041 — **ACORDADA + GO** explícito GPT.  
 **Referência:** SPRINT-033 OK; backlog admin comercial local.
 
