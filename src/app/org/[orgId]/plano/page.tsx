@@ -9,6 +9,8 @@ import {
   getOrgPlanView,
   listAssignablePlans,
 } from "@/lib/plans";
+import { OrgUsagePanel } from "@/components/OrgUsagePanel";
+import { MICROCOPY_USAGE, getOrgUsageView } from "@/lib/usage";
 import { getCurrentUser } from "@/lib/session";
 
 export default async function PlanoPage({
@@ -34,6 +36,9 @@ export default async function PlanoPage({
   const view = await getOrgPlanView(user.id, orgId);
   const isOwner = membership.role === "owner";
   const plans = listAssignablePlans();
+  const usage = isOwner
+    ? await getOrgUsageView(user.id, orgId).catch(() => null)
+    : null;
 
   return (
     <>
@@ -86,13 +91,20 @@ export default async function PlanoPage({
               {view.overLimit ? " (excedente)" : view.atLimit ? " (no limite)" : ""}
             </p>
             <p>
-              Investigações/mês (catálogo): {view.maxInvestigationsPerMonth}
-              {" — "}sem enforcement de consumo nesta versão.
+              Investigações/mês (franquia do plano):{" "}
+              {view.maxInvestigationsPerMonth}
             </p>
             {view.catalogNotes ? <p className="hint">{view.catalogNotes}</p> : null}
             <p className="hint">{MICROCOPY_PLAN.noCharge}</p>
           </div>
         </section>
+
+        {isOwner && usage ? <OrgUsagePanel view={usage} /> : null}
+        {!isOwner ? (
+          <p className="hint" style={{ marginTop: "1rem" }}>
+            {MICROCOPY_USAGE.ownerOnly}
+          </p>
+        ) : null}
 
         {isOwner ? (
           <section aria-label="Alterar plano" style={{ marginTop: "1.5rem" }}>
