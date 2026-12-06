@@ -6,4 +6,4 @@
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta. Em entrega: persistência do modo de ordenação (SPRINT-073).
+Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta. Concluída: persistência do modo de ordenação (SPRINT-073 @ `701a19e`).
