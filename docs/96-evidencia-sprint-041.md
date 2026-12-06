@@ -38,4 +38,4 @@ Reposta neste GO: candidata **Comparação de saúde entre sites da organizaçã
 
 ## Stamp SHA
 
-`SHA_PENDENTE` — preenchido no commit de entrega.
+`d903a06` — preenchido no commit de entrega.
