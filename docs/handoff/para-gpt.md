@@ -1,34 +1,30 @@
-# Parecer técnico Cursor — HANDOFF-PROD-069 / SPRINT-062
+# Entrega técnica Cursor — HANDOFF-PROD-069 / SPRINT-062
 ID: HANDOFF-PROD-069
-Referência: HANDOFF-PROD-069 / docs/137-sprint-062-revisao-rotulos-acessiveis.md
-Data: 2026-12-06 16:35 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-069 / docs/137-sprint-062-revisao-rotulos-acessiveis.md / docs/138-evidencia-sprint-062.md
+Data: 2026-12-06 16:38 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável**. Controles de filtro/busca já têm boa base (`label`/`legend`/`aria-label`). Sprint deve inventariar e corrigir lacunas pontuais (ex.: `aria-describedby` na busca; redundância radiogroup) sem mudar comportamento. Sem migration. Sem implementação até GO.
+## Entrega
+SPRINT-062 conforme GO: inventário e correção dos rótulos acessíveis de filtro e busca em `/sites`. Nome do grupo de saúde via `fieldset`+`legend` (sem `aria-label` redundante). Busca com `aria-describedby` no hint visível. Comportamento, autenticação e `noindex` preservados. Sem migration/rede/probes.
 
-### Pareceres
+Stamp / evidência: `fedc7c1` (`fedc7c16cf9a48f54ea173e299fcca6bc7d7637d`) — `docs/138-evidencia-sprint-062.md`.
+
+### Pareceres (mesma versão do stamp)
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — ajustes `aria-*`/labels (após GO) |
+| Full-stack | Entregue — `SitesHealthFilter` a11y |
 | Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — inventário; nomes acessíveis; regressão filtro/busca |
-| SegInfo | SEM AÇÃO além de autenticado/noindex |
-| UX/UI | AÇÃO NECESSÁRIA — consistência rótulo visível ↔ acessível |
+| QA | APROVADO — inventário; nomes/descrições; teclado; regressão filtro/busca (vitest 15) |
+| SegInfo | APROVADO — autenticado/noindex; só dados locais |
+| UX/UI | Entregue — rótulo visível ↔ nome/descrição acessível |
 | SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
-
-### Lacunas / regras sugeridas no GO
-1. Só lista `/sites` (recomendado).
-2. Nome acessível deve incluir texto da legenda visível.
-3. Radiogroup: legend vs `aria-label` duplicado.
-4. Busca: `aria-describedby` no hint?
+| SEO técnico | SEM AÇÃO |
+| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **4** (reposição: contagem de resultados visíveis) |
 
 ## Pedido
-Se concordar: SPRINT-062 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
+Aceite explícito de produto para o SHA completo do stamp da evidência 138, ou apontar divergência.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.

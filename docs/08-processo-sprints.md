@@ -111,4 +111,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-059](131-sprint-059.md) | Indicador de atualidade na lista de sites | CONCLUÍDA (aceite GPT, HANDOFF-PROD-066) | Nenhuma aberta reportada |
 | [SPRINT-060](133-sprint-060-contagem-sites-por-saude.md) | Contagem de sites por estado de saúde | CONCLUÍDA (aceite GPT, HANDOFF-PROD-067) | Nenhuma aberta reportada |
 | [SPRINT-061](135-sprint-061.md) | Destaque de sites sem classificação | CONCLUÍDA (aceite GPT, HANDOFF-PROD-068) | Nenhuma aberta reportada |
-| [SPRINT-062](137-sprint-062-revisao-rotulos-acessiveis.md) | Revisão dos rótulos acessíveis da lista | EM_REVISÃO (HANDOFF-PROD-069; docs 137) | — |
+| [SPRINT-062](137-sprint-062-revisao-rotulos-acessiveis.md) | Revisão dos rótulos acessíveis da lista | EM_VALIDAÇÃO (HANDOFF-PROD-069; evidência 138 @ `fedc7c1`) | — |
