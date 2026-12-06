@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import type { Metadata } from "next";
 import { AlertMarkReadButton } from "@/components/AlertMarkReadButton";
 import { AlertPreferencesForm } from "@/components/AlertPreferencesForm";
 import { OrgAppHeader } from "@/components/OrgAppHeader";
@@ -12,6 +13,10 @@ import {
 import { requireMembership } from "@/lib/org";
 import { setActiveOrganization } from "@/lib/org-actions";
 import { getCurrentUser } from "@/lib/session";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function AvisosPage({
   params,
@@ -75,6 +80,11 @@ export default async function AvisosPage({
           {MICROCOPY_ALERTS.channelNote}
         </div>
 
+        <p className="hint" role="note">
+          <strong>{MICROCOPY_ALERTS.groupedTitle}.</strong>{" "}
+          {MICROCOPY_ALERTS.groupedHint}
+        </p>
+
         {success ? (
           <div className="alert alert-success" role="status">
             {success}
@@ -103,11 +113,17 @@ export default async function AvisosPage({
                     })}{" "}
                     (America/Sao_Paulo) · {a.source}
                     {a.readAt ? " · lido" : " · não lido"}
+                    {a.groupedCount > 1
+                      ? ` · ${MICROCOPY_ALERTS.groupedTitle}: ${a.groupedCount}`
+                      : ""}
                   </p>
                   <p className="hint">
                     Sem causa raiz atribuída — apenas o marco do incidente
                     sintético.
                   </p>
+                  {a.groupedCount > 1 ? (
+                    <p className="hint">{MICROCOPY_ALERTS.groupedHint}</p>
+                  ) : null}
                 </div>
                 <div className="actions">
                   <Link

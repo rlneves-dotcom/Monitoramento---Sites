@@ -1,5 +1,5 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: SPRINT-036 proposta materializada em docs/85-sprint-036.md (HANDOFF-PROD-043). Aguarda ACORDADA + GO explícito; sem implementação.
+Sucessor condicional pós-aceite SPRINT-036 (HANDOFF-PROD-043): hipóteses assistidas de diagnóstico — ver backlog #1.
 
-Sucessor condicional pós-aceite (não autorizado): hipóteses assistidas de diagnóstico — ver backlog #1.
+Sem implementação até ACORDADA + GO explícito no próximo ciclo de continuidade.

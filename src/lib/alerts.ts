@@ -11,6 +11,9 @@ export type AlertKind = (typeof ALERT_KIND)[keyof typeof ALERT_KIND];
 
 export const ALERT_READ_RETENTION_DAYS = 90;
 
+/** Janela fixa SPRINT-036 — não se estende ao agrupar. */
+export const ALERT_DEDUPE_WINDOW_MS = 60 * 60 * 1000;
+
 export const MICROCOPY_ALERTS = {
   syntheticBadge: "Dados sintéticos (local)",
   channelNote: "Somente avisos internos neste ambiente — sem e-mail/SMS.",
@@ -19,6 +22,9 @@ export const MICROCOPY_ALERTS = {
   recovered: "Incidente recuperado",
   markedRead: "Aviso marcado como lido.",
   prefsSaved: "Preferências salvas.",
+  groupedTitle: "Ocorrências agrupadas",
+  groupedHint:
+    "Ocorrências repetidas neste incidente antes de completar 60 minutos desde o último aviso ficam agrupadas aqui.",
 } as const;
 
 export function alertDedupeKey(incidentId: string, kind: AlertKind): string {
@@ -29,6 +35,18 @@ export function alertKindLabel(kind: string): string {
   if (kind === ALERT_KIND.INCIDENT_CONFIRMED) return MICROCOPY_ALERTS.confirmed;
   if (kind === ALERT_KIND.INCIDENT_RECOVERED) return MICROCOPY_ALERTS.recovered;
   return kind;
+}
+
+/**
+ * Dentro da janela se now < windowStartedAt + 60min.
+ * No instante exato do limite (>=) a janela já expirou → novo aviso.
+ */
+export function isWithinAlertWindow(
+  windowStartedAt: Date,
+  now: Date,
+  windowMs: number = ALERT_DEDUPE_WINDOW_MS,
+): boolean {
+  return now.getTime() < windowStartedAt.getTime() + windowMs;
 }
 
 type Tx = Prisma.TransactionClient;
@@ -44,13 +62,16 @@ async function preferenceAllows(
       organizationId_userId: { organizationId, userId },
     },
   });
-  // Ausência = defaults true
   if (!pref) return true;
   if (kind === ALERT_KIND.INCIDENT_CONFIRMED) return pref.notifyConfirmed;
   return pref.notifyRecovered;
 }
 
-/** Emite avisos para todos os memberships da org (prefs + tombstone). */
+/**
+ * Emite avisos com janela de 60 min por incidentId|kind.
+ * Dentro da janela: agrupa no aviso da janela (groupedCount++) sem estender.
+ * No limite ou depois: novo aviso e nova janela. Fim da janela sozinho não emite.
+ */
 export async function emitInternalAlertsForIncident(
   tx: Tx,
   params: {
@@ -60,6 +81,7 @@ export async function emitInternalAlertsForIncident(
     kind: AlertKind;
     /** SYNTHETIC (default) | LOCAL */
     source?: string;
+    now?: Date;
   },
 ): Promise<number> {
   const {
@@ -68,6 +90,7 @@ export async function emitInternalAlertsForIncident(
     incidentId,
     kind,
     source = "SYNTHETIC",
+    now = new Date(),
   } = params;
   const dedupeKey = alertDedupeKey(incidentId, kind);
   const members = await tx.membership.findMany({
@@ -80,14 +103,60 @@ export async function emitInternalAlertsForIncident(
     const allowed = await preferenceAllows(tx, organizationId, m.userId, kind);
     if (!allowed) continue;
 
-    const emitted = await tx.alertEmission.findUnique({
+    const emission = await tx.alertEmission.findUnique({
       where: { userId_dedupeKey: { userId: m.userId, dedupeKey } },
     });
-    if (emitted) continue;
 
-    await tx.alertEmission.create({
-      data: { organizationId, userId: m.userId, dedupeKey },
-    });
+    if (emission && isWithinAlertWindow(emission.windowStartedAt, now)) {
+      const latest = await tx.internalAlert.findFirst({
+        where: {
+          userId: m.userId,
+          dedupeKey,
+          createdAt: { gte: emission.windowStartedAt },
+        },
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      });
+      if (latest) {
+        await tx.internalAlert.update({
+          where: { id: latest.id },
+          data: { groupedCount: { increment: 1 } },
+        });
+      } else {
+        // Aviso da janela foi purgado — recria sem estender a janela
+        await tx.internalAlert.create({
+          data: {
+            organizationId,
+            siteId,
+            incidentId,
+            userId: m.userId,
+            kind,
+            dedupeKey,
+            source,
+            groupedCount: 1,
+            createdAt: now,
+          },
+        });
+        created += 1;
+      }
+      continue;
+    }
+
+    if (emission) {
+      await tx.alertEmission.update({
+        where: { id: emission.id },
+        data: { windowStartedAt: now },
+      });
+    } else {
+      await tx.alertEmission.create({
+        data: {
+          organizationId,
+          userId: m.userId,
+          dedupeKey,
+          windowStartedAt: now,
+        },
+      });
+    }
+
     await tx.internalAlert.create({
       data: {
         organizationId,
@@ -97,6 +166,8 @@ export async function emitInternalAlertsForIncident(
         kind,
         dedupeKey,
         source,
+        groupedCount: 1,
+        createdAt: now,
       },
     });
     created += 1;
@@ -104,7 +175,7 @@ export async function emitInternalAlertsForIncident(
   return created;
 }
 
-/** Remove avisos lidos com mais de 90 dias (não remove tombstone). */
+/** Remove avisos lidos com mais de 90 dias (não remove controle de janela). */
 export async function purgeExpiredReadAlerts(
   organizationId: string,
   userId: string,

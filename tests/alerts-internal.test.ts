@@ -204,7 +204,7 @@ describe("SPRINT-007 alertas internos", () => {
       ),
     ).toBe(false);
 
-    // reprocess same confirm won't recreate (emission tombstone)
+    // reprocess DOWN com incidente já confirmado não é evento elegível (sem novo emit)
     const before = await prisma.internalAlert.count({
       where: { userId: ownerId, siteId: site2.id },
     });
@@ -242,12 +242,14 @@ describe("SPRINT-007 alertas internos", () => {
       where: { id: one.id },
     });
     expect(gone).toBeNull();
-    // emission remains — cannot recreate same dedupe
+    // controle de janela permanece após purge do aviso
     const emission = await prisma.alertEmission.findUnique({
       where: {
         userId_dedupeKey: { userId: ownerId, dedupeKey: one.dedupeKey },
       },
     });
     expect(emission).toBeTruthy();
+    expect(emission?.windowStartedAt).toBeTruthy();
   });
 });
+

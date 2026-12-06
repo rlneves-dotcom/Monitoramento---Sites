@@ -26,10 +26,12 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Experiência de onboarding | **Concluída** SPRINT-033 (HANDOFF-PROD-040 OK @ `b51909d`). |
 | — | Administração comercial local | **Concluída** SPRINT-034 (HANDOFF-PROD-041 OK @ `8539704`). |
 | — | Validação de piloto | **Concluída** SPRINT-035 (HANDOFF-PROD-042 OK @ `43a17e5`). |
-| — | Alertas observacionais com deduplicação | **Promovida** a SPRINT-036 (HANDOFF-PROD-043, doc 85); EM_REVISÃO. |
+| — | Alertas observacionais com deduplicação | **Em entrega** SPRINT-036 (HANDOFF-PROD-043, docs 85–86); aguarda aceite. |
 | 1 | Hipóteses assistidas de diagnóstico | Sugerir hipóteses a partir de evidências já importadas; revisão humana obrigatória; sem alteração automática. |
 | 2 | Resumo de saúde na home autenticada | Visão condensada dos sites após login, só dados já calculados; sem novos probes nem rede. |
 | 3 | Exportação de evidências do incidente | Pacote local autenticado das evidências já anexadas; sem upload externo nem publicação. |
+| 4 | Inventário de conectores locais | Listar conectores configuráveis e estado sem ativar rede externa. |
+| 5 | Registro de decisões humanas do piloto | Histórico autenticado de vereditos de checklist, sem automação de go-live. |
 
 ## Reposição antecipada
 

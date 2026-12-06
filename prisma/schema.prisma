@@ -617,7 +617,7 @@ model AuthorizationEvent {
   @@index([organizationId, createdAt])
 }
 
-/// Aviso interno in-app (SPRINT-007) — origem sempre SYNTHETIC nesta sprint
+/// Aviso interno in-app (SPRINT-007+) — origem SYNTHETIC/LOCAL; janela SPRINT-036
 model InternalAlert {
   id             String    @id @default(cuid())
   organizationId String
@@ -629,13 +629,15 @@ model InternalAlert {
   /// incidentId|kind
   dedupeKey      String
   source         String    @default("SYNTHETIC")
+  /// Ocorrências agrupadas na janela de 60 min (SPRINT-036)
+  groupedCount   Int       @default(1)
   readAt         DateTime?
   createdAt      DateTime  @default(now())
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([userId, dedupeKey])
+  @@index([userId, dedupeKey, createdAt])
   @@index([organizationId, userId, readAt])
   @@index([userId, createdAt])
 }
@@ -655,13 +657,15 @@ model AlertPreference {
   @@unique([organizationId, userId])
 }
 
-/// Tombstone de emissão — impede recriar aviso após purge de retenção
+/// Controle de janela de emissão (SPRINT-036) — 60 min por incidentId|kind
 model AlertEmission {
-  id             String   @id @default(cuid())
-  organizationId String
-  userId         String
-  dedupeKey      String
-  createdAt      DateTime @default(now())
+  id              String   @id @default(cuid())
+  organizationId  String
+  userId          String
+  dedupeKey       String
+  /// Início da janela atual (não se estende ao agrupar)
+  windowStartedAt DateTime @default(now())
+  createdAt       DateTime @default(now())
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
