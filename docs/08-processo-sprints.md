@@ -92,4 +92,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-040](93-sprint-040.md) | Inventário de conectores locais | CONCLUÍDA (aceite GPT, HANDOFF-PROD-047) | Nenhuma aberta reportada |
 | [SPRINT-041](95-sprint-041.md) | Registro de decisões humanas do piloto | CONCLUÍDA (aceite GPT, HANDOFF-PROD-048) | Nenhuma aberta reportada |
 | [SPRINT-042](97-sprint-042.md) | Linha do tempo unificada do incidente | CONCLUÍDA (aceite GPT, HANDOFF-PROD-049) | Nenhuma aberta reportada |
-| [SPRINT-043](99-sprint-043.md) | Filtro de avisos por site na caixa autenticada | EM_VALIDAÇÃO (HANDOFF-PROD-050; evidência 100) | — |
+| [SPRINT-043](99-sprint-043.md) | Filtro de avisos por site na caixa autenticada | CONCLUÍDA (aceite GPT, HANDOFF-PROD-050) | Nenhuma aberta reportada |

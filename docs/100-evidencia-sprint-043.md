@@ -1,7 +1,7 @@
 # Evidência SPRINT-043 — Filtro de avisos por site na caixa autenticada
 
-**Versão entregue:** branch `cursor/sprint-043-revisao-c931` (SHA no stamp abaixo)  
-**Handoff:** HANDOFF-PROD-050 — **AGUARDANDO_GPT** (aceite de produto pendente)
+**Versão aceita:** branch `cursor/sprint-043-revisao-c931` @ `15d2fb8`  
+**Handoff:** HANDOFF-PROD-050 — **OK**
 
 ## Artefatos
 
@@ -11,27 +11,23 @@
 | `src/app/org/[orgId]/avisos/page.tsx` | Seletor + preservação de filtros; noindex |
 | `tests/alert-site-filter.test.ts` | Escopo; href; empty único |
 
-## Verificações
+## Verificações (versão `15d2fb8`)
 
 - `npx vitest run tests/alert-site-filter.test.ts` — OK (**3**)
 - `npx tsc --noEmit` — OK
 
-## Parecer QA — APROVADO
+## Parecer QA — APROVADO @ `15d2fb8`
 
-Lista sem filtro; filtro por site; combinação com lido/não lido; limpar; empty único; badge independente (countUnreadAlerts inalterado).
+Lista sem filtro; filtro por site; combinação com lido/não lido; limpar; empty único; badge independente.
 
-## Parecer SegInfo — APROVADO
+## Parecer SegInfo — APROVADO @ `15d2fb8`
 
 Membership + userId preservados; site fora do escopo → `[]` sem metadados; noindex na caixa.
 
-## SEO
+## Aceite de produto
 
-Estratégico SEM AÇÃO; técnico SEM AÇÃO (autenticado / noindex).
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para o SHA do stamp (`15d2fb8`) (HANDOFF-PROD-050). Cursor confirmou: stamp = entrega; SHA é ancestral de HEAD (`43c45af`); pareceres QA/SegInfo na mesma versão. Sem divergência.
 
 ## Fila
 
-Reposta neste GO: candidata **Anotações manuais no incidente**. Contagem **4** (acima do limiar ≤3). Rascunho S043 `rascunho_consumido`. Sucessor condicional pós-aceite: resumo de avisos não lidos no cabeçalho.
-
-## Stamp SHA
-
-`15d2fb8` — preenchido no commit de entrega.
+**4** candidatas (acima do limiar ≤3). Sucessor condicional: resumo de avisos não lidos no cabeçalho (elegível, **sem GO**).

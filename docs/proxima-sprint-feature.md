@@ -1,5 +1,9 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: SPRINT-043 proposta materializada em docs/99-sprint-043.md (HANDOFF-PROD-050). Em entrega / AGUARDANDO_GPT.
+## Proposta (sucessora condicional pós-aceite SPRINT-043)
 
-Sucessor condicional pós-aceite (não autorizado): resumo de avisos não lidos no cabeçalho autenticado — ver backlog #1.
+**Resumo de avisos não lidos no cabeçalho autenticado** — contagem local de avisos não lidos no header da org; sem push externo.
+
+Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
+
+Fila atual: 4 candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
