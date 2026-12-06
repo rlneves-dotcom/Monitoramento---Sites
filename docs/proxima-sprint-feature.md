@@ -1,5 +1,5 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: promovido a SPRINT-015 (docs/44-sprint-015-exportacao-consolidada-organizacao.md) no HANDOFF-PROD-022.
+adiar_encaminhamento: SPRINT-015 entregue tecnicamente (evidência 45 / HANDOFF-PROD-022) aguarda aceite explícito de produto. Sem promoção a sprint numerada e sem GO até o OK da 015.
 
-Sem número e sem autorização de implementação até novo incremento após GO/aceite da 015.
+Sem número e sem autorização de implementação.

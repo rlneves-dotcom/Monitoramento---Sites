@@ -88,6 +88,12 @@ export default async function SitesPage({
             </p>
           </div>
           <div className="actions">
+            <Link
+              className="btn btn-secondary"
+              href={`/org/${orgId}/relatorio`}
+            >
+              Relatório CSV
+            </Link>
             <Link className="btn btn-secondary" href={`/org/${orgId}/plano`}>
               Plano
             </Link>
