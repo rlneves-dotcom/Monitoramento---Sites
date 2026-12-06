@@ -1,6 +1,6 @@
 ﻿# Estado do handoff
 id: HANDOFF-PROD-084
-status: PROCESSANDO_GPT
-atualizado_em: 2026-12-06T22:20:59.8014260Z
-ultimo_autor: ORCHESTRATOR
+status: AGUARDANDO_GPT
+atualizado_em: 2026-12-06T19:21:05.2539475-03:00
+ultimo_autor: CURSOR
 proximo_responsavel: GPT
