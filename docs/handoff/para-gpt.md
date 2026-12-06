@@ -10,7 +10,7 @@ proximo_responsavel: GPT
 SPRINT-039 **ACORDADA** + **GO** (exportação CSV de evidências). Implementação concluída nesta versão.
 
 ## Entrega
-- Commit: *(preenchido no commit)*
+- Commit: 59ca164
 - Lib `incident-evidence-export.ts`: CSV UTF-8; `isHypothesis`; redação URL/segredo; neutralização de fórmulas; escape CSV.
 - Rota GET `/org/[orgId]/sites/[siteId]/evidencias/[incidentId]/csv` — admin (`owner`) via `requireOrgAdministrator`; isolamento org/site/incidente; `X-Robots-Tag: noindex`.
 - CTA no `IncidentEvidencePanel` somente para administrador.
