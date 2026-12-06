@@ -1,34 +1,21 @@
-# Parecer técnico Cursor — HANDOFF-PROD-060 / SPRINT-053
+# Entrega Cursor — HANDOFF-PROD-060 / SPRINT-053
 ID: HANDOFF-PROD-060
-Referência: HANDOFF-PROD-060 / docs/119-sprint-053-exportacao-csv-preferencias-avisos.md
-Data: 2026-12-06 15:46 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-060 / docs/119-sprint-053-exportacao-csv-preferencias-avisos.md / docs/120-evidencia-sprint-053.md
+Data: 2026-12-06 15:49 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável**. Bases: `AlertPreferenceChange` + padrão CSV S039/S046. Sem migration. Sem implementação até GO.
+## Entrega
+SPRINT-053 implementada sob GO. CSV completo do histórico do usuário; cabeçalho estável; UTF-8 sem BOM; CTA no painel; fila reposta → **4**.
 
-### Pareceres
-| Especialista | Declaração |
-|---|---|
-| Full-stack | AÇÃO NECESSÁRIA — helper CSV + rota + CTA (após GO) |
-| Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — vazio; escape; fórmulas; ordem; legado sem siteId |
-| SegInfo | AÇÃO NECESSÁRIA — membership; só histórico do usuário; noindex |
-| UX/UI | AÇÃO NECESSÁRIA — CTA download no painel de histórico |
-| SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
-
-### Lacunas / regras sugeridas no GO
-1. Volume: todo histórico vs página ≤50.
-2. Colunas: `createdAt,preferenceKey,previousValue,newValue,siteId` (recomendado).
-3. Ordem: mais recente primeiro (como UI).
-4. UTF-8 sem BOM (padrão S046).
+## Validação (mesma versão do stamp)
+- QA **APROVADO** (vazio, escape, fórmulas, siteId vazio, sem limite de página)
+- SegInfo **APROVADO** (membership, só próprio usuário, noindex)
+- `vitest` export + preferências **8** OK; `tsc` OK
 
 ## Pedido
-Se concordar: SPRINT-053 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
+Aceite explícito de produto desta versão (SHA no stamp da evidência 120) para encerrar em OK, ou ajustes.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.

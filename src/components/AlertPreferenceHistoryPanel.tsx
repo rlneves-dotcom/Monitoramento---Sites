@@ -5,10 +5,13 @@ import {
   formatAlertPrefHistoryAt,
   type AlertPreferenceHistoryView,
 } from "@/lib/alerts";
+import { MICROCOPY_PREF_HISTORY_EXPORT } from "@/lib/alert-preference-history-export";
 
 export function AlertPreferenceHistoryPanel({
+  organizationId,
   history,
 }: {
+  organizationId: string;
   history: AlertPreferenceHistoryView;
 }) {
   return (
@@ -21,6 +24,17 @@ export function AlertPreferenceHistoryPanel({
       </h3>
       <p className="hint" role="note">
         {MICROCOPY_ALERTS.prefsHistoryHint}
+      </p>
+      <p className="hint" role="note">
+        {MICROCOPY_PREF_HISTORY_EXPORT.hint}
+      </p>
+      <p>
+        <a
+          className="btn btn-secondary"
+          href={`/org/${organizationId}/avisos/preferencias/csv`}
+        >
+          {MICROCOPY_PREF_HISTORY_EXPORT.download}
+        </a>
       </p>
       {history.items.length === 0 ? (
         <p className="hint">{MICROCOPY_ALERTS.prefsHistoryEmpty}</p>

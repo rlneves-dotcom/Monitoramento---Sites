@@ -239,7 +239,10 @@ export default async function AvisosPage({
             notifyConfirmed={prefs.notifyConfirmed}
             notifyRecovered={prefs.notifyRecovered}
           />
-          <AlertPreferenceHistoryPanel history={prefsHistory} />
+          <AlertPreferenceHistoryPanel
+            organizationId={orgId}
+            history={prefsHistory}
+          />
         </section>
       </main>
     </>

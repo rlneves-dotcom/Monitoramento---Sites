@@ -43,10 +43,11 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Filtro da linha do tempo por tipo de evento | **Concluída** SPRINT-050 (HANDOFF-PROD-057 OK @ `44464ca`). |
 | — | Resumo local de anotações por incidente na lista de sites | **Concluída** SPRINT-051 (HANDOFF-PROD-058 OK @ `51a80d7`). |
 | — | Silenciar avisos de um site específico (preferência local) | **Concluída** SPRINT-052 (HANDOFF-PROD-059 OK @ `f43aeed`). |
-| — | Exportação CSV do histórico de preferências de avisos | **Promovida** a SPRINT-053 (HANDOFF-PROD-060, docs 119); EM_REVISÃO, sem GO. |
+| — | Exportação CSV do histórico de preferências de avisos | **Promovida** a SPRINT-053 (HANDOFF-PROD-060, docs 119/120); entrega sob GO. |
 | 1 | Destaque visual de avisos marcados como falso positivo na lista | Reforço visual do rótulo FP já persistido; sem rede nem alteração de emissão. |
 | 2 | Filtro da lista autenticada de sites por estado de saúde | Filtrar a lista por condição já calculada (saudável/falha/inconclusive); sem novos probes nem rede. |
 | 3 | Ordenação da lista autenticada de sites por estado de saúde | Ordenar a lista pela condição já calculada (falha primeiro); sem novos probes nem rede. |
+| 4 | Contagem de incidentes abertos no cabeçalho autenticado | Resumo local de incidentes abertos da org no cabeçalho; sem rede nem novos probes. |
 
 ## Reposição antecipada
 
