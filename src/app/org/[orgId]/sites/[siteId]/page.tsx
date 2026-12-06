@@ -13,6 +13,8 @@ import {
   isReviewerRole,
 } from "@/lib/authorization";
 import { ObserveLocalButton } from "@/components/ObserveLocalButton";
+import { SiteAvailabilityMetricsPanel } from "@/components/SiteAvailabilityMetrics";
+import { getSiteAvailabilityMetrics } from "@/lib/availability-metrics";
 import {
   MICROCOPY_HEALTH,
   classificationLabel,
@@ -62,10 +64,11 @@ export default async function SiteDetailPage({
       })
     )?.name ?? "Organização";
 
-  const [health, observations, incidents] = await Promise.all([
+  const [health, observations, incidents, metrics] = await Promise.all([
     getSiteHealthSummary(user.id, orgId, site),
     listObservationsForSite(user.id, orgId, siteId),
     listIncidentsForSite(user.id, orgId, siteId),
+    getSiteAvailabilityMetrics(user.id, orgId, siteId),
   ]);
 
   const expired = isPendingExpired(site);
@@ -106,7 +109,9 @@ export default async function SiteDetailPage({
           </div>
         </div>
 
-        <section className="form-panel" aria-label="Saúde do site">
+        <SiteAvailabilityMetricsPanel metrics={metrics} />
+
+        <section className="form-panel" aria-label="Saúde do site" style={{ marginTop: "1rem" }}>
           {flashOk ? (
             <div className="alert alert-success" role="status">
               {flashOk}
