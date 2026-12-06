@@ -17,15 +17,15 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 
 | Ordem | Candidata | Objetivo e limites |
 |---|---|---|
-| 1 | Confiança do diagnóstico | Modelo transparente de confiança para defeitos operacionais a partir de evidências autorizadas; testes sintéticos e revisão humana. **No rascunho** `proxima-sprint-feature.md` pós-OK. |
-| 2 | Recomendações de manutenção | Registro de recomendações manuais para defeitos de funcionamento, impacto, revisão e acompanhamento, sem execução de alterações. |
-| 3 | Histórico de recuperação | Acompanhar revisão humana e resultados posteriores registrados, distinguir recuperação de resolução comprovada. |
-| 4 | Consumo e franquias | Medição local de utilização por organização e plano, sem cobrança ou excedentes automáticos. |
-| 5 | Preferências de retenção e privacidade | Visualizar e administrar retenção de evidências e observações; política proposta e testes de isolamento. |
-| 6 | Relatório gerencial | Resumir saúde, disponibilidade, integridade e tarefas com dados existentes, sem estimar perdas ou SLA não comprovados. |
-| 7 | Experiência de onboarding | Orientação guiada para cadastro, autorização e configuração, inclusive estados de recursos ainda não disponíveis. |
-| 8 | Administração comercial local | Estado de plano e histórico de consumo para suporte, sem transação real, cobrança ou alteração de preços. |
-| 9 | Validação de piloto | Checklist local de prontidão, qualidade, capacidade e custo; nenhuma publicação ou provisionamento sem aprovação. |
+| — | Confiança do diagnóstico | **Promovida** a SPRINT-027 (HANDOFF-PROD-034, doc 67); EM_REVISÃO. |
+| 1 | Recomendações de manutenção | Registro de recomendações manuais para defeitos de funcionamento, impacto, revisão e acompanhamento, sem execução de alterações. |
+| 2 | Histórico de recuperação | Acompanhar revisão humana e resultados posteriores registrados, distinguir recuperação de resolução comprovada. |
+| 3 | Consumo e franquias | Medição local de utilização por organização e plano, sem cobrança ou excedentes automáticos. |
+| 4 | Preferências de retenção e privacidade | Visualizar e administrar retenção de evidências e observações; política proposta e testes de isolamento. |
+| 5 | Relatório gerencial | Resumir saúde, disponibilidade, integridade e tarefas com dados existentes, sem estimar perdas ou SLA não comprovados. |
+| 6 | Experiência de onboarding | Orientação guiada para cadastro, autorização e configuração, inclusive estados de recursos ainda não disponíveis. |
+| 7 | Administração comercial local | Estado de plano e histórico de consumo para suporte, sem transação real, cobrança ou alteração de preços. |
+| 8 | Validação de piloto | Checklist local de prontidão, qualidade, capacidade e custo; nenhuma publicação ou provisionamento sem aprovação. |
 
 ## Reposição antecipada
 

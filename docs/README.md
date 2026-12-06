@@ -57,6 +57,7 @@ Esta pasta é a fonte de verdade do projeto. Antes de propor mudanças ou implem
 | [64-evidencia-sprint-025.md](64-evidencia-sprint-025.md) | Evidência SPRINT-025 (entrega técnica) |
 | [65-sprint-026.md](65-sprint-026.md) | Painel de diagnóstico de funcionamento |
 | [66-evidencia-sprint-026.md](66-evidencia-sprint-026.md) | Evidência SPRINT-026 (entrega técnica) |
+| [67-sprint-027-confianca-do-diagnostico.md](67-sprint-027-confianca-do-diagnostico.md) | Confiança do diagnóstico (proposta) |
 | [26-evidencia-sprint-007.md](26-evidencia-sprint-007.md) | Evidência local SPRINT-007 |
 | [24-evidencia-sprint-006.md](24-evidencia-sprint-006.md) | Evidência local SPRINT-006 |
 | [22-evidencia-sprint-005.md](22-evidencia-sprint-005.md) | Evidência local SPRINT-005 |

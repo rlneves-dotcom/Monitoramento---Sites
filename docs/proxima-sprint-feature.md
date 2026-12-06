@@ -1,7 +1,5 @@
-# Rascunho — confiança do diagnóstico
+# Rascunho — próxima feature
 
-Sem número definitivo e sem autorização de implementação. Candidata após aceite da Sprint 026 (OK HANDOFF-PROD-033), se não houver dívida.
+rascunho_consumido: SPRINT-027 proposta materializada em docs/67-sprint-027-confianca-do-diagnostico.md (HANDOFF-PROD-034). Aguarda ACORDADA + GO explícito; sem implementação.
 
-Objetivo: modelo transparente de confiança para defeitos operacionais a partir de evidências autorizadas, com testes sintéticos e revisão humana. Sem afirmar causa raiz automática, sem exploração e sem IA paga nesta etapa.
-
-Critérios: evidência mínima; isolamento org/site; limites e regressão; QA e SegInfo na mesma versão; SEO estratégico SEM AÇÃO, SEO técnico confirma. Sem rede, scanners, credenciais, deploy ou gasto.
+Sucessor condicional pós-aceite (não autorizado): recomendações de manutenção — ver backlog #1.
