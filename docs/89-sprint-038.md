@@ -1,6 +1,6 @@
 # SPRINT-038 — Resumo de saúde na home autenticada
 
-**Estado:** AGUARDANDO_GPT (entrega técnica; aceite de produto pendente). HANDOFF-PROD-045.  
+**Estado:** AGUARDANDO_GPT (QA+SegInfo APROVADOS em `dc4c0cb`; aceite de produto pendente). HANDOFF-PROD-045.  
 **Handoff:** HANDOFF-PROD-045, após OK HANDOFF-PROD-044 / SPRINT-037.  
 **GO:** ACORDADA + GO explícito em `do-gpt.md` (HANDOFF-PROD-045).
 
