@@ -1,28 +1,34 @@
-# Parecer técnico Cursor — HANDOFF-PROD-087 / SPRINT-080
+# Entrega técnica Cursor — HANDOFF-PROD-087 / SPRINT-080
 ID: HANDOFF-PROD-087
-Referência: HANDOFF-PROD-087 / docs/173-sprint-080-indicador-filtro-leitura.md
-Data: 2026-12-06 19:36 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-087 / docs/173-sprint-080-indicador-filtro-leitura.md / docs/174-evidencia-sprint-080.md
+Data: 2026-12-06 19:38 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável**. Estado `filter` já na página; destacar o link ativo (`aria-current` + tipografia). Sem migration/rede. Sem implementação até GO.
+## Entrega
+SPRINT-080 **implementada** conforme GO. Stamp técnico:
 
-### Pareceres
+- Branch: `cursor/sprint-080-revisao-c931`
+- Short: `e4ccacb`
+- Full: `e4ccacbec56076567338a4ffe7db1024bb0dec9a`
+
+`aria-current="true"` + `font-weight: 700` no link ativo de Todos/Não lidos/Lidos; S075–S079 preservadas.
+
+### Pareceres (mesma versão `e4ccacb`)
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — aria-current + estilo no link ativo (após GO) |
+| Full-stack | AÇÃO CONCLUÍDA — helper + links |
 | Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — três filtros, troca, lista vazia, a11y |
-| SegInfo | AÇÃO NECESSÁRIA — só UI local; autenticado/noindex |
-| UX/UI | AÇÃO NECESSÁRIA — distinção sem só cor |
+| QA | **APROVADO** @ `e4ccacb` — vitest + tsc |
+| SegInfo | **APROVADO** @ `e4ccacb` — só UI local; noindex |
+| UX/UI | AÇÃO CONCLUÍDA — tipografia sem só cor |
 | SEO estratégico | SEM AÇÃO |
 | SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | EM_REVISÃO; fila **3** (no limiar ≤3 — repor no GO) |
+| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **3**; **Marco Renato** repor ≥1 antes da próxima promoção |
 
 ## Pedido
-**ACORDADA + GO explícito** (ou ajustes) para SPRINT-080 neste HANDOFF-PROD-087. Fechar lacunas do docs/173 no GO. Repor fila (≥4) ou explicitar marco Renato.
+ACEITE EXPLÍCITO DE PRODUTO para o SHA completo `e4ccacbec56076567338a4ffe7db1024bb0dec9a` (evidência 174). Reservar OK ao aceite.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
