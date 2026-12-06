@@ -1,9 +1,9 @@
 # Rascunho — próxima feature
 
-## Proposta (sucessora condicional pós-aceite SPRINT-067)
+## Proposta (sucessora condicional pós-aceite SPRINT-068)
 
-**Ordenação alfabética local por nome na lista autenticada** — alternar/ordenar por nome já carregado, complementar à ordem por saúde; sem rede nem novos probes.
+**Persistência local do último filtro de saúde na sessão** — lembrar o filtro de saúde da lista na sessão do navegador; sem rede nem novos probes.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
+Fila atual: **3** candidatas (**no limiar** ≤3). Backlog #1 = esta proposta. Promovida agora: ordenação alfabética (SPRINT-068).
