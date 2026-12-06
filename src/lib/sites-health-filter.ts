@@ -99,6 +99,13 @@ export const MICROCOPY_SITE_HEALTH_COUNTS = {
   hint: "Resumo local da lista carregada — independente dos filtros da tela.",
 } as const;
 
+/** Selo no card quando classificationCode é null (SPRINT-061; alinhado à S060). */
+export function isUnclassifiedHealthCode(
+  classificationCode: string | null | undefined,
+): boolean {
+  return classificationCode == null;
+}
+
 export type SiteHealthBucketCounts = {
   healthy: number;
   failure: number;

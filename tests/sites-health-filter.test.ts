@@ -5,6 +5,7 @@ import {
   countSitesByHealthBucket,
   filterSitesByHealth,
   filterSitesByName,
+  isUnclassifiedHealthCode,
   normalizeSiteNameForSearch,
   siteHealthBucket,
   sortSitesByHealthFailureFirst,
@@ -223,6 +224,15 @@ describe("filterSitesByName", () => {
       "2",
     ]);
     expect(filterSitesByName(failures, "portal")).toEqual([]);
+  });
+});
+
+describe("isUnclassifiedHealthCode", () => {
+  it("só null/undefined; códigos (mesmo desconhecidos) não", () => {
+    expect(isUnclassifiedHealthCode(null)).toBe(true);
+    expect(isUnclassifiedHealthCode(undefined)).toBe(true);
+    expect(isUnclassifiedHealthCode(CLASSIFICATION.HEALTHY)).toBe(false);
+    expect(isUnclassifiedHealthCode("WEIRD")).toBe(false);
   });
 });
 

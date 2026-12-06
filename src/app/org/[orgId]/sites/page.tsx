@@ -33,6 +33,7 @@ import { OpenIncidentNotesSummaryBlock } from "@/components/OpenIncidentNotesSum
 import {
   ObservationFreshnessBadge,
   SiteHealthHomeSummary,
+  UnclassifiedHealthBadge,
 } from "@/components/SiteHealthHomeSummary";
 import {
   SitesHealthFilter,
@@ -306,6 +307,7 @@ export default async function SitesPage({
                         <SiteHealthHomeSummary row={homeRow} />
                       ) : (
                         <>
+                          <UnclassifiedHealthBadge />
                           <ObservationFreshnessBadge
                             freshness={computeObservationFreshness(null)}
                           />

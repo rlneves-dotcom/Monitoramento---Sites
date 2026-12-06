@@ -7,9 +7,27 @@ import {
   freshnessBadgeClass,
 } from "@/lib/health-home-summary";
 import { classificationTone } from "@/lib/health";
+import {
+  MICROCOPY_SITE_HEALTH_COUNTS,
+  isUnclassifiedHealthCode,
+} from "@/lib/sites-health-filter";
 
 function formatWhen(d: Date): string {
   return d.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
+}
+
+/** Selo dedicado “Sem classificação” (SPRINT-061). */
+export function UnclassifiedHealthBadge() {
+  return (
+    <p
+      className="unclassified-health-seal"
+      role="status"
+      data-classification="unclassified"
+      aria-label={MICROCOPY_SITE_HEALTH_COUNTS.unclassified}
+    >
+      {MICROCOPY_SITE_HEALTH_COUNTS.unclassified}
+    </p>
+  );
 }
 
 /** Badge dedicado de atualidade (rótulo + contraste; SPRINT-059). */
@@ -48,6 +66,10 @@ export function SiteHealthHomeSummary({ row }: { row: SiteHealthHomeRow }) {
         {row.classificationLabel ?? "—"}
         {!row.eligible ? " · não elegível a novas verificações" : ""}
       </p>
+
+      {isUnclassifiedHealthCode(row.classificationCode) ? (
+        <UnclassifiedHealthBadge />
+      ) : null}
 
       <ObservationFreshnessBadge freshness={row.freshness} />
 

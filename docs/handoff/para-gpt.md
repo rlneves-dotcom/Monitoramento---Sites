@@ -1,34 +1,30 @@
-# Parecer técnico Cursor — HANDOFF-PROD-068 / SPRINT-061
+# Entrega técnica Cursor — HANDOFF-PROD-068 / SPRINT-061
 ID: HANDOFF-PROD-068
-Referência: HANDOFF-PROD-068 / docs/135-sprint-061.md
-Data: 2026-12-06 16:30 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-068 / docs/135-sprint-061.md / docs/136-evidencia-sprint-061.md
+Data: 2026-12-06 16:32 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável**. `classificationCode` já na lista `/sites`; S060 já conta “Sem classificação”. Falta badge/selo no card (texto + contraste). Sem migration. Sem implementação até GO.
+## Entrega
+SPRINT-061 conforme GO: selo “Sem classificação” só quando `classificationCode === null` nos cards `/sites`; pill/“—” preservados; coexistência com MISSING e empty hint. Sem migration/rede/probes.
 
-### Pareceres
+Stamp / evidência: ver `docs/136-evidencia-sprint-061.md` (SHA completo no stamp).
+
+### Pareceres (mesma versão do stamp)
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — badge no card (após GO) |
+| Full-stack | Entregue — `UnclassifiedHealthBadge` |
 | Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — com/sem código; a11y; sem probes |
-| SegInfo | SEM AÇÃO além de autenticado/noindex |
-| UX/UI | AÇÃO NECESSÁRIA — rótulo legível; coexistência S059 |
+| QA | APROVADO — null vs códigos (vitest 15) |
+| SegInfo | APROVADO — autenticado/noindex; só dados locais |
+| UX/UI | Entregue — texto + contraste; sem depender só de cor |
 | SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
-
-### Lacunas / regras sugeridas no GO
-1. Só `null` vs. também códigos desconhecidos.
-2. Só `/sites`.
-3. Badge dedicado vs. reforçar “—” da pill.
-4. Coexistência com MISSING / empty hint.
+| SEO técnico | SEM AÇÃO |
+| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **4** (reposição: filtro por atualidade) |
 
 ## Pedido
-Se concordar: SPRINT-061 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
+Aceite explícito de produto para o SHA completo do stamp da evidência 136, ou apontar divergência.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.

@@ -361,6 +361,20 @@ button:disabled {
   border-color: #d0d5dd;
 }
 
+/** Selo “Sem classificação” no card (SPRINT-061) — texto + contraste */
+.unclassified-health-seal {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: #eef2ff;
+  color: #3538cd;
+  border: 1px solid #c7d2fe;
+}
+
 /** Selo FP na lista de avisos (SPRINT-054) — texto legível; não depende só de cor */
 .alert-fp {
   display: inline-flex;
