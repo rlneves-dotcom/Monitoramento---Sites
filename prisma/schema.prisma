@@ -198,10 +198,31 @@ model Site {
   observations         SiteObservation[]
   incidents            SiteIncident[]
   maintenanceWindows   MaintenanceWindow[]
+  localProbeSchedule   LocalProbeSchedule?
 
   @@unique([organizationId, hostnameNormalized])
   @@index([organizationId, active])
   @@index([organizationId, authorizationStatus])
+}
+
+/// Agendamento de probe local (SPRINT-018) — só sites 127.0.0.1
+model LocalProbeSchedule {
+  id              String    @id @default(cuid())
+  siteId          String    @unique
+  organizationId  String
+  /// ENABLED | PAUSED
+  status          String    @default("PAUSED")
+  lastObservedAt  DateTime?
+  nextDueAt       DateTime?
+  /// Código operacional curto — nunca corpo de resposta HTTP
+  lastErrorCode   String?
+  updatedByUserId String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, status, nextDueAt])
 }
 
 /// Observação de disponibilidade — nesta sprint origem sempre SYNTHETIC

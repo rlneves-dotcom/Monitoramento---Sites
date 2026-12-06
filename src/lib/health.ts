@@ -662,5 +662,8 @@ export function localObservationFlash(ok: string | undefined): string | null {
   if (ok === "local_obs") return MICROCOPY_HEALTH.observedOk;
   if (ok === "maintenance_created") return "Janela de manutenção agendada.";
   if (ok === "maintenance_canceled") return "Janela de manutenção cancelada.";
+  if (ok === "schedule_enabled") return "Cadência local ativada.";
+  if (ok === "schedule_paused") return "Cadência local pausada.";
+  if (ok === "schedule_tick") return "Avaliação de cadência concluída.";
   return null;
 }

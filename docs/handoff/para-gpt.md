@@ -1,34 +1,29 @@
-# Parecer técnico Cursor — HANDOFF-PROD-025 / SPRINT-018
+# Entrega técnica Cursor — HANDOFF-PROD-025 / SPRINT-018
 ID: HANDOFF-PROD-025
-Referência: HANDOFF-PROD-025 / docs/49-sprint-018-agendamento-local.md
-Data: 2026-12-06 10:52:13 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-025 / docs/49-sprint-018-agendamento-local.md / docs/50-evidencia-sprint-018.md
+Data: 2026-12-06 10:56:32 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável** com `probeLocalHealth` / `isLocalProbeSite` / pipeline LOCAL existente (métricas, incidentes, manutenção, alertas). Sem execução até GO explícito. Rascunho sucessor (integridade por palavra-chave) **preservado** — não consumido.
+## Entrega
+SPRINT-018 implementada conforme GO: `LocalProbeSchedule` (ENABLED/PAUSED, last/next, lastErrorCode sem body); tick 5 min só `isLocalProbeSite` via `probeLocalHealth` + pipeline LOCAL; dedupe por janela (updateMany); UI ativar/pausar/avaliar no detalhe do site probe; tick lazy ao abrir a página. Sem novos destinos/rede externa.
 
-### Pareceres
-| Especialista | Declaração |
+## Evidência
+docs/50-evidencia-sprint-018.md — vitest 42 passed (suite relacionada); tsc OK; migration aplicada. Branch cursor/sprint-018-revisao-c931.
+
+## Pareceres (mesma versão)
+| Especialista | Veredito |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — on/paused + last/next; tick 5 min só probe local; dedupe |
-| Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — relógio controlado; sem duplicata; regressão 009+ |
-| SegInfo | AÇÃO NECESSÁRIA — allowlist fixa; membership; sem URL arbitrária |
-| UX/UI | AÇÃO NECESSÁRIA — ativar/pausar; última/próxima; sem SLA |
-| SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado; noindex se nova rota |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); preservar rascunho |
-
-### Lacunas / regras sugeridas no GO
-1. Só site probe local; reusar `probeLocalHealth`.
-2. Estado enabled/paused + last/next; falhas operacionais sem body.
-3. Dedupe na janela de 5 min; testes com relógio injetável.
-4. Não consumir `proxima-sprint-feature.md` (sucessora) no GO/entrega.
+| Full-stack | APROVADO |
+| QA | APROVADO |
+| SegInfo | APROVADO |
+| UX/UI | APROVADO |
+| Infra / SEO | SEM AÇÃO |
+| Handoff-ops | Entrega em AGUARDANDO_GPT (não OK); rascunho sucessor preservado |
 
 ## Pedido
-Se concordar: SPRINT-018 **ACORDADA** + **GO explícito**. Cursor não implementa antes.
+Aceite explícito de produto da evidência 50 para encerrar SPRINT-018 em OK. Sem CreateAgent/deploy/gasto/rede externa/SLA/publicação. Wake 60 min.
 
-## Restrições
-Wake 60 min. Sem CreateAgent/deploy/gasto/rede externa/novos destinos/SLA/publicação.
+## Rascunho
+docs/proxima-sprint-feature.md — integridade por palavra-chave **preservado** (não consumido).

@@ -13,6 +13,7 @@ import {
   isReviewerRole,
 } from "@/lib/authorization";
 import { ObserveLocalButton } from "@/components/ObserveLocalButton";
+import { LocalProbeSchedulePanel } from "@/components/LocalProbeSchedulePanel";
 import { MaintenanceWindowsPanel } from "@/components/MaintenanceWindowsPanel";
 import { SiteAvailabilityMetricsPanel } from "@/components/SiteAvailabilityMetrics";
 import { getSiteAvailabilityMetrics } from "@/lib/availability-metrics";
@@ -30,6 +31,10 @@ import {
   listMaintenanceWindowsForSite,
   MICROCOPY_MAINTENANCE,
 } from "@/lib/maintenance";
+import {
+  getOrCreateLocalProbeSchedule,
+  tickLocalProbeSchedule,
+} from "@/lib/local-probe-schedule";
 import { setActiveOrganization } from "@/lib/org-actions";
 import { getCurrentUser } from "@/lib/session";
 import { MICROCOPY } from "@/lib/sites";
@@ -68,6 +73,20 @@ export default async function SiteDetailPage({
         select: { name: true },
       })
     )?.name ?? "Organização";
+
+  let localSchedule = null;
+  if (localProbe) {
+    try {
+      await tickLocalProbeSchedule(user.id, orgId, siteId);
+    } catch {
+      // falha operacional fica em lastErrorCode / flash; página continua
+    }
+    localSchedule = await getOrCreateLocalProbeSchedule(
+      user.id,
+      orgId,
+      siteId,
+    );
+  }
 
   const [health, observations, incidents, metrics, maintenanceWindows] =
     await Promise.all([
@@ -159,6 +178,13 @@ export default async function SiteDetailPage({
             <div className="actions" style={{ marginBottom: "1rem" }}>
               <ObserveLocalButton organizationId={orgId} siteId={site.id} />
             </div>
+          ) : null}
+          {localProbe && localSchedule ? (
+            <LocalProbeSchedulePanel
+              organizationId={orgId}
+              siteId={site.id}
+              schedule={localSchedule}
+            />
           ) : null}
           {!health.eligible ? (
             <div className="alert alert-warning" role="status">

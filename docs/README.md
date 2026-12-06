@@ -40,6 +40,7 @@ Esta pasta é a fonte de verdade do projeto. Antes de propor mudanças ou implem
 | [47-evidencia-sprint-016.md](47-evidencia-sprint-016.md) | Evidência SPRINT-016 (entrega técnica) |
 | [48-sprint-017-revisao-continuidade-pos-aceite.md](48-sprint-017-revisao-continuidade-pos-aceite.md) | Continuidade — cenário sem candidato |
 | [49-sprint-018-agendamento-local.md](49-sprint-018-agendamento-local.md) | Cadência local 5 min (probe controlado) |
+| [50-evidencia-sprint-018.md](50-evidencia-sprint-018.md) | Evidência SPRINT-018 (entrega técnica) |
 | [26-evidencia-sprint-007.md](26-evidencia-sprint-007.md) | Evidência local SPRINT-007 |
 | [24-evidencia-sprint-006.md](24-evidencia-sprint-006.md) | Evidência local SPRINT-006 |
 | [22-evidencia-sprint-005.md](22-evidencia-sprint-005.md) | Evidência local SPRINT-005 |
