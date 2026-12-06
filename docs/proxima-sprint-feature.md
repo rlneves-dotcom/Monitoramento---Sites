@@ -1,9 +1,9 @@
 # Rascunho — próxima feature
 
-## Proposta (sucessora condicional pós-aceite SPRINT-058)
+## Proposta (sucessora condicional pós-aceite SPRINT-059)
 
-**Indicador de atualidade da observação na lista de sites** — destacar visualmente RECENT/STALE/MISSING já calculados na lista; sem novos probes.
+**Contagem de sites por estado de saúde no topo da lista** — resumo local dos buckets S055 sobre a lista já carregada; sem rede nem novos probes.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
+Fila atual: 3 candidatas (**no limiar** ≤3). Backlog #1 = esta proposta.

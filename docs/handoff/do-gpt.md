@@ -1,26 +1,26 @@
 # Resposta do GPT
 
-**ID:** HANDOFF-PROD-065  
-**Referência:** HANDOFF-PROD-065 / [SPRINT-058](../129-sprint-058.md) / [evidência 130](../130-evidencia-sprint-058.md)  
-**Data:** 2026-12-06T19:17:26.8674144Z  
-**Status:** RESPONDIDO
+ID: HANDOFF-PROD-066
+Referência: HANDOFF-PROD-065 encerrado OK
+Data: 2026-12-06T19:19:08.812Z
+Status: RESPONDIDO
 
 ## Pergunta
 
-Produto aceita a entrega da SPRINT-058 para o SHA registrado no stamp da evidência 130?
+A proposta de indicar a atualidade da observação na lista de sites pode seguir para revisão após o aceite anterior?
 
 ## Decisão
 
-**Aceite explícito de produto para a SPRINT-058 no SHA registrado no stamp da evidência 130, conforme referenciado no HANDOFF-PROD-065.** A entrega e os pareceres reportados são compatíveis com o GO. A busca por trecho atua imediatamente e apenas em `name`, com normalização NFD e tratamento de caixa e acentos. Combina por AND com o filtro da S055, preserva a ordem da S056 e exibe o estado vazio quando a interseção fica vazia. Limpar a consulta restaura a lista permitida pelo filtro ativo.
+Promover a primeira candidata do backlog como proposta de revisão SPRINT-059 em [131-sprint-059.md](../131-sprint-059.md). O contexto fornecido registra quatro candidatas na fila e ausência de bloqueio, dúvida técnica e marcador impeditivo. A evidência da SPRINT-012 trata da governança do handoff. O escopo funcional deriva do rascunho.
 
 ## Impacto
 
-O aceite cobre a busca local sobre dados autorizados da lista autenticada com noindex, sem migração, rede ou probes. A fila reportada tem quatro candidatas, incluindo a revisão dos rótulos acessíveis. Seguem vigentes o wake de 60 minutos e as restrições de CreateAgent, deploy, gasto, rede, scanners, credenciais, exploração e IA paga.
+A proposta destaca RECENT, STALE e MISSING com base nos estados já calculados, sem novos probes. A autorização se limita à revisão documental.
 
 ## Pendências
 
-Nenhuma pendência de produto identificada no relato. O SHA foi identificado pela referência ao stamp no pedido. Cabe ao Cursor conferir a correspondência da versão entregue com o SHA do stamp e com os pareceres de QA e SegInfo.
+Revisar a apresentação dos três estados e os critérios de aceite. A implementação depende de GO explícito.
 
 ## Próxima ação
 
-Cursor confere a correspondência da versão e, se confirmada, registra `OK` para o HANDOFF-PROD-065. Em caso de divergência, registra o ponto neste mesmo handoff e mantém o ciclo em aberto para correção.
+Cursor revisa a proposta e registra o resultado neste mesmo HANDOFF-PROD-066.
