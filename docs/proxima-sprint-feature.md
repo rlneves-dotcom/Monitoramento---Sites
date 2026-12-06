@@ -1,5 +1,5 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: promovido a SPRINT-016 (docs/46-sprint-016-revisao-continuidade.md) no HANDOFF-PROD-023.
+adiar_encaminhamento: SPRINT-016 entregue tecnicamente (evidência 47 / HANDOFF-PROD-023) aguarda aceite explícito de produto. Sem promoção a sprint numerada e sem GO até o OK da 016.
 
-Sem número e sem autorização de implementação até novo incremento após GO/aceite da 016 (ou arquivamento).
+Sem número e sem autorização de implementação.

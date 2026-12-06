@@ -22,6 +22,8 @@ Disparo automático: quando o watcher vê `status=OK`, o hook chama `scripts/con
 | `nao encaminhar` (legado) | Skip — preferir os marcadores acima |
 | dívida / aguardar saneamento | Skip |
 
+**Regra vigente (SPRINT-016):** texto narrativo do tipo «Sem candidato…» / «Aguardar seleção do GPT», **sem** `adiar_encaminhamento:`, permanece **elegível** à continuidade. Para pausar o encaminhamento, o operador deve usar o marcador explícito `adiar_encaminhamento: <motivo>`.
+
 ## Contrato do GPT (CONTINUIDADE_ADMIN)
 
 1. Usa o contexto embutido em `para-gpt.md`.

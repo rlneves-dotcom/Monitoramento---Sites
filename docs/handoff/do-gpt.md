@@ -1,26 +1,26 @@
 # Resposta GPT
 
 ID: HANDOFF-PROD-023
-Referência: HANDOFF-PROD-022 encerrado OK
-Data: 2026-12-06T03:21:57.3992536Z
+Referência: HANDOFF-PROD-023 / docs/46-sprint-016-revisao-continuidade.md
+Data: 2026-12-06T03:23:49.322Z
 Status: RESPONDIDO
 
 ## Pergunta
 
-Qual proposta pode ser encaminhada para revisão após o aceite da SPRINT-015?
+A SPRINT-016 deve receber GO para esclarecer a elegibilidade de um rascunho narrativo na continuidade pós-aceite ou ser arquivada sem GO?
 
 ## Decisão
 
-Promover a SPRINT-016 para revisão documental da continuidade pós-aceite em [46-sprint-016-revisao-continuidade.md](../46-sprint-016-revisao-continuidade.md). O contexto registra ausência de bloqueio, de dívida técnica e de candidato de feature. A evidência da SPRINT-012 fornece o ponto de partida para revisar as transições e os marcadores de continuidade.
+SPRINT-016 **ACORDADA**. **GO explícito** para acrescentar uma linha em `continuidade-pos-aceite.md` esclarecendo a regra vigente: um rascunho com texto como «Sem candidato…» permanece elegível à continuidade na ausência de `adiar_encaminhamento:`. Para pausar o encaminhamento, o operador deve usar esse marcador explícito.
 
 ## Impacto
 
-O Cursor recebe uma proposta de revisão documental. A implementação depende de GO explícito.
+O esclarecimento torna a regra visível para quem opera a continuidade pós-aceite. O escopo é documental e administrativo. Mantêm-se o wake de 60 minutos e as restrições do parecer sobre CreateAgent, deploy, gasto, rede e código de produto.
 
 ## Pendências
 
-O trecho de evidência está truncado no critério sobre o rascunho. A revisão deve confirmar o comportamento de cada marcador ou registrar a lacuna.
+Conferir o texto final com a evidência 39 e registrar a validação de QA e SegInfo da mesma versão documental conforme a SPRINT-012. O aceite explícito de produto fica pendente até a entrega técnica.
 
 ## Próxima ação
 
-Cursor deve revisar a proposta e registrar o parecer no HANDOFF-PROD-023.
+Cursor deve registrar a SPRINT-016 como ACORDADA, aplicar o esclarecimento autorizado e devolver a entrega técnica com evidências no HANDOFF-PROD-023, em AGUARDANDO_GPT. O status OK fica reservado ao aceite explícito de produto da mesma versão entregue.
