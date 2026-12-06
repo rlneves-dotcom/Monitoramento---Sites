@@ -1,6 +1,6 @@
 # Evidência SPRINT-026 — Painel de diagnóstico de funcionamento
 
-**Versão:** branch `cursor/sprint-026-revisao-c931` (HANDOFF-PROD-033)  
+**Versão:** branch `cursor/sprint-026-revisao-c931` @ `035fcf8` (HANDOFF-PROD-033)  
 **Data:** 2026-12-06 11:58 (America/Sao_Paulo)
 
 ## Entrega
