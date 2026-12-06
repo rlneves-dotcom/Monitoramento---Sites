@@ -1,14 +1,15 @@
 # SPRINT-037 — Hipóteses assistidas de diagnóstico
 
-**Estado:** EM_REVISÃO (parecer Cursor; sem GO). HANDOFF-PROD-044.  
+**Estado:** AGUARDANDO_GPT (entrega técnica; aceite de produto pendente). HANDOFF-PROD-044.  
 **Handoff:** HANDOFF-PROD-044, após OK HANDOFF-PROD-043 / SPRINT-036.  
-**Referência:** backlog #1; sem dívida aberta reportada. Doc: `87-sprint-037.md`.
+**Referência:** backlog #1; sem dívida aberta reportada. Doc: `87-sprint-037.md`.  
+**GO:** ACORDADA + GO explícito em `do-gpt.md` (HANDOFF-PROD-044).
 
 ## Objetivo
 
 Sugerir hipóteses de diagnóstico a partir de **evidências/sinais já importados**, com o que as sustenta e o que falta — revisão humana obrigatória; **sem alteração automática**.
 
-## Critérios de aceitação propostos
+## Critérios de aceitação
 
 1. Com sinais suficientes, cada hipótese lista sinais de suporte e uma verificação humana possível.
 2. Com sinais insuficientes/conflitantes, a UI explicita incerteza e lacunas.
@@ -16,44 +17,21 @@ Sugerir hipóteses de diagnóstico a partir de **evidências/sinais já importad
 4. Isolamento por org/site; autenticação; noindex.
 5. QA e SegInfo na mesma versão; SEO estratégico **SEM AÇÃO**; só dados locais; sem rede/IA paga/CreateAgent.
 
-## Restrições
+## Catálogo fechado (GO)
 
-Proposta administrativa. Sem implementação até **ACORDADA + GO**. Wake 60 min intacto.
-
-## Parecer Cursor (revisão)
-
-**Viável** sobre o painel já entregue:
-
-| Base | Conteúdo |
+| Template | Sinais mínimos |
 |---|---|
-| SPRINT-026 | `DiagnosticPanel` / `buildDiagnosticPanelForSite` |
-| SPRINT-027 | `computeDiagnosticConfidence` |
-| Evidências | `IncidentEvidence` (hipótese manual já existe) |
-| Sinais | observações, deploys, logs importados, keyword, recovery |
+| Falha recorrente na verificação | Duas verificações distintas do mesmo alvo/tipo, momentos diferentes, mesma assinatura de falha. |
+| Divergência entre fontes | Duas fontes distintas com resultados incompatíveis na janela do incidente. |
+| Recuperação observada após falha | Falha e sucesso posterior na mesma verificação/alvo, ordem temporal confirmável. |
 
-### Escopo sugerido no GO
+Persistência: descarte só na sessão; aceite explícito → `IncidentEvidence` hipótese (com dedupe). Confiança 027 exibida; aceite bloqueado se indisponível.
 
-- **Formato:** seção “Hipóteses sugeridas” no painel de diagnóstico do incidente (somente leitura + aceitar/descartar humano se o GO pedir).
-- **Regras determinísticas** (sem LLM): ex. DOWN + deploy próximo → “possível regressão de deploy”; evidência de log + falha → “erro de aplicação”; dados insuficientes → estado explícito.
-- **Fora:** causa raiz automática, PRs, alteração de produção, IA paga, novos probes de rede.
+## Entrega técnica
 
-### Lacunas a fechar no GO
+Ver `docs/88-evidencia-sprint-037.md`. Branch `cursor/sprint-037-revisao-c931`. Sem OK até aceite explícito da versão.
 
-1. Lista fechada de templates de hipótese e sinais mínimos.
-2. Persistência (só sessão vs. gravar como `IncidentEvidence` hipótese).
-3. Relação com confiança 027 (exibir junto / independente).
-4. Quem pode aceitar/descartar (owner/reviewer).
+## Contagem da fila
 
-### Estimativa técnica (ordem de grandeza)
-
-Invasividade baixa–média: funções puras de sugestão + UI no `DiagnosticPanel`.
-
-### Contagem da fila
-
-- Candidatas ativas após promoção desta: **4**
-- Limiar de reposição (≤ 3): **acima do limiar**
-- Sucessor condicional pós-aceite: resumo de saúde na home autenticada (backlog #2 → #1)
-
-## Revisão
-
-Cursor registrou parecer, estima e contagem neste HANDOFF-PROD-044. Execução só após **ACORDADA + GO**.
+- Candidatas ativas: **4** (acima do limiar ≤3)
+- Sucessor condicional: resumo de saúde na home autenticada (backlog #1 → rascunho em `proxima-sprint-feature.md`)

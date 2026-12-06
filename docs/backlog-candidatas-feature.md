@@ -27,7 +27,7 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Administração comercial local | **Concluída** SPRINT-034 (HANDOFF-PROD-041 OK @ `8539704`). |
 | — | Validação de piloto | **Concluída** SPRINT-035 (HANDOFF-PROD-042 OK @ `43a17e5`). |
 | — | Alertas observacionais com deduplicação | **Concluída** SPRINT-036 (HANDOFF-PROD-043 OK @ `0fa7957`). |
-| — | Hipóteses assistidas de diagnóstico | **Promovida** a SPRINT-037 (HANDOFF-PROD-044, doc 87); EM_REVISÃO. |
+| — | Hipóteses assistidas de diagnóstico | **Promovida** a SPRINT-037 (HANDOFF-PROD-044, docs 87/88); AGUARDANDO_GPT (entrega). |
 | 1 | Resumo de saúde na home autenticada | Visão condensada dos sites após login, só dados já calculados; sem novos probes nem rede. |
 | 2 | Exportação de evidências do incidente | Pacote local autenticado das evidências já anexadas; sem upload externo nem publicação. |
 | 3 | Inventário de conectores locais | Listar conectores configuráveis e estado sem ativar rede externa. |

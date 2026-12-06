@@ -15,8 +15,10 @@ import {
   confidenceLevelLabel,
   MICROCOPY_CONFIDENCE,
 } from "@/lib/diagnostic-confidence";
+import { computeAssistedHypotheses } from "@/lib/diagnostic-hypotheses";
 import { evidenceKindLabel } from "@/lib/incident-evidence";
 import { classificationLabel } from "@/lib/health";
+import { DiagnosticHypothesesPanel } from "@/components/DiagnosticHypothesesPanel";
 
 function ObservationList({ view }: { view: IncidentDiagnosticView }) {
   if (view.observations.status === "NO_INCIDENT_TIME") {
@@ -157,8 +159,17 @@ function ConfidenceSection({ view }: { view: IncidentDiagnosticView }) {
   );
 }
 
-function IncidentDiagnosticBlock({ view }: { view: IncidentDiagnosticView }) {
+function IncidentDiagnosticBlock({
+  view,
+  organizationId,
+  siteId,
+}: {
+  view: IncidentDiagnosticView;
+  organizationId: string;
+  siteId: string;
+}) {
   const inc = view.incident;
+  const assisted = computeAssistedHypotheses(view);
   return (
     <div style={{ marginTop: "1rem" }}>
       <h3 style={{ fontSize: "1rem", marginBottom: "0.35rem" }}>
@@ -190,6 +201,13 @@ function IncidentDiagnosticBlock({ view }: { view: IncidentDiagnosticView }) {
         items={view.evidence.hypotheses}
         empty={MICROCOPY_DIAG.emptyHypothesis}
         truncated={view.evidence.hypothesisTruncated}
+      />
+
+      <DiagnosticHypothesesPanel
+        organizationId={organizationId}
+        siteId={siteId}
+        incidentId={inc.id}
+        assisted={assisted}
       />
 
       <h4 style={{ fontSize: "0.95rem" }}>{MICROCOPY_DIAG.versionDeploy}</h4>
@@ -277,7 +295,13 @@ export async function DiagnosticPanel({
               </li>
             ))}
           </ul>
-          {selected ? <IncidentDiagnosticBlock view={selected} /> : null}
+          {selected ? (
+            <IncidentDiagnosticBlock
+              view={selected}
+              organizationId={organizationId}
+              siteId={siteId}
+            />
+          ) : null}
         </>
       )}
     </section>

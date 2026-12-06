@@ -227,3 +227,54 @@ export function evidenceKindLabel(kind: string, isHypothesis: boolean): string {
   if (kind === EVIDENCE_KIND.VERSION_REF) return MICROCOPY_EVIDENCE.versionRef;
   return MICROCOPY_EVIDENCE.labelEvidence;
 }
+
+/**
+ * Persiste aceite explícito de hipótese assistida (SPRINT-037).
+ * Idempotente no mesmo acceptKey; não confirma causa nem dispara correção.
+ */
+export async function acceptAssistedHypothesisEvidence(
+  userId: string,
+  organizationId: string,
+  siteId: string,
+  incidentId: string,
+  input: {
+    description: string;
+    acceptKey: string;
+  },
+): Promise<{ evidence: IncidentEvidence; created: boolean }> {
+  await requireIncidentEditPermission(userId, organizationId);
+  await requireIncidentInScope(organizationId, siteId, incidentId);
+
+  const description = validateEvidenceDescription(input.description);
+  const key = input.acceptKey.trim();
+  if (!key) throw new Error("ACCEPT_KEY_EMPTY");
+
+  const existing = await prisma.incidentEvidence.findMany({
+    where: {
+      organizationId,
+      siteId,
+      incidentId,
+      removedAt: null,
+      isHypothesis: true,
+    },
+  });
+  const duplicate = existing.find((e) => e.description.includes(key));
+  if (duplicate) {
+    return { evidence: duplicate, created: false };
+  }
+
+  const evidence = await addIncidentEvidence(
+    userId,
+    organizationId,
+    siteId,
+    incidentId,
+    {
+      evidenceKind: EVIDENCE_KIND.MANUAL_OBSERVATION,
+      description,
+      isHypothesis: true,
+      source: EVIDENCE_SOURCE.CLIENT_PROVIDED,
+      occurredAt: new Date(),
+    },
+  );
+  return { evidence, created: true };
+}
