@@ -199,10 +199,66 @@ model Site {
   incidents            SiteIncident[]
   maintenanceWindows   MaintenanceWindow[]
   localProbeSchedule   LocalProbeSchedule?
+  keywordExpectation   SiteKeywordExpectation?
+  contentFixtures      LocalContentFixture[]
+  keywordResults       KeywordIntegrityResult[]
 
   @@unique([organizationId, hostnameNormalized])
   @@index([organizationId, active])
   @@index([organizationId, authorizationStatus])
+}
+
+/// Palavra-chave esperada por site (SPRINT-019) — só fixtures locais
+model SiteKeywordExpectation {
+  id              String   @id @default(cuid())
+  siteId          String   @unique
+  organizationId  String
+  /// UTF-8; limite de bytes validado na aplicação (256)
+  expectedKeyword String
+  updatedByUserId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+}
+
+/// Fixture de conteúdo local por site — nunca URL/fetch
+model LocalContentFixture {
+  id             String   @id @default(cuid())
+  siteId         String
+  organizationId String
+  /// Identificador estável da fixture (sem URL)
+  fixtureKey     String
+  /// UTF-8; limite 256 KiB validado na aplicação
+  body           String
+  /// AVAILABLE | RESTRICTED
+  availability   String   @default("AVAILABLE")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@unique([siteId, fixtureKey])
+  @@index([organizationId, siteId])
+}
+
+/// Resultado de avaliação — evidência mínima (sem corpo da fixture)
+model KeywordIntegrityResult {
+  id             String   @id @default(cuid())
+  siteId         String
+  organizationId String
+  fixtureId      String
+  /// PRESENT | ABSENT | INCONCLUSIVE
+  result         String
+  reason         String
+  evaluatedAt    DateTime @default(now())
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([siteId, evaluatedAt])
+  @@index([organizationId, evaluatedAt])
 }
 
 /// Agendamento de probe local (SPRINT-018) — só sites 127.0.0.1

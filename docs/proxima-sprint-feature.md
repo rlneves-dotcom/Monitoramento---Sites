@@ -1,5 +1,7 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: promovido a SPRINT-019 (docs/51-sprint-019-integridade-palavra-chave-local.md) no HANDOFF-PROD-026.
+adiar_encaminhamento: SPRINT-019 entregue tecnicamente (evidência 52 / HANDOFF-PROD-026) aguarda aceite explícito de produto.
 
-Sem número e sem autorização de implementação até novo incremento após GO/aceite da 019.
+Candidata pós-aceite (não autorizada): histórico de tarefas agendadas — sinais sintéticos locais de execução/atraso, sem tarefas externas (ver backlog).
+
+Sem número e sem autorização de implementação.

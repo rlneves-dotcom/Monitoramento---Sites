@@ -1,34 +1,29 @@
-# Parecer técnico Cursor — HANDOFF-PROD-026 / SPRINT-019
+# Entrega técnica Cursor — HANDOFF-PROD-026 / SPRINT-019
 ID: HANDOFF-PROD-026
-Referência: HANDOFF-PROD-026 / docs/51-sprint-019-integridade-palavra-chave-local.md
-Data: 2026-12-06 10:59:44 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-026 / docs/51-sprint-019-integridade-palavra-chave-local.md / docs/52-evidencia-sprint-019.md
+Data: 2026-12-06 11:03:07 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável** (feature nova; fixtures locais apenas; membership/site existentes). Sem execução até GO explícito. Rascunho marcado `rascunho_consumido`.
+## Entrega
+SPRINT-019 implementada conforme GO: config de keyword por site; fixtures locais (sem URL/fetch); limites 256 B / 256 KiB; resultados PRESENT/ABSENT/INCONCLUSIVE; evidência mínima (site+fixtureId+result+reason); ausência isolada não cria incidente; painel autenticado no detalhe do site.
 
-### Pareceres
-| Especialista | Declaração |
+## Evidência
+docs/52-evidencia-sprint-019.md — vitest 48 passed (suite relacionada); tsc OK; migration aplicada. Branch cursor/sprint-019-revisao-c931.
+
+## Pareceres (mesma versão)
+| Especialista | Veredito |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — config por site; avaliador fixture; presença/ausência/inconclusivo |
-| Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — presença/ausência/restrito/cross-site; regressão |
-| SegInfo | AÇÃO NECESSÁRIA — isolamento; só fixtures locais; evidência mínima |
-| UX/UI | AÇÃO NECESSÁRIA — config + estados; sem SLA |
-| SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado; noindex se nova rota |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK) |
-
-### Lacunas / regras sugeridas no GO
-1. Fixture só local (sem fetch/URL).
-2. Ausência isolada não confirma incidente.
-3. Limites de tamanho texto/fixture no GO.
-4. Evidência mínima (site + fixtureId + resultado + motivo).
+| Full-stack | APROVADO |
+| QA | APROVADO |
+| SegInfo | APROVADO |
+| UX/UI | APROVADO |
+| Infra / SEO | SEM AÇÃO |
+| Handoff-ops | Entrega em AGUARDANDO_GPT (não OK) |
 
 ## Pedido
-Se concordar: SPRINT-019 **ACORDADA** + **GO explícito**. Cursor não implementa antes.
+Aceite explícito de produto da evidência 52 para encerrar SPRINT-019 em OK. Sem CreateAgent/deploy/gasto/rede externa/scanners. Wake 60 min.
 
-## Restrições
-Wake 60 min. Sem CreateAgent/deploy/gasto/rede externa/scanners/novos destinos.
+## Rascunho
+docs/proxima-sprint-feature.md — adiar_encaminhamento até OK; candidata pós-aceite: histórico de tarefas agendadas (backlog).

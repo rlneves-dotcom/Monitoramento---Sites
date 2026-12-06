@@ -13,6 +13,7 @@ import {
   isReviewerRole,
 } from "@/lib/authorization";
 import { ObserveLocalButton } from "@/components/ObserveLocalButton";
+import { KeywordIntegrityPanel } from "@/components/KeywordIntegrityPanel";
 import { LocalProbeSchedulePanel } from "@/components/LocalProbeSchedulePanel";
 import { MaintenanceWindowsPanel } from "@/components/MaintenanceWindowsPanel";
 import { SiteAvailabilityMetricsPanel } from "@/components/SiteAvailabilityMetrics";
@@ -27,6 +28,11 @@ import {
   listObservationsForSite,
   localObservationFlash,
 } from "@/lib/health";
+import {
+  getKeywordExpectation,
+  listFixturesForSite,
+  listKeywordResults,
+} from "@/lib/keyword-integrity";
 import {
   listMaintenanceWindowsForSite,
   MICROCOPY_MAINTENANCE,
@@ -88,14 +94,25 @@ export default async function SiteDetailPage({
     );
   }
 
-  const [health, observations, incidents, metrics, maintenanceWindows] =
-    await Promise.all([
-      getSiteHealthSummary(user.id, orgId, site),
-      listObservationsForSite(user.id, orgId, siteId),
-      listIncidentsForSite(user.id, orgId, siteId),
-      getSiteAvailabilityMetrics(user.id, orgId, siteId),
-      listMaintenanceWindowsForSite(user.id, orgId, siteId),
-    ]);
+  const [
+    health,
+    observations,
+    incidents,
+    metrics,
+    maintenanceWindows,
+    keywordExpectation,
+    keywordFixtures,
+    keywordResults,
+  ] = await Promise.all([
+    getSiteHealthSummary(user.id, orgId, site),
+    listObservationsForSite(user.id, orgId, siteId),
+    listIncidentsForSite(user.id, orgId, siteId),
+    getSiteAvailabilityMetrics(user.id, orgId, siteId),
+    listMaintenanceWindowsForSite(user.id, orgId, siteId),
+    getKeywordExpectation(user.id, orgId, siteId),
+    listFixturesForSite(user.id, orgId, siteId),
+    listKeywordResults(user.id, orgId, siteId),
+  ]);
 
   const expired = isPendingExpired(site);
   const statusLabel = authorizationStatusLabel(site);
@@ -186,6 +203,14 @@ export default async function SiteDetailPage({
               schedule={localSchedule}
             />
           ) : null}
+
+          <KeywordIntegrityPanel
+            organizationId={orgId}
+            siteId={site.id}
+            expectation={keywordExpectation}
+            fixtures={keywordFixtures}
+            results={keywordResults}
+          />
           {!health.eligible ? (
             <div className="alert alert-warning" role="status">
               {MICROCOPY_HEALTH.notEligible}
