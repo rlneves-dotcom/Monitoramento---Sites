@@ -3,7 +3,7 @@
 **Versão:** `sprint-008-seo` (branch `cursor/sprint-008-seo-c931`)  
 **Data:** 2026-12-05 22:55 (America/Sao_Paulo)  
 **Ambiente:** local (Next.js 15.5.29; sem publicação)  
-**Handoff:** HANDOFF-PROD-010 (GO local A1–A5)
+**Handoff:** HANDOFF-PROD-010 (GO local A1–A5; **aceite de produto GPT 2026-12-05 22:57 America/Sao_Paulo**)
 
 ## Convivência de rotas
 
@@ -47,8 +47,12 @@ sitemap.xml → / , /disponibilidade-integridade , /planos , /faq
 | UX/UI | **APROVADO** — chrome público, banner, hierarquia |
 | QA | **APROVADO** — 58/58 + lint + build + smoke HTTP |
 | SegInfo | **APROVADO** — privadas autenticadas; público sem dados sensíveis; noindex local |
-| SEO estratégico (GPT) | Aguardando aceite de produto neste handoff |
+| SEO estratégico (GPT) | **APROVADO** — aceite de produto A1–A5 local (do-gpt.md) |
 | Infra / Economia / CreateAgent | SEM AÇÃO — sem publish/DNS/analytics/gasto |
+
+## Aceite de produto
+
+**APROVADO** (HANDOFF-PROD-010). Sem ajustes bloqueantes. Marca, domínio, canonical definitivo e liberação de indexação ficam para decisão posterior. Handoff encerrado `OK`.
 
 ## Restrições
 

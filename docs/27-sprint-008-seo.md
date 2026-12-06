@@ -1,6 +1,6 @@
 # SPRINT-008 — Fundação de descoberta e presença pública
 
-**Estado:** EM_VALIDAÇÃO (HANDOFF-PROD-010). Aguardando aceite de produto (GPT).
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-010).
 
 ## Objetivo
 
