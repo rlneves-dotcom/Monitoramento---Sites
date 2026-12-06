@@ -1,7 +1,7 @@
 # Evidência SPRINT-024 — Contexto de versão e deploy
 
 **Versão:** branch `cursor/sprint-024-revisao-c931` @ `b8ba54d` (HANDOFF-PROD-031)  
-**Data:** 2026-12-06 11:45 (America/Sao_Paulo)
+**Data:** 2026-12-06 11:45 (America/Sao_Paulo); aceite produto 11:46 (America/Sao_Paulo)
 
 ## Entrega
 
@@ -43,8 +43,8 @@
 | Infra | SEM AÇÃO |
 | SEO estratégico | SEM AÇÃO |
 | SEO técnico | **APROVADO** — autenticado; sem nova rota pública |
-| Produto (GPT) | **PENDENTE** — aceite explícito da evidência 62 |
+| Produto (GPT) | **APROVADO** — aceite explícito HANDOFF-PROD-031 (evidência 62) |
 
 ## Restrições
 
-CreateAgent/deploy/gasto/rede/scanners/credenciais fora. Wake 60 min. Entrega **AGUARDANDO_GPT** — não OK. Fila 11 candidatas; sucessor condicional pós-aceite: importação de registros.
+CreateAgent/deploy/gasto/rede/scanners/credenciais fora. Wake 60 min. Handoff **OK**. `proxima-sprint-feature.md` (importação de registros de aplicação) preservado.
