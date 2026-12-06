@@ -27,11 +27,13 @@ import {
   filterSitesByHealth,
   filterSitesByName,
   formatVisibleSitesCount,
+  readSiteFreshnessFilterFromSession,
   readSiteHealthFilterFromSession,
   siteFreshnessFilterLabel,
   siteHealthFilterLabel,
   siteListSortLabel,
   sortSitesByNameAsc,
+  writeSiteFreshnessFilterToSession,
   writeSiteHealthFilterToSession,
   type SiteFreshnessFilter,
   type SiteHealthFilter,
@@ -155,15 +157,24 @@ export function SitesHealthFilter({
   useEffect(() => {
     if (!organizationId) {
       setFilter(SITE_HEALTH_FILTER.ALL);
+      setFreshnessFilter(SITE_FRESHNESS_FILTER.ALL);
       return;
     }
     setFilter(readSiteHealthFilterFromSession(organizationId));
+    setFreshnessFilter(readSiteFreshnessFilterFromSession(organizationId));
   }, [organizationId]);
 
   function selectHealthFilter(next: SiteHealthFilter) {
     setFilter(next);
     if (organizationId) {
       writeSiteHealthFilterToSession(organizationId, next);
+    }
+  }
+
+  function selectFreshnessFilter(next: SiteFreshnessFilter) {
+    setFreshnessFilter(next);
+    if (organizationId) {
+      writeSiteFreshnessFilterToSession(organizationId, next);
     }
   }
 
@@ -204,7 +215,7 @@ export function SitesHealthFilter({
 
   function resetAllFilters() {
     selectHealthFilter(SITE_HEALTH_FILTER.ALL);
-    setFreshnessFilter(SITE_FRESHNESS_FILTER.ALL);
+    selectFreshnessFilter(SITE_FRESHNESS_FILTER.ALL);
     setNameQuery("");
   }
 
@@ -287,7 +298,7 @@ export function SitesHealthFilter({
                   name="sites-freshness-filter"
                   value={option}
                   checked={selected}
-                  onChange={() => setFreshnessFilter(option)}
+                  onChange={() => selectFreshnessFilter(option)}
                   style={{ marginRight: "0.35rem" }}
                 />
                 {siteFreshnessFilterLabel(option)}

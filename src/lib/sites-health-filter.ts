@@ -390,3 +390,51 @@ export function writeSiteHealthFilterToSession(
     // preferência permanece só em memória
   }
 }
+
+/** Prefixo sessionStorage do filtro de atualidade (SPRINT-071). */
+export const SITE_FRESHNESS_FILTER_SESSION_PREFIX = "sites.freshnessFilter:";
+
+export function siteFreshnessFilterSessionKey(organizationId: string): string {
+  return `${SITE_FRESHNESS_FILTER_SESSION_PREFIX}${organizationId}`;
+}
+
+export function parseStoredSiteFreshnessFilter(
+  raw: string | null | undefined,
+): SiteFreshnessFilter | null {
+  if (raw == null || raw === "") return null;
+  return (SITE_FRESHNESS_FILTER_OPTIONS as readonly string[]).includes(raw)
+    ? (raw as SiteFreshnessFilter)
+    : null;
+}
+
+export function readSiteFreshnessFilterFromSession(
+  organizationId: string,
+): SiteFreshnessFilter {
+  if (!organizationId) return SITE_FRESHNESS_FILTER.ALL;
+  try {
+    const raw = sessionStorage.getItem(
+      siteFreshnessFilterSessionKey(organizationId),
+    );
+    return parseStoredSiteFreshnessFilter(raw) ?? SITE_FRESHNESS_FILTER.ALL;
+  } catch {
+    return SITE_FRESHNESS_FILTER.ALL;
+  }
+}
+
+/** ALL remove a chave. Falha de storage é engolida. */
+export function writeSiteFreshnessFilterToSession(
+  organizationId: string,
+  filter: SiteFreshnessFilter,
+): void {
+  if (!organizationId) return;
+  try {
+    const key = siteFreshnessFilterSessionKey(organizationId);
+    if (filter === SITE_FRESHNESS_FILTER.ALL) {
+      sessionStorage.removeItem(key);
+    } else {
+      sessionStorage.setItem(key, filter);
+    }
+  } catch {
+    // preferência permanece só em memória
+  }
+}

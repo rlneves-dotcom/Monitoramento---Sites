@@ -13,14 +13,18 @@ import {
   formatVisibleSitesCount,
   isUnclassifiedHealthCode,
   normalizeSiteNameForSearch,
+  parseStoredSiteFreshnessFilter,
   parseStoredSiteHealthFilter,
+  readSiteFreshnessFilterFromSession,
   readSiteHealthFilterFromSession,
   siteFreshnessFilterLabel,
+  siteFreshnessFilterSessionKey,
   siteHealthBucket,
   siteHealthFilterSessionKey,
   siteListSortLabel,
   sortSitesByHealthFailureFirst,
   sortSitesByNameAsc,
+  writeSiteFreshnessFilterToSession,
   writeSiteHealthFilterToSession,
 } from "@/lib/sites-health-filter";
 
@@ -423,6 +427,66 @@ describe("SPRINT-069 sessionStorage filtro saúde", () => {
     store.set(siteHealthFilterSessionKey("org-x"), "WEIRD");
     expect(readSiteHealthFilterFromSession("org-x")).toBe(
       SITE_HEALTH_FILTER.ALL,
+    );
+  });
+});
+
+describe("SPRINT-071 sessionStorage filtro atualidade", () => {
+  const store = new Map<string, string>();
+  const fakeStorage = {
+    getItem: (k: string) => (store.has(k) ? store.get(k)! : null),
+    setItem: (k: string, v: string) => {
+      store.set(k, v);
+    },
+    removeItem: (k: string) => {
+      store.delete(k);
+    },
+  };
+
+  beforeAll(() => {
+    Object.defineProperty(globalThis, "sessionStorage", {
+      configurable: true,
+      value: fakeStorage,
+    });
+  });
+
+  beforeEach(() => {
+    store.clear();
+  });
+
+  it("chave por orgId; parse válido/inválido", () => {
+    expect(siteFreshnessFilterSessionKey("org-a")).toBe(
+      "sites.freshnessFilter:org-a",
+    );
+    expect(parseStoredSiteFreshnessFilter("STALE")).toBe(
+      SITE_FRESHNESS_FILTER.STALE,
+    );
+    expect(parseStoredSiteFreshnessFilter("NOPE")).toBeNull();
+  });
+
+  it("grava, lê, ALL remove; isolamento por org", () => {
+    writeSiteFreshnessFilterToSession("org-a", SITE_FRESHNESS_FILTER.RECENT);
+    expect(readSiteFreshnessFilterFromSession("org-a")).toBe(
+      SITE_FRESHNESS_FILTER.RECENT,
+    );
+    writeSiteFreshnessFilterToSession("org-b", SITE_FRESHNESS_FILTER.MISSING);
+    expect(readSiteFreshnessFilterFromSession("org-a")).toBe(
+      SITE_FRESHNESS_FILTER.RECENT,
+    );
+    writeSiteFreshnessFilterToSession("org-a", SITE_FRESHNESS_FILTER.ALL);
+    expect(store.has(siteFreshnessFilterSessionKey("org-a"))).toBe(false);
+    expect(readSiteFreshnessFilterFromSession("org-a")).toBe(
+      SITE_FRESHNESS_FILTER.ALL,
+    );
+  });
+
+  it("valor inválido → ALL; org vazia sem tocar storage", () => {
+    expect(readSiteFreshnessFilterFromSession("")).toBe(
+      SITE_FRESHNESS_FILTER.ALL,
+    );
+    store.set(siteFreshnessFilterSessionKey("org-x"), "WEIRD");
+    expect(readSiteFreshnessFilterFromSession("org-x")).toBe(
+      SITE_FRESHNESS_FILTER.ALL,
     );
   });
 });
