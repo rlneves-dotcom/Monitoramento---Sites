@@ -127,6 +127,25 @@ Assert-True ($invokeSrc -match 'function Build-ContinuityAdminPrompt') "Build-Co
 Assert-True ($invokeSrc -match 'CONTINUIDADE_ADMIN') "invoke referencia CONTINUIDADE_ADMIN"
 Assert-True ($invokeSrc -match 'materializar UMA proposta') "prompt continuidade permite materializar sprint doc"
 Assert-True ($invokeSrc -match 'Não inicie outro HANDOFF') "ambos os prompts proibem novo HANDOFF paralelo"
+Assert-True ($invokeSrc -notmatch '\$Id:') "regressao: nenhum `$Id:` literal (quebra parser PS)"
+
+# Gate de parsing PowerShell dos scripts alterados (A1 contrato)
+$parseTargets = @(
+    (Join-Path $Root "scripts\invoke-gpt-handoff.ps1"),
+    (Join-Path $Root "scripts\continue-after-ok.ps1"),
+    (Join-Path $Root "scripts\lib\handoff-continuity.ps1")
+)
+foreach ($psFile in $parseTargets) {
+    $tokens = $null
+    $errs = $null
+    $null = [System.Management.Automation.Language.Parser]::ParseFile($psFile, [ref]$tokens, [ref]$errs)
+    Assert-True ($null -eq $errs -or $errs.Count -eq 0) ("parse OK " + [IO.Path]::GetFileName($psFile))
+}
+
+# Execução controlada do orquestrador (DryRun — sem Codex/gasto)
+$invDry = & powershell -NoProfile -ExecutionPolicy Bypass -File $invokeScript -ProjectRoot $Root -DryRun 2>&1 | Out-String
+Assert-True ($LASTEXITCODE -eq 0 -or $invDry -match "Skip:|DryRun:|Abort:|invoke-gpt-handoff start") "invoke DryRun executa (parser ok)"
+Assert-True ($invDry -notmatch "Variable reference is not valid") "invoke DryRun sem erro de interpolacao"
 
 # Parser de invoke/watch (mesmo regex)
 $parseOk = "id: HANDOFF-PROD-016" -match '(?im)^\s*id\s*:\s*(HANDOFF-[A-Z0-9-]+)\s*$'

@@ -233,7 +233,7 @@ function Build-HandoffPrompt {
     return @"
 Você é o GPT de produto no canal handoff local do projeto Monitoramento - Sites (NÃO Eloevo).
 
-Tarefa: responder o pedido ativo $Id sem inventar código fora do protocolo.
+Tarefa: responder o pedido ativo ${Id} sem inventar código fora do protocolo.
 
 Regras obrigatórias:
 1) Leia docs/handoff/para-gpt.md (conteúdo abaixo) e docs/handoff/README.md.
@@ -241,7 +241,7 @@ Regras obrigatórias:
 3) Atualize docs/handoff/estado.md para status AGUARDANDO_CURSOR, mesmo ID, ultimo_autor GPT, proximo_responsavel CURSOR, atualizado_em em ISO UTC.
 4) Use gravação atômica (arquivo .tmp na mesma pasta + rename/move). Ordem: do-gpt.md depois estado.md.
 5) Não chame API OpenAI cobrada aparte; trabalhe só nestes arquivos do handoff.
-6) Não inicie outro HANDOFF; responda só $Id.
+6) Não inicie outro HANDOFF; responda só ${Id}.
 
 --- estado.md ---
 $estadoTrim
@@ -273,16 +273,16 @@ function Build-ContinuityAdminPrompt {
     return @"
 Você é o GPT de produto no canal handoff local do projeto Monitoramento - Sites (NÃO Eloevo).
 
-Tarefa: CONTINUIDADE ADMINISTRATIVA (modo CONTINUIDADE_ADMIN) no ID $Id — promover proposta de revisão ou justificar parada.
+Tarefa: CONTINUIDADE ADMINISTRATIVA (modo CONTINUIDADE_ADMIN) no ID ${Id} — promover proposta de revisão ou justificar parada.
 
 Regras obrigatórias (contrato A1 — distinto do handoff genérico):
 1) Use o contexto mínimo já embutido em para-gpt.md (rascunho, dívida/bloqueio, evidência). Não explore o repositório além do permitido abaixo.
 2) Escreva docs/handoff/do-gpt.md (template: ID, Referência, Data, Status RESPONDIDO, Pergunta, Decisão, Impacto, Pendências, Próxima ação).
-3) Transição de estado autorizada neste ID $Id:
+3) Transição de estado autorizada neste ID ${Id}:
    - Elegível: materializar UMA proposta ``docs/NN-sprint-….md`` (somente documentação de sprint; sem código de produto) e atualizar estado.md → AGUARDANDO_CURSOR (ultimo_autor GPT, proximo_responsavel CURSOR, atualizado_em ISO UTC).
    - Bloqueado/inválido: NÃO materializar sprint; estado.md → OK (ou ERRO com relatório).
 4) Gravação atômica (.tmp + rename). Ordem: sprint doc (se houver) → do-gpt.md → estado.md.
-5) Não inicie outro HANDOFF. Não reutilize ID antigo. Responda só $Id.
+5) Não inicie outro HANDOFF. Não reutilize ID antigo. Responda só ${Id}.
 6) Rascunho ≠ GO de execução. Sem CreateAgent, sem deploy, sem editar src/, sem ampliar permissões, sem gasto extra.
 7) Não chame API OpenAI cobrada aparte.
 

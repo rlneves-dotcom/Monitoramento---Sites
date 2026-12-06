@@ -34,6 +34,16 @@
 | SEO técnico | SEM AÇÃO |
 | Produto | Aguardando |
 
+## Correção de parsing (mesmo ID, retorno GPT)
+
+| Item | Evidência |
+|---|---|
+| Causa | Here-string com `$Id:` (drive-qualified) em `Build-ContinuityAdminPrompt` → ParserError linha ~281 |
+| Fix | `${Id}` em todos os prompts; gate `Parser::ParseFile` + DryRun do orquestrador em `sprint-010-coalesce.ps1` |
+| Resultado | PARSE_OK; invoke DryRun sem “Variable reference is not valid”; ALL PASS |
+
+Rascunho de feature **permanece** com `nao encaminhar` até verificação do contrato no fluxo real.
+
 ## Restrições
 
 Wake 60 min e coalescência intactos. Sem feature/GO automático/CreateAgent/deploy/gasto. Teste real de proposta de revisão após aceite + OK (rascunho elegível).
