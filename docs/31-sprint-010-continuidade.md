@@ -1,6 +1,8 @@
 # SPRINT-010 — Continuidade e eficiência do handoff
 
-**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-013). Evidência: `docs/32-evidencia-sprint-010.md`.
+**Estado:** EM_VALIDAÇÃO (reabertura A1/A3; HANDOFF-PROD-014). Evidências: `docs/32-evidencia-sprint-010.md`, `docs/33-evidencia-sprint-010-reabertura.md`.
+
+Verificação de 05/12/2026: o Cursor encerrou HANDOFF-PROD-013 às 23:20:59; o watcher registrou `OK` às 23:21:00, mas o hook registrou `Skip wake/gpt ... status=OK` e nenhuma próxima proposta surgiu. A1 não demonstrou continuidade sem intervenção. Além disso, no mesmo aceite, às 23:20:19, houve POST OK e POST 409 concorrentes, seguido de STEER OK às 23:20:20. A3 sintético não cobriu adequadamente o comportamento real observado. Corrigir ambos, comprovar o fluxo administrativo integral e obter novos pareceres QA/SegInfo na mesma versão. Rascunho de métricas permanece aguardando.
 
 ## Objetivo
 

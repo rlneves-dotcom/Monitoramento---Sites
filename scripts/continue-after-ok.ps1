@@ -1,0 +1,197 @@
+﻿#Requires -Version 5.1
+<#
+.SYNOPSIS
+  Continuidade A1 após estado OK: avalia rascunho/dívida e encaminha AGUARDANDO_GPT
+  para o orquestrador promover a próxima proposta — sem CreateAgent e sem Renato.
+
+.DESCRIPTION
+  Disparado pelo hook quando status=OK. Não grava proposta de feature sozinho
+  (conteúdo é do GPT). Se elegível, escreve para-gpt de continuidade + estado
+  AGUARDANDO_GPT e inicia invoke-gpt-handoff.ps1.
+#>
+[CmdletBinding()]
+param(
+    [string]$ProjectRoot = "",
+    [string]$SignalPath = "",
+    [string]$ClosedId = "",
+    [switch]$DryRun
+)
+
+$ErrorActionPreference = "Stop"
+
+if ([string]::IsNullOrWhiteSpace($ProjectRoot)) {
+    $ProjectRoot = Split-Path -Parent $PSScriptRoot
+}
+
+$HandoffDir = Join-Path $ProjectRoot "docs\handoff"
+$HistoricoDir = Join-Path $HandoffDir "historico"
+$EstadoPath = Join-Path $HandoffDir "estado.md"
+$ParaPath = Join-Path $HandoffDir "para-gpt.md"
+$DraftPath = Join-Path $ProjectRoot "docs\proxima-sprint-feature.md"
+$DebtPath = Join-Path $ProjectRoot "docs\divida-tecnica-aberta.md"
+$BlockPath = Join-Path $HandoffDir "BLOQUEIO"
+$LogPath = Join-Path $HistoricoDir "continuidade.log"
+$InvokeScript = Join-Path $ProjectRoot "scripts\invoke-gpt-handoff.ps1"
+$LastContPath = Join-Path $HandoffDir "wake\last-continuity.json"
+
+foreach ($dir in @($HandoffDir, $HistoricoDir, (Join-Path $HandoffDir "wake"))) {
+    if (-not (Test-Path -LiteralPath $dir)) {
+        New-Item -ItemType Directory -Force -Path $dir | Out-Null
+    }
+}
+
+function Write-ContLog {
+    param([string]$Message, [string]$Level = "INFO")
+    $ts = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+    $line = "[$ts] [$Level] $Message"
+    Add-Content -LiteralPath $LogPath -Value $line -Encoding UTF8
+    Write-Host $line
+}
+
+function Get-EstadoField {
+    param([string]$Path, [string]$Name)
+    if (-not (Test-Path -LiteralPath $Path)) { return "" }
+    foreach ($line in Get-Content -LiteralPath $Path -Encoding UTF8) {
+        if ($line -match ("^\s*" + [regex]::Escape($Name) + "\s*:\s*(.+)\s*$")) {
+            return $Matches[1].Trim()
+        }
+    }
+    return ""
+}
+
+function Write-AtomicText {
+    param([string]$Path, [string]$Content)
+    $tmp = "$Path.tmp"
+    [System.IO.File]::WriteAllText($tmp, $Content, [System.Text.UTF8Encoding]::new($false))
+    Move-Item -LiteralPath $tmp -Destination $Path -Force
+}
+
+$id = $ClosedId.Trim().ToUpperInvariant()
+if ([string]::IsNullOrWhiteSpace($id)) {
+    $id = (Get-EstadoField -Path $EstadoPath -Name "id").ToUpperInvariant()
+}
+$status = (Get-EstadoField -Path $EstadoPath -Name "status").ToUpperInvariant()
+
+Write-ContLog "continue-after-ok start id=$id status=$status DryRun=$DryRun"
+
+if ($status -ne "OK") {
+    Write-ContLog "Skip: estado não é OK (status=$status)"
+    exit 0
+}
+
+# Idempotência: não reabrir continuidade para o mesmo OK já processado
+if (Test-Path -LiteralPath $LastContPath) {
+    try {
+        $prev = Get-Content -LiteralPath $LastContPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        if (([string]$prev.id).ToUpperInvariant() -eq $id -and ([string]$prev.result) -match "^(INVOKED|SKIP_)") {
+            Write-ContLog "Skip: continuidade já registrada para id=$id result=$($prev.result)"
+            exit 0
+        }
+    }
+    catch { }
+}
+
+function Save-ContResult {
+    param([string]$Result, [string]$Detail)
+    $obj = [ordered]@{
+        id        = $id
+        result    = $Result
+        detail    = $Detail
+        at        = (Get-Date).ToUniversalTime().ToString("o")
+    }
+    $json = ($obj | ConvertTo-Json -Compress)
+    $tmp = "$LastContPath.tmp"
+    Set-Content -LiteralPath $tmp -Value $json -Encoding UTF8
+    Move-Item -LiteralPath $tmp -Destination $LastContPath -Force
+}
+
+if (Test-Path -LiteralPath $BlockPath) {
+    Write-ContLog "Skip: BLOQUEIO presente — parar e reportar" "WARN"
+    Save-ContResult -Result "SKIP_BLOQUEIO" -Detail "BLOQUEIO file present"
+    exit 0
+}
+
+if (Test-Path -LiteralPath $DebtPath) {
+    $debt = Get-Content -LiteralPath $DebtPath -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+    if ($debt -match "(?i)aberta|pendente|bloqueia\s+feature") {
+        Write-ContLog "Skip: dívida técnica aberta — saneamento exclusivo" "WARN"
+        Save-ContResult -Result "SKIP_DIVIDA" -Detail "divida-tecnica-aberta.md"
+        exit 0
+    }
+}
+
+if (-not (Test-Path -LiteralPath $DraftPath)) {
+    Write-ContLog "Skip: proxima-sprint-feature.md ausente — GPT deve justificar no próximo GO" "WARN"
+    Save-ContResult -Result "SKIP_SEM_RASCUNHO" -Detail "draft missing"
+    exit 0
+}
+
+$draft = Get-Content -LiteralPath $DraftPath -Raw -Encoding UTF8
+if ($draft -match "(?i)aguardar\s+saneamento|dívida\s+aberta\s+bloqueia|nao\s+encaminhar") {
+    Write-ContLog "Skip: rascunho marca espera/dívida" "WARN"
+    Save-ContResult -Result "SKIP_RASCUNHO_BLOQUEADO" -Detail "draft blocked"
+    exit 0
+}
+
+$now = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+$para = @"
+# Continuidade pós-aceite (A1) — automático
+ID: CONTINUIDADE-$id
+Referência: $id encerrado OK
+Data: $now (America/Sao_Paulo)
+Status: AGUARDANDO_GPT
+ultimo_autor: ORCHESTRATOR
+proximo_responsavel: GPT
+
+## Pedido
+Sprint anterior ``$id`` encerrou com OK. Sem Renato no chat.
+
+1. Revisar ``docs/proxima-sprint-feature.md`` à luz das evidências da sprint encerrada.
+2. Se válido e sem dívida: atribuir número, materializar ``docs/NN-sprint-….md``, abrir **novo** handoff (novo ID) com proposta em ``do-gpt.md`` e ``estado.md`` = AGUARDANDO_CURSOR para revisão técnica.
+3. Se inválido/bloqueado: registrar motivo em ``do-gpt.md`` e ``estado.md`` = OK (ou ERRO com relatório), sem abrir feature.
+4. Rascunho ≠ GO de execução. Sem CreateAgent, sem gasto, wake 60 min intacto.
+
+## Próxima ação
+Responsável: GPT
+Ação: Promover ou justificar parada conforme ``docs/handoff/continuidade-pos-aceite.md``.
+"@
+
+$estado = @"
+# Estado do handoff
+id: CONTINUIDADE-$id
+status: AGUARDANDO_GPT
+ultimo_autor: ORCHESTRATOR
+proximo_responsavel: GPT
+atualizado_em: $now (America/Sao_Paulo)
+nota: Continuidade A1 após OK de $id. Aguardando GPT promover rascunho ou justificar.
+"@
+
+if ($DryRun) {
+    Write-ContLog "DryRun: elegível para continuidade id=$id (não grava/invoca)"
+    Save-ContResult -Result "DRYRUN_ELIGIBLE" -Detail "would invoke GPT"
+    exit 0
+}
+
+Write-AtomicText -Path $ParaPath -Content $para
+Write-AtomicText -Path $EstadoPath -Content $estado
+Write-ContLog "Escrito para-gpt + estado AGUARDANDO_GPT (CONTINUIDADE-$id)"
+
+if (-not (Test-Path -LiteralPath $InvokeScript)) {
+    Write-ContLog "Invoke script ausente: $InvokeScript" "ERROR"
+    Save-ContResult -Result "ERROR_NO_INVOKE" -Detail $InvokeScript
+    exit 2
+}
+
+try {
+    $argLine = "-NoProfile -ExecutionPolicy Bypass -File `"$InvokeScript`" -ProjectRoot `"$ProjectRoot`""
+    Start-Process -FilePath "powershell.exe" -ArgumentList $argLine -WorkingDirectory $ProjectRoot -WindowStyle Hidden | Out-Null
+    Write-ContLog "invoke-gpt-handoff disparado em background"
+    Save-ContResult -Result "INVOKED" -Detail "CONTINUIDADE-$id"
+}
+catch {
+    Write-ContLog "Falha ao iniciar invoke: $($_.Exception.Message)" "ERROR"
+    Save-ContResult -Result "ERROR_INVOKE" -Detail $_.Exception.Message
+    exit 3
+}
+
+exit 0

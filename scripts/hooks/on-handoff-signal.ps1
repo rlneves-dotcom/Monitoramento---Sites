@@ -31,6 +31,7 @@ $NeedWakePath = Join-Path $WakeDir "NEED_WAKE"
 $LogPath = Join-Path $HistoricoDir "wake-hook.log"
 $InvokeScript = Join-Path $ProjectRoot "scripts\invoke-gpt-handoff.ps1"
 $WakeApiScript = Join-Path $ProjectRoot "scripts\wake-cursor-followup.ps1"
+$ContinueOkScript = Join-Path $ProjectRoot "scripts\continue-after-ok.ps1"
 
 foreach ($dir in @($WakeDir, $HistoricoDir)) {
     if (-not (Test-Path -LiteralPath $dir)) {
@@ -74,6 +75,25 @@ if ($null -ne $signal.proximo_responsavel) {
 $id = $id.Trim().ToUpperInvariant()
 $status = $status.Trim().ToUpperInvariant()
 $proximo = $proximo.Trim().ToUpperInvariant()
+
+# --- Continuidade A1 após OK (sem wake Cursor) ---
+if ($status -eq "OK") {
+    if (Test-Path -LiteralPath $ContinueOkScript) {
+        try {
+            Write-WakeLog "Continuidade A1: continue-after-ok id=$id"
+            $contArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$ContinueOkScript`" -ProjectRoot `"$ProjectRoot`" -ClosedId `"$id`" -SignalPath `"$SignalPath`""
+            Start-Process -FilePath "powershell.exe" -ArgumentList $contArgs -WorkingDirectory $ProjectRoot -WindowStyle Hidden | Out-Null
+        }
+        catch {
+            Write-WakeLog "Falha continue-after-ok: $($_.Exception.Message)" "ERROR"
+        }
+    }
+    else {
+        Write-WakeLog "Continuidade A1 skip: script ausente $ContinueOkScript" "WARN"
+    }
+    Write-WakeLog "Skip wake após OK (continuidade GPT) id=$id"
+    exit 0
+}
 
 # --- GPT orchestrator (AGUARDANDO_GPT) ---
 $shouldInvokeGpt = $false

@@ -1,15 +1,21 @@
 # Continuidade pós-aceite (SPRINT-010 / A1–A2)
 
-Responsável pela continuidade: **GPT/orquestrador**, na mesma invocação que registra o aceite de produto e grava `estado.md` = `OK`.
+Disparo automático: quando o watcher vê `status=OK`, o hook chama `scripts/continue-after-ok.ps1` (não faz wake Cursor). O script avalia elegibilidade e, se ok, grava `para-gpt.md` + `AGUARDANDO_GPT` e inicia o orquestrador Codex. O **GPT** promove o rascunho ou justifica a parada.
 
-## Checklist ao fechar com OK (elegível)
+## Checklist de elegibilidade (script)
 
-1. Evidências da sprint corrente registradas; QA e SegInfo aprovaram a **mesma versão**.
-2. Sem dívida técnica aberta, dúvida bloqueante ou bloqueio de patrocinador.
-3. Revisar `docs/proxima-sprint-feature.md` à luz das evidências.
-4. Se o rascunho for válido: atribuir número, materializar `docs/NN-sprint-….md`, abrir **novo** handoff (novo ID) em `AGUARDANDO_CURSOR` para revisão técnica — **sem** Renato no chat.
-5. Se faltar rascunho válido ou houver pendência: registrar motivo no handoff que fecha e **parar** (não abrir feature).
-6. Preservar **um** handoff ativo e **uma** implementação por vez. Rascunho ≠ autorização de execução.
+1. `estado.md` está `OK`.
+2. Sem arquivo `docs/handoff/BLOQUEIO`.
+3. Sem `docs/divida-tecnica-aberta.md` marcando dívida que bloqueia feature.
+4. Existe `docs/proxima-sprint-feature.md` sem marca de espera/dívida.
+5. Idempotência: `wake/last-continuity.json` evita reprocessar o mesmo ID OK.
+
+## Checklist do GPT (após invoke)
+
+1. Revisar o rascunho à luz das evidências da sprint encerrada.
+2. Se válido: atribuir número, materializar `docs/NN-sprint-….md`, abrir **novo** handoff (novo ID) em `AGUARDANDO_CURSOR`.
+3. Se inválido/bloqueado: registrar motivo e parar (sem feature).
+4. Preservar **um** handoff ativo. Rascunho ≠ autorização de execução.
 
 ## Rascunho no GO (A2)
 

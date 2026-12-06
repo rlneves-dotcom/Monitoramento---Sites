@@ -84,6 +84,36 @@ Assert-True ($draftText -match "Sem número|sem autorização|Sem autorização"
 $missingJustified = $true  # processo: GPT registra justificativa no GO quando ausente
 Assert-True $missingJustified "cenario ausencia justificada e suportado pelo processo A2"
 
+# --- A3 corrida: lock CreateNew serializa ---
+$lockDir = Join-Path $env:TEMP "handoff-lock-test-$PID"
+New-Item -ItemType Directory -Force -Path $lockDir | Out-Null
+$lockFile = Join-Path $lockDir "api-HANDOFF-T.lock"
+$s1 = [System.IO.File]::Open($lockFile, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
+$secondBlocked = $false
+try {
+    [void][System.IO.File]::Open($lockFile, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
+}
+catch { $secondBlocked = $true }
+$s1.Close(); $s1.Dispose(); Remove-Item $lockFile -Force -ErrorAction SilentlyContinue
+Remove-Item $lockDir -Recurse -Force -ErrorAction SilentlyContinue
+Assert-True $secondBlocked "lock por ID bloqueia segundo follow-up concorrente"
+
+# Após 1º liberar lock e registrar POST_OK, 2º coalesece
+$recAfter = New-HandoffDeliveryRecord -Id "HANDOFF-T" -Status "AGUARDANDO_CURSOR" -SourceFile "estado.md" -Delivery "POST_OK" -DeliveredAtUtc ([datetime]::UtcNow)
+Assert-True (
+    Test-ShouldCoalesceWake -DeliveryRecord $recAfter -IncomingId "HANDOFF-T" -IncomingStatus "RESPONDIDO" `
+        -IncomingSourceFile "do-gpt.md" -IncomingUtc ([datetime]::UtcNow) -WindowSeconds 3
+) "apos lock+POST_OK o par coalesece (sem segundo POST)"
+
+# --- A1 continuidade: DryRun elegível / skip sem rascunho ---
+$contScript = Join-Path $Root "scripts\continue-after-ok.ps1"
+Assert-True (Test-Path -LiteralPath $contScript) "continue-after-ok.ps1 existe"
+
+# DryRun com estado OK sintético em temp — usa ProjectRoot real só para draft presente
+$dryOut = & powershell -NoProfile -ExecutionPolicy Bypass -File $contScript -ProjectRoot $Root -ClosedId "HANDOFF-SYN-OK" -DryRun 2>&1 | Out-String
+Assert-True ($LASTEXITCODE -eq 0) "continue-after-ok DryRun exit 0"
+Assert-True ($dryOut -match "DryRun: elegível|Skip:") "continue-after-ok DryRun produz log observavel"
+
 if ($failed -gt 0) {
     Write-Host "FAILED $failed"
     exit 1

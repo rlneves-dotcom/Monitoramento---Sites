@@ -52,18 +52,19 @@ $HistoricoDir = Join-Path $HandoffDir "historico"
 $LogPath = Join-Path $HistoricoDir "wake-api.log"
 $DedupPath = Join-Path $WakeDir "api-followup-dedup.json"
 $CoalescePath = Join-Path $WakeDir "api-coalesce-delivery.json"
+$LocksDir = Join-Path $WakeDir "locks"
 $CoalesceLib = Join-Path $PSScriptRoot "lib\handoff-coalesce.ps1"
 $KeyPathPrimary = Join-Path $WakeDir ".cursor-api-key"
 $KeyPathFallback = Join-Path $WakeDir ".cursor-api-key.txt"
 
-if (Test-Path -LiteralPath $CoalesceLib) {
-    . $CoalesceLib
-}
-
-foreach ($dir in @($WakeDir, $HistoricoDir)) {
+foreach ($dir in @($WakeDir, $HistoricoDir, $LocksDir)) {
     if (-not (Test-Path -LiteralPath $dir)) {
         New-Item -ItemType Directory -Force -Path $dir | Out-Null
     }
+}
+
+if (Test-Path -LiteralPath $CoalesceLib) {
+    . $CoalesceLib
 }
 
 function Write-ApiWakeLog {
@@ -301,41 +302,79 @@ if ($null -eq $auth) {
     exit 2
 }
 
-$dedup = Read-DedupState
-if (-not $SkipDedup -and $dedup.ContainsKey($dedupKey)) {
+# Lock por ID: serializa concorrência RESPONDIDO+AGUARDANDO_CURSOR (corrida que gerava POST+STEER).
+$lockPath = Join-Path $LocksDir ("api-" + ($id -replace '[^A-Z0-9_-]', '_') + ".lock")
+$lockStream = $null
+$lockWaitDeadline = (Get-Date).AddSeconds(45)
+while ($null -eq $lockStream) {
     try {
-        $prev = [datetime]::Parse($dedup[$dedupKey], $null, [System.Globalization.DateTimeStyles]::RoundtripKind)
-        $ageMin = ((Get-Date).ToUniversalTime() - $prev.ToUniversalTime()).TotalMinutes
-        if ($ageMin -lt $DedupMinutes) {
-            Write-ApiWakeLog "Dup skip api-followup key=$dedupKey ageMin=$([math]::Round($ageMin,1)) window=$DedupMinutes source=$($auth.Source)"
-            exit 0
-        }
+        $lockStream = [System.IO.File]::Open(
+            $lockPath,
+            [System.IO.FileMode]::CreateNew,
+            [System.IO.FileAccess]::Write,
+            [System.IO.FileShare]::None
+        )
     }
     catch {
-        # timestamp inválido — segue
+        if ((Get-Date) -ge $lockWaitDeadline) {
+            Write-ApiWakeLog "Lock timeout api-followup id=$id status=$status path=$lockPath" "ERROR"
+            exit 6
+        }
+        Start-Sleep -Milliseconds 150
     }
 }
 
-$resolvedSource = Resolve-SignalSourceFile -Path $SignalPath -Fallback $SourceFile
-if (-not $SkipCoalesce -and (Get-Command Test-ShouldCoalesceWake -ErrorAction SilentlyContinue)) {
-    $coMap = Read-CoalesceState
-    if ($coMap.ContainsKey($id)) {
-        $shouldCoalesce = Test-ShouldCoalesceWake `
-            -DeliveryRecord $coMap[$id] `
-            -IncomingId $id `
-            -IncomingStatus $status `
-            -IncomingSourceFile $resolvedSource `
-            -IncomingUtc (Get-Date).ToUniversalTime() `
-            -WindowSeconds $CoalesceWindowSeconds
-        if ($shouldCoalesce) {
-            Write-ApiWakeLog "Coalesce skip api-followup id=$id status=$status source=$resolvedSource sibling=$($coMap[$id].status) delivery=$($coMap[$id].delivery) windowSec=$CoalesceWindowSeconds key=$dedupKey"
-            exit 0
+$script:lockStream = $lockStream
+$script:lockPath = $lockPath
+
+function Release-ApiWakeLock {
+    if ($null -ne $script:lockStream) {
+        try { $script:lockStream.Close() } catch { }
+        try { $script:lockStream.Dispose() } catch { }
+        $script:lockStream = $null
+    }
+    if (-not [string]::IsNullOrWhiteSpace($script:lockPath) -and (Test-Path -LiteralPath $script:lockPath)) {
+        Remove-Item -LiteralPath $script:lockPath -Force -ErrorAction SilentlyContinue
+    }
+}
+
+$exitCode = 0
+try {
+    $dedup = Read-DedupState
+    if (-not $SkipDedup -and $dedup.ContainsKey($dedupKey)) {
+        try {
+            $prev = [datetime]::Parse($dedup[$dedupKey], $null, [System.Globalization.DateTimeStyles]::RoundtripKind)
+            $ageMin = ((Get-Date).ToUniversalTime() - $prev.ToUniversalTime()).TotalMinutes
+            if ($ageMin -lt $DedupMinutes) {
+                Write-ApiWakeLog "Dup skip api-followup key=$dedupKey ageMin=$([math]::Round($ageMin,1)) window=$DedupMinutes source=$($auth.Source)"
+                $exitCode = 0
+                return
+            }
+        }
+        catch { }
+    }
+
+    $resolvedSource = Resolve-SignalSourceFile -Path $SignalPath -Fallback $SourceFile
+    if (-not $SkipCoalesce -and (Get-Command Test-ShouldCoalesceWake -ErrorAction SilentlyContinue)) {
+        $coMap = Read-CoalesceState
+        if ($coMap.ContainsKey($id)) {
+            $shouldCoalesce = Test-ShouldCoalesceWake `
+                -DeliveryRecord $coMap[$id] `
+                -IncomingId $id `
+                -IncomingStatus $status `
+                -IncomingSourceFile $resolvedSource `
+                -IncomingUtc (Get-Date).ToUniversalTime() `
+                -WindowSeconds $CoalesceWindowSeconds
+            if ($shouldCoalesce) {
+                Write-ApiWakeLog "Coalesce skip api-followup id=$id status=$status source=$resolvedSource sibling=$($coMap[$id].status) delivery=$($coMap[$id].delivery) windowSec=$CoalesceWindowSeconds key=$dedupKey"
+                $exitCode = 0
+                return
+            }
         }
     }
-}
 
-if ([string]::IsNullOrWhiteSpace($PromptText)) {
-    $promptText = @"
+    if ([string]::IsNullOrWhiteSpace($PromptText)) {
+        $promptText = @"
 Handoff wake (NEED_WAKE). id=$id status=$status.
 
 Rode no PC Monitoramento - Sites (NÃO Eloevo):
@@ -344,88 +383,91 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Monitoramento - Sites\sc
 Se needWake:true: SendToAgent worker fixo para processar do-gpt.md + estado.md (sprint a sprint; sem gasto/produção sem OK Renato; sem CreateAgent); depois -Ack.
 Se needWake:false: responda só needWake:false.
 "@.Trim()
-}
-else {
-    $promptText = $PromptText.Trim()
-}
-
-$bodyJson = New-FollowupBodyJson -Text $promptText
-$url = "https://api.cursor.com/v1/agents/$AgentId/runs"
-
-Write-ApiWakeLog "Prepare followup agent=$AgentId id=$id status=$status dryRun=$DryRun keySource=$($auth.Source) url=$url bodyChars=$($bodyJson.Length)"
-
-if ($DryRun) {
-    # Loga só o envelope (sem prompt completo se longo) — confirma schema
-    $preview = if ($bodyJson.Length -gt 120) { $bodyJson.Substring(0, 80) + "..." } else { $bodyJson }
-    Write-ApiWakeLog "DryRun OK — POST não enviado. bodyPreview=$preview dedupKey=$dedupKey"
-    exit 0
-}
-
-$headers = @{
-    Authorization = "Bearer $($auth.Key)"
-}
-
-try {
-    $resp = Invoke-CursorFollowupPost -Url $url -Headers $headers -BodyJson $bodyJson
-    $runId = $null
-    $runStatus = ""
-    if ($null -ne $resp.run) {
-        if ($null -ne $resp.run.id) { $runId = [string]$resp.run.id }
-        if ($null -ne $resp.run.status) { $runStatus = [string]$resp.run.status }
     }
-    elseif ($null -ne $resp.id) { $runId = [string]$resp.id }
-    elseif ($null -ne $resp.runId) { $runId = [string]$resp.runId }
-    $del = ""
-    if ($null -ne $resp.delivery) { $del = [string]$resp.delivery }
-    Write-ApiWakeLog "POST OK agent=$AgentId dedupKey=$dedupKey runId=$runId runStatus=$runStatus delivery=$del"
-    if (-not $SkipDedup) {
-        $dedup[$dedupKey] = (Get-Date).ToUniversalTime().ToString("o")
-        Save-DedupState -Map $dedup
+    else {
+        $promptText = $PromptText.Trim()
     }
-    Register-CoalesceDelivery -IdValue $id -StatusValue $status -Source $resolvedSource -DeliveryKind "POST_OK" -Leaf $signalLeaf
-    exit 0
-}
-catch {
-    $code = ""
-    if ($null -ne $_.Exception.Response -and $null -ne $_.Exception.Response.StatusCode) {
-        $code = [int]$_.Exception.Response.StatusCode
-    }
-    $msg = Sanitize-Msg -Msg $_.Exception.Message -Key $auth.Key
-    $errBody = Sanitize-Msg -Msg (Get-HttpErrorBody -ErrorRecord $_) -Key $auth.Key
-    $errBodyOne = ($errBody -replace "[\r\n]+", " ").Trim()
-    if ($errBodyOne.Length -gt 500) { $errBodyOne = $errBodyOne.Substring(0, 500) + "..." }
 
-    if ($code -eq 409) {
-        Write-ApiWakeLog "POST 409 agent_busy agent=$AgentId dedupKey=$dedupKey body=$errBodyOne — tentando delivery=steer" "WARN"
-        try {
-            $steerJson = New-FollowupBodyJson -Text $promptText -Delivery "steer"
-            $resp2 = Invoke-CursorFollowupPost -Url $url -Headers $headers -BodyJson $steerJson
-            $del = ""
-            $runId = ""
-            if ($null -ne $resp2.delivery) { $del = [string]$resp2.delivery }
-            if ($null -ne $resp2.runId) { $runId = [string]$resp2.runId }
-            Write-ApiWakeLog "STEER OK agent=$AgentId dedupKey=$dedupKey delivery=$del runId=$runId"
-            if (-not $SkipDedup) {
-                $dedup[$dedupKey] = (Get-Date).ToUniversalTime().ToString("o")
-                Save-DedupState -Map $dedup
+    $bodyJson = New-FollowupBodyJson -Text $promptText
+    $url = "https://api.cursor.com/v1/agents/$AgentId/runs"
+
+    Write-ApiWakeLog "Prepare followup agent=$AgentId id=$id status=$status dryRun=$DryRun keySource=$($auth.Source) url=$url bodyChars=$($bodyJson.Length)"
+
+    if ($DryRun) {
+        $preview = if ($bodyJson.Length -gt 120) { $bodyJson.Substring(0, 80) + "..." } else { $bodyJson }
+        Write-ApiWakeLog "DryRun OK — POST não enviado. bodyPreview=$preview dedupKey=$dedupKey"
+        $exitCode = 0
+        return
+    }
+
+    $headers = @{
+        Authorization = "Bearer $($auth.Key)"
+    }
+
+    try {
+        $resp = Invoke-CursorFollowupPost -Url $url -Headers $headers -BodyJson $bodyJson
+        $runId = $null
+        $runStatus = ""
+        if ($null -ne $resp.run) {
+            if ($null -ne $resp.run.id) { $runId = [string]$resp.run.id }
+            if ($null -ne $resp.run.status) { $runStatus = [string]$resp.run.status }
+        }
+        elseif ($null -ne $resp.id) { $runId = [string]$resp.id }
+        elseif ($null -ne $resp.runId) { $runId = [string]$resp.runId }
+        $del = ""
+        if ($null -ne $resp.delivery) { $del = [string]$resp.delivery }
+        Write-ApiWakeLog "POST OK agent=$AgentId dedupKey=$dedupKey runId=$runId runStatus=$runStatus delivery=$del"
+        if (-not $SkipDedup) {
+            $dedup[$dedupKey] = (Get-Date).ToUniversalTime().ToString("o")
+            Save-DedupState -Map $dedup
+        }
+        Register-CoalesceDelivery -IdValue $id -StatusValue $status -Source $resolvedSource -DeliveryKind "POST_OK" -Leaf $signalLeaf
+        $exitCode = 0
+    }
+    catch {
+        $code = ""
+        if ($null -ne $_.Exception.Response -and $null -ne $_.Exception.Response.StatusCode) {
+            $code = [int]$_.Exception.Response.StatusCode
+        }
+        $msg = Sanitize-Msg -Msg $_.Exception.Message -Key $auth.Key
+        $errBody = Sanitize-Msg -Msg (Get-HttpErrorBody -ErrorRecord $_) -Key $auth.Key
+        $errBodyOne = ($errBody -replace "[\r\n]+", " ").Trim()
+        if ($errBodyOne.Length -gt 500) { $errBodyOne = $errBodyOne.Substring(0, 500) + "..." }
+
+        if ($code -eq 409) {
+            Write-ApiWakeLog "POST 409 agent_busy agent=$AgentId dedupKey=$dedupKey body=$errBodyOne — tentando delivery=steer" "WARN"
+            try {
+                $steerJson = New-FollowupBodyJson -Text $promptText -Delivery "steer"
+                $resp2 = Invoke-CursorFollowupPost -Url $url -Headers $headers -BodyJson $steerJson
+                $del = ""
+                $runId = ""
+                if ($null -ne $resp2.delivery) { $del = [string]$resp2.delivery }
+                if ($null -ne $resp2.runId) { $runId = [string]$resp2.runId }
+                Write-ApiWakeLog "STEER OK agent=$AgentId dedupKey=$dedupKey delivery=$del runId=$runId"
+                if (-not $SkipDedup) {
+                    $dedup[$dedupKey] = (Get-Date).ToUniversalTime().ToString("o")
+                    Save-DedupState -Map $dedup
+                }
+                Register-CoalesceDelivery -IdValue $id -StatusValue $status -Source $resolvedSource -DeliveryKind "STEER_OK" -Leaf $signalLeaf
+                $exitCode = 0
             }
-            Register-CoalesceDelivery -IdValue $id -StatusValue $status -Source $resolvedSource -DeliveryKind "STEER_OK" -Leaf $signalLeaf
-            exit 0
+            catch {
+                $msg2 = Sanitize-Msg -Msg $_.Exception.Message -Key $auth.Key
+                $body2 = Sanitize-Msg -Msg (Get-HttpErrorBody -ErrorRecord $_) -Key $auth.Key
+                $body2 = ($body2 -replace "[\r\n]+", " ").Trim()
+                Write-ApiWakeLog "STEER FAIL agent=$AgentId dedupKey=$dedupKey err=$msg2 body=$body2" "ERROR"
+                $exitCode = 5
+            }
         }
-        catch {
-            $msg2 = Sanitize-Msg -Msg $_.Exception.Message -Key $auth.Key
-            $body2 = Sanitize-Msg -Msg (Get-HttpErrorBody -ErrorRecord $_) -Key $auth.Key
-            $body2 = ($body2 -replace "[\r\n]+", " ").Trim()
-            Write-ApiWakeLog "STEER FAIL agent=$AgentId dedupKey=$dedupKey err=$msg2 body=$body2" "ERROR"
-            # Sem entrega confirmada — segundo signal permanece elegível (sem Register-CoalesceDelivery).
-            exit 5
+        else {
+            Write-ApiWakeLog "POST FAIL agent=$AgentId dedupKey=$dedupKey statusCode=$code err=$msg body=$errBodyOne" "ERROR"
+            $exitCode = 4
         }
     }
-
-    Write-ApiWakeLog "POST FAIL agent=$AgentId dedupKey=$dedupKey statusCode=$code err=$msg body=$errBodyOne" "ERROR"
-    exit 4
 }
 finally {
+    Release-ApiWakeLock
     $auth = $null
     $headers = $null
 }
+exit $exitCode
