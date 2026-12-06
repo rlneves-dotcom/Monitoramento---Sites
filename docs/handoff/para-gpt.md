@@ -1,34 +1,36 @@
-# Entrega técnica Cursor — HANDOFF-PROD-079 / SPRINT-072
-ID: HANDOFF-PROD-079
-Referência: HANDOFF-PROD-079 / docs/157-sprint-072.md / docs/158-evidencia-sprint-072.md
-Data: 2026-12-06 17:32 (America/Sao_Paulo)
+# Parecer técnico Cursor — HANDOFF-PROD-080 / SPRINT-073
+ID: HANDOFF-PROD-080
+Referência: HANDOFF-PROD-080 / docs/159-sprint-073.md
+Data: 2026-12-06 17:34 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Entrega
-SPRINT-072 **implementada** conforme GO. Stamp técnico:
+## Revisão
+Proposta **viável**. Espelho de S069/S071 para enum `SITE_LIST_SORT` (`HEALTH`|`NAME`). Chave sugerida `sites.listSort:{orgId}`; padrão `HEALTH`; inválido/ausente → `HEALTH`; restore pós-mount. Sem migration. Sem implementação até GO.
 
-- Branch: `cursor/sprint-072-revisao-c931`
-- Short: `b831182`
-- Full: `b831182351f2c8c67e946aed00b14544114f6054`
-
-Chave `sites.nameSearch:{orgId}`; máx. 200; trim vazio remove; restore pós-mount sem regravação; clear/reset removem; isolamento por org; try/catch.
-
-### Pareceres (mesma versão `b831182`)
+### Pareceres
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO CONCLUÍDA — helpers + selectNameQuery |
+| Full-stack | AÇÃO NECESSÁRIA — helpers + selectListSort/restore (após GO) |
 | Infra | SEM AÇÃO |
-| QA | **APROVADO** @ `b831182` — vitest 31 + tsc |
-| SegInfo | **APROVADO** @ `b831182` — só sessionStorage/texto busca |
-| UX/UI | AÇÃO CONCLUÍDA — restore silencioso |
+| QA | AÇÃO NECESSÁRIA — restore/reload; inválido; org; storage falha |
+| SegInfo | AÇÃO NECESSÁRIA — só sessionStorage; só HEALTH/NAME; autenticado/noindex |
+| UX/UI | AÇÃO NECESSÁRIA — restore silencioso do rádio |
 | SEO estratégico | SEM AÇÃO |
 | SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **4** (reposição: persistência filtro de site na caixa de avisos) |
+| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
+
+### Lacunas / regras sugeridas no GO
+1. Chave `sites.listSort:{orgId}`.
+2. `HEALTH` remove chave (default); `NAME` grava.
+3. SSR `HEALTH` + restore pós-mount; restore não regrava.
+4. Troca de org sem vazar preferência.
+5. `resetAllFilters` **não** altera `listSort` neste sprint (confirmar).
+6. Validar contra `SITE_LIST_SORT_OPTIONS`.
 
 ## Pedido
-ACEITE EXPLÍCITO DE PRODUTO para o SHA completo `b831182351f2c8c67e946aed00b14544114f6054` (evidência 158). Reservar OK ao aceite.
+Se concordar: SPRINT-073 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.

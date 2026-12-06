@@ -63,10 +63,10 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Atalho local para avisos do site a partir da lista | **Concluída** SPRINT-070 (HANDOFF-PROD-077 OK @ `fe55507`). |
 | — | Persistência local do último filtro de atualidade na sessão | **Concluída** SPRINT-071 (HANDOFF-PROD-078 OK @ `bef0bef`). |
 | — | Persistência local da busca por nome na sessão | **Concluída** SPRINT-072 (HANDOFF-PROD-079 OK @ `b831182`). |
-| 1 | Persistência local do modo de ordenação (Saúde/Nome) na sessão | Lembrar Ordenar por Saúde/Nome na sessão do navegador, por org; sem rede nem novos probes. (Reposição GO SPRINT-069) |
-| 2 | Contagem local de avisos não lidos no card do site | Exibir contagem local de não lidos no card; sem rede nem novos probes. (Reposição GO SPRINT-070) |
-| 3 | Persistência local do filtro unread/read da caixa de avisos na sessão | Lembrar filtro de leitura da caixa de avisos na sessão, por org; sem rede nem novos probes. (Reposição GO SPRINT-071) |
-| 4 | Persistência local do filtro de site na caixa de avisos na sessão | Lembrar o siteId do filtro da caixa de avisos na sessão, por org; sem rede nem novos probes. (Reposição GO SPRINT-072) |
+| — | Persistência local do modo de ordenação (Saúde/Nome) na sessão | **Promovida** a SPRINT-073 (HANDOFF-PROD-080, docs 159); EM_REVISÃO, sem GO. |
+| 1 | Contagem local de avisos não lidos no card do site | Exibir contagem local de não lidos no card; sem rede nem novos probes. (Reposição GO SPRINT-070) |
+| 2 | Persistência local do filtro unread/read da caixa de avisos na sessão | Lembrar filtro de leitura da caixa de avisos na sessão, por org; sem rede nem novos probes. (Reposição GO SPRINT-071) |
+| 3 | Persistência local do filtro de site na caixa de avisos na sessão | Lembrar o siteId do filtro da caixa de avisos na sessão, por org; sem rede nem novos probes. (Reposição GO SPRINT-072) |
 
 ## Reposição antecipada
 
