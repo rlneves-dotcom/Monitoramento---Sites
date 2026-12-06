@@ -1,9 +1,9 @@
 # Rascunho — próxima feature
 
-## Proposta (sucessora condicional pós-aceite SPRINT-063)
+## Proposta (sucessora condicional pós-aceite SPRINT-064)
 
-**Atalho local para comparar saúde a partir da lista de sites** — link/atalho na lista para a comparação já existente; sem rede nem novos probes.
+**Filtro da lista por atualidade da observação** — filtrar RECENT/STALE/MISSING já calculados na lista; sem rede nem novos probes.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
+Fila atual: **3** candidatas (**no limiar** ≤3). Backlog #1 = esta proposta.
