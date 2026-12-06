@@ -1,7 +1,8 @@
 # Evidência SPRINT-058 — Busca por nome na lista de sites
 
-**Versão a aceitar (stamp):** branch `cursor/sprint-058-implementacao-c931` @ `5efde86`  
-**Handoff:** HANDOFF-PROD-065 — entrega técnica (não OK de produto)
+**Versão aceita:** branch `cursor/sprint-058-implementacao-c931` @ `5efde86`  
+**SHA completo:** `5efde8622a99435f202c9c3b0b8ebb979106f287`  
+**Handoff:** HANDOFF-PROD-065 — **OK**
 
 ## Artefatos
 
@@ -16,15 +17,20 @@
 
 - `npx vitest run tests/sites-health-filter.test.ts` — OK (**12**)
 - `npx tsc --noEmit` — OK
+- Código de entrega inalterado após o stamp
 
 ## Parecer QA — APROVADO @ `5efde86`
 
-Trecho no nome; caixa; acentos/NFD; consulta vazia restaura; empty na interseção com S055; ordem S056 preservada (falha primeiro nos matches).
+Trecho no nome; caixa; acentos/NFD; consulta vazia restaura; empty na interseção com S055; ordem S056 preservada.
 
 ## Parecer SegInfo — APROVADO @ `5efde86`
 
 Busca só sobre dados já autorizados na página; autenticado/`noindex`; sem rede, probes ou endpoints novos.
 
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para o SHA do stamp da evidência 130 (HANDOFF-PROD-065). Cursor confirmou: stamp = entrega `5efde86` (`5efde8622a99435f202c9c3b0b8ebb979106f287`); QA/SegInfo na mesma versão; código inalterado. Sem divergência.
+
 ## Fila
 
-**4** candidatas (acima do limiar ≤3). Reposição: revisão dos rótulos acessíveis. Sucessor condicional: indicador de atualidade (elegível, **sem GO**).
+**4** candidatas (acima do limiar ≤3). Sucessor condicional: indicador de atualidade (elegível, **sem GO**).
