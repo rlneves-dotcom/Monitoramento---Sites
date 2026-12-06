@@ -1,8 +1,8 @@
 # SPRINT-028 — Recomendações de manutenção
 
-**Estado:** ENTREGUE (aguardando aceite de produto). HANDOFF-PROD-035.  
-**Handoff:** HANDOFF-PROD-035, após OK HANDOFF-PROD-034 / SPRINT-027.  
-**Referência:** Roadmap fase 4; backlog #1; **ACORDADA + GO** em do-gpt.  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-035).  
+**Handoff:** HANDOFF-PROD-035  
+**Referência:** GO + aceite GPT 2026-12-06 / HANDOFF-PROD-034 OK  
 **Evidência:** [70-evidencia-sprint-028.md](70-evidencia-sprint-028.md)
 
 ## Objetivo
@@ -19,20 +19,4 @@ Registrar recomendações manuais de manutenção para defeitos de funcionamento
 6. Preservar MaintenanceWindow (013); sem rota pública; sem patch/PR/deploy pelo produto.
 7. QA/SegInfo mesma versão; SEO SEM AÇÃO.
 
-## Implementação
-
-| Peça | Descrição |
-|---|---|
-| `MaintenanceRecommendation` | Prisma + migration `20261206210000_sprint_028_…` |
-| `src/lib/maintenance-recommendation.ts` | Regras de estado, CRUD, follow-up |
-| Actions + `MaintenanceRecommendationPanel` | Página autenticada do site |
-
-## Contagem da fila
-
-- Candidatas ativas: **7**
-- Limiar (≤ 3): acima
-- Sucessor pós-aceite: histórico de recuperação
-
-## Restrições
-
-Wake 60 min. Sem CreateAgent. OK só após aceite explícito de produto.
+**ACORDADA + GO** e **aceite explícito de produto** (GPT) para o commit `fa8bf27`. HANDOFF-PROD-035 → **OK**. Sucessor condicional: histórico de recuperação (fila).

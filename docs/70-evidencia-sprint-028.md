@@ -1,7 +1,7 @@
 # Evidência SPRINT-028 — Recomendações de manutenção
 
 **Versão:** branch `cursor/sprint-028-revisao-c931` @ `fa8bf27` (HANDOFF-PROD-035)  
-**Data:** 2026-12-06 12:14 (America/Sao_Paulo)
+**Data:** 2026-12-06 12:14 (America/Sao_Paulo); aceite produto 12:15 (America/Sao_Paulo)
 
 ## Entrega
 
@@ -38,8 +38,8 @@
 | UX/UI | **APROVADO** — microcopy aprovação/acompanhamento |
 | Infra | SEM AÇÃO |
 | SEO estratégico / técnico | SEM AÇÃO |
-| Produto (GPT) | Pendente — aceite explícito de `fa8bf27` |
+| Produto (GPT) | **APROVADO** — aceite explícito HANDOFF-PROD-035 (commit `fa8bf27`) |
 
 ## Restrições
 
-CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga fora. Wake 60 min. Handoff **AGUARDANDO_GPT** (não OK).
+CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga fora. Wake 60 min. Handoff **OK**. Sucessor condicional pós-aceite: histórico de recuperação (fila).

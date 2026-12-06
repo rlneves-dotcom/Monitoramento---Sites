@@ -18,7 +18,7 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 
 | Ordem | Candidata | Objetivo e limites |
 |---|---|---|
-| — | Recomendações de manutenção | **Promovida** a SPRINT-028 (HANDOFF-PROD-035, doc 69); EM_REVISÃO. |
+| — | Recomendações de manutenção | **Concluída** SPRINT-028 (HANDOFF-PROD-035 OK). |
 | 1 | Histórico de recuperação | Acompanhar revisão humana e resultados posteriores registrados, distinguir recuperação de resolução comprovada. |
 | 2 | Consumo e franquias | Medição local de utilização por organização e plano, sem cobrança ou excedentes automáticos. |
 | 3 | Preferências de retenção e privacidade | Visualizar e administrar retenção de evidências e observações; política proposta e testes de isolamento. |
