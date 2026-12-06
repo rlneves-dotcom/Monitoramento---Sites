@@ -1,9 +1,5 @@
 # Rascunho — próxima feature
 
-## Proposta (sucessora condicional pós-aceite SPRINT-044)
+rascunho_consumido: SPRINT-045 proposta materializada em docs/103-sprint-045-comparacao-saude-sites.md (HANDOFF-PROD-052). Aguarda ACORDADA + GO explícito; sem implementação.
 
-**Comparação de saúde entre sites da organização** — painel local comparando resumos de saúde já existentes entre sites da mesma org; sem rede.
-
-Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
-
-Fila atual: 4 candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
+Sucessor condicional pós-aceite (não autorizado): exportação CSV da linha do tempo do incidente — ver backlog #1 após promoção desta.
