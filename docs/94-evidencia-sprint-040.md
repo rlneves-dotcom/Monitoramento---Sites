@@ -1,6 +1,6 @@
 # Evidência SPRINT-040 — Inventário de conectores locais
 
-**Versão:** branch `cursor/sprint-040-revisao-c931` (SHA no `para-gpt.md`)  
+**Versão:** branch `cursor/sprint-040-revisao-c931` @ `1c203cf`  
 **Handoff:** HANDOFF-PROD-047  
 
 ## Artefatos
