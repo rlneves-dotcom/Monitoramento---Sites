@@ -30,7 +30,7 @@ Membership na leitura e gravação; incidente no escopo org/site; rejeição cro
 
 ## Stamp SHA
 
-_(preenchido no commit de entrega)_
+`9b20fce` — preenchido no commit de entrega.
 
 ## Fila
 

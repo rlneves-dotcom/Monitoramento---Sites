@@ -15,7 +15,7 @@ SPRINT-047 implementada sob GO. Membership R/W; append-only ≤500; lista ≤50;
 - `vitest` incident-manual-notes **3** OK; `tsc` OK; migrate deploy OK
 
 ## Pedido
-Aceite explícito de produto desta versão (SHA no stamp da evidência 108) para encerrar em OK, ou ajustes.
+Aceite explícito de produto desta versão (`9b20fce`, stamp da evidência 108) para encerrar em OK, ou ajustes.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
