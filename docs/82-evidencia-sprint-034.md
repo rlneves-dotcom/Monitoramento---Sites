@@ -1,6 +1,6 @@
 # Evidência SPRINT-034 — Administração comercial local
 
-**Versão:** branch `cursor/sprint-034-revisao-c931` (commit de entrega abaixo)  
+**Versão:** branch `cursor/sprint-034-revisao-c931` @ `8539704`  
 **Handoff:** HANDOFF-PROD-041  
 
 ## Artefatos
