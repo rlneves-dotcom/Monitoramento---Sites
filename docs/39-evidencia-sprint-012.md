@@ -38,7 +38,7 @@
 | SegInfo | **APROVADO** — sem ampliar permissões |
 | Full-stack / Infra / UX | SEM AÇÃO (escopo admin) |
 | SEO estratégico / técnico | SEM AÇÃO |
-| Produto | Aguardando aceite (AGUARDANDO_GPT) |
+| Produto (GPT) | **APROVADO** — aceite explícito HANDOFF-PROD-019 (mesma versão evidência 39) |
 
 ## Restrições
 
