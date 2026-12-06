@@ -25,6 +25,7 @@ import {
   isAlertFalsePositive,
   listAlertPreferenceHistory,
   listAlertsForUser,
+  readFilterActiveLinkProps,
   resolveAlertSiteScope,
   siteFilterActiveLabel,
   type AlertReadFilter,
@@ -204,6 +205,7 @@ export default async function AvisosPage({
               filtro: "all",
               siteId: activeSiteId,
             })}
+            {...readFilterActiveLinkProps(filter, "all")}
           >
             Todos
           </Link>
@@ -213,6 +215,7 @@ export default async function AvisosPage({
               filtro: "unread",
               siteId: activeSiteId,
             })}
+            {...readFilterActiveLinkProps(filter, "unread")}
           >
             Não lidos
           </Link>
@@ -222,6 +225,7 @@ export default async function AvisosPage({
               filtro: "read",
               siteId: activeSiteId,
             })}
+            {...readFilterActiveLinkProps(filter, "read")}
           >
             Lidos
           </Link>

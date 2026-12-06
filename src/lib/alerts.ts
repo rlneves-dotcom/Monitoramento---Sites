@@ -69,6 +69,18 @@ export const MICROCOPY_AVISOS_FILTER_COUNT = {
   plural: (n: number) => `${n} avisos nos filtros atuais`,
 } as const;
 
+/**
+ * Props do link de filtro de leitura ativo (SPRINT-080).
+ * Único com aria-current; destaque tipográfico sem depender de cor.
+ */
+export function readFilterActiveLinkProps(
+  active: AlertReadFilter,
+  option: AlertReadFilter,
+): { "aria-current": "true"; style: { fontWeight: 700 } } | Record<string, never> {
+  if (active !== option) return {};
+  return { "aria-current": "true", style: { fontWeight: 700 } };
+}
+
 /** Formata N a partir de `alerts.length` (inclui 0). */
 export function formatAvisosFilterCount(count: number): string {
   const n = Math.max(0, Math.floor(count));
