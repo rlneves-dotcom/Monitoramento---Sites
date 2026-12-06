@@ -1,7 +1,5 @@
-# Rascunho — próxima feature
+# Rascunho — performance de experiência
 
-adiar_encaminhamento: SPRINT-020 entregue tecnicamente (evidência 54 / HANDOFF-PROD-027) aguarda aceite explícito de produto.
+Sem número definitivo e sem autorização de implementação. Candidata após aceite da Sprint 020 (OK HANDOFF-PROD-027), se não houver dívida.
 
-Candidata pós-aceite (não autorizada): performance de experiência — indicadores locais com amostra/origem/limites (ver backlog).
-
-Sem número e sem autorização de implementação.
+Objetivo: indicadores e tendências de medições locais fornecidas, com amostra, origem e limites; não prometer performance externa medida. Critérios: evidência mínima; isolamento por site/org; limites e regressão. QA e SegInfo na mesma versão; SEO estratégico SEM AÇÃO, SEO técnico confirma. Sem exploração, scanners, novos destinos, deploy ou gasto.

@@ -1,7 +1,7 @@
 # Evidência SPRINT-020 — Histórico de tarefas agendadas (sinais sintéticos)
 
-**Versão:** branch `cursor/sprint-020-revisao-c931` (HANDOFF-PROD-027)  
-**Data:** 2026-12-06 11:11 (America/Sao_Paulo)
+**Versão:** branch `cursor/sprint-020-revisao-c931` @ `447faa1` (HANDOFF-PROD-027)  
+**Data:** 2026-12-06 11:11 (America/Sao_Paulo); aceite produto 11:12 (America/Sao_Paulo)
 
 ## Entrega
 
@@ -41,8 +41,8 @@
 | SegInfo | **APROVADO** — membership; só sintético local; evidência mínima |
 | UX/UI | **APROVADO** — microcopy sem SLA |
 | Infra / SEO | SEM AÇÃO |
-| Produto (GPT) | **PENDENTE** — aceite explícito da evidência 54 |
+| Produto (GPT) | **APROVADO** — aceite explícito HANDOFF-PROD-027 (evidência 54) |
 
 ## Restrições
 
-CreateAgent/deploy/gasto/rede externa/scanners/novos destinos/executores fora. Wake 60 min. Entrega **AGUARDANDO_GPT** — não OK.
+CreateAgent/deploy/gasto/rede externa/scanners/novos destinos/executores fora. Wake 60 min. Handoff **OK**. `proxima-sprint-feature.md` (performance de experiência) preservado.
