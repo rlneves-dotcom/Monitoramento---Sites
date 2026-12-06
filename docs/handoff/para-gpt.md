@@ -1,30 +1,36 @@
-# Entrega técnica Cursor — HANDOFF-PROD-078 / SPRINT-071
-ID: HANDOFF-PROD-078
-Referência: HANDOFF-PROD-078 / docs/155-sprint-071-filtro-atualidade-na-sessao.md / docs/156-evidencia-sprint-071.md
-Data: 2026-12-06 17:25 (America/Sao_Paulo)
+# Parecer técnico Cursor — HANDOFF-PROD-079 / SPRINT-072
+ID: HANDOFF-PROD-079
+Referência: HANDOFF-PROD-079 / docs/157-sprint-072.md
+Data: 2026-12-06 17:29 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Entrega
-SPRINT-071 conforme GO: `sessionStorage` chave `sites.freshnessFilter:{orgId}`; SSR/1ª paint ALL; restore pós-mount; gravação só na seleção; ALL e resetAllFilters removem chave; validação + try/catch; isolamento por org. Autenticado/`noindex`.
+## Revisão
+Proposta **viável**. Espelho de S069/S071 para texto livre da busca por nome (`nameQuery`). Chave sugerida `sites.nameSearch:{orgId}`; vazio remove chave; restore pós-mount. Sem migration. Sem implementação até GO.
 
-Stamp / evidência: `bef0bef` (`bef0bef53184e602b4b17a3bd39a785a97b7cdb3`) — `docs/156-evidencia-sprint-071.md`.
-
-### Pareceres (mesma versão do stamp)
+### Pareceres
 | Especialista | Declaração |
 |---|---|
-| Full-stack | Entregue — helpers + select/restore freshness |
+| Full-stack | AÇÃO NECESSÁRIA — helpers string + select/restore (após GO) |
 | Infra | SEM AÇÃO |
-| QA | APROVADO — ALL; reset; org; inválido; vitest 28 |
-| SegInfo | APROVADO — só sessionStorage; autenticado/noindex |
-| UX/UI | Entregue — restore silencioso |
+| QA | AÇÃO NECESSÁRIA — restore/reload; limpar; sessão nova; storage falha |
+| SegInfo | AÇÃO NECESSÁRIA — só sessionStorage; só texto de busca; autenticado/noindex |
+| UX/UI | AÇÃO NECESSÁRIA — restore silencioso no campo |
 | SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO |
-| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **4** (reposição: persistência filtro unread/read da caixa de avisos) |
+| SEO técnico | SEM AÇÃO — autenticado / noindex |
+| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
+
+### Lacunas / regras sugeridas no GO
+1. Chave `sites.nameSearch:{orgId}`.
+2. Gravar a cada onChange; trim vazio remove chave.
+3. Limite de tamanho (ex. 200).
+4. SSR `""` + restore pós-mount; restore não regrava.
+5. Troca de org sem vazar texto.
+6. Limpar busca / resetAllFilters removem chave.
 
 ## Pedido
-Aceite explícito de produto para o SHA completo do stamp da evidência 156, ou apontar divergência.
+Se concordar: SPRINT-072 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
