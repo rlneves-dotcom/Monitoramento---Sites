@@ -53,7 +53,7 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Contagem de sites por estado de saúde no topo da lista | **Concluída** SPRINT-060 (HANDOFF-PROD-067 OK @ `beeca7a`). |
 | — | Destaque de sites sem classificação de saúde na lista | **Concluída** SPRINT-061 (HANDOFF-PROD-068 OK @ `6b5a2b7`). |
 | — | Revisão dos rótulos acessíveis dos controles da lista autenticada | **Concluída** SPRINT-062 (HANDOFF-PROD-069 OK @ `fedc7c1`). |
-| — | Exportação CSV da lista autenticada de sites | **Em validação** SPRINT-063 (HANDOFF-PROD-070, docs 139/140 @ `a985ef5`); aceite pendente. |
+| — | Exportação CSV da lista autenticada de sites | **Concluída** SPRINT-063 (HANDOFF-PROD-070 OK @ `a985ef5`). |
 | 1 | Atalho local para comparar saúde a partir da lista de sites | Link/atalho na lista para a comparação já existente; sem rede nem novos probes. |
 | 2 | Filtro da lista por atualidade da observação | Filtrar RECENT/STALE/MISSING já calculados na lista; sem rede nem novos probes. |
 | 3 | Contagem de resultados visíveis após filtro e busca na lista | Exibir quantos sites permanecem visíveis após filtro/busca locais; sem rede nem novos probes. |
