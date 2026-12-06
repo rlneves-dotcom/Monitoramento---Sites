@@ -1,5 +1,5 @@
-# Rascunho — integridade por palavra-chave em dados locais
+# Rascunho — próxima feature
 
-Sem número definitivo e sem autorização de implementação. Candidata após aceite da Sprint 018 (OK HANDOFF-PROD-025), se não houver dívida.
+rascunho_consumido: promovido a SPRINT-019 (docs/51-sprint-019-integridade-palavra-chave-local.md) no HANDOFF-PROD-026.
 
-Objetivo: configurar texto esperado em página de teste própria e avaliar presença/ausência utilizando fixtures locais fornecidas, sem consultar sites externos. Critérios: configuração autorizada por site; classificação coerente (ausência isolada não confirma incidente; conteúdo restrito inconclusivo); origem e evidência mínima; isolamento, limites e regressão. QA e SegInfo na mesma versão; SEO estratégico SEM AÇÃO, SEO técnico confirma. Sem exploração, scanners, novos destinos, deploy ou gasto.
+Sem número e sem autorização de implementação até novo incremento após GO/aceite da 019.

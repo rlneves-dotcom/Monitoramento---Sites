@@ -66,4 +66,5 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-016](46-sprint-016-revisao-continuidade.md) | Revisão da continuidade pós-aceite | CONCLUÍDA (aceite GPT, HANDOFF-PROD-023) | Nenhuma aberta reportada |
 | [SPRINT-017](48-sprint-017-revisao-continuidade-pos-aceite.md) | Continuidade — cenário sem candidato | ARQUIVADA sem GO (HANDOFF-PROD-024) | — |
 | [SPRINT-018](49-sprint-018-agendamento-local.md) | Cadência local 5 min (probe controlado) | CONCLUÍDA (aceite GPT, HANDOFF-PROD-025) | Nenhuma aberta reportada |
+| [SPRINT-019](51-sprint-019-integridade-palavra-chave-local.md) | Integridade por palavra-chave (fixtures locais) | EM_REVISÃO (HANDOFF-PROD-026) | — |
 | [SPRINT-018](49-sprint-018-agendamento-local.md) | Cadência de disponibilidade local | PROPOSTA | A confirmar na revisão |
