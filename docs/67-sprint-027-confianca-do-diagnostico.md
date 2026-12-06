@@ -1,55 +1,40 @@
 # SPRINT-027 — Confiança do diagnóstico
 
-**Estado:** EM_REVISÃO (parecer Cursor; sem GO). HANDOFF-PROD-034.  
+**Estado:** ENTREGUE (aguardando aceite de produto). HANDOFF-PROD-034.  
 **Handoff:** HANDOFF-PROD-034, após OK HANDOFF-PROD-033 / SPRINT-026.  
-**Referência:** Fase 3 roadmap; sem dívida aberta reportada.
+**Referência:** Fase 3 roadmap; **ACORDADA + GO** em do-gpt (HANDOFF-PROD-034).  
+**Evidência:** [68-evidencia-sprint-027.md](68-evidencia-sprint-027.md)
 
 ## Objetivo
 
-Propor um modelo transparente de confiança para hipóteses sobre defeitos operacionais, com base em evidências autorizadas e revisão humana. A saída deve mostrar as evidências que sustentam a classificação e as lacunas que a limitam. A determinação de causa raiz cabe à revisão humana.
+Modelo transparente de confiança para hipóteses sobre defeitos operacionais, com base em evidências autorizadas e revisão humana. A saída mostra as evidências que sustentam a classificação e as lacunas que a limitam. A determinação de causa raiz cabe à revisão humana.
 
-## Critérios de aceitação propostos
+## Critérios (GO)
 
-1. Exigir evidência mínima (org/site) para atribuir confiança; especificar sinais/combinações; registrar insuficiente quando faltar.
-2. Isolamento por organização e site (sintético cross-org e cross-site).
-3. Explicitar limites; tratar ausentes/incompletas/contraditórias; testes sintéticos e regressão.
-4. QA e SegInfo na mesma versão; SEO estratégico **SEM AÇÃO**; SEO técnico confirma.
-5. Só dados sintéticos locais; sem rede, scanners, exploração, credenciais, deploy, IA paga ou gasto.
+1. Níveis: **Insuficiente** / **Baixa** / **Moderada** / **Alta** (regras puras e determinísticas).
+2. Insuficiente sem evidência autorizada utilizável; hipóteses não elevam o nível.
+3. Baixa com apoio indireto, cobertura incompleta ou contradição relevante.
+4. Moderada com ≥1 evidência direta utilizável (org/site/período/origem) sem contradição.
+5. Alta = Moderada + ≥2 evidências diretas independentes e convergentes (duplicatas contam uma vez).
+6. Integrar só no `DiagnosticPanel` autenticado; sem rota nova; AppLogImport fora; cálculo sob demanda (sem snapshot).
+7. Microcopy: “O nível indica quanto as evidências sustentam o diagnóstico. A causa raiz requer validação humana.”
+8. QA e SegInfo na mesma versão; SEO estratégico **SEM AÇÃO**; sem rede/scanners/credenciais/deploy/IA paga/gasto.
 
-## Restrições
+## Implementação
 
-Proposta administrativa. Sem implementação até **ACORDADA + GO**. Wake 60 min intacto.
+| Peça | Descrição |
+|---|---|
+| `src/lib/diagnostic-confidence.ts` | `computeDiagnosticConfidence(view)` → nível, fatores, lacunas, contradições |
+| `DiagnosticPanel` | Seção “Confiança do diagnóstico” no bloco do incidente selecionado |
+| Persistência | Adiada (sob demanda) |
+| AppLogImport | Fora do cálculo |
 
-## Parecer Cursor (revisão)
-
-**Viável** sobre o painel da SPRINT-026 e as fontes já existentes (`SiteIncident`, observações, `IncidentEvidence`, lacunas). Modelo **determinístico e auditável** (regras explícitas + revisão humana) — não usar IA paga nesta sprint. Sem implementação até GO explícito.
-
-### Escopo sugerido no GO
-
-- Função pura `computeDiagnosticConfidence(view)` → níveis fechados, ex.: `INSUFICIENTE` | `BAIXA` | `MODERADA` | `ALTA` (nomes a fechar no GO).
-- Entradas: contagens/tipos de evidência ativa, hipóteses, presença de versão/deploy, lacunas estruturais do painel 026 — **sem** AppLogImport como sinal automático.
-- Saída: nível + lista de fatores que sustentam + lista de lacunas que limitam; microcopy “confiança ≠ causa raiz”.
-- Persistência opcional: gravar snapshot no incidente só se o GO exigir; senão, cálculo sob demanda no painel.
-- UI: seção no `DiagnosticPanel` existente (sem rota nova).
-
-### Lacunas a fechar no GO
-
-1. **Evidência mínima:** quais combinações (ex. ≥1 evidência não-hipótese + observação na janela) vs. `INSUFICIENTE`.
-2. **Pesos/regras** para ausente, incompleto e contraditório (ex. hipótese sem evidência → teto BAIXA).
-3. **Persistir ou não** o nível; retenção se persistir.
-4. **Permissão:** só leitura com `requireMembership` (mesmo do painel).
-5. **SEO:** estratégico SEM AÇÃO; técnico confirma autenticado.
-
-### Estimativa técnica (ordem de grandeza)
-
-Invasividade baixa: lib pura + seção no painel 026; testes unitários de regras/isolamento/regressão. Migration só se houver persistência. Sem rede/IA paga.
-
-### Contagem da fila
+## Contagem da fila
 
 - Candidatas ativas após promoção desta: **8**
 - Limiar de reposição (≤ 3): **acima do limiar**
 - Sucessor condicional pós-aceite: recomendações de manutenção (backlog #2 → #1)
 
-## Revisão
+## Restrições
 
-Cursor registrou parecer, estima e contagem neste HANDOFF-PROD-034. Execução só após **ACORDADA + GO**.
+Wake 60 min. Sem CreateAgent. OK do handoff **somente** após aceite explícito de produto para a versão entregue.

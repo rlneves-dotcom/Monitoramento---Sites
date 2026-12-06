@@ -1,5 +1,5 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: SPRINT-027 proposta materializada em docs/67-sprint-027-confianca-do-diagnostico.md (HANDOFF-PROD-034). Aguarda ACORDADA + GO explícito; sem implementação.
+rascunho_consumido: SPRINT-027 implementada sob GO HANDOFF-PROD-034 (docs/67 + docs/68). Aguarda aceite de produto.
 
-Sucessor condicional pós-aceite (não autorizado): recomendações de manutenção — ver backlog #1.
+Sucessor condicional pós-aceite (não autorizado até OK): recomendações de manutenção — ver backlog #1.

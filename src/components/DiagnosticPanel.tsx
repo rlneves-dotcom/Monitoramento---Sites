@@ -10,6 +10,11 @@ import {
   buildDiagnosticPanelForSite,
   type IncidentDiagnosticView,
 } from "@/lib/diagnostic-panel";
+import {
+  computeDiagnosticConfidence,
+  confidenceLevelLabel,
+  MICROCOPY_CONFIDENCE,
+} from "@/lib/diagnostic-confidence";
 import { evidenceKindLabel } from "@/lib/incident-evidence";
 import { classificationLabel } from "@/lib/health";
 
@@ -114,6 +119,44 @@ function VersionDeploySection({ view }: { view: IncidentDiagnosticView }) {
   );
 }
 
+function ConfidenceSection({ view }: { view: IncidentDiagnosticView }) {
+  const confidence = computeDiagnosticConfidence(view);
+  return (
+    <>
+      <h4 style={{ fontSize: "0.95rem" }}>{MICROCOPY_CONFIDENCE.title}</h4>
+      <p className="hint">{MICROCOPY_CONFIDENCE.hint}</p>
+      <p>
+        <strong>{MICROCOPY_CONFIDENCE.level}:</strong>{" "}
+        {confidenceLevelLabel(confidence.level)}
+      </p>
+      <p className="hint">{MICROCOPY_CONFIDENCE.factors}</p>
+      <ul>
+        {confidence.factors.map((f) => (
+          <li key={f} className="hint">
+            {f}
+          </li>
+        ))}
+      </ul>
+      <p className="hint">{MICROCOPY_CONFIDENCE.gaps}</p>
+      <ul>
+        {confidence.gaps.map((g) => (
+          <li key={g} className="hint">
+            {g}
+          </li>
+        ))}
+      </ul>
+      <p className="hint">{MICROCOPY_CONFIDENCE.contradictions}</p>
+      <ul>
+        {confidence.contradictions.map((c) => (
+          <li key={c} className="hint">
+            {c}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 function IncidentDiagnosticBlock({ view }: { view: IncidentDiagnosticView }) {
   const inc = view.incident;
   return (
@@ -129,6 +172,8 @@ function IncidentDiagnosticBlock({ view }: { view: IncidentDiagnosticView }) {
             })
           : "—"}
       </p>
+
+      <ConfidenceSection view={view} />
 
       <h4 style={{ fontSize: "0.95rem" }}>{MICROCOPY_DIAG.observations}</h4>
       <ObservationList view={view} />
