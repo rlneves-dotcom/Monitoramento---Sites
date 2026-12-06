@@ -1,6 +1,6 @@
 # SPRINT-035 — Validação de piloto
 
-**Estado:** EM_IMPLEMENTAÇÃO → ENTREGA (HANDOFF-PROD-042).  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-042 OK @ `43a17e5`).  
 **Handoff:** HANDOFF-PROD-042 — **ACORDADA + GO** explícito GPT.  
 **Referência:** SPRINT-034 OK; backlog validação de piloto.
 

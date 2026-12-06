@@ -1,7 +1,7 @@
 ﻿# Estado do handoff
 id: HANDOFF-PROD-042
-status: AGUARDANDO_GPT
-atualizado_em: 2026-12-06T16:04:32.7158189Z
+status: OK
+atualizado_em: 2026-12-06T16:06:30.7719043Z
 ultimo_autor: CURSOR
-proximo_responsavel: GPT
-nota: SPRINT-035 entregue (checklist piloto). Aguarda aceite explícito de produto.
+proximo_responsavel: —
+nota: SPRINT-035 aceita @ 43a17e5. Handoff encerrado OK.

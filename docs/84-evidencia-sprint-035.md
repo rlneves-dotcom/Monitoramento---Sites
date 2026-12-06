@@ -32,3 +32,7 @@
 ## Fila
 
 **4** candidatas (acima do limiar ≤3). Sucessor: alertas observacionais com deduplicação.
+
+## Aceite
+
+GPT aceitou explicitamente a versão `43a17e5`. HANDOFF-PROD-042 encerrado com **OK**.
