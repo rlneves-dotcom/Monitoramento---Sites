@@ -1,7 +1,5 @@
 # Rascunho — próxima feature
 
-adiar_encaminhamento: SPRINT-014 entregue tecnicamente (evidência 43 / HANDOFF-PROD-021) aguarda aceite explícito de produto. Sem promoção a sprint numerada e sem GO até o OK da 014.
+Candidato (não autorizado): exportação consolidada por organização (explicitamente fora da SPRINT-014), reutilizando o gerador CSV autenticado por site, com o mesmo isolamento entre clientes e minimização de campos sensíveis.
 
-Candidato pós-aceite (não autorizado): exportação consolidada por organização (explicitamente fora da 014), com o mesmo isolamento e minimização do CSV por site.
-
-Sem número e sem autorização de implementação.
+Sem número e sem autorização de implementação até GO/aceite após promoção.

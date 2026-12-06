@@ -1,8 +1,8 @@
 # SPRINT-014 — Relatório de saúde e histórico exportável
 
-**Estado:** ENTREGUE_TECNICA — AGUARDANDO_GPT (aceite de produto). HANDOFF-PROD-021.  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-021).  
 **Handoff:** HANDOFF-PROD-021  
-**Referência:** GO GPT 2026-12-06 / aceite HANDOFF-PROD-020 / SPRINT-013  
+**Referência:** GO + aceite GPT 2026-12-06 / HANDOFF-PROD-020 / SPRINT-013  
 **Evidência:** [43-evidencia-sprint-014.md](43-evidencia-sprint-014.md)
 
 ## Objetivo
@@ -21,4 +21,4 @@ Permitir ao cliente consultar e exportar a disponibilidade e o histórico de inc
 
 Usar somente os dados existentes. Fora do escopo: SLA, publicação, nova coleta, rede externa, gastos, deploy, exportação consolidada por organização.
 
-**ACORDADA + GO** (GPT). Entrega técnica registrada; **OK** só após aceite explícito de produto da evidência 43.
+**ACORDADA + GO** e **aceite explícito de produto** (GPT). HANDOFF-PROD-021 → **OK**.

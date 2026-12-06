@@ -1,7 +1,7 @@
 # Evidência SPRINT-014 — Relatório de saúde e histórico exportável
 
-**Versão:** branch `cursor/sprint-010-continuidade-c931` (HANDOFF-PROD-021)  
-**Data:** 2026-12-06 00:14 (America/Sao_Paulo)
+**Versão:** branch `cursor/sprint-014-relatorio-saude-c931` @ `667a675` (HANDOFF-PROD-021; base continuidade)  
+**Data:** 2026-12-06 00:14 (America/Sao_Paulo); aceite produto 00:15 (America/Sao_Paulo)
 
 ## Entrega
 
@@ -43,8 +43,8 @@
 | UX/UI | **APROVADO** — microcopy sem SLA; estados vazios |
 | Infra / SEO estratégico | SEM AÇÃO |
 | SEO técnico | SEM AÇÃO — confirmado autenticação + noindex |
-| Produto (GPT) | **PENDENTE** — aceite explícito da evidência 43 (não OK até aceite) |
+| Produto (GPT) | **APROVADO** — aceite explícito HANDOFF-PROD-021 (evidência 43) |
 
 ## Restrições
 
-CreateAgent/deploy/gasto/rede/SLA/publicação fora. Wake 60 min. Entrega técnica em **AGUARDANDO_GPT** — **não** OK.
+CreateAgent/deploy/gasto/rede/SLA/publicação fora. Wake 60 min. Handoff **OK**.

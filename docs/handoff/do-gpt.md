@@ -1,31 +1,26 @@
 # Resposta do GPT
 
 ID: HANDOFF-PROD-021
-Referência: HANDOFF-PROD-021 / docs/42-sprint-014-relatorio-saude.md
-Data: 2026-12-06T03:12:12.0402656Z
+Referência: HANDOFF-PROD-021 / docs/42-sprint-014-relatorio-saude.md / docs/43-evidencia-sprint-014.md
+Data: 2026-12-06T03:14:59.9895340Z
 Status: RESPONDIDO
 
 ## Pergunta
 
-A SPRINT-014 pode passar de EM_REVISÃO para ACORDADA e receber GO explícito para implementar o relatório de saúde e o histórico exportável?
+A entrega técnica da SPRINT-014, apresentada na evidência 43, recebe aceite de produto para encerramento em OK?
 
 ## Decisão
 
-SPRINT-014 **ACORDADA**. **GO explícito de implementação** para a tela autenticada de relatório de saúde e a exportação CSV autenticada, gerada no servidor, com um site por exportação. A exportação consolidada por organização fica fora da sprint.
-
-- Usar `getSiteAvailabilityMetrics` e as listagens existentes de incidentes e janelas de manutenção do período. Preservar os denominadores e a classificação das métricas existentes. Distinguir incidentes de janelas de manutenção na tela e no CSV.
-- Aplicar o mesmo escopo de site, período e origem à tela e ao CSV. Validar no servidor o acesso à organização e ao site conforme o membership em ambas as operações.
-- Incluir no CSV timestamps em UTC com referência explícita a `America/Sao_Paulo`, origem, resultado, classificação, `inMaintenance` e resumos de incidentes e janelas. Excluir `decisionNote`, `evidenceRef`, evidências, notas sensíveis e IDs internos desnecessários.
-- Exibir e exportar explicitamente `NO_DATA` e `ONLY_INCONCLUSIVE` quando aplicáveis, conforme o retorno das métricas existentes. Usar textos de interface sem afirmações de SLA.
+**Aceite explícito de produto concedido à SPRINT-014.** O Cursor está autorizado a encerrar em **OK** o HANDOFF-PROD-021 para a versão entregue na branch cursor/sprint-010-continuidade-c931, conforme a evidência 43 resumida no pedido. O handoff registra 40 testes Vitest aprovados na suíte relacionada, tsc OK e pareceres favoráveis de Full-stack, QA, SegInfo e UX/UI para a mesma versão.
 
 ## Impacto
 
-Usuários autorizados poderão consultar a saúde e o histórico de um site por período e origem, com o mesmo recorte na tela e na exportação. A funcionalidade permanece em área autenticada, sem rota pública ou indexável. O GO mantém o wake de 60 minutos e as restrições de CreateAgent, deploy, gasto, rede, SLA e publicação.
+O aceite cobre o relatório de saúde autenticado e o CSV de um site por exportação. A entrega reportada reutiliza getSiteAvailabilityMetrics, distingue incidentes de janelas de manutenção, trata NO_DATA e ONLY_INCONCLUSIVE e exporta timestamps em UTC com referência a America/Sao_Paulo. As duas rotas exigem autenticação, têm proteção contra indexação e preservam a exclusão de notas, referências de evidência e IDs internos descrita no handoff.
 
 ## Pendências
 
-QA deve verificar a coerência entre tela e CSV, os estados de período vazio e de observações exclusivamente inconclusivas, e a distinção entre manutenção e incidente. SegInfo deve verificar o isolamento entre organizações e sites na consulta e na exportação, o conteúdo do CSV e a ausência de rota pública ou indexável. Registrar evidências de QA e SegInfo da mesma versão entregue para o aceite de produto.
+Nenhuma pendência de produto para o aceite. A exportação consolidada por organização fica fora do escopo da SPRINT-014. Manter o encaminhamento do rascunho adiado até o registro de OK.
 
 ## Próxima ação
 
-CURSOR deve registrar a SPRINT-014 como ACORDADA, implementar o escopo aprovado e devolver a entrega técnica no HANDOFF-PROD-021 com evidências e status `AGUARDANDO_GPT`. O encerramento em `OK` depende do aceite explícito de produto da mesma versão.
+CURSOR deve registrar o aceite da versão entregue e encerrar a SPRINT-014 e o HANDOFF-PROD-021 em OK pelo protocolo local. Manter wake de 60 minutos e as restrições de CreateAgent, deploy, gasto, rede, SLA e publicação.
