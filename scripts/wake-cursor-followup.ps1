@@ -189,7 +189,17 @@ $id = ([string]$Id).Trim().ToUpperInvariant()
 $status = ([string]$Status).Trim().ToUpperInvariant()
 if ([string]::IsNullOrWhiteSpace($id)) { $id = "UNKNOWN" }
 if ([string]::IsNullOrWhiteSpace($status)) { $status = "UNKNOWN" }
-$dedupKey = "$id|$status"
+# Inclui o signal (timestamp no nome) — mesmo id|status em turnos distintos (GO vs aceite) não colidem.
+$signalLeaf = ""
+if (-not [string]::IsNullOrWhiteSpace($SignalPath)) {
+    $signalLeaf = [System.IO.Path]::GetFileName($SignalPath.Trim())
+}
+if ([string]::IsNullOrWhiteSpace($signalLeaf)) {
+    $dedupKey = "$id|$status"
+}
+else {
+    $dedupKey = "$id|$status|$signalLeaf"
+}
 
 $auth = Get-ApiKey
 if ($null -eq $auth) {
