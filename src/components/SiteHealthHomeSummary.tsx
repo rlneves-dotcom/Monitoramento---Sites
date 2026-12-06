@@ -1,9 +1,39 @@
-import type { SiteHealthHomeRow } from "@/lib/health-home-summary";
-import { MICROCOPY_HEALTH_HOME } from "@/lib/health-home-summary";
+import type {
+  HealthFreshness,
+  SiteHealthHomeRow,
+} from "@/lib/health-home-summary";
+import {
+  MICROCOPY_HEALTH_HOME,
+  freshnessBadgeClass,
+} from "@/lib/health-home-summary";
 import { classificationTone } from "@/lib/health";
 
 function formatWhen(d: Date): string {
   return d.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
+}
+
+/** Badge dedicado de atualidade (rótulo + contraste; SPRINT-059). */
+export function ObservationFreshnessBadge({
+  freshness,
+}: {
+  freshness: HealthFreshness;
+}) {
+  return (
+    <p
+      className={freshnessBadgeClass(freshness.kind)}
+      role="status"
+      data-freshness={freshness.kind}
+    >
+      <strong>{MICROCOPY_HEALTH_HOME.freshness}:</strong> {freshness.label}
+      {freshness.lastObservedAt ? (
+        <>
+          {" "}
+          · {MICROCOPY_HEALTH_HOME.lastAt}:{" "}
+          {formatWhen(freshness.lastObservedAt)}
+        </>
+      ) : null}
+    </p>
+  );
 }
 
 export function SiteHealthHomeSummary({ row }: { row: SiteHealthHomeRow }) {
@@ -19,16 +49,7 @@ export function SiteHealthHomeSummary({ row }: { row: SiteHealthHomeRow }) {
         {!row.eligible ? " · não elegível a novas verificações" : ""}
       </p>
 
-      <p className="hint" role="status">
-        <strong>{MICROCOPY_HEALTH_HOME.freshness}:</strong> {row.freshness.label}
-        {row.freshness.lastObservedAt ? (
-          <>
-            {" "}
-            · {MICROCOPY_HEALTH_HOME.lastAt}:{" "}
-            {formatWhen(row.freshness.lastObservedAt)}
-          </>
-        ) : null}
-      </p>
+      <ObservationFreshnessBadge freshness={row.freshness} />
 
       {row.freshness.kind !== "RECENT" ? (
         <p className="hint" role="note">

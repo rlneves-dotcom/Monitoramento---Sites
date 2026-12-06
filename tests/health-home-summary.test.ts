@@ -7,6 +7,7 @@ import {
   buildSiteHealthHomeRow,
   computeObservationFreshness,
   detectHealthDivergences,
+  freshnessBadgeClass,
 } from "@/lib/health-home-summary";
 
 const now = new Date("2026-12-06T17:00:00.000Z");
@@ -58,6 +59,17 @@ describe("computeObservationFreshness", () => {
     const f = computeObservationFreshness(at, now);
     expect(f.kind).toBe("STALE");
     expect(f.lastObservedAt).toEqual(at);
+  });
+});
+
+describe("freshnessBadgeClass", () => {
+  it("classes distintas para RECENT, STALE e MISSING", () => {
+    expect(freshnessBadgeClass("RECENT")).toContain("freshness-recent");
+    expect(freshnessBadgeClass("STALE")).toContain("freshness-stale");
+    expect(freshnessBadgeClass("MISSING")).toContain("freshness-missing");
+    expect(freshnessBadgeClass("MISSING")).not.toBe(
+      freshnessBadgeClass("STALE"),
+    );
   });
 });
 

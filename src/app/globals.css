@@ -330,6 +330,37 @@ button:disabled {
   background: #98a2b3;
 }
 
+/** Badge de atualidade RECENT/STALE/MISSING (SPRINT-059) — texto + cor */
+.freshness-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.35rem;
+  font-size: 0.875rem;
+  border: 1px solid transparent;
+}
+
+.freshness-recent {
+  background: #ecfdf3;
+  color: #067647;
+  border-color: #abefc6;
+}
+
+.freshness-stale {
+  background: #fffaeb;
+  color: #b54708;
+  border-color: #fedf89;
+}
+
+.freshness-missing {
+  background: #f2f4f7;
+  color: #344054;
+  border-color: #d0d5dd;
+}
+
 /** Selo FP na lista de avisos (SPRINT-054) — texto legível; não depende só de cor */
 .alert-fp {
   display: inline-flex;

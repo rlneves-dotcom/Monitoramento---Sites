@@ -26,10 +26,14 @@ import {
 } from "@/lib/health";
 import {
   buildSiteHealthHomeRow,
+  computeObservationFreshness,
   MICROCOPY_HEALTH_HOME,
 } from "@/lib/health-home-summary";
 import { OpenIncidentNotesSummaryBlock } from "@/components/OpenIncidentNotesSummary";
-import { SiteHealthHomeSummary } from "@/components/SiteHealthHomeSummary";
+import {
+  ObservationFreshnessBadge,
+  SiteHealthHomeSummary,
+} from "@/components/SiteHealthHomeSummary";
 import {
   SitesHealthFilter,
   SitesHealthFilterItem,
@@ -301,7 +305,12 @@ export default async function SitesPage({
                       {homeRow ? (
                         <SiteHealthHomeSummary row={homeRow} />
                       ) : (
-                        <p className="hint">{MICROCOPY_HEALTH.empty}</p>
+                        <>
+                          <ObservationFreshnessBadge
+                            freshness={computeObservationFreshness(null)}
+                          />
+                          <p className="hint">{MICROCOPY_HEALTH.empty}</p>
+                        </>
                       )}
                       {homeRow?.openIncident ? (
                         <OpenIncidentNotesSummaryBlock

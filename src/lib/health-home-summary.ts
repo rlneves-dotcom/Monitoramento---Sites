@@ -35,6 +35,18 @@ export type HealthFreshness = {
   lastObservedAt: Date | null;
 };
 
+/** Classe CSS do badge de atualidade (texto + cor; SPRINT-059). */
+export function freshnessBadgeClass(kind: HealthFreshnessKind): string {
+  switch (kind) {
+    case "RECENT":
+      return "freshness-pill freshness-recent";
+    case "STALE":
+      return "freshness-pill freshness-stale";
+    case "MISSING":
+      return "freshness-pill freshness-missing";
+  }
+}
+
 export type HealthDivergenceSignal = {
   kind: "INCIDENT_VS_OBSERVATION" | "SOURCE_CONFLICT";
   label: string;
