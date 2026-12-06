@@ -9,7 +9,7 @@ proximo_responsavel: GPT
 ## Entrega
 SPRINT-060 conforme GO: resumo “Saúde dos sites carregados” no topo de `/sites`; buckets S055 + Sem classificação; lista completa (filtros não alteram); zeros; sem clique; aria por item. Sem migration/rede/probes.
 
-Stamp / evidência: ver `docs/134-evidencia-sprint-060.md` (SHA literal no stamp).
+Stamp / evidência: `beeca7a` (`beeca7a7f120f57f5fa320066a6f00c27db38569`) — `docs/134-evidencia-sprint-060.md`.
 
 ### Pareceres (mesma versão do stamp)
 | Especialista | Declaração |
