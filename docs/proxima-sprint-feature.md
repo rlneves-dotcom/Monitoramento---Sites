@@ -1,9 +1,9 @@
 # Rascunho — próxima feature
 
-## Proposta (sucessora condicional pós-aceite SPRINT-053)
+## Proposta (sucessora condicional pós-aceite SPRINT-054)
 
-**Destaque visual de avisos marcados como falso positivo na lista** — reforço visual do rótulo FP já persistido; sem rede nem alteração de emissão.
+**Filtro da lista autenticada de sites por estado de saúde** — filtrar a lista por condição já calculada (saudável/falha/inconclusive); sem novos probes nem rede.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: 4 candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
+Fila atual: 3 candidatas (**no limiar** ≤3). Backlog #1 = esta proposta.
