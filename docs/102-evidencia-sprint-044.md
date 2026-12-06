@@ -38,4 +38,4 @@ Reposta neste GO: candidata **Histórico de preferências de avisos**. Contagem 
 
 ## Stamp SHA
 
-`SHA_PENDENTE` — preenchido no commit de entrega.
+`37c0bc4` — preenchido no commit de entrega.
