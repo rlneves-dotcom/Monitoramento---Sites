@@ -1,8 +1,8 @@
 # Evidência SPRINT-079 — Contagem local de avisos na caixa
 
-**Versão técnica (stamp):** branch `cursor/sprint-079-revisao-c931` @ `ee44473`  
+**Versão aceita:** branch `cursor/sprint-079-revisao-c931` @ `ee44473`  
 **SHA completo:** `ee4447384cc754e04525ffb379db9076de097e08`  
-**Handoff:** HANDOFF-PROD-086 — AGUARDANDO_GPT (OK reservado ao aceite explícito de produto).
+**Handoff:** HANDOFF-PROD-086 — **OK**
 
 ## Artefatos
 
@@ -25,6 +25,10 @@ Filtros leitura/site isolados e combinados; zero/singular/plural; posição acim
 ## Parecer SegInfo — APROVADO @ `ee44473`
 
 Só `alerts.length` local; sem rede/probes/migration; autenticado/`noindex`.
+
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `ee44473` (`ee4447384cc754e04525ffb379db9076de097e08`) da evidência 172 (HANDOFF-PROD-086). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; código inalterado (`git diff ee44473 HEAD -- src tests` vazio). Sem divergência.
 
 ## Fila
 

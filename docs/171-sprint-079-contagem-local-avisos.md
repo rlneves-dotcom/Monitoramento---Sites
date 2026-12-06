@@ -1,6 +1,6 @@
 # SPRINT-079 — Contagem local de avisos na caixa autenticada
 
-**Estado:** AGUARDANDO_GPT (stamp técnico; QA/SegInfo APROVADOS). HANDOFF-PROD-086.  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-086 OK @ `ee44473`).  
 **Handoff:** HANDOFF-PROD-086, após OK HANDOFF-PROD-085 / SPRINT-078.  
 **Referência:** evidência `172-evidencia-sprint-079.md`.
 
@@ -15,13 +15,13 @@ Exibir a quantidade de avisos no conjunto local que alimenta a listagem da caixa
 3. Só `alerts.length` da lista já filtrada (leitura + site); acompanha troca de filtros; empty → 0.
 4. Distinta do badge do cabeçalho; autenticado/`noindex`; sem nova query/rede.
 
-## Stamp técnico (entrega)
+## Stamp aceito
 
 - Branch: `cursor/sprint-079-revisao-c931`
 - Short: `ee44473`
 - Full: `ee4447384cc754e04525ffb379db9076de097e08`
 
-## Fila ao entregar
+## Fila ao encerrar
 
-- Candidatas: **4** (acima do limiar ≤3) — reposição GO: exportação CSV local da lista filtrada de avisos
-- Sucessor condicional: indicador local de filtro unread/read ativo (backlog #1, sem GO)
+- Candidatas: **4** (acima do limiar ≤3)
+- Sucessor condicional: indicador local de filtro unread/read ativo (`proxima-sprint-feature.md` / backlog #1, sem GO)
