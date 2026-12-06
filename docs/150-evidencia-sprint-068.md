@@ -1,8 +1,8 @@
 # Evidência SPRINT-068 — Ordenação alfabética local
 
-**Versão entregue:** branch `cursor/sprint-068-revisao-c931` @ `e7ff044`  
+**Versão aceita:** branch `cursor/sprint-068-revisao-c931` @ `e7ff044`  
 **SHA completo:** `e7ff04483fd69c80d4b19f144ba95c73d57b2696`  
-**Handoff:** HANDOFF-PROD-075 — AGUARDANDO_GPT (aceite de produto pendente)
+**Handoff:** HANDOFF-PROD-075 — **OK**
 
 ## Artefatos
 
@@ -28,8 +28,8 @@ Default **Saúde**; alternância Saúde↔Nome; A→Z com `localeCompare("pt-BR"
 
 ## Aceite de produto
 
-Pendente — exige aceite explícito de produto para o SHA completo acima nesta evidência 150 (HANDOFF-PROD-075). Cursor não fecha OK sem esse aceite.
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `e7ff044` (`e7ff04483fd69c80d4b19f144ba95c73d57b2696`) da evidência 150 (HANDOFF-PROD-075). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; código inalterado (`git diff e7ff044 HEAD -- src tests` vazio). Sem divergência.
 
 ## Fila
 
-**4** candidatas (acima do limiar ≤3). Reposição neste GO: **Persistência local da busca por nome na sessão**. Sucessor condicional: persistência do filtro de saúde (elegível, **sem GO**).
+**4** candidatas (acima do limiar ≤3). Sucessor condicional: persistência do filtro de saúde (elegível, **sem GO**).

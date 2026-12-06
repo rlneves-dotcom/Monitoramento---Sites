@@ -1,6 +1,6 @@
 # SPRINT-068 — Ordenação alfabética na lista autenticada
 
-**Estado:** EM_VALIDAÇÃO (QA/SegInfo APROVADOS @ `e7ff044`; aceite de produto pendente). HANDOFF-PROD-075.  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-075 OK @ `e7ff044`).  
 **Handoff:** HANDOFF-PROD-075, após OK HANDOFF-PROD-074 / SPRINT-067.  
 **Referência:** evidência `150-evidencia-sprint-068.md`.
 
@@ -16,13 +16,13 @@ Permitir que a pessoa usuária alterne entre a ordem por saúde e a ordem alfab�
 4. Preferência só na visualização atual — reload volta a **Saúde**.
 5. Autenticado; `noindex`; sem migration/rede/probes; SEO **SEM AÇÃO**.
 
-## Stamp
+## Stamp aceito
 
 - Branch: `cursor/sprint-068-revisao-c931`
 - Short: `e7ff044`
 - Full: `e7ff04483fd69c80d4b19f144ba95c73d57b2696`
 
-## Fila ao entregar
+## Fila ao encerrar
 
-- Candidatas: **4** (reposição GO: persistência local da busca por nome na sessão)
-- Sucessor condicional pós-aceite: persistência do filtro de saúde (backlog #1, sem GO)
+- Candidatas: **4** (acima do limiar ≤3)
+- Sucessor condicional: persistência do filtro de saúde (`proxima-sprint-feature.md` / backlog #1, sem GO)
