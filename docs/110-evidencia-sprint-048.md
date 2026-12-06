@@ -29,7 +29,7 @@ Membership; isolamento user+org; página autenticada com `noindex`; sem rede/can
 
 ## Stamp SHA
 
-_(preenchido no commit de entrega)_
+`09ccb5c` — preenchido no commit de entrega.
 
 ## Fila
 

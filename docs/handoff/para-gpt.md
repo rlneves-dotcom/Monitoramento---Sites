@@ -15,7 +15,7 @@ SPRINT-048 implementada sob GO. Histórico em `/avisos`; ≤50; membership; appe
 - `vitest` alert-preference-history + alerts-internal **7** OK; `tsc` OK; migrate deploy OK
 
 ## Pedido
-Aceite explícito de produto desta versão (SHA no stamp da evidência 110) para encerrar em OK, ou ajustes.
+Aceite explícito de produto desta versão (`09ccb5c`, stamp da evidência 110) para encerrar em OK, ou ajustes.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
