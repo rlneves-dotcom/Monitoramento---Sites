@@ -1,9 +1,9 @@
 # Rascunho — próxima feature
 
-## Proposta (sucessora condicional pós-aceite SPRINT-057)
+## Proposta (sucessora condicional pós-aceite SPRINT-058)
 
-**Busca por nome na lista autenticada de sites** — filtrar a lista pelo nome do site já carregado; sem rede nem novos probes.
+**Indicador de atualidade da observação na lista de sites** — destacar visualmente RECENT/STALE/MISSING já calculados na lista; sem novos probes.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
+Fila atual: 3 candidatas (**no limiar** ≤3). Backlog #1 = esta proposta.
