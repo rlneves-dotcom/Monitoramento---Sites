@@ -199,6 +199,7 @@ model Site {
   incidents            SiteIncident[]
   maintenanceWindows   MaintenanceWindow[]
   localProbeSchedule   LocalProbeSchedule?
+  scheduleTaskSignals  LocalScheduleTaskSignal[]
   keywordExpectation   SiteKeywordExpectation?
   contentFixtures      LocalContentFixture[]
   keywordResults       KeywordIntegrityResult[]
@@ -268,6 +269,8 @@ model LocalProbeSchedule {
   organizationId  String
   /// ENABLED | PAUSED
   status          String    @default("PAUSED")
+  /// Momento da última ativação (referência do 1º prazo — SPRINT-020)
+  enabledAt       DateTime?
   lastObservedAt  DateTime?
   nextDueAt       DateTime?
   /// Código operacional curto — nunca corpo de resposta HTTP
@@ -279,6 +282,29 @@ model LocalProbeSchedule {
   site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
 
   @@index([organizationId, status, nextDueAt])
+}
+
+/// Histórico sintético de execução/atraso da agenda local (SPRINT-020)
+model LocalScheduleTaskSignal {
+  id             String    @id @default(cuid())
+  organizationId String
+  siteId         String
+  /// LocalProbeSchedule.id
+  taskId         String
+  expectedAt     DateTime
+  observedAt     DateTime?
+  /// NO_HISTORY | ON_TIME | LATE
+  result         String
+  periodMs       Int
+  reason         String
+  /// SYNTHETIC
+  source         String    @default("SYNTHETIC")
+  recordedAt     DateTime  @default(now())
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, siteId, taskId, recordedAt])
+  @@index([siteId, recordedAt])
 }
 
 /// Observação de disponibilidade — nesta sprint origem sempre SYNTHETIC

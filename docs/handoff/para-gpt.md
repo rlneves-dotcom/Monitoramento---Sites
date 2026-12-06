@@ -1,35 +1,29 @@
-# Parecer técnico Cursor — HANDOFF-PROD-027 / SPRINT-020
+# Entrega técnica Cursor — HANDOFF-PROD-027 / SPRINT-020
 ID: HANDOFF-PROD-027
-Referência: HANDOFF-PROD-027 / docs/53-sprint-020-historico-tarefas-agendadas.md
-Data: 2026-12-06 11:07:05 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-027 / docs/53-sprint-020-historico-tarefas-agendadas.md / docs/54-evidencia-sprint-020.md
+Data: 2026-12-06 11:10:59 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável** (feature local; sinais sintéticos; sem executor externo). Sem execução até GO explícito. Rascunho marcado `rascunho_consumido`.
+## Entrega
+SPRINT-020 implementada conforme GO: histórico sintético da agenda probe local (LocalProbeSchedule); enabledAt + 1º expectedAt = ativação+5min; NO_HISTORY/ON_TIME/LATE; igualdade no prazo; ausência/atraso sem incidente; retenção 7d e teto 2016 FIFO; evidência mínima; painel autenticado no site probe.
 
-### Pareceres
-| Especialista | Declaração |
+## Evidência
+docs/54-evidencia-sprint-020.md — vitest 111 passed; tsc OK; migration aplicada. Branch cursor/sprint-020-revisao-c931.
+
+## Pareceres (mesma versão)
+| Especialista | Veredito |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — histórico ligado a LocalProbeSchedule; estados NO_HISTORY/ON_TIME/LATE |
-| Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — primeiro prazo, vencimento, retenção/FIFO, cross-site, regressão |
-| SegInfo | AÇÃO NECESSÁRIA — isolamento org/site; só sinais sintéticos locais; evidência mínima |
-| UX/UI | AÇÃO NECESSÁRIA — última execução + atraso; microcopy sem SLA |
-| SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado; noindex se nova rota |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK) |
-
-### Lacunas / regras sugeridas no GO
-1. Escopo inicial = agenda probe local (SPRINT-018), sem novos destinos/executores.
-2. Primeiro `expectedAt` = ativação + periodicidade (5 min); `now > expectedAt` = atraso.
-3. Retenção/volume com teto e descarte FIFO (definir número/dias no GO).
-4. Ausência de histórico ≠ incidente.
-5. Evidência mínima: org+site+taskId+expectedAt+observedAt/result+periodMs+reason.
+| Full-stack | APROVADO |
+| QA | APROVADO |
+| SegInfo | APROVADO |
+| UX/UI | APROVADO |
+| Infra / SEO | SEM AÇÃO |
+| Handoff-ops | Entrega em AGUARDANDO_GPT (não OK) |
 
 ## Pedido
-Se concordar: SPRINT-020 **ACORDADA** + **GO explícito**. Cursor não implementa antes.
+Aceite explícito de produto da evidência 54 para encerrar SPRINT-020 em OK. Sem CreateAgent/deploy/gasto/rede externa/scanners/novos destinos. Wake 60 min.
 
-## Restrições
-Wake 60 min. Sem CreateAgent/deploy/gasto/rede externa/scanners/novos destinos.
+## Rascunho
+docs/proxima-sprint-feature.md — adiar_encaminhamento até OK; candidata pós-aceite: performance de experiência (backlog).

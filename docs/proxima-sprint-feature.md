@@ -1,3 +1,7 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: SPRINT-020 proposta materializada em docs/53-sprint-020-historico-tarefas-agendadas.md (HANDOFF-PROD-027). Aguarda ACORDADA + GO explícito; sem implementação.
+adiar_encaminhamento: SPRINT-020 entregue tecnicamente (evidência 54 / HANDOFF-PROD-027) aguarda aceite explícito de produto.
+
+Candidata pós-aceite (não autorizada): performance de experiência — indicadores locais com amostra/origem/limites (ver backlog).
+
+Sem número e sem autorização de implementação.

@@ -112,6 +112,7 @@ export async function setLocalProbeScheduleStatus(
     updatedByUserId: string;
     nextDueAt?: Date | null;
     lastErrorCode?: null;
+    enabledAt?: Date;
   } = {
     status,
     updatedByUserId: userId,
@@ -121,6 +122,7 @@ export async function setLocalProbeScheduleStatus(
       ? computeNextDueAt(schedule.lastObservedAt)
       : now;
     data.lastErrorCode = null;
+    data.enabledAt = now;
   }
   return prisma.localProbeSchedule.update({
     where: { id: schedule.id },
@@ -173,6 +175,12 @@ export async function tickLocalProbeSchedule(
     return { outcome: "DEDUPED", schedule };
   }
 
+  const historyExpectedAt =
+    schedule.nextDueAt ??
+    (schedule.enabledAt
+      ? new Date(schedule.enabledAt.getTime() + cadenceMs)
+      : now);
+
   const claimed = await prisma.localProbeSchedule.updateMany({
     where: {
       id: schedule.id,
@@ -208,6 +216,19 @@ export async function tickLocalProbeSchedule(
     schedule = await prisma.localProbeSchedule.findUniqueOrThrow({
       where: { id: schedule.id },
     });
+    // Histórico sintético (SPRINT-020) — atraso da agenda ≠ incidente
+    const { evaluateObservationSignal, recordScheduleHistorySignal } =
+      await import("@/lib/schedule-task-history");
+    await recordScheduleHistorySignal(
+      organizationId,
+      siteId,
+      evaluateObservationSignal({
+        expectedAt: historyExpectedAt,
+        observedAt: now,
+        periodMs: cadenceMs,
+        taskId: schedule.id,
+      }),
+    );
     return { outcome: "OBSERVED", schedule };
   } catch (err) {
     const code = err instanceof Error ? err.message : "PROBE_FAILED";

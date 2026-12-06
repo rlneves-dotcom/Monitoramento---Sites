@@ -15,6 +15,7 @@ import {
 import { ObserveLocalButton } from "@/components/ObserveLocalButton";
 import { KeywordIntegrityPanel } from "@/components/KeywordIntegrityPanel";
 import { LocalProbeSchedulePanel } from "@/components/LocalProbeSchedulePanel";
+import { ScheduleTaskHistoryPanel } from "@/components/ScheduleTaskHistoryPanel";
 import { MaintenanceWindowsPanel } from "@/components/MaintenanceWindowsPanel";
 import { SiteAvailabilityMetricsPanel } from "@/components/SiteAvailabilityMetrics";
 import { getSiteAvailabilityMetrics } from "@/lib/availability-metrics";
@@ -41,6 +42,7 @@ import {
   getOrCreateLocalProbeSchedule,
   tickLocalProbeSchedule,
 } from "@/lib/local-probe-schedule";
+import { getLatestScheduleHistoryView } from "@/lib/schedule-task-history";
 import { setActiveOrganization } from "@/lib/org-actions";
 import { getCurrentUser } from "@/lib/session";
 import { MICROCOPY } from "@/lib/sites";
@@ -103,6 +105,7 @@ export default async function SiteDetailPage({
     keywordExpectation,
     keywordFixtures,
     keywordResults,
+    scheduleHistory,
   ] = await Promise.all([
     getSiteHealthSummary(user.id, orgId, site),
     listObservationsForSite(user.id, orgId, siteId),
@@ -112,6 +115,9 @@ export default async function SiteDetailPage({
     getKeywordExpectation(user.id, orgId, siteId),
     listFixturesForSite(user.id, orgId, siteId),
     listKeywordResults(user.id, orgId, siteId),
+    localProbe
+      ? getLatestScheduleHistoryView(user.id, orgId, siteId)
+      : Promise.resolve({ schedule: null, live: null, signals: [] }),
   ]);
 
   const expired = isPendingExpired(site);
@@ -201,6 +207,15 @@ export default async function SiteDetailPage({
               organizationId={orgId}
               siteId={site.id}
               schedule={localSchedule}
+            />
+          ) : null}
+          {localProbe ? (
+            <ScheduleTaskHistoryPanel
+              organizationId={orgId}
+              siteId={site.id}
+              schedule={scheduleHistory.schedule ?? localSchedule}
+              live={scheduleHistory.live}
+              signals={scheduleHistory.signals}
             />
           ) : null}
 

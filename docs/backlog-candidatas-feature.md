@@ -5,8 +5,8 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | Ordem | Candidata | Objetivo e limites |
 |---|---|---|
 | — | Integridade por palavra-chave | **Concluída** SPRINT-019 (HANDOFF-PROD-026 OK). |
-| — | Histórico de tarefas agendadas | **Promovida** a SPRINT-020 (HANDOFF-PROD-027, doc 53); EM_REVISÃO. |
-| 2 | Performance de experiência | Indicadores e tendências de medições locais fornecidas, com amostra, origem e limites; não prometer performance externa medida. |
-| 3 | Fluxos comerciais simulados | Configuração e apresentação de resultados de etapas de jornadas sintéticas próprias, sem transações reais, credenciais ou acesso externo. |
+| — | Histórico de tarefas agendadas | **Entregue** SPRINT-020 (HANDOFF-PROD-027; evidência 54) — AGUARDANDO_GPT. |
+| 1 | Performance de experiência | Indicadores e tendências de medições locais fornecidas, com amostra, origem e limites; não prometer performance externa medida. |
+| 2 | Fluxos comerciais simulados | Configuração e apresentação de resultados de etapas de jornadas sintéticas próprias, sem transações reais, credenciais ou acesso externo. |
 
 GPT detalha cada candidata com critérios, manifestações e limites antes de promoção; QA e SegInfo obrigatórios. Se a automação não puder materializar a sucessora dentro do escopo autorizado, registrar motivo e solicitar coordenação, não fabricar GO nem ampliar permissões.
