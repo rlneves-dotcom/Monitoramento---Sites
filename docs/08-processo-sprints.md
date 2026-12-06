@@ -109,3 +109,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-057](127-sprint-057-contagem-incidentes-abertos.md) | Contagem de incidentes abertos no cabeçalho | CONCLUÍDA (aceite GPT, HANDOFF-PROD-064) | Nenhuma aberta reportada |
 | [SPRINT-058](129-sprint-058.md) | Busca por nome na lista de sites | CONCLUÍDA (aceite GPT, HANDOFF-PROD-065) | Nenhuma aberta reportada |
 | [SPRINT-059](131-sprint-059.md) | Indicador de atualidade na lista de sites | CONCLUÍDA (aceite GPT, HANDOFF-PROD-066) | Nenhuma aberta reportada |
+| [SPRINT-060](133-sprint-060-contagem-sites-por-saude.md) | Contagem de sites por estado de saúde | EM_REVISÃO (HANDOFF-PROD-067; docs 133) | — |
