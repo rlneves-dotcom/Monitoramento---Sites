@@ -1,7 +1,9 @@
 "use client";
 
 import {
+  Children,
   createContext,
+  isValidElement,
   useContext,
   useMemo,
   useState,
@@ -11,11 +13,14 @@ import {
   MICROCOPY_SITE_FRESHNESS_FILTER,
   MICROCOPY_SITE_HEALTH_COUNTS,
   MICROCOPY_SITE_HEALTH_FILTER,
+  MICROCOPY_SITE_LIST_SORT,
   MICROCOPY_SITE_NAME_SEARCH,
   SITE_FRESHNESS_FILTER,
   SITE_FRESHNESS_FILTER_OPTIONS,
   SITE_HEALTH_FILTER,
   SITE_HEALTH_FILTER_OPTIONS,
+  SITE_LIST_SORT,
+  SITE_LIST_SORT_OPTIONS,
   countSitesByHealthBucket,
   filterSitesByFreshness,
   filterSitesByHealth,
@@ -23,12 +28,45 @@ import {
   formatVisibleSitesCount,
   siteFreshnessFilterLabel,
   siteHealthFilterLabel,
+  siteListSortLabel,
+  sortSitesByNameAsc,
   type SiteFreshnessFilter,
   type SiteHealthFilter,
   type SiteHealthFilterEntry,
+  type SiteListSort,
 } from "@/lib/sites-health-filter";
 
 const VisibleIdsContext = createContext<Set<string> | null>(null);
+
+function siteIdFromChild(child: ReactNode): string | null {
+  if (!isValidElement(child)) return null;
+  const props = child.props as { siteId?: unknown };
+  return typeof props.siteId === "string" ? props.siteId : null;
+}
+
+function orderChildrenBySiteIds(
+  children: ReactNode,
+  orderedVisibleIds: string[],
+): ReactNode[] {
+  const list = Children.toArray(children);
+  const byId = new Map<string, ReactNode>();
+  for (const child of list) {
+    const id = siteIdFromChild(child);
+    if (id) byId.set(id, child);
+  }
+  const visibleSet = new Set(orderedVisibleIds);
+  const ordered: ReactNode[] = [];
+  for (const id of orderedVisibleIds) {
+    const child = byId.get(id);
+    if (child) ordered.push(child);
+  }
+  for (const child of list) {
+    const id = siteIdFromChild(child);
+    if (!id || visibleSet.has(id)) continue;
+    ordered.push(child);
+  }
+  return ordered;
+}
 
 function SitesHealthCountsSummary({
   entries,
@@ -107,15 +145,35 @@ export function SitesHealthFilter({
     SITE_FRESHNESS_FILTER.ALL,
   );
   const [nameQuery, setNameQuery] = useState("");
+  const [listSort, setListSort] = useState<SiteListSort>(SITE_LIST_SORT.HEALTH);
+  const healthOrderIds = useMemo(
+    () => entries.map((e) => e.siteId),
+    [entries],
+  );
   const visible = useMemo(() => {
     const byHealth = filterSitesByHealth(entries, filter);
     const byFreshness = filterSitesByFreshness(byHealth, freshnessFilter);
     return filterSitesByName(byFreshness, nameQuery);
   }, [entries, filter, freshnessFilter, nameQuery]);
+  const displayOrder = useMemo(() => {
+    if (listSort === SITE_LIST_SORT.NAME) {
+      return sortSitesByNameAsc(visible, healthOrderIds);
+    }
+    return visible;
+  }, [listSort, visible, healthOrderIds]);
   const visibleIds = useMemo(
     () => new Set(visible.map((e) => e.siteId)),
     [visible],
   );
+  const orderedChildren = useMemo(() => {
+    if (listSort === SITE_LIST_SORT.HEALTH) {
+      return Children.toArray(children);
+    }
+    return orderChildrenBySiteIds(
+      children,
+      displayOrder.map((e) => e.siteId),
+    );
+  }, [children, listSort, displayOrder]);
   const searchActive = nameQuery.trim().length > 0;
   const filtersActive =
     searchActive ||
@@ -257,6 +315,49 @@ export function SitesHealthFilter({
         </div>
       </div>
 
+      <p className="hint" role="note">
+        {MICROCOPY_SITE_LIST_SORT.hint}
+      </p>
+      <fieldset
+        style={{
+          border: 0,
+          padding: 0,
+          margin: "0 0 0.75rem",
+        }}
+      >
+        <legend className="hint" style={{ padding: 0 }}>
+          {MICROCOPY_SITE_LIST_SORT.legend}
+        </legend>
+        <div
+          className="actions"
+          style={{ flexWrap: "wrap", gap: "0.5rem", marginTop: "0.35rem" }}
+        >
+          {SITE_LIST_SORT_OPTIONS.map((option) => {
+            const selected = listSort === option;
+            const id = `sites-list-sort-${option}`;
+            return (
+              <label
+                key={option}
+                htmlFor={id}
+                className={`btn btn-secondary${selected ? " is-active" : ""}`}
+                style={{ cursor: "pointer", outlineOffset: "2px" }}
+              >
+                <input
+                  id={id}
+                  type="radio"
+                  name="sites-list-sort"
+                  value={option}
+                  checked={selected}
+                  onChange={() => setListSort(option)}
+                  style={{ marginRight: "0.35rem" }}
+                />
+                {siteListSortLabel(option)}
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
+
       <p
         className="hint"
         role="status"
@@ -282,7 +383,7 @@ export function SitesHealthFilter({
         </div>
       ) : (
         <VisibleIdsContext.Provider value={visibleIds}>
-          <div className="site-list">{children}</div>
+          <div className="site-list">{orderedChildren}</div>
         </VisibleIdsContext.Provider>
       )}
     </div>

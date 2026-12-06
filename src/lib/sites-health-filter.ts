@@ -279,3 +279,59 @@ export function sortSitesByHealthFailureFirst<
     })
     .map(({ entry }) => entry);
 }
+
+/** Modo de ordenação da lista (SPRINT-068) — só na visualização atual. */
+export const SITE_LIST_SORT = {
+  HEALTH: "HEALTH",
+  NAME: "NAME",
+} as const;
+
+export type SiteListSort =
+  (typeof SITE_LIST_SORT)[keyof typeof SITE_LIST_SORT];
+
+export const SITE_LIST_SORT_OPTIONS: SiteListSort[] = [
+  SITE_LIST_SORT.HEALTH,
+  SITE_LIST_SORT.NAME,
+];
+
+export const MICROCOPY_SITE_LIST_SORT = {
+  legend: "Ordenar por",
+  health: "Saúde",
+  name: "Nome",
+  hint: "Ordenação local dos cards já carregados — sem nova verificação.",
+} as const;
+
+export function siteListSortLabel(sort: SiteListSort): string {
+  switch (sort) {
+    case SITE_LIST_SORT.HEALTH:
+      return MICROCOPY_SITE_LIST_SORT.health;
+    case SITE_LIST_SORT.NAME:
+      return MICROCOPY_SITE_LIST_SORT.name;
+  }
+}
+
+/**
+ * Ordena A→Z por `name` com localeCompare pt-BR.
+ * Empate: posição em `healthOrderIds` (ordem de saúde original).
+ */
+export function sortSitesByNameAsc<T extends { siteId: string; name: string }>(
+  entries: T[],
+  healthOrderIds: readonly string[],
+): T[] {
+  const healthIndex = new Map(
+    healthOrderIds.map((id, index) => [id, index] as const),
+  );
+  return entries
+    .map((entry, index) => ({ entry, index }))
+    .sort((a, b) => {
+      const byName = a.entry.name.localeCompare(b.entry.name, "pt-BR");
+      if (byName !== 0) return byName;
+      const aHealth = healthIndex.get(a.entry.siteId);
+      const bHealth = healthIndex.get(b.entry.siteId);
+      if (aHealth != null && bHealth != null && aHealth !== bHealth) {
+        return aHealth - bHealth;
+      }
+      return a.index - b.index;
+    })
+    .map(({ entry }) => entry);
+}

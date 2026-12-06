@@ -8,12 +8,16 @@ import {
   filterSitesByFreshness,
   filterSitesByHealth,
   filterSitesByName,
+  MICROCOPY_SITE_LIST_SORT,
+  SITE_LIST_SORT,
   formatVisibleSitesCount,
   isUnclassifiedHealthCode,
   normalizeSiteNameForSearch,
   siteFreshnessFilterLabel,
   siteHealthBucket,
+  siteListSortLabel,
   sortSitesByHealthFailureFirst,
+  sortSitesByNameAsc,
 } from "@/lib/sites-health-filter";
 
 describe("siteHealthBucket", () => {
@@ -356,5 +360,35 @@ describe("countSitesByHealthBucket", () => {
       unclassified: 0,
       total: 0,
     });
+  });
+});
+
+describe("SPRINT-068 sortSitesByNameAsc", () => {
+  it("microcopy Ordenar por", () => {
+    expect(MICROCOPY_SITE_LIST_SORT.legend).toBe("Ordenar por");
+    expect(siteListSortLabel(SITE_LIST_SORT.HEALTH)).toBe("Saúde");
+    expect(siteListSortLabel(SITE_LIST_SORT.NAME)).toBe("Nome");
+  });
+
+  it("A→Z com localeCompare pt-BR; empate usa ordem de saúde", () => {
+    const healthOrder = ["fail", "zeta", "alpha", "same-b", "same-a"];
+    const visible = [
+      { siteId: "zeta", name: "Zeta" },
+      { siteId: "same-b", name: "Ágata" },
+      { siteId: "alpha", name: "Alpha" },
+      { siteId: "same-a", name: "Ágata" },
+    ];
+    expect(sortSitesByNameAsc(visible, healthOrder).map((e) => e.siteId)).toEqual([
+      "same-b",
+      "same-a",
+      "alpha",
+      "zeta",
+    ]);
+  });
+
+  it("lista vazia ou unitária", () => {
+    expect(sortSitesByNameAsc([], [])).toEqual([]);
+    const one = [{ siteId: "a", name: "Só" }];
+    expect(sortSitesByNameAsc(one, ["a"])).toEqual(one);
   });
 });
