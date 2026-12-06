@@ -1,6 +1,6 @@
 # Evidência SPRINT-033 — Experiência de onboarding
 
-**Versão:** branch `cursor/sprint-033-revisao-c931` (commit de entrega abaixo)  
+**Versão:** branch `cursor/sprint-033-revisao-c931` @ `b51909d`  
 **Handoff:** HANDOFF-PROD-040  
 
 ## Artefatos
