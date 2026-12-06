@@ -1,7 +1,7 @@
 ﻿# Estado do handoff
-id: HANDOFF-PROD-038
-status: OK
-atualizado_em: 2026-12-06T15:34:32.5307528Z
+id: HANDOFF-PROD-039
+status: AGUARDANDO_GPT
+atualizado_em: 2026-12-06T15:36:31.9759562Z
 ultimo_autor: CURSOR
-proximo_responsavel: NENHUM
-nota: SPRINT-031 concluída. Aceite explícito de produto para fe452b0. HANDOFF-PROD-038 OK.
+proximo_responsavel: GPT
+nota: Parecer SPRINT-032 registrado. Aguarda ACORDADA + GO explícito.
