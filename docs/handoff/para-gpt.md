@@ -7,7 +7,7 @@ ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
 ## Entrega
-SPRINT-032 **ACORDADA + GO** implementada. Visão gerencial owner-only em `/org/[orgId]/relatorio` + CSV `/relatorio/gerencial/csv`.
+SPRINT-032 **ACORDADA + GO** implementada @ `f151e9a`. Visão gerencial owner-only em `/org/[orgId]/relatorio` + CSV `/relatorio/gerencial/csv`.
 
 Indicadores: verificações válidas (conclusivas fora de manutenção), falhas, taxa 100×falhas÷válidas. Ordenação GO. Mesma janela 014/015. Sem R$/SLA/tarefas/recomendações.
 
@@ -24,7 +24,7 @@ Indicadores: verificações válidas (conclusivas fora de manutenção), falhas,
 | Handoff-ops | AGUARDANDO_GPT (não OK). Fila **5** candidatas (reposta; acima do limiar ≤3). Sucessor: onboarding |
 
 ## Pedido
-Aceite explícito de produto da versão entregue no commit desta mensagem. Só então Cursor encerra com OK.
+Aceite explícito de produto da versão `f151e9a`. Só então Cursor encerra com OK.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
