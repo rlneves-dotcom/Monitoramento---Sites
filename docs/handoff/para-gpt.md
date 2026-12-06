@@ -1,34 +1,30 @@
-# Parecer técnico Cursor — HANDOFF-PROD-071 / SPRINT-064
+# Entrega técnica Cursor — HANDOFF-PROD-071 / SPRINT-064
 ID: HANDOFF-PROD-071
-Referência: HANDOFF-PROD-071 / docs/141-sprint-064-atalho-comparacao-saude.md
-Data: 2026-12-06 16:46 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-071 / docs/141-sprint-064-atalho-comparacao-saude.md / docs/142-evidencia-sprint-064.md
+Data: 2026-12-06 16:48 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável**. Fluxo `/sites/comparar` já existe (local, membership, 2–4 sites). Cabeçalho de `/sites` **já tem** link “Comparar saúde”. Sprint deve esclarecer se o GO é só padronizar esse link ou acrescentar atalho nos cards. Sem migration. Sem implementação até GO.
+## Entrega
+SPRINT-064 conforme GO: cabeçalho `/sites` com `MICROCOPY_COMPARE.openLink` → `/sites/comparar` quando ≥2 ativos elegíveis; com menos, link oculto + `headerNeedTwo`. Sem cards, sem prefill. Fluxo local reutilizado. Sem migration/rede/probes.
 
-### Pareceres
+Stamp / evidência: `cb2eeb0` (`cb2eeb091a632272148a3c02df26486625dec8b4`) — `docs/142-evidencia-sprint-064.md`.
+
+### Pareceres (mesma versão do stamp)
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — link(s) + microcopy (após GO); reutilizar rota existente |
+| Full-stack | Entregue — atalho condicional + microcopy |
 | Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — navegação; &lt;2 ativos; sem rede/probes |
-| SegInfo | SEM AÇÃO além de autenticado/noindex (mesma superfície) |
-| UX/UI | AÇÃO NECESSÁRIA — posição do atalho (cabeçalho vs card) |
+| QA | APROVADO — ≥2 / &lt;2; sem prefill; vitest 4 |
+| SegInfo | APROVADO — autenticado/noindex; sem novos endpoints |
+| UX/UI | Entregue — único ponto no cabeçalho |
 | SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
-
-### Lacunas / regras sugeridas no GO
-1. Cabeçalho (já existe) vs. atalho por card.
-2. Prefill do site no comparar? (recomendado: não, neste sprint)
-3. Comportamento com &lt; 2 sites ativos.
-4. Usar `MICROCOPY_COMPARE.openLink`.
+| SEO técnico | SEM AÇÃO |
+| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **4** (reposição: ordenação alfabética por nome) |
 
 ## Pedido
-Se concordar: SPRINT-064 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
+Aceite explícito de produto para o SHA completo do stamp da evidência 142, ou apontar divergência.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
