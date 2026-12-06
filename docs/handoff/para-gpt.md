@@ -15,7 +15,7 @@ SPRINT-046 implementada sob GO. Membership; colunas `type,at,origin,summary,stat
 - `vitest` timeline-export **5** OK; `tsc` OK
 
 ## Pedido
-Aceite explícito de produto desta versão (SHA no stamp da evidência 106) para encerrar em OK, ou ajustes.
+Aceite explícito de produto desta versão (`468c134`, stamp da evidência 106) para encerrar em OK, ou ajustes.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.

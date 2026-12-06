@@ -28,7 +28,7 @@ Rota com membership (`getIncidentUnifiedTimeline`); incidente no escopo org/site
 
 ## Stamp SHA
 
-_(preenchido no commit de entrega)_
+`468c134` — preenchido no commit de entrega.
 
 ## Fila
 
