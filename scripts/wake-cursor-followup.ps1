@@ -6,7 +6,9 @@
 .DESCRIPTION
   Lê a User API Key de docs\handoff\wake\.cursor-api-key (ou .cursor-api-key.txt)
   ou da env CURSOR_API_KEY. POST /v1/agents/<coordinatorBcId>/runs com Bearer
-  (Basic também aceito pela API). Anti-duplicata por id+status.
+  (Basic também aceito pela API).   Anti-duplicata por id|status|signalLeaf.
+  Coalescência SPRINT-010: par RESPONDIDO+AGUARDANDO_CURSOR da mesma resposta
+  (source_file complementar do-gpt.md↔estado.md) após entrega confirmada, janela 3s.
   Log em docs\handoff\historico\wake-api.log (nunca grava a key).
 
 .PARAMETER PromptText
@@ -14,6 +16,9 @@
 
 .PARAMETER SkipDedup
   Ignora anti-duplicata (só para smoke autorizado).
+
+.PARAMETER SkipCoalesce
+  Ignora coalescência de par da mesma resposta (só para smoke autorizado).
 
 .PARAMETER DryRun
   Valida key/path/body e loga sem POST.
@@ -27,8 +32,11 @@ param(
     [string]$SignalPath = "",
     [string]$AgentId = "bc-fc3ebf10-94af-4b55-8a9a-647b6d97e1da",
     [int]$DedupMinutes = 10,
+    [double]$CoalesceWindowSeconds = 3,
     [string]$PromptText = "",
+    [string]$SourceFile = "",
     [switch]$SkipDedup,
+    [switch]$SkipCoalesce,
     [switch]$DryRun
 )
 
@@ -43,8 +51,14 @@ $WakeDir = Join-Path $HandoffDir "wake"
 $HistoricoDir = Join-Path $HandoffDir "historico"
 $LogPath = Join-Path $HistoricoDir "wake-api.log"
 $DedupPath = Join-Path $WakeDir "api-followup-dedup.json"
+$CoalescePath = Join-Path $WakeDir "api-coalesce-delivery.json"
+$CoalesceLib = Join-Path $PSScriptRoot "lib\handoff-coalesce.ps1"
 $KeyPathPrimary = Join-Path $WakeDir ".cursor-api-key"
 $KeyPathFallback = Join-Path $WakeDir ".cursor-api-key.txt"
+
+if (Test-Path -LiteralPath $CoalesceLib) {
+    . $CoalesceLib
+}
 
 foreach ($dir in @($WakeDir, $HistoricoDir)) {
     if (-not (Test-Path -LiteralPath $dir)) {
@@ -107,6 +121,86 @@ function Save-DedupState {
     $tmp = "$DedupPath.tmp"
     Set-Content -LiteralPath $tmp -Value $json -Encoding UTF8
     Move-Item -LiteralPath $tmp -Destination $DedupPath -Force
+}
+
+function Read-CoalesceState {
+    if (-not (Test-Path -LiteralPath $CoalescePath)) {
+        return @{}
+    }
+    try {
+        $obj = Get-Content -LiteralPath $CoalescePath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $map = @{}
+        if ($null -ne $obj) {
+            $obj.PSObject.Properties | ForEach-Object {
+                $v = $_.Value
+                $map[$_.Name] = @{
+                    id             = [string]$v.id
+                    status         = [string]$v.status
+                    sourceFile     = [string]$v.sourceFile
+                    delivery       = [string]$v.delivery
+                    signalLeaf     = [string]$v.signalLeaf
+                    deliveredAtUtc = [string]$v.deliveredAtUtc
+                }
+            }
+        }
+        return $map
+    }
+    catch {
+        Write-ApiWakeLog "Coalesce state ilegível — reiniciando: $($_.Exception.Message)" "WARN"
+        return @{}
+    }
+}
+
+function Save-CoalesceState {
+    param([hashtable]$Map)
+    $ordered = [ordered]@{}
+    foreach ($k in ($Map.Keys | Sort-Object)) {
+        $ordered[$k] = $Map[$k]
+    }
+    $json = ($ordered | ConvertTo-Json -Compress -Depth 6)
+    $tmp = "$CoalescePath.tmp"
+    Set-Content -LiteralPath $tmp -Value $json -Encoding UTF8
+    Move-Item -LiteralPath $tmp -Destination $CoalescePath -Force
+}
+
+function Resolve-SignalSourceFile {
+    param([string]$Path, [string]$Fallback)
+    if (-not [string]::IsNullOrWhiteSpace($Fallback)) {
+        return $Fallback.Trim().ToLowerInvariant()
+    }
+    if ([string]::IsNullOrWhiteSpace($Path) -or -not (Test-Path -LiteralPath $Path)) {
+        return ""
+    }
+    try {
+        $sig = Get-Content -LiteralPath $Path -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($null -ne $sig.source_file) {
+            return ([string]$sig.source_file).Trim().ToLowerInvariant()
+        }
+    }
+    catch { }
+    return ""
+}
+
+function Register-CoalesceDelivery {
+    param(
+        [string]$IdValue,
+        [string]$StatusValue,
+        [string]$Source,
+        [string]$DeliveryKind,
+        [string]$Leaf
+    )
+    if (-not (Get-Command New-HandoffDeliveryRecord -ErrorAction SilentlyContinue)) {
+        return
+    }
+    $map = Read-CoalesceState
+    $rec = New-HandoffDeliveryRecord `
+        -Id $IdValue `
+        -Status $StatusValue `
+        -SourceFile $Source `
+        -Delivery $DeliveryKind `
+        -SignalLeaf $Leaf
+    $map[$IdValue.Trim().ToUpperInvariant()] = $rec
+    Save-CoalesceState -Map $map
 }
 
 function ConvertTo-JsonEscape([string]$s) {
@@ -222,6 +316,24 @@ if (-not $SkipDedup -and $dedup.ContainsKey($dedupKey)) {
     }
 }
 
+$resolvedSource = Resolve-SignalSourceFile -Path $SignalPath -Fallback $SourceFile
+if (-not $SkipCoalesce -and (Get-Command Test-ShouldCoalesceWake -ErrorAction SilentlyContinue)) {
+    $coMap = Read-CoalesceState
+    if ($coMap.ContainsKey($id)) {
+        $shouldCoalesce = Test-ShouldCoalesceWake `
+            -DeliveryRecord $coMap[$id] `
+            -IncomingId $id `
+            -IncomingStatus $status `
+            -IncomingSourceFile $resolvedSource `
+            -IncomingUtc (Get-Date).ToUniversalTime() `
+            -WindowSeconds $CoalesceWindowSeconds
+        if ($shouldCoalesce) {
+            Write-ApiWakeLog "Coalesce skip api-followup id=$id status=$status source=$resolvedSource sibling=$($coMap[$id].status) delivery=$($coMap[$id].delivery) windowSec=$CoalesceWindowSeconds key=$dedupKey"
+            exit 0
+        }
+    }
+}
+
 if ([string]::IsNullOrWhiteSpace($PromptText)) {
     $promptText = @"
 Handoff wake (NEED_WAKE). id=$id status=$status.
@@ -270,6 +382,7 @@ try {
         $dedup[$dedupKey] = (Get-Date).ToUniversalTime().ToString("o")
         Save-DedupState -Map $dedup
     }
+    Register-CoalesceDelivery -IdValue $id -StatusValue $status -Source $resolvedSource -DeliveryKind "POST_OK" -Leaf $signalLeaf
     exit 0
 }
 catch {
@@ -296,6 +409,7 @@ catch {
                 $dedup[$dedupKey] = (Get-Date).ToUniversalTime().ToString("o")
                 Save-DedupState -Map $dedup
             }
+            Register-CoalesceDelivery -IdValue $id -StatusValue $status -Source $resolvedSource -DeliveryKind "STEER_OK" -Leaf $signalLeaf
             exit 0
         }
         catch {
@@ -303,6 +417,7 @@ catch {
             $body2 = Sanitize-Msg -Msg (Get-HttpErrorBody -ErrorRecord $_) -Key $auth.Key
             $body2 = ($body2 -replace "[\r\n]+", " ").Trim()
             Write-ApiWakeLog "STEER FAIL agent=$AgentId dedupKey=$dedupKey err=$msg2 body=$body2" "ERROR"
+            # Sem entrega confirmada — segundo signal permanece elegível (sem Register-CoalesceDelivery).
             exit 5
         }
     }

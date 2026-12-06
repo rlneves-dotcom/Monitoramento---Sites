@@ -1,6 +1,6 @@
 # SPRINT-010 — Continuidade e eficiência do handoff
 
-**Estado:** EM_REVISÃO (HANDOFF-PROD-013). Produto: GPT. Técnica: Cursor.
+**Estado:** EM_VALIDAÇÃO (HANDOFF-PROD-013). Evidência: `docs/32-evidencia-sprint-010.md`. Aguardando aceite de produto.
 
 ## Objetivo
 
