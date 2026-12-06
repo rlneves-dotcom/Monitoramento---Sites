@@ -1,6 +1,6 @@
 # SPRINT-078 — Atalho local para preferências de avisos
 
-**Estado:** AGUARDANDO_GPT (stamp técnico; QA/SegInfo APROVADOS). HANDOFF-PROD-085.  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-085 OK @ `d93e3cc`).  
 **Handoff:** HANDOFF-PROD-085, após OK HANDOFF-PROD-084 / SPRINT-077.  
 **Referência:** evidência `170-evidencia-sprint-078.md`.
 
@@ -15,13 +15,13 @@ Permitir que a pessoa autenticada abra as preferências de avisos a partir da ca
 3. Ao ativar (mouse/teclado): seção visível; título recebe foco (`tabIndex={-1}`); Tab segue pelos controles da seção.
 4. Autenticado/`noindex` preservados; sem migration/rede/probes.
 
-## Stamp técnico (entrega)
+## Stamp aceito
 
 - Branch: `cursor/sprint-078-revisao-c931`
 - Short: `d93e3cc`
 - Full: `d93e3cce1409caf0e13c3e6d7ffbeab346c90c92`
 
-## Fila ao entregar
+## Fila ao encerrar
 
-- Candidatas: **4** (acima do limiar ≤3) — reposição GO: filtro local por tipo de aviso (confirmado/recuperado) na caixa
-- Sucessor condicional: resumo local da contagem de avisos (backlog #1, sem GO)
+- Candidatas: **4** (acima do limiar ≤3)
+- Sucessor condicional: resumo local da contagem de avisos (`proxima-sprint-feature.md` / backlog #1, sem GO)

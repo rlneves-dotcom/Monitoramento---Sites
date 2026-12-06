@@ -6,4 +6,4 @@
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta. Em entrega: atalho preferências (SPRINT-078 @ `d93e3cc`).
+Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta. Concluída: atalho preferências (SPRINT-078 @ `d93e3cc`).
