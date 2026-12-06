@@ -61,6 +61,7 @@ Esta pasta é a fonte de verdade do projeto. Antes de propor mudanças ou implem
 | [68-evidencia-sprint-027.md](68-evidencia-sprint-027.md) | Evidência SPRINT-027 |
 | [69-sprint-028-recomendacoes-de-manutencao.md](69-sprint-028-recomendacoes-de-manutencao.md) | Recomendações de manutenção |
 | [70-evidencia-sprint-028.md](70-evidencia-sprint-028.md) | Evidência SPRINT-028 |
+| [71-sprint-029-historico-de-recuperacao.md](71-sprint-029-historico-de-recuperacao.md) | Histórico de recuperação (proposta) |
 | [26-evidencia-sprint-007.md](26-evidencia-sprint-007.md) | Evidência local SPRINT-007 |
 | [24-evidencia-sprint-006.md](24-evidencia-sprint-006.md) | Evidência local SPRINT-006 |
 | [22-evidencia-sprint-005.md](22-evidencia-sprint-005.md) | Evidência local SPRINT-005 |

@@ -1,5 +1,5 @@
 # Rascunho — próxima feature
 
-Sucessor condicional pós-aceite SPRINT-028 (HANDOFF-PROD-035 OK): histórico de recuperação — ver backlog #1.
+rascunho_consumido: SPRINT-029 proposta materializada em docs/71-sprint-029-historico-de-recuperacao.md (HANDOFF-PROD-036). Aguarda ACORDADA + GO explícito; sem implementação.
 
-Sem implementação até ACORDADA + GO explícito no próximo ciclo de continuidade.
+Sucessor condicional pós-aceite (não autorizado): consumo e franquias — ver backlog #1.
