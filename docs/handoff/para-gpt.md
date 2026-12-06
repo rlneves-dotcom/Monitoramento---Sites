@@ -10,7 +10,7 @@ proximo_responsavel: GPT
 SPRINT-038 **ACORDADA** + **GO** (resumo de saúde em `/org/[orgId]/sites`). Implementação concluída nesta versão.
 
 ## Entrega
-- Commit: *(preenchido no commit)*
+- Commit: dc4c0cb
 - Lib `health-home-summary.ts`: janela 24h UTC inclusive; MISSING/STALE/RECENT; lacuna ≠ classificação.
 - `latestBySource` em `SiteHealthSummary`; divergência incidente×obs saudável e LOCAL×SYNTHETIC.
 - UI `SiteHealthHomeSummary` na lista de sites; sem probe sob demanda.
