@@ -1,6 +1,6 @@
 # Evidência SPRINT-025 — Importação de registros de aplicação
 
-**Versão:** branch `cursor/sprint-025-revisao-c931` (HANDOFF-PROD-032)  
+**Versão:** branch `cursor/sprint-025-revisao-c931` @ `d990744` (HANDOFF-PROD-032)  
 **Data:** 2026-12-06 11:51 (America/Sao_Paulo)
 
 ## Entrega
