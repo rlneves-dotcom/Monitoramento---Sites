@@ -1,9 +1,9 @@
 # Rascunho — próxima feature
 
-## Proposta (sucessora condicional pós-aceite SPRINT-050)
+## Proposta (sucessora condicional pós-aceite SPRINT-051)
 
-**Resumo local de anotações por incidente na lista de sites** — contagem/preview local das anotações do incidente aberto na lista autenticada; sem rede.
+**Silenciar avisos de um site específico (preferência local)** — preferência local para não emitir avisos de um site da org; sem canal externo.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: 4 candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
+Fila atual: 3 candidatas (**no limiar** ≤3). Backlog #1 = esta proposta.

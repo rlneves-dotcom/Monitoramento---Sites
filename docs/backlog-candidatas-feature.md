@@ -41,10 +41,10 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Histórico de preferências de avisos | **Concluída** SPRINT-048 (HANDOFF-PROD-055 OK @ `09ccb5c`). |
 | — | Marcação local de falso positivo em alerta | **Concluída** SPRINT-049 (HANDOFF-PROD-056 OK @ `c5ea063`). |
 | — | Filtro da linha do tempo por tipo de evento | **Concluída** SPRINT-050 (HANDOFF-PROD-057 OK @ `44464ca`). |
-| 1 | Resumo local de anotações por incidente na lista de sites | Contagem/preview local das anotações do incidente aberto na lista autenticada; sem rede. |
-| 2 | Silenciar avisos de um site específico (preferência local) | Preferência local para não emitir avisos de um site da org; sem canal externo. |
-| 3 | Exportação CSV do histórico de preferências de avisos | Download local do histórico append-only de preferências; sem canal externo. |
-| 4 | Destaque visual de avisos marcados como falso positivo na lista | Reforço visual do rótulo FP já persistido; sem rede nem alteração de emissão. |
+| — | Resumo local de anotações por incidente na lista de sites | **Promovida** a SPRINT-051 (HANDOFF-PROD-058, docs 115); EM_REVISÃO, sem GO. |
+| 1 | Silenciar avisos de um site específico (preferência local) | Preferência local para não emitir avisos de um site da org; sem canal externo. |
+| 2 | Exportação CSV do histórico de preferências de avisos | Download local do histórico append-only de preferências; sem canal externo. |
+| 3 | Destaque visual de avisos marcados como falso positivo na lista | Reforço visual do rótulo FP já persistido; sem rede nem alteração de emissão. |
 
 ## Reposição antecipada
 
