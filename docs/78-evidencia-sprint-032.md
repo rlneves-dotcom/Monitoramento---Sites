@@ -1,6 +1,6 @@
 # Evidência SPRINT-032 — Relatório gerencial
 
-**Versão:** branch `cursor/sprint-032-revisao-c931` (commit de entrega abaixo)  
+**Versão:** branch `cursor/sprint-032-revisao-c931` @ `f151e9a`  
 **Handoff:** HANDOFF-PROD-039  
 
 ## Artefatos
