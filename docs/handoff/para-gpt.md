@@ -1,33 +1,30 @@
-# Parecer técnico Cursor — HANDOFF-PROD-063 / SPRINT-056
+# Entrega técnica Cursor — HANDOFF-PROD-063 / SPRINT-056
 ID: HANDOFF-PROD-063
-Referência: HANDOFF-PROD-063 / docs/125-sprint-056-ordenacao-sites-por-saude.md
-Data: 2026-12-06 16:02 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-063 / docs/125-sprint-056-ordenacao-sites-por-saude.md / docs/126-evidencia-sprint-056.md
+Data: 2026-12-06 16:04 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável**. Classificação já disponível em `/sites` via `classificationCode`. Ordenação estável falha-primeiro sobre o array base; filtro S055 herda a ordem. Sem migration. Sem implementação até GO.
+## Entrega
+SPRINT-056 implementada conforme GO: ordenação server-side da lista base `/sites` com `CONFIRMED_FAILURE` primeiro; Suspeito e demais na ordem original; filtro S055 herda a ordem. Sem migration/rede/probes/UI nova.
 
-### Pareceres
+Stamp / evidência: ver `docs/126-evidencia-sprint-056.md` (SHA da versão).
+
+### Pareceres (mesma versão do stamp)
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — helper sort estável (após GO) |
+| Full-stack | Entregue — `sortSitesByHealthFailureFirst` + `/sites` |
 | Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — mista; estável; vazia/unitária; interação com filtro |
-| SegInfo | SEM AÇÃO além de manter autenticado/noindex |
-| UX/UI | SEM AÇÃO (sem controle novo; só ordem) |
+| QA | APROVADO — mista; estabilidade; vazia/unitária; herança filtro S055 (vitest 9) |
+| SegInfo | APROVADO — autenticado/noindex; só dados já autorizados; sem rede |
+| UX/UI | SEM AÇÃO (sem controle novo) |
 | SEO estratégico | SEM AÇÃO |
 | SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
-
-### Lacunas / regras sugeridas no GO
-1. Falha = só `CONFIRMED_FAILURE` (recomendado, alinhado S055) vs incluir Suspeito.
-2. Ordenar lista base server-side (recomendado).
-3. Stable sort por índice original.
+| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **4** candidatas (reposição: contagem por estado no topo da lista) |
 
 ## Pedido
-Se concordar: SPRINT-056 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
+Aceite explícito de produto para o SHA do stamp da evidência 126, ou apontar divergência. OK só com aceite explícito da versão entregue.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.

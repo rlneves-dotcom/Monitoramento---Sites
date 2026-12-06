@@ -42,6 +42,7 @@ import {
 } from "@/lib/incident-manual-notes";
 import { MICROCOPY_PLAN } from "@/lib/plans";
 import { getOrgSiteStats, listSitesForOrg, MICROCOPY } from "@/lib/sites";
+import { sortSitesByHealthFailureFirst } from "@/lib/sites-health-filter";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -85,6 +86,17 @@ export default async function SitesPage({
     sites = loaded[0];
     stats = loaded[1];
     healthMap = loaded[2];
+    const siteById = new Map(sites.map((site) => [site.id, site]));
+    sites = sortSitesByHealthFailureFirst(
+      sites.map((site) => {
+        const health = healthMap.get(site.id);
+        const homeRow = health ? buildSiteHealthHomeRow(health) : null;
+        return {
+          siteId: site.id,
+          classificationCode: homeRow?.classificationCode ?? null,
+        };
+      }),
+    ).map((entry) => siteById.get(entry.siteId)!);
     onboarding = deriveOnboardingProgress({
       organizationCount: 1,
       siteCount: sites.length,

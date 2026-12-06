@@ -4,6 +4,7 @@ import {
   SITE_HEALTH_FILTER,
   filterSitesByHealth,
   siteHealthBucket,
+  sortSitesByHealthFailureFirst,
 } from "@/lib/sites-health-filter";
 
 describe("siteHealthBucket", () => {
@@ -80,5 +81,59 @@ describe("filterSitesByHealth", () => {
         (e) => e.siteId === "f",
       ),
     ).toBe(false);
+  });
+});
+
+describe("sortSitesByHealthFailureFirst", () => {
+  it("falhas confirmadas primeiro; estabilidade nos dois grupos", () => {
+    const mixed = [
+      { siteId: "a", classificationCode: CLASSIFICATION.HEALTHY },
+      { siteId: "b", classificationCode: CLASSIFICATION.CONFIRMED_FAILURE },
+      { siteId: "c", classificationCode: CLASSIFICATION.SUSPECT_PENDING },
+      { siteId: "d", classificationCode: CLASSIFICATION.CONFIRMED_FAILURE },
+      { siteId: "e", classificationCode: CLASSIFICATION.INCONCLUSIVE },
+      { siteId: "f", classificationCode: null },
+    ];
+    expect(sortSitesByHealthFailureFirst(mixed).map((e) => e.siteId)).toEqual([
+      "b",
+      "d",
+      "a",
+      "c",
+      "e",
+      "f",
+    ]);
+  });
+
+  it("lista sem falhas ou unitária preserva ordem", () => {
+    const none = [
+      { siteId: "x", classificationCode: CLASSIFICATION.HEALTHY },
+      { siteId: "y", classificationCode: CLASSIFICATION.SUSPECT_PENDING },
+    ];
+    expect(sortSitesByHealthFailureFirst(none)).toEqual(none);
+    const one = [{ siteId: "z", classificationCode: CLASSIFICATION.CONFIRMED_FAILURE }];
+    expect(sortSitesByHealthFailureFirst(one)).toEqual(one);
+    expect(sortSitesByHealthFailureFirst([])).toEqual([]);
+  });
+
+  it("filtro S055 herda ordem da lista base já ordenada", () => {
+    const sorted = sortSitesByHealthFailureFirst([
+      { siteId: "a", classificationCode: CLASSIFICATION.HEALTHY },
+      { siteId: "b", classificationCode: CLASSIFICATION.CONFIRMED_FAILURE },
+      { siteId: "c", classificationCode: CLASSIFICATION.SUSPECT_PENDING },
+      { siteId: "d", classificationCode: CLASSIFICATION.CONFIRMED_FAILURE },
+    ]);
+    expect(
+      filterSitesByHealth(sorted, SITE_HEALTH_FILTER.ALL).map((e) => e.siteId),
+    ).toEqual(["b", "d", "a", "c"]);
+    expect(
+      filterSitesByHealth(sorted, SITE_HEALTH_FILTER.FAILURE).map(
+        (e) => e.siteId,
+      ),
+    ).toEqual(["b", "d"]);
+    expect(
+      filterSitesByHealth(sorted, SITE_HEALTH_FILTER.SUSPECT).map(
+        (e) => e.siteId,
+      ),
+    ).toEqual(["c"]);
   });
 });

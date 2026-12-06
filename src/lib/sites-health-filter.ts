@@ -92,3 +92,27 @@ export function filterSitesByHealth(
     (e) => siteHealthBucket(e.classificationCode) === filter,
   );
 }
+
+/**
+ * Ordena estável: CONFIRMED_FAILURE primeiro; demais na ordem original.
+ * Suspeitos e outras classificações ficam no grupo não-falha.
+ */
+export function sortSitesByHealthFailureFirst<
+  T extends { classificationCode: string | null },
+>(entries: T[]): T[] {
+  return entries
+    .map((entry, index) => ({ entry, index }))
+    .sort((a, b) => {
+      const aFail =
+        a.entry.classificationCode === CLASSIFICATION.CONFIRMED_FAILURE
+          ? 0
+          : 1;
+      const bFail =
+        b.entry.classificationCode === CLASSIFICATION.CONFIRMED_FAILURE
+          ? 0
+          : 1;
+      if (aFail !== bFail) return aFail - bFail;
+      return a.index - b.index;
+    })
+    .map(({ entry }) => entry);
+}
