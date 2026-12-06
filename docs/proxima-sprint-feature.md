@@ -1,9 +1,9 @@
 # Rascunho — próxima feature
 
-## Proposta (sucessora condicional pós-aceite SPRINT-048)
+## Proposta (sucessora condicional pós-aceite SPRINT-049)
 
-**Marcação local de falso positivo em alerta** — marcar aviso interno como falso positivo só no histórico local; sem canal externo.
+**Filtro da linha do tempo por tipo de evento** — filtrar a timeline unificada por OBSERVATION / EVIDENCE / ALERT na UI local; sem rede.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: 4 candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
+Fila atual: 3 candidatas (**no limiar** ≤3). Backlog #1 = esta proposta.
