@@ -13,19 +13,24 @@ import {
   formatVisibleSitesCount,
   isUnclassifiedHealthCode,
   normalizeSiteNameForSearch,
+  SITE_NAME_SEARCH_SESSION_MAX_LENGTH,
+  normalizeSiteNameSearchForSession,
   parseStoredSiteFreshnessFilter,
   parseStoredSiteHealthFilter,
   readSiteFreshnessFilterFromSession,
   readSiteHealthFilterFromSession,
+  readSiteNameSearchFromSession,
   siteFreshnessFilterLabel,
   siteFreshnessFilterSessionKey,
   siteHealthBucket,
   siteHealthFilterSessionKey,
   siteListSortLabel,
+  siteNameSearchSessionKey,
   sortSitesByHealthFailureFirst,
   sortSitesByNameAsc,
   writeSiteFreshnessFilterToSession,
   writeSiteHealthFilterToSession,
+  writeSiteNameSearchToSession,
 } from "@/lib/sites-health-filter";
 
 describe("siteHealthBucket", () => {
@@ -488,6 +493,58 @@ describe("SPRINT-071 sessionStorage filtro atualidade", () => {
     expect(readSiteFreshnessFilterFromSession("org-x")).toBe(
       SITE_FRESHNESS_FILTER.ALL,
     );
+  });
+});
+
+describe("SPRINT-072 sessionStorage busca por nome", () => {
+  const store = new Map<string, string>();
+  const fakeStorage = {
+    getItem: (k: string) => (store.has(k) ? store.get(k)! : null),
+    setItem: (k: string, v: string) => {
+      store.set(k, v);
+    },
+    removeItem: (k: string) => {
+      store.delete(k);
+    },
+  };
+
+  beforeAll(() => {
+    Object.defineProperty(globalThis, "sessionStorage", {
+      configurable: true,
+      value: fakeStorage,
+    });
+  });
+
+  beforeEach(() => {
+    store.clear();
+  });
+
+  it("chave por orgId; normaliza vazio/trim e limite 200", () => {
+    expect(siteNameSearchSessionKey("org-a")).toBe("sites.nameSearch:org-a");
+    expect(SITE_NAME_SEARCH_SESSION_MAX_LENGTH).toBe(200);
+    expect(normalizeSiteNameSearchForSession("  ")).toBe("");
+    expect(normalizeSiteNameSearchForSession(null)).toBe("");
+    expect(normalizeSiteNameSearchForSession("café")).toBe("café");
+    expect(normalizeSiteNameSearchForSession("a".repeat(250)).length).toBe(200);
+  });
+
+  it("grava, lê, trim vazio remove; isolamento por org", () => {
+    expect(readSiteNameSearchFromSession("")).toBe("");
+    expect(store.size).toBe(0);
+    writeSiteNameSearchToSession("org-a", "Loja");
+    expect(readSiteNameSearchFromSession("org-a")).toBe("Loja");
+    writeSiteNameSearchToSession("org-b", "Portal");
+    expect(readSiteNameSearchFromSession("org-a")).toBe("Loja");
+    writeSiteNameSearchToSession("org-a", "   ");
+    expect(store.has(siteNameSearchSessionKey("org-a"))).toBe(false);
+    expect(readSiteNameSearchFromSession("org-a")).toBe("");
+  });
+
+  it("restaura truncado; espaços internos preservados se houver conteúdo", () => {
+    writeSiteNameSearchToSession("org-a", "  café  ");
+    expect(readSiteNameSearchFromSession("org-a")).toBe("  café  ");
+    store.set(siteNameSearchSessionKey("org-x"), "x".repeat(250));
+    expect(readSiteNameSearchFromSession("org-x").length).toBe(200);
   });
 });
 

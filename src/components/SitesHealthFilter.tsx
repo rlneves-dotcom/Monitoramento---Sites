@@ -27,14 +27,17 @@ import {
   filterSitesByHealth,
   filterSitesByName,
   formatVisibleSitesCount,
+  SITE_NAME_SEARCH_SESSION_MAX_LENGTH,
   readSiteFreshnessFilterFromSession,
   readSiteHealthFilterFromSession,
+  readSiteNameSearchFromSession,
   siteFreshnessFilterLabel,
   siteHealthFilterLabel,
   siteListSortLabel,
   sortSitesByNameAsc,
   writeSiteFreshnessFilterToSession,
   writeSiteHealthFilterToSession,
+  writeSiteNameSearchToSession,
   type SiteFreshnessFilter,
   type SiteHealthFilter,
   type SiteHealthFilterEntry,
@@ -158,10 +161,12 @@ export function SitesHealthFilter({
     if (!organizationId) {
       setFilter(SITE_HEALTH_FILTER.ALL);
       setFreshnessFilter(SITE_FRESHNESS_FILTER.ALL);
+      setNameQuery("");
       return;
     }
     setFilter(readSiteHealthFilterFromSession(organizationId));
     setFreshnessFilter(readSiteFreshnessFilterFromSession(organizationId));
+    setNameQuery(readSiteNameSearchFromSession(organizationId));
   }, [organizationId]);
 
   function selectHealthFilter(next: SiteHealthFilter) {
@@ -175,6 +180,14 @@ export function SitesHealthFilter({
     setFreshnessFilter(next);
     if (organizationId) {
       writeSiteFreshnessFilterToSession(organizationId, next);
+    }
+  }
+
+  function selectNameQuery(next: string) {
+    const value = next.slice(0, SITE_NAME_SEARCH_SESSION_MAX_LENGTH);
+    setNameQuery(value);
+    if (organizationId) {
+      writeSiteNameSearchToSession(organizationId, value);
     }
   }
 
@@ -216,7 +229,7 @@ export function SitesHealthFilter({
   function resetAllFilters() {
     selectHealthFilter(SITE_HEALTH_FILTER.ALL);
     selectFreshnessFilter(SITE_FRESHNESS_FILTER.ALL);
-    setNameQuery("");
+    selectNameQuery("");
   }
 
   return (
@@ -329,7 +342,8 @@ export function SitesHealthFilter({
             id="sites-name-search"
             type="search"
             value={nameQuery}
-            onChange={(e) => setNameQuery(e.target.value)}
+            onChange={(e) => selectNameQuery(e.target.value)}
+            maxLength={SITE_NAME_SEARCH_SESSION_MAX_LENGTH}
             placeholder={MICROCOPY_SITE_NAME_SEARCH.placeholder}
             aria-describedby="sites-name-search-hint"
             autoComplete="off"
@@ -339,7 +353,7 @@ export function SitesHealthFilter({
             <button
               type="button"
               className="btn btn-secondary"
-              onClick={() => setNameQuery("")}
+              onClick={() => selectNameQuery("")}
             >
               {MICROCOPY_SITE_NAME_SEARCH.clear}
             </button>

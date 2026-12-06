@@ -438,3 +438,64 @@ export function writeSiteFreshnessFilterToSession(
     // preferência permanece só em memória
   }
 }
+
+/** Prefixo sessionStorage da busca por nome (SPRINT-072). */
+export const SITE_NAME_SEARCH_SESSION_PREFIX = "sites.nameSearch:";
+
+/** Limite de caracteres persistidos (GO SPRINT-072). */
+export const SITE_NAME_SEARCH_SESSION_MAX_LENGTH = 200;
+
+export function siteNameSearchSessionKey(organizationId: string): string {
+  return `${SITE_NAME_SEARCH_SESSION_PREFIX}${organizationId}`;
+}
+
+/**
+ * Normaliza texto para persistência: trim vazio → ""; senão corta em 200.
+ * Não altera espaços internos quando há conteúdo.
+ */
+export function normalizeSiteNameSearchForSession(
+  raw: string | null | undefined,
+): string {
+  if (raw == null) return "";
+  if (raw.trim() === "") return "";
+  return raw.slice(0, SITE_NAME_SEARCH_SESSION_MAX_LENGTH);
+}
+
+/**
+ * Lê busca da org em sessionStorage.
+ * Sem orgId / ausente / só espaços / falha → "" (sem lançar).
+ * Valor longo é truncado ao restaurar.
+ */
+export function readSiteNameSearchFromSession(organizationId: string): string {
+  if (!organizationId) return "";
+  try {
+    const raw = sessionStorage.getItem(
+      siteNameSearchSessionKey(organizationId),
+    );
+    return normalizeSiteNameSearchForSession(raw);
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Grava texto da busca. Trim vazio remove a chave. Falha engolida.
+ * Persistido = até 200 chars (sem trim de conteúdo interno).
+ */
+export function writeSiteNameSearchToSession(
+  organizationId: string,
+  query: string,
+): void {
+  if (!organizationId) return;
+  try {
+    const key = siteNameSearchSessionKey(organizationId);
+    const normalized = normalizeSiteNameSearchForSession(query);
+    if (normalized === "") {
+      sessionStorage.removeItem(key);
+    } else {
+      sessionStorage.setItem(key, normalized);
+    }
+  } catch {
+    // preferência permanece só em memória
+  }
+}
