@@ -20,6 +20,7 @@ import {
   alertKindLabel,
   alertPrefsSectionHref,
   buildAvisosHref,
+  formatAvisosFilterCount,
   getAlertPreferences,
   isAlertFalsePositive,
   listAlertPreferenceHistory,
@@ -224,6 +225,10 @@ export default async function AvisosPage({
           >
             Lidos
           </Link>
+        </p>
+
+        <p className="hint" role="status" style={{ marginBottom: "1rem" }}>
+          {formatAvisosFilterCount(alerts.length)}
         </p>
 
         <section aria-label="Lista de avisos" className="site-list">

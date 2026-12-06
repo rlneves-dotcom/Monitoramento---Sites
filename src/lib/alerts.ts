@@ -62,6 +62,21 @@ export const MICROCOPY_ALERTS = {
   prefsShortcutLabel: "Preferências de avisos",
 } as const;
 
+/** Contagem da listagem sob filtros atuais (SPRINT-079) — distinta do badge do header. */
+export const MICROCOPY_AVISOS_FILTER_COUNT = {
+  zero: "0 avisos nos filtros atuais",
+  singular: "1 aviso nos filtros atuais",
+  plural: (n: number) => `${n} avisos nos filtros atuais`,
+} as const;
+
+/** Formata N a partir de `alerts.length` (inclui 0). */
+export function formatAvisosFilterCount(count: number): string {
+  const n = Math.max(0, Math.floor(count));
+  if (n === 0) return MICROCOPY_AVISOS_FILTER_COUNT.zero;
+  if (n === 1) return MICROCOPY_AVISOS_FILTER_COUNT.singular;
+  return MICROCOPY_AVISOS_FILTER_COUNT.plural(n);
+}
+
 /** Fragmento estável da seção Preferências na caixa (SPRINT-078). */
 export const ALERT_PREFS_SECTION_ID = "preferencias-avisos";
 
