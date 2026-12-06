@@ -62,7 +62,11 @@ export async function getOrgPlanView(
     where: { id: organizationId },
   });
   const activeCount = await prisma.site.count({
-    where: { organizationId, active: true },
+    where: {
+      organizationId,
+      active: true,
+      hostnameNormalized: { not: "127.0.0.1" },
+    },
   });
   const def = getPlanDefinition(org.planCode);
   return {

@@ -16,7 +16,9 @@ import {
   classificationLabel,
   classificationTone,
   getOrgHealthSummaries,
+  isLocalProbeSite,
 } from "@/lib/health";
+import { ensureLocalProbeSiteAction } from "@/lib/health-actions";
 import { MICROCOPY_PLAN } from "@/lib/plans";
 import { getOrgSiteStats, listSitesForOrg, MICROCOPY } from "@/lib/sites";
 
@@ -47,6 +49,7 @@ export default async function SitesPage({
     getOrgSiteStats(orgId),
     getOrgHealthSummaries(user.id, orgId),
   ]);
+  const hasLocalProbe = sites.some((s) => isLocalProbeSite(s));
 
   const successMessage =
     query.ok === "created"
@@ -115,8 +118,21 @@ export default async function SitesPage({
 
         <div className="alert" role="status">
           <strong>{MICROCOPY_HEALTH.syntheticBadge}.</strong>{" "}
-          {MICROCOPY_HEALTH.noExternal}
+          {MICROCOPY_HEALTH.noExternal}{" "}
+          <strong>{MICROCOPY_HEALTH.localBadge}</strong> disponível no registro
+          de teste 127.0.0.1 — {MICROCOPY_HEALTH.localLimitations}
         </div>
+
+        {!hasLocalProbe ? (
+          <form
+            action={ensureLocalProbeSiteAction.bind(null, orgId)}
+            style={{ marginBottom: "1rem" }}
+          >
+            <button type="submit" className="btn btn-secondary">
+              Preparar registro de observação local
+            </button>
+          </form>
+        ) : null}
 
         {stats.overLimit ? (
           <div className="alert alert-warning" role="status">

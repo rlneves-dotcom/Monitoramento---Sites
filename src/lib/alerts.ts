@@ -58,9 +58,17 @@ export async function emitInternalAlertsForIncident(
     siteId: string;
     incidentId: string;
     kind: AlertKind;
+    /** SYNTHETIC (default) | LOCAL */
+    source?: string;
   },
 ): Promise<number> {
-  const { organizationId, siteId, incidentId, kind } = params;
+  const {
+    organizationId,
+    siteId,
+    incidentId,
+    kind,
+    source = "SYNTHETIC",
+  } = params;
   const dedupeKey = alertDedupeKey(incidentId, kind);
   const members = await tx.membership.findMany({
     where: { organizationId },
@@ -88,7 +96,7 @@ export async function emitInternalAlertsForIncident(
         userId: m.userId,
         kind,
         dedupeKey,
-        source: "SYNTHETIC",
+        source,
       },
     });
     created += 1;

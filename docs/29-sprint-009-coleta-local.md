@@ -1,6 +1,6 @@
 # SPRINT-009 — Coleta de disponibilidade em ambiente local controlado
 
-**Estado:** EM_REVISÃO (HANDOFF-PROD-011). Produto: GPT. Técnica: Cursor.
+**Estado:** EM_VALIDAÇÃO (HANDOFF-PROD-011). Evidência: `docs/30-evidencia-sprint-009.md`. Aguardando aceite de produto.
 
 ## Objetivo
 

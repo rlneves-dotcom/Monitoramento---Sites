@@ -12,13 +12,16 @@ import {
   isPendingExpired,
   isReviewerRole,
 } from "@/lib/authorization";
+import { ObserveLocalButton } from "@/components/ObserveLocalButton";
 import {
   MICROCOPY_HEALTH,
   classificationLabel,
   classificationTone,
   getSiteHealthSummary,
+  isLocalProbeSite,
   listIncidentsForSite,
   listObservationsForSite,
+  localObservationFlash,
 } from "@/lib/health";
 import { setActiveOrganization } from "@/lib/org-actions";
 import { getCurrentUser } from "@/lib/session";
@@ -27,10 +30,13 @@ import { prisma } from "@/lib/db";
 
 export default async function SiteDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ orgId: string; siteId: string }>;
+  searchParams: Promise<{ ok?: string; err?: string }>;
 }) {
   const { orgId, siteId } = await params;
+  const sp = await searchParams;
   const user = await getCurrentUser();
   if (!user) redirect("/login");
 
@@ -45,6 +51,8 @@ export default async function SiteDetailPage({
   }
 
   await setActiveOrganization(orgId);
+  const localProbe = isLocalProbeSite(site);
+  const flashOk = localObservationFlash(sp.ok);
 
   const orgName =
     (
@@ -99,10 +107,34 @@ export default async function SiteDetailPage({
         </div>
 
         <section className="form-panel" aria-label="Saúde do site">
+          {flashOk ? (
+            <div className="alert alert-success" role="status">
+              {flashOk}
+            </div>
+          ) : null}
+          {sp.err ? (
+            <div className="alert alert-error" role="alert">
+              {sp.err}
+            </div>
+          ) : null}
           <p className="hint">
-            <strong>{MICROCOPY_HEALTH.syntheticBadge}.</strong>{" "}
-            {MICROCOPY_HEALTH.noExternal}
+            {localProbe || health.latest?.source === "LOCAL" ? (
+              <>
+                <strong>{MICROCOPY_HEALTH.localBadge}.</strong>{" "}
+                {MICROCOPY_HEALTH.localLimitations}
+              </>
+            ) : (
+              <>
+                <strong>{MICROCOPY_HEALTH.syntheticBadge}.</strong>{" "}
+                {MICROCOPY_HEALTH.noExternal}
+              </>
+            )}
           </p>
+          {localProbe && health.eligible ? (
+            <div className="actions" style={{ marginBottom: "1rem" }}>
+              <ObserveLocalButton organizationId={orgId} siteId={site.id} />
+            </div>
+          ) : null}
           {!health.eligible ? (
             <div className="alert alert-warning" role="status">
               {MICROCOPY_HEALTH.notEligible}

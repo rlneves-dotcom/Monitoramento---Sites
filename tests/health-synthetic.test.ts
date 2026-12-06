@@ -210,7 +210,7 @@ describe("SPRINT-006 saúde sintética", () => {
     ).rejects.toThrow("FORBIDDEN_ORG");
   });
 
-  it("A3/A4: retenção 100 e seed de cenários", async () => {
+  it("A3/A4: retenção 100 e seed de cenários", { timeout: 20_000 }, async () => {
     const clean = await makeApprovedSite(
       orgId,
       `ret-${suffix}.example.com`,

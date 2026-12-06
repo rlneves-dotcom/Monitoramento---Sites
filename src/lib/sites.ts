@@ -80,8 +80,13 @@ export async function getOrgSiteStats(organizationId: string) {
   const org = await prisma.organization.findUniqueOrThrow({
     where: { id: organizationId },
   });
+  // Probe local 127.0.0.1 não consome limite comercial (SPRINT-009).
   const activeCount = await prisma.site.count({
-    where: { organizationId, active: true },
+    where: {
+      organizationId,
+      active: true,
+      hostnameNormalized: { not: "127.0.0.1" },
+    },
   });
   return {
     activeCount,
@@ -133,7 +138,11 @@ export async function createSite(
       where: { id: organizationId },
     });
     const activeCount = await tx.site.count({
-      where: { organizationId, active: true },
+      where: {
+        organizationId,
+        active: true,
+        hostnameNormalized: { not: "127.0.0.1" },
+      },
     });
     if (activeCount >= org.maxSites) {
       throw new Error("SITE_LIMIT");
@@ -286,9 +295,16 @@ export async function reactivateSite(
       where: { id: organizationId },
     });
     const activeCount = await tx.site.count({
-      where: { organizationId, active: true },
+      where: {
+        organizationId,
+        active: true,
+        hostnameNormalized: { not: "127.0.0.1" },
+      },
     });
-    if (activeCount >= org.maxSites) {
+    if (
+      site.hostnameNormalized !== "127.0.0.1" &&
+      activeCount >= org.maxSites
+    ) {
       throw new Error("SITE_LIMIT");
     }
 

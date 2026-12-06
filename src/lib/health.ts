@@ -4,7 +4,10 @@ import { AUTH_STATUS } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
 import { requireMembership } from "@/lib/org";
 
-export const OBS_SOURCE = { SYNTHETIC: "SYNTHETIC" } as const;
+export const OBS_SOURCE = {
+  SYNTHETIC: "SYNTHETIC",
+  LOCAL: "LOCAL",
+} as const;
 
 export const AVAILABILITY = {
   UP: "UP",
@@ -35,10 +38,15 @@ export const OBSERVATION_RETENTION = 100;
 
 export const MICROCOPY_HEALTH = {
   syntheticBadge: "Dados sintéticos (local)",
+  localBadge: "Observação local (ambiente de desenvolvimento)",
+  localLimitations:
+    "Cobre apenas o ambiente local de desenvolvimento — fora da oferta comercial; sem cobertura externa.",
   noExternal: "Não houve consulta externa nesta versão.",
   empty: "Ainda não há verificações",
   notEligible:
     "Site inativo ou sem autorização validada — novas observações não são gravadas.",
+  observeNow: "Observar agora",
+  observedOk: "Observação local registrada.",
   healthy: "Saudável",
   suspect: "Suspeita / pendente de confirmação",
   confirmed: "Falha confirmada",
@@ -161,6 +169,7 @@ async function syncIncident(
   site: Site,
   observedAt: Date,
   classification: Classification,
+  source: string = OBS_SOURCE.SYNTHETIC,
 ) {
   const open = await tx.siteIncident.findFirst({
     where: {
@@ -181,7 +190,7 @@ async function syncIncident(
           status: INCIDENT_STATUS.OPEN,
           startedAt: observedAt,
           uncertaintyNote:
-            "Suspeita sintética — aguarda segunda verificação independente.",
+            "Suspeita — aguarda segunda verificação independente.",
         },
       });
     }
@@ -199,7 +208,7 @@ async function syncIncident(
             status: INCIDENT_STATUS.CONFIRMED,
             confirmedAt: observedAt,
             uncertaintyNote:
-              "Falha confirmada por duas observações DOWN sintéticas consecutivas.",
+              "Falha confirmada por duas observações DOWN consecutivas.",
           },
         });
         incidentId = open.id;
@@ -215,7 +224,7 @@ async function syncIncident(
           startedAt: observedAt,
           confirmedAt: observedAt,
           uncertaintyNote:
-            "Falha confirmada (fixture); incidente aberto já confirmado.",
+            "Falha confirmada; incidente aberto já confirmado.",
         },
       });
       incidentId = created.id;
@@ -227,6 +236,7 @@ async function syncIncident(
         siteId: site.id,
         incidentId,
         kind: ALERT_KIND.INCIDENT_CONFIRMED,
+        source,
       });
     }
     return;
@@ -245,6 +255,7 @@ async function syncIncident(
       siteId: site.id,
       incidentId: open.id,
       kind: ALERT_KIND.INCIDENT_RECOVERED,
+      source,
     });
   }
 }
@@ -296,7 +307,153 @@ export async function recordSyntheticObservation(
       },
     });
 
-    await syncIncident(tx, site, input.observedAt, classification);
+    await syncIncident(
+      tx,
+      site,
+      input.observedAt,
+      classification,
+      OBS_SOURCE.SYNTHETIC,
+    );
+    await enforceRetention(tx, siteId);
+    return obs;
+  });
+}
+
+/** Registro dedicado 127.0.0.1 por organização (SPRINT-009). */
+export async function ensureLocalProbeSite(
+  userId: string,
+  organizationId: string,
+): Promise<Site> {
+  await requireMembership(userId, organizationId);
+  const { LOCAL_PROBE_SITE } = await import("@/lib/local-probe");
+
+  const existing = await prisma.site.findUnique({
+    where: {
+      organizationId_hostnameNormalized: {
+        organizationId,
+        hostnameNormalized: LOCAL_PROBE_SITE.hostnameNormalized,
+      },
+    },
+  });
+  if (existing) {
+    if (
+      !existing.active ||
+      existing.authorizationStatus !== AUTH_STATUS.APPROVED
+    ) {
+      return prisma.site.update({
+        where: { id: existing.id },
+        data: {
+          active: true,
+          deactivatedAt: null,
+          authorizationStatus: AUTH_STATUS.APPROVED,
+          authorizationVerified: true,
+          authorizationDeclared: true,
+          decidedByUserId: userId,
+          decidedAt: new Date(),
+          decisionNote: "Registro de probe local (SPRINT-009).",
+          evidenceRef: "local-probe",
+        },
+      });
+    }
+    return existing;
+  }
+
+  return prisma.site.create({
+    data: {
+      organizationId,
+      name: LOCAL_PROBE_SITE.name,
+      hostnameNormalized: LOCAL_PROBE_SITE.hostnameNormalized,
+      urlDisplay: LOCAL_PROBE_SITE.urlDisplay,
+      authorizationScope: LOCAL_PROBE_SITE.authorizationScope,
+      authorizationDeclared: true,
+      authorizationVerified: true,
+      authorizationStatus: AUTH_STATUS.APPROVED,
+      declaredByUserId: userId,
+      decidedByUserId: userId,
+      decidedAt: new Date(),
+      decisionNote: "Registro de probe local (SPRINT-009).",
+      evidenceRef: "local-probe",
+      active: true,
+    },
+  });
+}
+
+export function isLocalProbeSite(
+  site: Pick<Site, "hostnameNormalized">,
+): boolean {
+  return site.hostnameNormalized === "127.0.0.1";
+}
+
+/**
+ * Dispara observação LOCAL do endpoint allowlisted e persiste resultado.
+ * Persistência permanece disponível mesmo se o alvo estiver DOWN.
+ */
+export async function recordLocalProbeObservation(
+  userId: string,
+  organizationId: string,
+  siteId: string,
+  options?: {
+    fetchImpl?: import("@/lib/local-probe").ProbeFetch;
+    probeUrl?: URL;
+    timeoutMs?: number;
+  },
+): Promise<SiteObservation> {
+  await requireMembership(userId, organizationId);
+
+  const site = await prisma.site.findFirst({
+    where: { id: siteId, organizationId },
+  });
+  if (!site) throw new Error("SITE_NOT_FOUND");
+  if (!isLocalProbeSite(site)) throw new Error("NOT_LOCAL_PROBE_SITE");
+  if (!isSiteEligibleForObservations(site)) {
+    throw new Error("SITE_NOT_ELIGIBLE");
+  }
+
+  const { probeLocalHealth } = await import("@/lib/local-probe");
+  const outcome = await probeLocalHealth(
+    options?.fetchImpl,
+    options?.probeUrl,
+    options?.timeoutMs,
+  );
+
+  const observedAt = new Date();
+
+  return prisma.$transaction(async (tx) => {
+    const previous = await tx.siteObservation.findFirst({
+      where: { siteId },
+      orderBy: [{ observedAt: "desc" }, { id: "desc" }],
+    });
+
+    let prevForClass: typeof previous = previous;
+    if (previous && observedAt <= previous.observedAt) {
+      prevForClass = null;
+    }
+
+    const classification = classifyObservation(
+      outcome.availabilityResult,
+      prevForClass,
+    );
+
+    const obs = await tx.siteObservation.create({
+      data: {
+        siteId,
+        organizationId,
+        observedAt,
+        availabilityResult: outcome.availabilityResult,
+        durationMs: outcome.durationMs,
+        source: OBS_SOURCE.LOCAL,
+        classification,
+        note: null,
+      },
+    });
+
+    await syncIncident(
+      tx,
+      site,
+      observedAt,
+      classification,
+      OBS_SOURCE.LOCAL,
+    );
     await enforceRetention(tx, siteId);
     return obs;
   });
@@ -469,4 +626,9 @@ export function healthErrorMessage(code: string): string | null {
     default:
       return null;
   }
+}
+
+export function localObservationFlash(ok: string | undefined): string | null {
+  if (ok === "local_obs") return MICROCOPY_HEALTH.observedOk;
+  return null;
 }
