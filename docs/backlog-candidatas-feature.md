@@ -14,18 +14,18 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 
 | Ordem | Candidata | Objetivo e limites |
 |---|---|---|
-| 1 | Contexto de versão e deploy | Metadados fornecidos localmente, correlação temporal sem causalidade presumida. **No rascunho** `proxima-sprint-feature.md` pós-OK. |
-| 2 | Importação de registros de aplicação | Registros sintéticos/redigidos fornecidos pelo cliente em formato limitado; minimização, retenção e isolamento; sem conexões a hospedagem. |
-| 3 | Painel de diagnóstico | Organizar evidências, sintomas e hipóteses de funcionamento, deixando explícito o que falta; sem afirmar causa raiz ou explorar vulnerabilidades. |
-| 4 | Confiança do diagnóstico | Modelo transparente de confiança para defeitos operacionais a partir de evidências autorizadas; testes sintéticos e revisão humana. |
-| 5 | Recomendações de manutenção | Registro de recomendações manuais para defeitos de funcionamento, impacto, revisão e acompanhamento, sem execução de alterações. |
-| 6 | Histórico de recuperação | Acompanhar revisão humana e resultados posteriores registrados, distinguir recuperação de resolução comprovada. |
-| 7 | Consumo e franquias | Medição local de utilização por organização e plano, sem cobrança ou excedentes automáticos. |
-| 8 | Preferências de retenção e privacidade | Visualizar e administrar retenção de evidências e observações; política proposta e testes de isolamento. |
-| 9 | Relatório gerencial | Resumir saúde, disponibilidade, integridade e tarefas com dados existentes, sem estimar perdas ou SLA não comprovados. |
-| 10 | Experiência de onboarding | Orientação guiada para cadastro, autorização e configuração, inclusive estados de recursos ainda não disponíveis. |
-| 11 | Administração comercial local | Estado de plano e histórico de consumo para suporte, sem transação real, cobrança ou alteração de preços. |
-| 12 | Validação de piloto | Checklist local de prontidão, qualidade, capacidade e custo; nenhuma publicação ou provisionamento sem aprovação. |
+| — | Contexto de versão e deploy | **Promovida** a SPRINT-024 (HANDOFF-PROD-031, doc 61); EM_REVISÃO. |
+| 1 | Importação de registros de aplicação | Registros sintéticos/redigidos fornecidos pelo cliente em formato limitado; minimização, retenção e isolamento; sem conexões a hospedagem. |
+| 2 | Painel de diagnóstico | Organizar evidências, sintomas e hipóteses de funcionamento, deixando explícito o que falta; sem afirmar causa raiz ou explorar vulnerabilidades. |
+| 3 | Confiança do diagnóstico | Modelo transparente de confiança para defeitos operacionais a partir de evidências autorizadas; testes sintéticos e revisão humana. |
+| 4 | Recomendações de manutenção | Registro de recomendações manuais para defeitos de funcionamento, impacto, revisão e acompanhamento, sem execução de alterações. |
+| 5 | Histórico de recuperação | Acompanhar revisão humana e resultados posteriores registrados, distinguir recuperação de resolução comprovada. |
+| 6 | Consumo e franquias | Medição local de utilização por organização e plano, sem cobrança ou excedentes automáticos. |
+| 7 | Preferências de retenção e privacidade | Visualizar e administrar retenção de evidências e observações; política proposta e testes de isolamento. |
+| 8 | Relatório gerencial | Resumir saúde, disponibilidade, integridade e tarefas com dados existentes, sem estimar perdas ou SLA não comprovados. |
+| 9 | Experiência de onboarding | Orientação guiada para cadastro, autorização e configuração, inclusive estados de recursos ainda não disponíveis. |
+| 10 | Administração comercial local | Estado de plano e histórico de consumo para suporte, sem transação real, cobrança ou alteração de preços. |
+| 11 | Validação de piloto | Checklist local de prontidão, qualidade, capacidade e custo; nenhuma publicação ou provisionamento sem aprovação. |
 
 ## Reposição antecipada
 

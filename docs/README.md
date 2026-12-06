@@ -51,6 +51,7 @@ Esta pasta é a fonte de verdade do projeto. Antes de propor mudanças ou implem
 | [58-evidencia-sprint-022.md](58-evidencia-sprint-022.md) | Evidência SPRINT-022 (entrega técnica) |
 | [59-sprint-023-evidencias-diagnostico.md](59-sprint-023-evidencias-diagnostico.md) | Evidências para diagnóstico de funcionamento |
 | [60-evidencia-sprint-023.md](60-evidencia-sprint-023.md) | Evidência SPRINT-023 (entrega técnica) |
+| [61-sprint-024-contexto-versao-deploy.md](61-sprint-024-contexto-versao-deploy.md) | Contexto de versão e deploy (proposta) |
 | [26-evidencia-sprint-007.md](26-evidencia-sprint-007.md) | Evidência local SPRINT-007 |
 | [24-evidencia-sprint-006.md](24-evidencia-sprint-006.md) | Evidência local SPRINT-006 |
 | [22-evidencia-sprint-005.md](22-evidencia-sprint-005.md) | Evidência local SPRINT-005 |

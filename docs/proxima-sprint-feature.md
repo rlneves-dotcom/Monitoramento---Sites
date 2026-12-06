@@ -1,5 +1,5 @@
-# Rascunho — contexto de versão e deploy
+# Rascunho — próxima feature
 
-Sem número definitivo e sem autorização de implementação. Candidata após aceite da Sprint 023 (OK HANDOFF-PROD-030), se não houver dívida.
+rascunho_consumido: SPRINT-024 proposta materializada em docs/61-sprint-024-contexto-versao-deploy.md (HANDOFF-PROD-031). Aguarda ACORDADA + GO explícito; sem implementação.
 
-Objetivo: registrar metadados de versão e deploy fornecidos localmente pelo cliente, com correlação temporal sem presumir causalidade. Critérios: evidência mínima; isolamento por site/org; limites e regressão. QA e SegInfo na mesma versão; SEO estratégico SEM AÇÃO, SEO técnico confirma. Sem exploração, scanners, novos destinos, deploy ou gasto.
+Sucessor condicional pós-aceite (não autorizado): importação de registros de aplicação — ver backlog #2.
