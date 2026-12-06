@@ -1,7 +1,7 @@
 # Evidência SPRINT-050 — Filtro da linha do tempo por tipo
 
-**Versão entregue:** branch `cursor/sprint-050-revisao-c931` (SHA no stamp abaixo)  
-**Handoff:** HANDOFF-PROD-057 — AGUARDANDO_GPT (não OK)
+**Versão aceita:** branch `cursor/sprint-050-revisao-c931` @ `44464ca`  
+**Handoff:** HANDOFF-PROD-057 — **OK**
 
 ## Artefatos
 
@@ -11,23 +11,23 @@
 | `src/components/IncidentTimelinePanel.tsx` | Radiogroup client; empty; CSV intacto |
 | `tests/incident-timeline.test.ts` | ALL; por tipo; ordem; vazio |
 
-## Verificações (versão do stamp)
+## Verificações (versão `44464ca`)
 
 - `npx vitest run tests/incident-timeline.test.ts tests/incident-timeline-export.test.ts` — OK (**15**)
 - `npx tsc --noEmit` — OK
 
-## Parecer QA — APROVADO
+## Parecer QA — APROVADO @ `44464ca`
 
-Todos/tipos; ordem relativa; empty + retorno; CSV export helper inalterado (completo).
+Todos/tipos; ordem; empty; CSV completo.
 
-## Parecer SegInfo — APROVADO
+## Parecer SegInfo — APROVADO @ `44464ca`
 
-Filtro só sobre dados já autorizados no painel; autenticado/`noindex`; sem rede.
+Dados já autorizados; `noindex`; sem rede.
 
-## Stamp SHA
+## Aceite de produto
 
-`44464ca` — preenchido no commit de entrega.
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `44464ca` (HANDOFF-PROD-057). Cursor confirmou: stamp = entrega; SHA é ancestral de HEAD (`7516e98`); pareceres QA/SegInfo na mesma versão. Sem divergência.
 
 ## Fila
 
-**4** candidatas (reposta no GO; acima do limiar ≤3). Sucessor condicional: resumo local de anotações (elegível, **sem GO**).
+**4** candidatas (acima do limiar ≤3). Sucessor condicional: resumo local de anotações (elegível, **sem GO**).

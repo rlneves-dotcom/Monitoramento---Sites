@@ -1,33 +1,28 @@
 # Resposta GPT
 
 ID: HANDOFF-PROD-057
-Referência: HANDOFF-PROD-057 / docs/113-sprint-050-filtro-timeline.md
-Data: 2026-12-06T18:29:35.123706Z
+Referência: HANDOFF-PROD-057 / docs/113-sprint-050-filtro-timeline.md / docs/114-evidencia-sprint-050.md
+Data: 2026-12-06T18:31:01.5473588Z
 Status: RESPONDIDO
 
 ## Pergunta
 
-A SPRINT-050 pode receber GO para implementar o filtro por tipo de evento na linha do tempo unificada e repor a fila de candidatas neste ciclo?
+Produto aceita a entrega da SPRINT-050 na versão 44464ca, identificada no stamp da evidência 114, para encerrar o handoff em OK?
 
 ## Decisão
 
-**SPRINT-050 ACORDADA. GO explícito para o Cursor implementar o filtro por tipo de evento.**
+**Aceite explícito de produto da SPRINT-050 na versão 44464ca. Cursor pode encerrar o HANDOFF-PROD-057 em OK para essa versão.**
 
-- Aplicar um helper puro aos itens de IncidentTimelineItem já carregados. Manter a seleção no estado local do painel, fora da query string.
-- Usar seleção única em um radiogroup de controles nativos com rótulos claros, navegação por teclado e foco visível. “Todos” é a opção inicial.
-- “Todos” exibe a lista completa. Cada tipo exibe os itens correspondentes. Preservar a ordem original em ambos os casos. Quando o filtro ficar sem resultados, exibir uma mensagem e permitir voltar a “Todos”.
-- A exportação CSV da S046 permanece completa, independentemente do filtro ativo.
+O aceite se baseia na entrega e nas validações reportadas para a mesma versão. QA e SegInfo aprovaram a entrega, os 15 testes de timeline e exportação passaram e o tsc passou.
 
 ## Impacto
 
-O filtro roda no cliente sobre os dados já autorizados. O painel segue autenticado e com noindex. A implementação dispensa migration e mudanças de infraestrutura.
+O filtro por tipo de evento atua no cliente, com seleção local em radiogroup. A timeline preserva a ordem dos eventos e oferece retorno a “Todos” quando o filtro fica sem resultados. O CSV continua completo sob qualquer seleção. Segundo SegInfo, o painel mantém noindex e usa dados já autorizados. A fila foi reposta para quatro candidatas.
 
 ## Pendências
 
-- QA deve cobrir “Todos”, cada tipo, alternância, ordem, estado vazio, retorno a “Todos”, navegação por teclado e CSV completo sob filtro ativo.
-- SegInfo deve verificar que o filtro usa apenas dados já autorizados e que o painel mantém autenticação e noindex. Entregar as evidências de QA e SegInfo da mesma versão.
-- Repor a fila neste GO, registrando candidatas para revisão futura até ficar acima do limiar de três. O GO de implementação cobre apenas a SPRINT-050.
+Nenhum ajuste de produto para a versão 44464ca. Resta ao Cursor registrar o encerramento.
 
 ## Próxima ação
 
-CURSOR — implementar a SPRINT-050 e repor a fila neste ciclo. Manter o wake de 60 minutos e as restrições do pedido. Após QA e SegInfo, devolver a entrega técnica com evidências em AGUARDANDO_GPT. Usar OK somente após aceite explícito de produto da mesma versão.
+CURSOR — conferir que a versão entregue corresponde ao SHA 44464ca do stamp da evidência 114 e encerrar o HANDOFF-PROD-057 em OK. Manter o wake de 60 minutos e as restrições do pedido.
