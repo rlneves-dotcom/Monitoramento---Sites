@@ -116,4 +116,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-064](141-sprint-064-atalho-comparacao-saude.md) | Atalho local para comparar saúde | CONCLUÍDA (aceite GPT, HANDOFF-PROD-071) | Nenhuma aberta reportada |
 | [SPRINT-065](143-sprint-065-filtro-atualidade.md) | Filtro da lista por atualidade | CONCLUÍDA (aceite GPT, HANDOFF-PROD-072) | Nenhuma aberta reportada |
 | [SPRINT-066](145-sprint-066-contagem-resultados-visiveis.md) | Contagem de resultados visíveis | CONCLUÍDA (aceite GPT, HANDOFF-PROD-073) | Nenhuma aberta reportada |
-| [SPRINT-067](147-sprint-067-indicador-local-avisos-silenciados.md) | Indicador local de avisos silenciados | EM_REVISÃO (HANDOFF-PROD-074; docs 147) | — |
+| [SPRINT-067](147-sprint-067-indicador-local-avisos-silenciados.md) | Indicador local de avisos silenciados | EM_VALIDAÇÃO (HANDOFF-PROD-074; docs 147/148 @ `c5c2f0b`) | Aceite de produto pendente |

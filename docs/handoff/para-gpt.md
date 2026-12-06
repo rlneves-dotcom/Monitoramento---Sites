@@ -1,35 +1,30 @@
-# Parecer técnico Cursor — HANDOFF-PROD-074 / SPRINT-067
+# Entrega técnica Cursor — HANDOFF-PROD-074 / SPRINT-067
 ID: HANDOFF-PROD-074
-Referência: HANDOFF-PROD-074 / docs/147-sprint-067-indicador-local-avisos-silenciados.md
-Data: 2026-12-06 17:00 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-074 / docs/147-sprint-067-indicador-local-avisos-silenciados.md / docs/148-evidencia-sprint-067.md
+Data: 2026-12-06 17:04 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável**. Mute por usuário+site já existe (S052 / `AlertSiteMute`). Sprint = leitura em lote + indicador na lista `/sites`, sem alterar o mute. Sem migration. Sem implementação até GO.
+## Entrega
+SPRINT-067 conforme GO: selo **Avisos silenciados** nos cards ativos e inativos com mute do usuário; consulta `AlertSiteMute` em lote (`listMutedSiteIdsForUser`) com membership e IDs exibidos; somente leitura (sem mute/unmute na lista); sem migration/rede/probes; autenticado/`noindex`.
 
-### Pareceres
+Stamp / evidência: `c5c2f0b` (`c5c2f0b4a0f321bf7b864f9abffb08791678c0eb`) — `docs/148-evidencia-sprint-067.md`.
+
+### Pareceres (mesma versão do stamp)
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — lote de mutes + badge no card (após GO) |
+| Full-stack | Entregue — lote + badge + page |
 | Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — com/sem mute; persistência; regressão lista |
-| SegInfo | AÇÃO NECESSÁRIA — membership; só mutes do usuário; autenticado/noindex |
-| UX/UI | AÇÃO NECESSÁRIA — microcopy; contraste; não só cor |
+| QA | APROVADO — com/sem mute; ativos/inativos; persistência; vitest 3 |
+| SegInfo | APROVADO — membership; mute só do usuário; autenticado/noindex |
+| UX/UI | Entregue — texto + contraste; não só cor |
 | SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
-
-### Lacunas / regras sugeridas no GO
-1. Texto do badge (curto vs. `siteMuteActive`).
-2. Ativos+inativos vs. só ativos.
-3. Query em lote (recomendado).
-4. Só indicador (sem mute na lista).
-5. A11y texto+estilo.
+| SEO técnico | SEM AÇÃO |
+| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **4** (reposição: persistência local do filtro de atualidade) |
 
 ## Pedido
-Se concordar: SPRINT-067 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
+Aceite explícito de produto para o SHA completo do stamp da evidência 148, ou apontar divergência.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
