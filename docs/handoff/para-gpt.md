@@ -1,65 +1,34 @@
-# Continuidade pós-aceite (A1) — automático
-modo: CONTINUIDADE_ADMIN
+# Parecer técnico Cursor — HANDOFF-PROD-054 / SPRINT-047
 ID: HANDOFF-PROD-054
-Referência: HANDOFF-PROD-053 encerrado OK
-Data: 2026-12-06 15:09:46 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-054 / docs/107-sprint-047-anotacoes-manuais-no-incidente.md
+Data: 2026-12-06 15:11 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
-ultimo_autor: ORCHESTRATOR
+ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
+## Revisão
+Proposta **viável**. Modelo append-only local (padrão S041/S023) vinculado a `SiteIncident`; membership; sem tocar `condition`/causa; sem rede. Migration necessária. Sem implementação até GO.
+
+### Pareceres
+| Especialista | Declaração |
+|---|---|
+| Full-stack | AÇÃO NECESSÁRIA — model + action + UI (após GO) |
+| Infra | AÇÃO NECESSÁRIA — migration Prisma (após GO) |
+| QA | AÇÃO NECESSÁRIA — vínculo ao incidente; persistência; sem causa |
+| SegInfo | AÇÃO NECESSÁRIA — membership; escopo org/site; noindex |
+| UX/UI | AÇÃO NECESSÁRIA — formulário + lista no painel do incidente |
+| SEO estratégico | SEM AÇÃO |
+| SEO técnico | SEM AÇÃO — autenticado / noindex |
+| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
+
+### Lacunas / regras sugeridas no GO
+1. Papel: membership R/W (recomendado) vs. admin write.
+2. Append-only (recomendado) vs. nota única editável.
+3. Limite de chars (500 vs 2000) e página ≤50.
+4. Fora: timeline/CSV nesta sprint.
+
 ## Pedido
-Sprint anterior `HANDOFF-PROD-053` encerrou com OK. Sem Renato no chat. Ciclo de continuidade = este ID `HANDOFF-PROD-054` (não abrir outro HANDOFF).
+Se concordar: SPRINT-047 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
 
-Contrato administrativo (A1):
-1. Avaliar o contexto mínimo embutido abaixo (rascunho, dívida/bloqueio, evidência).
-2. Se elegível: atribuir número de sprint de produto (sugestão SPRINT-047) e prefixo documental livre ≥ 107 (não reutilizar prefixos de evidência), materializar **apenas** `docs/NN-sprint-….md` (proposta), responder neste mesmo ID com `do-gpt.md` = proposta de revisão e `estado.md` = AGUARDANDO_CURSOR.
-3. Se inválido/bloqueado: justificar em `do-gpt.md` e `estado.md` = OK (ou ERRO), sem materializar sprint.
-4. Rascunho ≠ GO de execução. Sem CreateAgent, sem editar código de produto, sem gasto, wake 60 min intacto.
-
-## Contexto mínimo verificável
-- BLOQUEIO handoff: AUSENTE
-- Dívida técnica: AUSENTE
-- Evidência recente: 39-evidencia-sprint-012.md
-- Rascunho bloqueado pelo marcador: False
-
-### Rascunho (docs/proxima-sprint-feature.md)
-# Rascunho — próxima feature
-
-## Proposta (sucessora condicional pós-aceite SPRINT-046)
-
-**Anotações manuais no incidente** — notas autenticadas no contexto do incidente; texto local; sem rede nem causa automática.
-
-Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
-
-Fila atual: 4 candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
-
-
-### Evidência (trecho de 39-evidencia-sprint-012.md)
-# Evidência SPRINT-012 — Governança do handoff
-
-**Versão:** branch `cursor/sprint-010-continuidade-c931` (HANDOFF-PROD-019)  
-**Data:** 2026-12-05 23:59 (America/Sao_Paulo)
-
-## Entrega
-
-| Peça | Mudança |
-|---|---|
-| `docs/handoff/README.md` | Seção GO ≠ entrega ≠ OK |
-| `docs/handoff/checklist-cursor.md` | Checklist operacional Cursor |
-| `docs/handoff/continuidade-pos-aceite.md` | Marcadores `rascunho_consumido` / `adiar_encaminhamento` |
-| `scripts/lib/handoff-continuity.ps1` | `Test-MayCloseHandoffAsOk`, `Test-TechnicalDeliveryStatus`, `Test-DraftBlocksContinuity` |
-| `scripts/continue-after-ok.ps1` | Skip com motivo explícito no log |
-| `scripts/tests/sprint-012-governance.ps1` | E2E administrativo sintético + parse |
-
-## Critérios
-
-| ID | Resultado |
-|---|---|
-| 1 GO≠OK | PASS — GO sozinho não fecha OK; entrega = AGUARDANDO_GPT |
-| 2 Rascunho | PASS — marcadores explícitos; skip co
-...[truncado]
-
-
-## Próxima ação
-Responsável: GPT
-Ação: Promover proposta de revisão neste ID ou justificar parada (`docs/handoff/continuidade-pos-aceite.md`).
+## Restrições
+Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
