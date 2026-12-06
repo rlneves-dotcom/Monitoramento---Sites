@@ -1,1 +1,1 @@
-﻿{"id":"HANDOFF-PROD-028","result":"INVOKED","detail":"HANDOFF-PROD-029","at":"2026-12-06T14:19:26.2237982Z"}
+﻿{"id":"HANDOFF-PROD-029","result":"SKIP_RASCUNHO_BLOQUEADO","detail":"adiar: SPRINT-022 OK (HANDOFF-PROD-029 / evidência 58). Fila de candidatas vazia — sem sucessor; GPT deve indicar nova candidata quando houver.","at":"2026-12-06T14:25:23.1271716Z"}

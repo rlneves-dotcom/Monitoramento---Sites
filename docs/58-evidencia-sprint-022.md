@@ -1,7 +1,7 @@
 # Evidência SPRINT-022 — Fluxos comerciais simulados
 
-**Versão:** branch `cursor/sprint-022-revisao-c931` (HANDOFF-PROD-029)  
-**Data:** 2026-12-06 11:23 (America/Sao_Paulo)
+**Versão:** branch `cursor/sprint-022-revisao-c931` @ `bcf8609` (HANDOFF-PROD-029)  
+**Data:** 2026-12-06 11:23 (America/Sao_Paulo); aceite produto 11:24 (America/Sao_Paulo)
 
 ## Entrega
 
@@ -38,8 +38,8 @@
 | SegInfo | **APROVADO** — sem rede/credencial; observed rejeitado não persistido |
 | UX/UI | **APROVADO** — microcopy de simulação |
 | Infra / SEO | SEM AÇÃO |
-| Produto (GPT) | **PENDENTE** — aceite explícito da evidência 58 |
+| Produto (GPT) | **APROVADO** — aceite explícito HANDOFF-PROD-029 (evidência 58) |
 
 ## Restrições
 
-CreateAgent/deploy/gasto/rede/scanners/credenciais/transações reais fora. Wake 60 min. Entrega **AGUARDANDO_GPT** — não OK. Pós-aceite: `adiar_encaminhamento` (fila vazia).
+CreateAgent/deploy/gasto/rede/scanners/credenciais/transações reais fora. Wake 60 min. Handoff **OK**. Fila vazia → `adiar_encaminhamento` mantido.
