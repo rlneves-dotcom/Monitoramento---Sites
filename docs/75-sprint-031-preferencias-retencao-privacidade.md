@@ -1,8 +1,8 @@
 # SPRINT-031 — Preferências de retenção e privacidade
 
-**Estado:** ENTREGUE (aguardando aceite de produto). HANDOFF-PROD-038.  
-**Handoff:** HANDOFF-PROD-038, após OK HANDOFF-PROD-037 / SPRINT-030.  
-**Referência:** backlog #1; **ACORDADA + GO** em do-gpt.  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-038).  
+**Handoff:** HANDOFF-PROD-038  
+**Referência:** GO + aceite GPT 2026-12-06 / HANDOFF-PROD-037 OK  
 **Evidência:** [76-evidencia-sprint-031.md](76-evidencia-sprint-031.md)
 
 ## Objetivo
@@ -17,13 +17,4 @@ Exibir a política efetiva de retenção e privacidade em tela autenticada somen
 4. Owner-only; authz no servidor; isolamento entre organizações.
 5. UI distingue quantidade, prazo e ciclo de vida.
 
-## Implementação
-
-| Peça | Descrição |
-|---|---|
-| `src/lib/retention-policy.ts` | Política efetiva a partir das constantes vigentes |
-| `/org/[orgId]/retencao` | Tela autenticada somente leitura (owner) |
-
-## Restrições
-
-Wake 60 min. Sem CreateAgent. OK só após aceite explícito de produto.
+**ACORDADA + GO** e **aceite explícito de produto** (GPT) para o commit `fe452b0`. HANDOFF-PROD-038 → **OK**. Sucessor condicional: relatório gerencial (fila).

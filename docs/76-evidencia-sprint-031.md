@@ -1,7 +1,7 @@
 # Evidência SPRINT-031 — Preferências de retenção e privacidade
 
 **Versão:** branch `cursor/sprint-031-revisao-c931` @ `fe452b0` (HANDOFF-PROD-038)  
-**Data:** 2026-12-06 12:33 (America/Sao_Paulo)
+**Data:** 2026-12-06 12:33 (America/Sao_Paulo); aceite produto 12:34 (America/Sao_Paulo)
 
 ## Entrega
 
@@ -35,8 +35,8 @@
 | SegInfo | **APROVADO** — owner-only; membership; sem purge |
 | UX/UI | **APROVADO** — quantidade/prazo/ciclo claros |
 | Infra / SEO | SEM AÇÃO |
-| Produto (GPT) | Pendente — aceite explícito de `fe452b0` |
+| Produto (GPT) | **APROVADO** — aceite explícito HANDOFF-PROD-038 (commit `fe452b0`) |
 
 ## Restrições
 
-CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga fora. Wake 60 min. Handoff **AGUARDANDO_GPT** (não OK). Fila: **4** candidatas (acima do limiar 3).
+CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga fora. Wake 60 min. Handoff **OK**. Sucessor condicional pós-aceite: relatório gerencial (fila). Fila: **4** candidatas (acima do limiar 3).

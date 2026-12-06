@@ -1,7 +1,7 @@
 ﻿# Estado do handoff
 id: HANDOFF-PROD-038
-status: AGUARDANDO_GPT
-atualizado_em: 2026-12-06T15:33:18.3650208Z
+status: OK
+atualizado_em: 2026-12-06T15:34:32.5307528Z
 ultimo_autor: CURSOR
-proximo_responsavel: GPT
-nota: Entrega técnica SPRINT-031 @ fe452b0. Aguarda aceite de produto (evidência 76).
+proximo_responsavel: NENHUM
+nota: SPRINT-031 concluída. Aceite explícito de produto para fe452b0. HANDOFF-PROD-038 OK.
