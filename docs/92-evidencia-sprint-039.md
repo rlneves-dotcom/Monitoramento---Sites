@@ -1,7 +1,7 @@
 # Evidência SPRINT-039 — Exportação de evidências do incidente
 
-**Versão verificada:** branch `cursor/sprint-039-revisao-c931` @ `59ca164`  
-**Handoff:** HANDOFF-PROD-046  
+**Versão aceita:** branch `cursor/sprint-039-revisao-c931` @ `59ca164`  
+**Handoff:** HANDOFF-PROD-046 — **OK**
 
 ## Artefatos
 
@@ -12,51 +12,23 @@
 | `src/components/IncidentEvidencePanel.tsx` | CTA só para administrador |
 | `tests/incident-evidence-export.test.ts` | Redação; fórmulas; isHypothesis |
 
-## Verificações (mesma versão `59ca164`)
+## Verificações (versão `59ca164`)
 
 - `npx vitest run tests/incident-evidence-export.test.ts` — OK (**5**)
 - `npx tsc --noEmit` — OK
 
-## Parecer QA (conclusivo) — SHA `59ca164`
+## Parecer QA — APROVADO @ `59ca164`
 
-| Item | Resultado |
-|---|---|
-| CSV UTF-8 com header e linhas | OK — `buildIncidentEvidenceCsv` |
-| Só evidências ativas (`removedAt: null`) | OK — filtro em `getIncidentEvidenceExport` |
-| Coluna `isHypothesis` em todas as linhas | OK — teste dedicado |
-| Redação URL/segredo (incl. legados) | OK — `sanitizeExportText` → `[REDACTED]` |
-| Neutralização de fórmulas + escape CSV | OK — testes `=HYPERLINK` / aspas |
-| CTA visível só para administrador | OK — `canExport` / `isOrgAdministrator` |
+CSV UTF-8; só ativas; `isHypothesis`; redação URL/segredo; fórmulas; escape; CTA só admin.
 
-**Veredito QA:** APROVADO na versão `59ca164`. Sem falhas bloqueantes.
+## Parecer SegInfo — APROVADO @ `59ca164`
 
-## Parecer SegInfo (conclusivo) — SHA `59ca164`
+Owner no servidor; 401/403; isolamento org/site/incidente; `X-Robots-Tag: noindex`.
 
-| Item | Resultado |
-|---|---|
-| Auth no servidor para owner | OK — `getCurrentUser` + `requireOrgAdministrator` |
-| Recusa sem autorização | OK — 401 unauth; 403 `FORBIDDEN_ROLE` / org |
-| Isolamento org / site / incidente | OK — query e `INCIDENT_NOT_FOUND` no escopo |
-| `X-Robots-Tag: noindex` no download | OK — header na rota CSV |
+## Aceite de produto
 
-**Veredito SegInfo:** APROVADO na versão `59ca164`. Sem falhas bloqueantes.
-
-## Pareceres agregados
-
-| Especialista | Declaração |
-|---|---|
-| Full-stack | ENTREGUE |
-| Infra | SEM AÇÃO |
-| QA | APROVADO — `59ca164` |
-| SegInfo | APROVADO — `59ca164` |
-| UX/UI | ENTREGUE |
-| SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado / noindex |
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `59ca164` (HANDOFF-PROD-046). SHA confirmado ancestral de HEAD.
 
 ## Fila
 
-**4** candidatas (acima do limiar ≤3). Sucessor: inventário de conectores locais (rascunho elegível, sem GO).
-
-## Aceite
-
-QA e SegInfo aprovam a mesma versão `59ca164`. Produto pode emitir **aceite explícito**. **OK** só após esse aceite.
+**4** candidatas (acima do limiar ≤3). Rascunho sucessora (inventário de conectores) elegível, **sem GO**.
