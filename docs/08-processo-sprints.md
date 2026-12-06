@@ -21,6 +21,15 @@
 
 ## Estados da sprint
 
+### Preparação antecipada da próxima sprint
+
+Decisão de Renato (05/12/2026, São Paulo): ao enviar o GO de implementação, GPT prepara o próximo incremento de feature como rascunho, sem abrir outro handoff ou autorizar execução concorrente. Aproveitar a mesma invocação de IA do GO quando possível.
+
+- Enquanto Cursor implementa, GPT prepara `docs/proxima-sprint-feature.md` com objetivo, escopo, critérios, dependências e manifestação SEO estratégica, sem número definitivo.
+- Após QA, SegInfo e aceite de produto, se não houver dívida, revisar o rascunho à luz das evidências, atribuir o próximo número e encaminhar para revisão técnica no novo handoff.
+- Havendo dívida, preservar o rascunho sem encaminhá-lo e priorizar sprint exclusivamente de saneamento. Retomar a feature após liquidar as dívidas. Critérios de aceite não cumpridos permanecem na sprint corrente.
+- Uma única implementação e um único handoff ativo; rascunho não constitui autorização. Todos os gates e wake de 60 minutos permanecem.
+
 `PROPOSTA` → `EM_REVISÃO` → `ACORDADA` → `EM_IMPLEMENTAÇÃO` → `EM_VALIDAÇÃO` → `ACEITE_PRODUTO` → `CONCLUÍDA`.
 
 Reprovação técnica ou de produto retorna a `EM_IMPLEMENTAÇÃO`, seguida de nova validação QA e SegInfo. Bloqueios relevantes podem interromper qualquer estado e ser escalados ao patrocinador, com contexto, alternativas e recomendação. Estados da sprint são distintos dos estados do handoff.
@@ -47,3 +56,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-006](23-sprint-006-estado-saude.md) | Estado de saúde e histórico | CONCLUÍDA (aceite GPT, HANDOFF-PROD-008) | Nenhuma aberta |
 | [SPRINT-007](25-sprint-007-alertas.md) | Alertas internos e preferências | CONCLUÍDA (aceite GPT, HANDOFF-PROD-009) | Nenhuma aberta |
 | [SPRINT-008](27-sprint-008-seo.md) | Fundação de descoberta e presença pública | CONCLUÍDA (aceite GPT, HANDOFF-PROD-010) | Nenhuma aberta reportada |
+| [SPRINT-009](29-sprint-009-coleta-local.md) | Coleta de disponibilidade local controlada | EM_REVISÃO (HANDOFF-PROD-011) | A confirmar na revisão |
