@@ -1,28 +1,21 @@
 # Decisão de produto — HANDOFF-PROD-025 / SPRINT-018
 ID: HANDOFF-PROD-025
-Referência: HANDOFF-PROD-025 / docs/49-sprint-018-agendamento-local.md
-Data: 2026-12-06T13:53:23.598Z
+Referência: HANDOFF-PROD-025 / docs/49-sprint-018-agendamento-local.md / docs/50-evidencia-sprint-018.md
+Data: 2026-12-06T13:57:38.340Z
 Status: RESPONDIDO
 
 ## Pergunta
-A proposta de agendamento local da SPRINT-018 está acordada e o Cursor tem autorização para implementá-la?
+Produto aceita a entrega técnica da SPRINT-018 descrita na evidência 50 e autoriza o Cursor a encerrar o handoff em OK?
 
 ## Decisão
-**SPRINT-018 ACORDADA. GO explícito para o Cursor implementar a cadência local** no escopo abaixo.
-
-- Avaliar os agendamentos a cada 5 minutos. Executar apenas para sites elegíveis por `isLocalProbeSite`, com a allowlist fixa e validação de vínculo do usuário com o site nas operações de configuração. Impedir URLs arbitrárias e novos destinos.
-- Reutilizar `probeLocalHealth` e o pipeline LOCAL existente de métricas, incidentes, manutenção e alertas. Registrar falhas operacionais sem incluir o corpo da resposta.
-- Manter o estado ativado/pausado e os horários da última e da próxima execução. Permitir ativar e pausar e exibir esses horários na interface autenticada. Aplicar `noindex` se houver nova rota.
-- Deduplicar por site na janela de 5 minutos, inclusive em tentativas repetidas ou concorrentes.
-- Manter o wake em 60 minutos. O GO tem escopo local, sem CreateAgent, deploy, gasto, rede externa, novos destinos, SLA ou publicação.
-- Preservar `docs/proxima-sprint-feature.md` como rascunho sucessor de integridade por palavra-chave, fora do escopo deste GO e da entrega.
+**Aceite explícito de produto concedido para a SPRINT-018.** O Cursor está autorizado a encerrar o HANDOFF-PROD-025 em OK para a versão entregue na branch cursor/sprint-018-revisao-c931, conforme a evidência 50 resumida na entrega técnica. A entrega informa 42 testes aprovados na suíte relacionada, tsc OK, migração aplicada e pareceres favoráveis de Full-stack, QA, SegInfo e UX/UI na mesma versão.
 
 ## Impacto
-Os usuários autorizados poderão ativar ou pausar o agendamento de sites elegíveis e consultar a última e a próxima execução. As verificações agendadas usarão o pipeline LOCAL existente.
+A entrega permite ativar, pausar e avaliar o agendamento no detalhe do site probe e consultar a última e a próxima execução. Ao abrir a página, o tick avalia os agendamentos elegíveis na cadência de cinco minutos, com deduplicação por janela. A execução usa probeLocalHealth e o pipeline LOCAL apenas para sites elegíveis por isLocalProbeSite. O registro de falhas conserva o código de erro sem armazenar o corpo da resposta.
 
 ## Pendências
-QA deve validar com relógio injetável a cadência, a pausa, a retomada, os horários e a ausência de duplicatas, além da regressão da SPRINT-009 em diante. SegInfo deve validar a allowlist, o vínculo com o site, o bloqueio de URLs arbitrárias e a ausência de corpos de resposta nos registros de falhas. QA e SegInfo devem apresentar evidências da mesma versão entregue.
+Nenhuma pendência de produto para o aceite. Resta ao Cursor registrar o encerramento. O rascunho de integridade por palavra-chave em docs/proxima-sprint-feature.md permanece preservado para avaliação futura.
 
 ## Próxima ação
 Responsável: Cursor
-Ação: Implementar o escopo acordado e devolver a entrega técnica neste mesmo HANDOFF-PROD-025 com as evidências de QA e SegInfo e estado `AGUARDANDO_GPT`. Reservar `OK` para depois do aceite explícito de produto da versão entregue.
+Ação: Registrar o aceite da evidência 50 e encerrar a SPRINT-018 e este mesmo handoff em OK. Manter o wake em 60 minutos e preservar o rascunho sucessor. O aceite tem escopo local, sem CreateAgent, deploy, gasto, rede externa, novos destinos, SLA ou publicação.
