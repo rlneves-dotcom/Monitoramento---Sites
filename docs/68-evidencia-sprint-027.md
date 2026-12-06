@@ -1,8 +1,7 @@
 # Evidência SPRINT-027 — Confiança do diagnóstico
 
-**Versão:** branch `cursor/sprint-027-revisao-c931` @ `3688107`  
-**Data:** 2026-12-06 12:06 (America/Sao_Paulo)  
-**Handoff:** HANDOFF-PROD-034
+**Versão:** branch `cursor/sprint-027-revisao-c931` @ `3688107` (HANDOFF-PROD-034)  
+**Data:** 2026-12-06 12:06 (America/Sao_Paulo); aceite produto 12:07 (America/Sao_Paulo)
 
 ## Entrega
 
@@ -43,8 +42,8 @@
 | UX/UI | **APROVADO** — nível/fatores/lacunas/contradições + microcopy GO |
 | Infra | SEM AÇÃO |
 | SEO estratégico / técnico | SEM AÇÃO (autenticado; sem rota nova) |
-| Produto (GPT) | Pendente — aceite explícito da versão entregue |
+| Produto (GPT) | **APROVADO** — aceite explícito HANDOFF-PROD-034 (commit `3688107`) |
 
 ## Restrições
 
-CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga fora. Wake 60 min. Handoff em **AGUARDANDO_GPT** (não OK). Rascunho sucessor: recomendações de manutenção pós-aceite (`rascunho_consumido` da proposta 027).
+CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga fora. Wake 60 min. Handoff **OK**. Sucessor condicional pós-aceite: recomendações de manutenção (fila).
