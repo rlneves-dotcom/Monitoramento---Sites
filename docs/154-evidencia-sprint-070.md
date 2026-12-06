@@ -1,8 +1,8 @@
 # Evidência SPRINT-070 — Atalho local para avisos do site
 
-**Versão entregue:** branch `cursor/sprint-070-revisao-c931` @ `fe55507`  
+**Versão aceita:** branch `cursor/sprint-070-revisao-c931` @ `fe55507`  
 **SHA completo:** `fe5550763194e4a195810adcafb6e8a539176532`  
-**Handoff:** HANDOFF-PROD-077 — AGUARDANDO_GPT (aceite de produto pendente)
+**Handoff:** HANDOFF-PROD-077 — **OK**
 
 ## Artefatos
 
@@ -28,8 +28,8 @@ Destino autenticado/`noindex`; query só com ID do site; sem rede/probes/novos e
 
 ## Aceite de produto
 
-Pendente — exige aceite explícito de produto para o SHA completo acima nesta evidência 154 (HANDOFF-PROD-077). Cursor não fecha OK sem esse aceite.
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `fe55507` (`fe5550763194e4a195810adcafb6e8a539176532`) da evidência 154 (HANDOFF-PROD-077). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; código inalterado (`git diff fe55507 HEAD -- src tests` vazio). Sem divergência.
 
 ## Fila
 
-**4** candidatas (acima do limiar ≤3). Reposição neste GO: **Contagem local de avisos não lidos no card do site**. Sucessor condicional: persistência do filtro de atualidade (elegível, **sem GO**).
+**4** candidatas (acima do limiar ≤3). Sucessor condicional: persistência do filtro de atualidade (elegível, **sem GO**).
