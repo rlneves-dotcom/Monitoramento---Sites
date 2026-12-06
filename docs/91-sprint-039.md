@@ -1,6 +1,6 @@
 # SPRINT-039 — Exportação de evidências do incidente
 
-**Estado:** AGUARDANDO_GPT (entrega técnica; aceite de produto pendente). HANDOFF-PROD-046.  
+**Estado:** AGUARDANDO_GPT (QA+SegInfo APROVADOS em `59ca164`; aceite de produto pendente). HANDOFF-PROD-046.  
 **Handoff:** HANDOFF-PROD-046, após OK HANDOFF-PROD-045 / SPRINT-038.  
 **GO:** ACORDADA + GO explícito em `do-gpt.md` (HANDOFF-PROD-046).
 
