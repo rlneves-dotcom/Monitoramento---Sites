@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import type { Metadata } from "next";
 import { OrgAppHeader } from "@/components/OrgAppHeader";
+import { OrgUsageHistoryPanel } from "@/components/OrgUsageHistoryPanel";
+import { OrgUsagePanel } from "@/components/OrgUsagePanel";
 import { PlanAssignForm } from "@/components/PlanAssignForm";
 import { requireMembership } from "@/lib/org";
 import { setActiveOrganization } from "@/lib/org-actions";
@@ -9,9 +12,17 @@ import {
   getOrgPlanView,
   listAssignablePlans,
 } from "@/lib/plans";
-import { OrgUsagePanel } from "@/components/OrgUsagePanel";
-import { MICROCOPY_USAGE, getOrgUsageView } from "@/lib/usage";
+import {
+  MICROCOPY_USAGE,
+  getOrgUsageHistoryView,
+  getOrgUsageView,
+  type OrgUsageHistoryView,
+} from "@/lib/usage";
 import { getCurrentUser } from "@/lib/session";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function PlanoPage({
   params,
@@ -39,6 +50,10 @@ export default async function PlanoPage({
   const usage = isOwner
     ? await getOrgUsageView(user.id, orgId).catch(() => null)
     : null;
+  let history: OrgUsageHistoryView | null = null;
+  if (isOwner) {
+    history = await getOrgUsageHistoryView(user.id, orgId).catch(() => null);
+  }
 
   return (
     <>
@@ -100,6 +115,7 @@ export default async function PlanoPage({
         </section>
 
         {isOwner && usage ? <OrgUsagePanel view={usage} /> : null}
+        {isOwner && history ? <OrgUsageHistoryPanel view={history} /> : null}
         {!isOwner ? (
           <p className="hint" style={{ marginTop: "1rem" }}>
             {MICROCOPY_USAGE.ownerOnly}

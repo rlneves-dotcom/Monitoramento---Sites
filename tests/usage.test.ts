@@ -1,8 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   MICROCOPY_USAGE,
+  USAGE_HISTORY_MONTH_COUNT,
   civilMonthWindowAmericaSaoPaulo,
+  civilMonthWindowFromYearMonth,
+  isUsageMonthCoveredBySource,
+  listCivilMonthWindowsEndingAt,
   saoPauloMidnightUtc,
+  shiftCivilYearMonth,
 } from "@/lib/usage";
 
 describe("usage month window America/Sao_Paulo", () => {
@@ -43,5 +48,35 @@ describe("usage month window America/Sao_Paulo", () => {
       /Novas investigações seguem permitidas/i,
     );
     expect(MICROCOPY_USAGE.ownerOnly).toMatch(/Somente o owner/i);
+    expect(MICROCOPY_USAGE.historyHint).toMatch(/sem faturas/i);
+    expect(MICROCOPY_USAGE.historyUnavailable).toBe("Histórico indisponível");
+  });
+});
+
+describe("usage history windows SPRINT-034", () => {
+  it("lista corrente + 6 anteriores (mais recente primeiro)", () => {
+    const now = new Date("2026-12-06T15:00:00.000Z");
+    const months = listCivilMonthWindowsEndingAt(now);
+    expect(months).toHaveLength(USAGE_HISTORY_MONTH_COUNT);
+    expect(months[0]).toMatchObject({ year: 2026, month: 12 });
+    expect(months[1]).toMatchObject({ year: 2026, month: 11 });
+    expect(months[6]).toMatchObject({ year: 2026, month: 6 });
+  });
+
+  it("shiftCivilYearMonth cruza ano", () => {
+    expect(shiftCivilYearMonth(2026, 1, -1)).toEqual({
+      year: 2025,
+      month: 12,
+    });
+  });
+
+  it("cobertura: mês antes da criação da org é indisponível; depois é coberto", () => {
+    const created = new Date("2026-10-15T12:00:00.000Z");
+    const sep = civilMonthWindowFromYearMonth(2026, 9);
+    const oct = civilMonthWindowFromYearMonth(2026, 10);
+    const nov = civilMonthWindowFromYearMonth(2026, 11);
+    expect(isUsageMonthCoveredBySource(sep, created)).toBe(false);
+    expect(isUsageMonthCoveredBySource(oct, created)).toBe(true);
+    expect(isUsageMonthCoveredBySource(nov, created)).toBe(true);
   });
 });
