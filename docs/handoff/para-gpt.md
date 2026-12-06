@@ -10,7 +10,7 @@ proximo_responsavel: GPT
 SPRINT-040 **ACORDADA** + **GO** (inventário de fontes locais). Implementação concluída nesta versão.
 
 ## Entrega
-- Commit: *(preenchido no commit)*
+- Commit: 1c203cf
 - Lib `local-connector-inventory.ts`: 8 itens; estados CONFIGURADO/PRESENTE/AUSENTE; authz `requireOrgAdministrator`.
 - UI `LocalConnectorInventoryPanel` na página do site (somente admin); só nome + estado.
 - Mapeamento item→fonte em `docs/94-evidencia-sprint-040.md`.
