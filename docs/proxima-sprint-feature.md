@@ -1,9 +1,9 @@
 # Rascunho — próxima feature
 
-## Proposta (sucessora condicional pós-aceite SPRINT-077)
+## Proposta (sucessora condicional pós-aceite SPRINT-078)
 
-**Atalho local para preferências de avisos a partir da caixa autenticada** — link/atalho local às preferências a partir da caixa; sem rede nem novos probes.
+**Resumo local da contagem de avisos na caixa autenticada** — exibir contagem local dos avisos já listados/filtrados na caixa; sem rede nem novos probes.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta. Concluída: indicador local de filtro de site ativo (SPRINT-077 @ `b1773f8`).
+Fila atual: **3** candidatas (no limiar ≤3 — repor no próximo GO). Backlog #1 = esta proposta. Em revisão: atalho preferências (SPRINT-078).

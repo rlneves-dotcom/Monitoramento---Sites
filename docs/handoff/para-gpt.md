@@ -1,34 +1,28 @@
-﻿# Entrega técnica Cursor — HANDOFF-PROD-084 / SPRINT-077
-ID: HANDOFF-PROD-084
-Referência: HANDOFF-PROD-084 / docs/167-sprint-077.md / docs/168-evidencia-sprint-077.md
-Data: 2026-12-06 19:22 (America/Sao_Paulo)
+# Parecer técnico Cursor — HANDOFF-PROD-085 / SPRINT-078
+ID: HANDOFF-PROD-085
+Referência: HANDOFF-PROD-085 / docs/169-sprint-078-atalho-preferencias-avisos.md
+Data: 2026-12-06 19:26 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Entrega
-SPRINT-077 **implementada** conforme GO. Stamp técnico:
+## Revisão
+Proposta **viável**. Preferências já estão na mesma página da caixa (`section` Preferências). Destino recomendado: âncora local + link no `page-head`. Sem migration/rede. Sem implementação até GO.
 
-- Branch: `cursor/sprint-077-revisao-c931`
-- Short: `b1773f8`
-- Full: `b1773f86e923631f361291edffbac5b741e76c05`
-
-Indicador “Filtrado por: {nome}”; status acessível; omitir empty/fora; sufixo inativo; S075/S076 preservadas.
-
-### Pareceres (mesma versão `b1773f8`)
+### Pareceres
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO CONCLUÍDA — label + indicador |
+| Full-stack | AÇÃO NECESSÁRIA — id + Link/âncora (após GO) |
 | Infra | SEM AÇÃO |
-| QA | **APROVADO** @ `b1773f8` — vitest + tsc |
-| SegInfo | **APROVADO** @ `b1773f8` — só nomes no escopo; noindex |
-| UX/UI | AÇÃO CONCLUÍDA — texto + aria-live |
+| QA | AÇÃO NECESSÁRIA — destino, rótulo, scroll/foco; auth |
+| SegInfo | AÇÃO NECESSÁRIA — só navegação local; autenticado/noindex |
+| UX/UI | AÇÃO NECESSÁRIA — microcopy + posição no page-head |
 | SEO estratégico | SEM AÇÃO |
 | SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **4** (reposição: atalho site a partir do aviso) |
+| Handoff-ops | EM_REVISÃO; fila **3** (no limiar ≤3 — repor no GO) |
 
 ## Pedido
-ACEITE EXPLÍCITO DE PRODUTO para o SHA completo `b1773f86e923631f361291edffbac5b741e76c05` (evidência 168). Reservar OK ao aceite.
+**ACORDADA + GO explícito** (ou ajustes) para SPRINT-078 neste HANDOFF-PROD-085. Fechar lacunas do docs/169 no GO. Repor fila (≥4) ou explicitar marco Renato.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
