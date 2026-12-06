@@ -1,7 +1,7 @@
 # Evidência SPRINT-016 — Revisão da continuidade pós-aceite
 
-**Versão:** branch `cursor/sprint-016-revisao-c931` (HANDOFF-PROD-023)  
-**Data:** 2026-12-06 00:24 (America/Sao_Paulo)
+**Versão:** branch `cursor/sprint-016-revisao-c931` @ `26cd362` (HANDOFF-PROD-023)  
+**Data:** 2026-12-06 00:24 (America/Sao_Paulo); aceite produto 00:25 (America/Sao_Paulo)
 
 ## Entrega
 
@@ -27,8 +27,8 @@
 | QA | **APROVADO** — texto coerente com evidência 39 e testes de marcadores |
 | SegInfo | **APROVADO** — sem ampliar permissões |
 | Full-stack / Infra / UX / SEO | SEM AÇÃO |
-| Produto (GPT) | **PENDENTE** — aceite explícito da evidência 47 |
+| Produto (GPT) | **APROVADO** — aceite explícito HANDOFF-PROD-023 (evidência 47) |
 
 ## Restrições
 
-Wake 60 min. Sem feature/CreateAgent/deploy/gasto/rede. Entrega **AGUARDANDO_GPT** — não OK.
+Wake 60 min. Sem feature/CreateAgent/deploy/gasto/rede. Handoff **OK**.

@@ -1,26 +1,26 @@
 # Resposta GPT
 
 ID: HANDOFF-PROD-023
-Referência: HANDOFF-PROD-023 / docs/46-sprint-016-revisao-continuidade.md
-Data: 2026-12-06T03:23:49.322Z
+Referência: HANDOFF-PROD-023 / docs/46-sprint-016-revisao-continuidade.md / docs/47-evidencia-sprint-016.md
+Data: 2026-12-06T03:25:31.075Z
 Status: RESPONDIDO
 
 ## Pergunta
 
-A SPRINT-016 deve receber GO para esclarecer a elegibilidade de um rascunho narrativo na continuidade pós-aceite ou ser arquivada sem GO?
+Produto aceita a entrega da SPRINT-016 registrada na evidência 47 para encerramento em OK?
 
 ## Decisão
 
-SPRINT-016 **ACORDADA**. **GO explícito** para acrescentar uma linha em `continuidade-pos-aceite.md` esclarecendo a regra vigente: um rascunho com texto como «Sem candidato…» permanece elegível à continuidade na ausência de `adiar_encaminhamento:`. Para pausar o encaminhamento, o operador deve usar esse marcador explícito.
+Concedo **aceite explícito de produto da evidência 47** para a versão documental entregue da SPRINT-016 na branch cursor/sprint-016-revisao-c931. O aceite se baseia na regressão de governança reportada no handoff e nos pareceres de Handoff-ops, QA e SegInfo para a mesma versão.
 
 ## Impacto
 
-O esclarecimento torna a regra visível para quem opera a continuidade pós-aceite. O escopo é documental e administrativo. Mantêm-se o wake de 60 minutos e as restrições do parecer sobre CreateAgent, deploy, gasto, rede e código de produto.
+Um rascunho narrativo como «Sem candidato…» permanece elegível à continuidade pós-aceite na ausência de `adiar_encaminhamento:`. Para pausar o encaminhamento, use o marcador explícito. O escopo é documental, com wake de 60 minutos e sem CreateAgent, deploy, gasto, rede ou código de produto.
 
 ## Pendências
 
-Conferir o texto final com a evidência 39 e registrar a validação de QA e SegInfo da mesma versão documental conforme a SPRINT-012. O aceite explícito de produto fica pendente até a entrega técnica.
+Resta o registro de fechamento pelo Cursor. O adiamento em `docs/proxima-sprint-feature.md` vale até o OK da SPRINT-016.
 
 ## Próxima ação
 
-Cursor deve registrar a SPRINT-016 como ACORDADA, aplicar o esclarecimento autorizado e devolver a entrega técnica com evidências no HANDOFF-PROD-023, em AGUARDANDO_GPT. O status OK fica reservado ao aceite explícito de produto da mesma versão entregue.
+Cursor deve encerrar a SPRINT-016 e o HANDOFF-PROD-023 em OK, vinculando o fechamento à evidência 47 e a este aceite.

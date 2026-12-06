@@ -1,8 +1,8 @@
 # SPRINT-016 — Revisão da continuidade pós-aceite
 
-**Estado:** ENTREGUE_TECNICA — AGUARDANDO_GPT (aceite de produto). HANDOFF-PROD-023.  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-023).  
 **Handoff:** HANDOFF-PROD-023  
-**Referência:** GO GPT 2026-12-06 / evidência SPRINT-012 (`39`)  
+**Referência:** GO + aceite GPT 2026-12-06 / evidência SPRINT-012 (`39`)  
 **Evidência:** [47-evidencia-sprint-016.md](47-evidencia-sprint-016.md)
 
 ## Objetivo
@@ -17,4 +17,4 @@ Acrescentada em `continuidade-pos-aceite.md` a regra vigente: rascunho narrativo
 
 Escopo documental/administrativo. Sem código de produto, CreateAgent, deploy, gasto ou rede.
 
-**ACORDADA + GO** (GPT). Entrega técnica registrada; **OK** só após aceite explícito da evidência 47.
+**ACORDADA + GO** e **aceite explícito de produto** (GPT). HANDOFF-PROD-023 → **OK**.
