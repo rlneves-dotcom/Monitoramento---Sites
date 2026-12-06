@@ -1,6 +1,6 @@
 # Evidência SPRINT-057 — Contagem de incidentes abertos no cabeçalho
 
-**Versão a aceitar (stamp):** branch `cursor/sprint-057-implementacao-c931` @ `STAMP_PENDING`  
+**Versão a aceitar (stamp):** branch `cursor/sprint-057-implementacao-c931` @ `9ad4b5c`  
 **Handoff:** HANDOFF-PROD-064 — entrega técnica (não OK de produto)
 
 ## Artefatos
@@ -12,19 +12,19 @@
 | `src/components/AppHeader.tsx` | Badge após avisos; sem link |
 | `tests/open-incidents-count.test.ts` | Cap 99+; aria com total exato |
 
-## Verificações
+## Verificações (versão `9ad4b5c`)
 
-- `npx vitest run tests/open-incidents-count.test.ts` — pendente no commit
-- `npx tsc --noEmit` — pendente no commit
+- `npx vitest run tests/open-incidents-count.test.ts` — OK (**2**)
+- `npx tsc --noEmit` — OK
 
-## Parecer QA — pendente no SHA do stamp
+## Parecer QA — APROVADO @ `9ad4b5c`
 
-Zero; positivo; 99/100; UNAVAILABLE; coexistência avisos; a11y; troca de org.
+Format 0/1/99/100→99+; aria com total exato; contrato zero em OK; UNAVAILABLE distinto; badge após avisos sem link; isolamento via `key={organizationId}`.
 
-## Parecer SegInfo — pendente no SHA do stamp
+## Parecer SegInfo — APROVADO @ `9ad4b5c`
 
-Auth + membership; isolamento; sem membership → UNAVAILABLE.
+`requireMembership` antes do count; falha → UNAVAILABLE (sem vazar); autenticado/`noindex`; sem rede/probes/endpoints novos.
 
 ## Fila
 
-**4** candidatas (acima do limiar ≤3). Sucessor condicional: busca por nome na lista (elegível, **sem GO**).
+**4** candidatas (acima do limiar ≤3). Reposição: destaque de sites sem classificação. Sucessor condicional: busca por nome na lista (elegível, **sem GO**).
