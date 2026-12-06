@@ -25,10 +25,24 @@ export const TIMELINE_TYPE_RANK: Record<TimelineItemType, number> = {
   ALERT: 2,
 };
 
+export const TIMELINE_FILTER = {
+  ALL: "ALL",
+  OBSERVATION: "OBSERVATION",
+  EVIDENCE: "EVIDENCE",
+  ALERT: "ALERT",
+} as const;
+
+export type TimelineFilter =
+  (typeof TIMELINE_FILTER)[keyof typeof TIMELINE_FILTER];
+
 export const MICROCOPY_TIMELINE = {
   title: "Linha do tempo unificada",
   hint: "Observações do site no intervalo do incidente, evidências e avisos locais. Associação temporal não estabelece causalidade.",
   empty: "Nenhum registro elegível neste incidente.",
+  filterEmpty: "Nenhum evento deste tipo no incidente.",
+  filterAll: "Todos",
+  filterLegend: "Filtrar por tipo",
+  filterBackAll: "Ver todos",
   typeObservation: "Observação",
   typeEvidence: "Evidência",
   typeAlert: "Aviso",
@@ -39,6 +53,28 @@ export const MICROCOPY_TIMELINE = {
   alertUnread: "não lido",
   tzLabel: "America/Sao_Paulo",
 } as const;
+
+/** Filtro local: ALL = lista completa; tipo = subset na mesma ordem relativa. */
+export function filterTimelineItems(
+  items: IncidentTimelineItem[],
+  filter: TimelineFilter,
+): IncidentTimelineItem[] {
+  if (filter === TIMELINE_FILTER.ALL) return items;
+  return items.filter((item) => item.type === filter);
+}
+
+export function timelineFilterLabel(filter: TimelineFilter): string {
+  switch (filter) {
+    case TIMELINE_FILTER.ALL:
+      return MICROCOPY_TIMELINE.filterAll;
+    case TIMELINE_FILTER.OBSERVATION:
+      return MICROCOPY_TIMELINE.typeObservation;
+    case TIMELINE_FILTER.EVIDENCE:
+      return MICROCOPY_TIMELINE.typeEvidence;
+    case TIMELINE_FILTER.ALERT:
+      return MICROCOPY_TIMELINE.typeAlert;
+  }
+}
 
 export type IncidentTimelineItem = {
   id: string;

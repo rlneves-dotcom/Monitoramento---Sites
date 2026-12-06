@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
   MICROCOPY_TIMELINE,
+  TIMELINE_FILTER,
   TIMELINE_ITEM_TYPE,
   buildIncidentTimelineItems,
   compareTimelineItems,
+  filterTimelineItems,
   incidentTimelineWindow,
   observationInIncidentWindow,
+  type IncidentTimelineItem,
 } from "@/lib/incident-timeline";
 
 describe("incident timeline window", () => {
@@ -156,5 +159,56 @@ describe("incident timeline merge", () => {
     expect(compareTimelineItems(b, a)).toBeGreaterThan(0);
     expect(MICROCOPY_TIMELINE.empty).toMatch(/Nenhum registro/i);
     expect(MICROCOPY_TIMELINE.originObservation).toMatch(/Observação do site/i);
+  });
+});
+
+describe("filterTimelineItems", () => {
+  const base: IncidentTimelineItem[] = [
+    {
+      id: "o1",
+      type: TIMELINE_ITEM_TYPE.OBSERVATION,
+      at: new Date("2026-12-06T12:00:00.000Z"),
+      origin: "Observação do site",
+      summary: "obs",
+      statusLabel: null,
+    },
+    {
+      id: "e1",
+      type: TIMELINE_ITEM_TYPE.EVIDENCE,
+      at: new Date("2026-12-06T12:30:00.000Z"),
+      origin: "Evidência do incidente",
+      summary: "ev",
+      statusLabel: null,
+    },
+    {
+      id: "a1",
+      type: TIMELINE_ITEM_TYPE.ALERT,
+      at: new Date("2026-12-06T13:00:00.000Z"),
+      origin: "Aviso interno",
+      summary: "al",
+      statusLabel: "lido",
+    },
+  ];
+
+  it("ALL preserva lista completa e ordem", () => {
+    expect(filterTimelineItems(base, TIMELINE_FILTER.ALL)).toEqual(base);
+  });
+
+  it("filtra por tipo preservando ordem relativa", () => {
+    expect(filterTimelineItems(base, TIMELINE_FILTER.EVIDENCE)).toEqual([
+      base[1],
+    ]);
+    expect(
+      filterTimelineItems(base, TIMELINE_FILTER.OBSERVATION).map((i) => i.id),
+    ).toEqual(["o1"]);
+    expect(
+      filterTimelineItems(base, TIMELINE_FILTER.ALERT).map((i) => i.id),
+    ).toEqual(["a1"]);
+  });
+
+  it("tipo sem itens retorna vazio", () => {
+    expect(
+      filterTimelineItems([base[0]], TIMELINE_FILTER.ALERT),
+    ).toEqual([]);
   });
 });
