@@ -36,7 +36,7 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Filtro de avisos por site na caixa autenticada | **Concluída** SPRINT-043 (HANDOFF-PROD-050 OK @ `15d2fb8`). |
 | — | Resumo de avisos não lidos no cabeçalho autenticado | **Concluída** SPRINT-044 (HANDOFF-PROD-051 OK @ `37c0bc4`). |
 | — | Comparação de saúde entre sites da organização | **Concluída** SPRINT-045 (HANDOFF-PROD-052 OK @ `27e5c8a`). |
-| — | Exportação CSV da linha do tempo do incidente | **Promovida** a SPRINT-046 (HANDOFF-PROD-053, docs 105/106); entrega sob GO. |
+| — | Exportação CSV da linha do tempo do incidente | **Concluída** SPRINT-046 (HANDOFF-PROD-053 OK @ `468c134`). |
 | 1 | Anotações manuais no incidente | Notas autenticadas no contexto do incidente; texto local; sem rede nem causa automática. |
 | 2 | Histórico de preferências de avisos | Registro local de mudanças nas preferências de avisos do usuário; sem canal externo. |
 | 3 | Marcação local de falso positivo em alerta | Marcar aviso interno como falso positivo só no histórico local; sem canal externo. |

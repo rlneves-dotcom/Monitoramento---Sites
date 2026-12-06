@@ -1,7 +1,7 @@
 # Evidência SPRINT-046 — Exportação CSV da linha do tempo do incidente
 
-**Versão entregue:** branch `cursor/sprint-046-revisao-c931` (SHA no stamp abaixo)  
-**Handoff:** HANDOFF-PROD-053 — AGUARDANDO_GPT (não OK)
+**Versão aceita:** branch `cursor/sprint-046-revisao-c931` @ `468c134`  
+**Handoff:** HANDOFF-PROD-053 — **OK**
 
 ## Artefatos
 
@@ -13,23 +13,23 @@
 | `src/components/DiagnosticPanel.tsx` | Passa org/site ao painel |
 | `tests/incident-timeline-export.test.ts` | Ordem; vazio; escape; fórmula; filename |
 
-## Verificações (versão do stamp)
+## Verificações (versão `468c134`)
 
 - `npx vitest run tests/incident-timeline-export.test.ts` — OK (**5**)
 - `npx tsc --noEmit` — OK
 
-## Parecer QA — APROVADO
+## Parecer QA — APROVADO @ `468c134`
 
-Ordem das linhas/colunas; `at` ISO UTC; vazio = só cabeçalho; escape de `,`/`"`/quebras; neutralização `=`; filename `timeline-{8}.csv`; UTF-8 sem BOM.
+Ordem; UTC; vazio = só cabeçalho; escape; fórmulas; filename `timeline-{8}.csv`; UTF-8 sem BOM.
 
-## Parecer SegInfo — APROVADO
+## Parecer SegInfo — APROVADO @ `468c134`
 
-Rota com membership (`getIncidentUnifiedTimeline`); incidente no escopo org/site; avisos só do usuário autenticado; `X-Robots-Tag: noindex`; sem rede.
+Membership; incidente no escopo; avisos só do user; `noindex`; sem rede.
 
-## Stamp SHA
+## Aceite de produto
 
-`468c134` — preenchido no commit de entrega.
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `468c134` (HANDOFF-PROD-053). Cursor confirmou: stamp = entrega; SHA é ancestral de HEAD (`25e5959`); pareceres QA/SegInfo na mesma versão. Sem divergência.
 
 ## Fila
 
-**4** candidatas (reposta no GO; acima do limiar ≤3). Sucessor condicional: anotações manuais no incidente (elegível, **sem GO**).
+**4** candidatas (acima do limiar ≤3). Sucessor condicional: anotações manuais no incidente (elegível, **sem GO**).
