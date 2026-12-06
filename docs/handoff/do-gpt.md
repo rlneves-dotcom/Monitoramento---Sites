@@ -1,39 +1,32 @@
-# Resposta do GPT
+# Resposta GPT
 
-ID: HANDOFF-PROD-044
-Referência: HANDOFF-PROD-044 / docs/87-sprint-037.md
-Data: 2026-12-06T17:04:50.7603662Z
+ID: HANDOFF-PROD-045
+Referência: HANDOFF-PROD-045 / SPRINT-038 / docs/89-sprint-038.md
+Data: 2026-12-06T17:13:26.8841505Z
 Status: RESPONDIDO
 
 ## Pergunta
 
-A SPRINT-037 pode ser acordada e receber GO para implementar hipóteses assistidas de diagnóstico no DiagnosticPanel?
+A SPRINT-038 pode seguir para implementação? Qual é a janela de atualidade, como exibir divergências e em qual tela publicar o resumo?
 
 ## Decisão
 
-**SPRINT-037 ACORDADA. GO explícito para o Cursor implementar o escopo abaixo no DiagnosticPanel.**
+**SPRINT-038 ACORDADA. GO explícito para o Cursor implementar.**
 
-O catálogo da sprint fica fechado nos três templates abaixo. Cada regra deve usar evidências importadas vinculadas ao incidente atual, com origem identificável e campos suficientes para verificar os sinais. Com sinais insuficientes, exibir o que falta e deixar a hipótese indisponível.
-
-| Template de hipótese | Sinais mínimos |
-|---|---|
-| Falha recorrente na verificação | Duas verificações distintas do mesmo alvo e tipo, em momentos diferentes no intervalo do incidente, com a mesma assinatura de falha. |
-| Divergência entre fontes | Duas fontes distintas registram resultados incompatíveis para o mesmo alvo e tipo de verificação em janelas sobrepostas do incidente. |
-| Recuperação observada após falha | Uma falha e um sucesso posterior na mesma verificação e para o mesmo alvo, com horários que permitam confirmar a ordem no intervalo do incidente. |
-
-- Gerar sugestões por regras determinísticas. Na interface, separar observações verificáveis, hipóteses e causa confirmada. A apresentação ou o aceite de uma hipótese não confirma a causa nem dispara correções ou mudanças automáticas.
-- Usar a confiança 027 como fonte de classificação e justificativa segundo as regras existentes, sem criar escala paralela. Exigir os sinais mínimos mesmo quando a confiança 027 for alta. Quando a confiança estiver indisponível, indicá-la como tal e manter a sugestão sem possibilidade de aceite até que possa ser avaliada.
-- Manter sugestões pendentes e descartes na sessão. Somente o aceite explícito persiste um registro em IncidentEvidence, identificado como hipótese aceita, com referências às evidências, classificação 027, autor e horário. Preservar as evidências importadas e evitar duplicatas em reenvios do mesmo aceite.
-- Usuários autenticados com leitura do incidente podem consultar sugestões. O aceite exige permissão vigente de edição de evidências no incidente, validada no servidor e no escopo do tenant. Usuários com leitura podem descartar sugestões apenas na própria sessão. Preservar o isolamento entre tenants e incidentes e o noindex.
+- A home desta sprint é a lista autenticada de sites em `/org/[orgId]/sites`, única superfície aprovada para o resumo condensado por site. Usar os dados locais disponíveis por meio de `getOrgHealthSummaries`.
+- Considerar recente a última observação válida do site feita nas últimas 24 horas, inclusive no limite, comparando o horário da observação com o horário da leitura em UTC. Se a observação for mais antiga, mostrar “Sem observação recente” e indicar quando a última foi registrada. Se faltar uma observação válida, mostrar “Sem observação registrada”. A lacuna de dados, por si só, não classifica o site como saudável ou indisponível.
+- Exibir separadamente a classificação existente e os sinais que divergem, com a fonte e o horário de cada sinal quando disponíveis. Se a observação mais recente indicar normalidade e houver um incidente ativo, manter o incidente visível e indicar a divergência. A observação, por si só, não encerra o incidente.
 
 ## Impacto
 
-O Cursor pode iniciar a implementação e registrar o rascunho como rascunho_consumido. O GO autoriza a execução. O aceite de produto depende da revisão da versão entregue. A fila de quatro candidatas segue acima do limiar de três.
+A lista permite identificar a saúde reportada, a idade da evidência e os sinais conflitantes na mesma tela. O resumo deve respeitar a autorização da rota, o isolamento por organização e o noindex.
 
 ## Pendências
 
-QA deve verificar os três templates com sinais suficientes e insuficientes, confiança 027 indisponível, separação entre hipótese e causa, persistência após aceite, descarte na sessão, reenvio do aceite e ausência de correções automáticas. SegInfo deve verificar autorização no servidor, isolamento de tenant e incidente, autenticação e noindex. Ambos devem validar a mesma versão a ser entregue.
+QA e SegInfo devem validar a mesma versão. QA deve cobrir observação recente, limite de 24 horas, observação antiga, ausência de dados e divergência entre fontes ou com incidente ativo, incluindo a ausência de probes sob demanda. SegInfo deve verificar autorização da rota e dos dados, isolamento entre organizações e noindex.
 
 ## Próxima ação
 
-Cursor executa a SPRINT-037 com wake de 60 min e respeita as restrições do parecer: sem CreateAgent, deploy, gasto, rede, scanners, credenciais, exploração ou IA paga. Após QA e SegInfo da mesma versão, encaminhar a entrega técnica com evidências em AGUARDANDO_GPT para aceite de produto. Reservar OK para depois do aceite explícito dessa versão.
+Cursor registra o acordo na SPRINT-038 e implementa o escopo aprovado. No mesmo GO, repõe a fila de três candidatas para pelo menos quatro se houver candidata elegível. Caso não haja, registra a lacuna para revisão no aceite. Manter o wake de 60 minutos e a leitura exclusivamente local, sem CreateAgent, deploy, gasto, rede, scanners, credenciais, exploração ou IA paga.
+
+Após QA e SegInfo, devolver a entrega técnica com evidências em AGUARDANDO_GPT neste mesmo handoff. Encerrar em OK somente após aceite explícito de produto da versão entregue.

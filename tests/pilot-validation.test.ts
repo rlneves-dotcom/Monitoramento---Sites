@@ -68,6 +68,7 @@ describe("pilot-validation states", () => {
       latest: {
         classification: CLASSIFICATION.HEALTHY,
       } as SiteHealthSummary["latest"],
+      latestBySource: [],
       openIncident: null,
     };
     expect(evaluateHealthCheck(healthy, false)).toBe("OK");
@@ -82,7 +83,13 @@ describe("pilot-validation states", () => {
 
     expect(
       evaluateHealthCheck(
-        { siteId: "s1", eligible: true, latest: null, openIncident: null },
+        {
+          siteId: "s1",
+          eligible: true,
+          latest: null,
+          latestBySource: [],
+          openIncident: null,
+        },
         false,
       ),
     ).toBe("PENDENTE");

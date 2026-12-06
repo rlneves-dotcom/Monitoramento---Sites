@@ -526,6 +526,8 @@ export type SiteHealthSummary = {
   siteId: string;
   eligible: boolean;
   latest: SiteObservation | null;
+  /** Última observação por fonte (LOCAL / SYNTHETIC), para divergência SPRINT-038. */
+  latestBySource: { source: string; observation: SiteObservation }[];
   openIncident: SiteIncident | null;
 };
 
@@ -538,24 +540,58 @@ export async function getSiteHealthSummary(
   if (site.organizationId !== organizationId) {
     throw new Error("FORBIDDEN_ORG");
   }
-  const [latest, openIncident] = await Promise.all([
-    prisma.siteObservation.findFirst({
-      where: { siteId: site.id, organizationId },
-      orderBy: [{ observedAt: "desc" }, { id: "desc" }],
-    }),
-    prisma.siteIncident.findFirst({
-      where: {
-        siteId: site.id,
-        organizationId,
-        status: { in: [INCIDENT_STATUS.OPEN, INCIDENT_STATUS.CONFIRMED] },
-      },
-      orderBy: { startedAt: "desc" },
-    }),
-  ]);
+  const [latest, latestSynthetic, latestLocal, openIncident] =
+    await Promise.all([
+      prisma.siteObservation.findFirst({
+        where: { siteId: site.id, organizationId },
+        orderBy: [{ observedAt: "desc" }, { id: "desc" }],
+      }),
+      prisma.siteObservation.findFirst({
+        where: {
+          siteId: site.id,
+          organizationId,
+          source: OBS_SOURCE.SYNTHETIC,
+        },
+        orderBy: [{ observedAt: "desc" }, { id: "desc" }],
+      }),
+      prisma.siteObservation.findFirst({
+        where: {
+          siteId: site.id,
+          organizationId,
+          source: OBS_SOURCE.LOCAL,
+        },
+        orderBy: [{ observedAt: "desc" }, { id: "desc" }],
+      }),
+      prisma.siteIncident.findFirst({
+        where: {
+          siteId: site.id,
+          organizationId,
+          status: { in: [INCIDENT_STATUS.OPEN, INCIDENT_STATUS.CONFIRMED] },
+        },
+        orderBy: { startedAt: "desc" },
+      }),
+    ]);
+
+  const latestBySource: { source: string; observation: SiteObservation }[] =
+    [];
+  if (latestSynthetic) {
+    latestBySource.push({
+      source: OBS_SOURCE.SYNTHETIC,
+      observation: latestSynthetic,
+    });
+  }
+  if (latestLocal) {
+    latestBySource.push({
+      source: OBS_SOURCE.LOCAL,
+      observation: latestLocal,
+    });
+  }
+
   return {
     siteId: site.id,
     eligible: isSiteEligibleForObservations(site),
     latest,
+    latestBySource,
     openIncident,
   };
 }

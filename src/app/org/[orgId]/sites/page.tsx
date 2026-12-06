@@ -21,11 +21,14 @@ import { setActiveOrganization } from "@/lib/org-actions";
 import { getCurrentUser } from "@/lib/session";
 import {
   MICROCOPY_HEALTH,
-  classificationLabel,
-  classificationTone,
   getOrgHealthSummaries,
   isLocalProbeSite,
 } from "@/lib/health";
+import {
+  buildSiteHealthHomeRow,
+  MICROCOPY_HEALTH_HOME,
+} from "@/lib/health-home-summary";
+import { SiteHealthHomeSummary } from "@/components/SiteHealthHomeSummary";
 import { ensureLocalProbeSiteAction } from "@/lib/health-actions";
 import { MICROCOPY_PLAN } from "@/lib/plans";
 import { getOrgSiteStats, listSitesForOrg, MICROCOPY } from "@/lib/sites";
@@ -170,6 +173,13 @@ export default async function SitesPage({
           de teste 127.0.0.1 — {MICROCOPY_HEALTH.localLimitations}
         </div>
 
+        {!sitesLoadFailed && sites.length > 0 ? (
+          <p className="hint" role="note">
+            <strong>{MICROCOPY_HEALTH_HOME.title}.</strong>{" "}
+            {MICROCOPY_HEALTH_HOME.hint}
+          </p>
+        ) : null}
+
         {!sitesLoadFailed && !hasLocalProbe ? (
           <form
             action={ensureLocalProbeSiteAction.bind(null, orgId)}
@@ -207,13 +217,9 @@ export default async function SitesPage({
                 ? authorizationStatusLabel(site)
                 : "Desativado — não conta no limite de ativos";
               const health = healthMap.get(site.id);
-              const healthCode = health?.latest?.classification;
-              const healthText = healthCode
-                ? classificationLabel(healthCode)
-                : MICROCOPY_HEALTH.empty;
-              const tone = healthCode
-                ? classificationTone(healthCode)
-                : "muted";
+              const homeRow = health
+                ? buildSiteHealthHomeRow(health)
+                : null;
               return (
                 <article key={site.id} className="site-item">
                   <div className="site-meta">
@@ -222,10 +228,11 @@ export default async function SitesPage({
                     <p className={`badge ${site.active ? "" : "inactive"}`}>
                       {statusLabel}
                     </p>
-                    <p className={`health-pill health-${tone}`} role="status">
-                      Saúde: {healthText}
-                      {!health?.eligible ? " · não elegível a novas verificações" : ""}
-                    </p>
+                    {homeRow ? (
+                      <SiteHealthHomeSummary row={homeRow} />
+                    ) : (
+                      <p className="hint">{MICROCOPY_HEALTH.empty}</p>
+                    )}
                     {site.active ? (
                       <p className="hint">{MICROCOPY.statusComplement}</p>
                     ) : null}
