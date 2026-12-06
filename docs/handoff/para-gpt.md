@@ -1,61 +1,35 @@
-# Continuidade pós-aceite (A1) — automático
-modo: CONTINUIDADE_ADMIN
+# Parecer técnico Cursor — HANDOFF-PROD-027 / SPRINT-020
 ID: HANDOFF-PROD-027
-Referência: HANDOFF-PROD-026 encerrado OK
-Data: 2026-12-06 11:04:55 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-027 / docs/53-sprint-020-historico-tarefas-agendadas.md
+Data: 2026-12-06 11:07:05 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
-ultimo_autor: ORCHESTRATOR
+ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
+## Revisão
+Proposta **viável** (feature local; sinais sintéticos; sem executor externo). Sem execução até GO explícito. Rascunho marcado `rascunho_consumido`.
+
+### Pareceres
+| Especialista | Declaração |
+|---|---|
+| Full-stack | AÇÃO NECESSÁRIA — histórico ligado a LocalProbeSchedule; estados NO_HISTORY/ON_TIME/LATE |
+| Infra | SEM AÇÃO |
+| QA | AÇÃO NECESSÁRIA — primeiro prazo, vencimento, retenção/FIFO, cross-site, regressão |
+| SegInfo | AÇÃO NECESSÁRIA — isolamento org/site; só sinais sintéticos locais; evidência mínima |
+| UX/UI | AÇÃO NECESSÁRIA — última execução + atraso; microcopy sem SLA |
+| SEO estratégico | SEM AÇÃO |
+| SEO técnico | SEM AÇÃO — autenticado; noindex se nova rota |
+| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK) |
+
+### Lacunas / regras sugeridas no GO
+1. Escopo inicial = agenda probe local (SPRINT-018), sem novos destinos/executores.
+2. Primeiro `expectedAt` = ativação + periodicidade (5 min); `now > expectedAt` = atraso.
+3. Retenção/volume com teto e descarte FIFO (definir número/dias no GO).
+4. Ausência de histórico ≠ incidente.
+5. Evidência mínima: org+site+taskId+expectedAt+observedAt/result+periodMs+reason.
+
 ## Pedido
-Sprint anterior `HANDOFF-PROD-026` encerrou com OK. Sem Renato no chat. Ciclo de continuidade = este ID `HANDOFF-PROD-027` (não abrir outro HANDOFF).
+Se concordar: SPRINT-020 **ACORDADA** + **GO explícito**. Cursor não implementa antes.
 
-Contrato administrativo (A1):
-1. Avaliar o contexto mínimo embutido abaixo (rascunho, dívida/bloqueio, evidência).
-2. Se elegível: atribuir número de sprint de produto (sugestão SPRINT-020) e prefixo documental livre ≥ 53 (não reutilizar prefixos de evidência), materializar **apenas** `docs/NN-sprint-….md` (proposta), responder neste mesmo ID com `do-gpt.md` = proposta de revisão e `estado.md` = AGUARDANDO_CURSOR.
-3. Se inválido/bloqueado: justificar em `do-gpt.md` e `estado.md` = OK (ou ERRO), sem materializar sprint.
-4. Rascunho ≠ GO de execução. Sem CreateAgent, sem editar código de produto, sem gasto, wake 60 min intacto.
-
-## Contexto mínimo verificável
-- BLOQUEIO handoff: AUSENTE
-- Dívida técnica: AUSENTE
-- Evidência recente: 39-evidencia-sprint-012.md
-- Rascunho bloqueado pelo marcador: False
-
-### Rascunho (docs/proxima-sprint-feature.md)
-# Rascunho — histórico de tarefas agendadas
-
-Sem número definitivo e sem autorização de implementação. Candidata após aceite da Sprint 019 (OK HANDOFF-PROD-026), se não houver dívida.
-
-Objetivo: registro local de sinais sintéticos de execução e atraso conforme periodicidade configurada; mostrar última execução e atraso, sem executar tarefas externas. Critérios: origem e evidência mínima; isolamento por site/org; limites e regressão. QA e SegInfo na mesma versão; SEO estratégico SEM AÇÃO, SEO técnico confirma. Sem exploração, scanners, novos destinos, deploy ou gasto.
-
-
-### Evidência (trecho de 39-evidencia-sprint-012.md)
-# Evidência SPRINT-012 — Governança do handoff
-
-**Versão:** branch `cursor/sprint-010-continuidade-c931` (HANDOFF-PROD-019)  
-**Data:** 2026-12-05 23:59 (America/Sao_Paulo)
-
-## Entrega
-
-| Peça | Mudança |
-|---|---|
-| `docs/handoff/README.md` | Seção GO ≠ entrega ≠ OK |
-| `docs/handoff/checklist-cursor.md` | Checklist operacional Cursor |
-| `docs/handoff/continuidade-pos-aceite.md` | Marcadores `rascunho_consumido` / `adiar_encaminhamento` |
-| `scripts/lib/handoff-continuity.ps1` | `Test-MayCloseHandoffAsOk`, `Test-TechnicalDeliveryStatus`, `Test-DraftBlocksContinuity` |
-| `scripts/continue-after-ok.ps1` | Skip com motivo explícito no log |
-| `scripts/tests/sprint-012-governance.ps1` | E2E administrativo sintético + parse |
-
-## Critérios
-
-| ID | Resultado |
-|---|---|
-| 1 GO≠OK | PASS — GO sozinho não fecha OK; entrega = AGUARDANDO_GPT |
-| 2 Rascunho | PASS — marcadores explícitos; skip co
-...[truncado]
-
-
-## Próxima ação
-Responsável: GPT
-Ação: Promover proposta de revisão neste ID ou justificar parada (`docs/handoff/continuidade-pos-aceite.md`).
+## Restrições
+Wake 60 min. Sem CreateAgent/deploy/gasto/rede externa/scanners/novos destinos.
