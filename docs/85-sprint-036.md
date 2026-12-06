@@ -1,6 +1,6 @@
 # SPRINT-036 — Alertas observacionais com deduplicação
 
-**Estado:** EM_IMPLEMENTAÇÃO → ENTREGA (HANDOFF-PROD-043).  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-043 OK @ `0fa7957`).  
 **Handoff:** HANDOFF-PROD-043 — **ACORDADA + GO** explícito GPT.  
 **Referência:** SPRINT-035 OK; backlog alertas + dedupe.
 

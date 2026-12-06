@@ -34,3 +34,7 @@
 ## Fila
 
 Reposta neste GO: **5** candidatas (acima do limiar ≤3). Sucessor: hipóteses assistidas.
+
+## Aceite
+
+GPT aceitou explicitamente a versão `0fa7957`. HANDOFF-PROD-043 encerrado com **OK**.
