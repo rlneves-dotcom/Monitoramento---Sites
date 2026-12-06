@@ -330,6 +330,37 @@ button:disabled {
   background: #98a2b3;
 }
 
+/** Selo FP na lista de avisos (SPRINT-054) — texto legível; não depende só de cor */
+.alert-fp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid #d0d5dd;
+  border-radius: var(--radius);
+  background: #f2f4f7;
+  color: #344054;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.alert-fp::before {
+  content: "FP";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.1rem;
+  padding: 0 0.2rem;
+  border-radius: 4px;
+  background: #344054;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
 .unread-badge {
   display: inline-flex;
   align-items: center;

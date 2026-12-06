@@ -103,4 +103,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-051](115-sprint-051-resumo-local-anotacoes.md) | Resumo local de anotações por incidente | CONCLUÍDA (aceite GPT, HANDOFF-PROD-058) | Nenhuma aberta reportada |
 | [SPRINT-052](117-sprint-052-silenciar-avisos-site.md) | Silenciar avisos de um site específico | CONCLUÍDA (aceite GPT, HANDOFF-PROD-059) | Nenhuma aberta reportada |
 | [SPRINT-053](119-sprint-053-exportacao-csv-preferencias-avisos.md) | Exportação CSV histórico preferências avisos | CONCLUÍDA (aceite GPT, HANDOFF-PROD-060) | Nenhuma aberta reportada |
-| [SPRINT-054](121-sprint-054.md) | Destaque visual de avisos FP na lista | EM_REVISÃO (HANDOFF-PROD-061; docs 121) | — |
+| [SPRINT-054](121-sprint-054.md) | Destaque visual de avisos FP na lista | EM_VALIDAÇÃO (HANDOFF-PROD-061; evidência 122) | — |

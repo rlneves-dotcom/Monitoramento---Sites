@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
+import { AlertFalsePositiveSeal } from "@/components/AlertFalsePositiveSeal";
 import { AlertMarkFalsePositiveButton } from "@/components/AlertMarkFalsePositiveButton";
 import { AlertMarkReadButton } from "@/components/AlertMarkReadButton";
 import { AlertPreferenceHistoryPanel } from "@/components/AlertPreferenceHistoryPanel";
@@ -11,6 +12,7 @@ import {
   alertKindLabel,
   buildAvisosHref,
   getAlertPreferences,
+  isAlertFalsePositive,
   listAlertPreferenceHistory,
   listAlertsForUser,
   resolveAlertSiteScope,
@@ -191,13 +193,11 @@ export default async function AvisosPage({
                     })}{" "}
                     (America/Sao_Paulo) · {a.source}
                     {a.readAt ? " · lido" : " · não lido"}
-                    {a.falsePositiveAt
-                      ? ` · ${MICROCOPY_ALERTS.falsePositiveLabel}`
-                      : ""}
                     {a.groupedCount > 1
                       ? ` · ${MICROCOPY_ALERTS.groupedTitle}: ${a.groupedCount}`
                       : ""}
                   </p>
+                  {isAlertFalsePositive(a) ? <AlertFalsePositiveSeal /> : null}
                   <p className="hint">
                     Sem causa raiz atribuída — apenas o marco do incidente
                     sintético.
