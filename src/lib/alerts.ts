@@ -29,6 +29,9 @@ export const MICROCOPY_ALERTS = {
   siteFilterAll: "Todos os sites",
   siteFilterApply: "Aplicar",
   siteFilterClear: "Limpar filtro de site",
+  /** Indicador do filtro efetivo (SPRINT-077). */
+  siteFilterActivePrefix: "Filtrado por:",
+  siteFilterInactiveSuffix: " (inativo)",
   unreadZero: "Nenhum aviso não lido",
   unreadUnavailable: "Contagem de avisos indisponível",
   prefsHistoryTitle: "Histórico de preferências",
@@ -61,6 +64,19 @@ export const MICROCOPY_ALERTS = {
 export function siteListAlertsLinkLabel(siteName: string): string {
   const name = String(siteName ?? "").trim() || "este site";
   return `${MICROCOPY_ALERTS.siteListAlertsLink} de ${name}`;
+}
+
+/**
+ * Rótulo do indicador de filtro de site ativo (SPRINT-077).
+ * Inclui sufixo “(inativo)” alinhado ao seletor quando `active === false`.
+ */
+export function siteFilterActiveLabel(
+  siteName: string,
+  active?: boolean,
+): string {
+  const name = String(siteName ?? "").trim() || "este site";
+  const suffix = active === false ? MICROCOPY_ALERTS.siteFilterInactiveSuffix : "";
+  return `${MICROCOPY_ALERTS.siteFilterActivePrefix} ${name}${suffix}`;
 }
 
 export const ALERT_PREF_KEY = {

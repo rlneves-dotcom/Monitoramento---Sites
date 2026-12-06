@@ -23,6 +23,7 @@ import {
   listAlertPreferenceHistory,
   listAlertsForUser,
   resolveAlertSiteScope,
+  siteFilterActiveLabel,
   type AlertReadFilter,
 } from "@/lib/alerts";
 import { requireMembership } from "@/lib/org";
@@ -82,6 +83,16 @@ export default async function AvisosPage({
         : query.ok === "fp"
           ? MICROCOPY_ALERTS.markedFalsePositive
           : null;
+
+  const activeSiteFilterLabel =
+    siteScope.kind === "site"
+      ? (() => {
+          const filtered = sites.find((s) => s.id === siteScope.siteId);
+          return filtered
+            ? siteFilterActiveLabel(filtered.name, filtered.active)
+            : null;
+        })()
+      : null;
 
   return (
     <>
@@ -160,6 +171,16 @@ export default async function AvisosPage({
                 {MICROCOPY_ALERTS.siteFilterClear}
               </AlertSiteFilterClearLink>
             </>
+          ) : null}
+          {activeSiteFilterLabel ? (
+            <p
+              className="hint"
+              role="status"
+              aria-live="polite"
+              style={{ margin: "0.5rem 0 0" }}
+            >
+              {activeSiteFilterLabel}
+            </p>
           ) : null}
         </AlertSiteFilterForm>
 
