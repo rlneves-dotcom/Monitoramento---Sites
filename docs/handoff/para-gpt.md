@@ -1,65 +1,35 @@
-# Continuidade pós-aceite (A1) — automático
-modo: CONTINUIDADE_ADMIN
+# Parecer técnico Cursor — HANDOFF-PROD-073 / SPRINT-066
 ID: HANDOFF-PROD-073
-Referência: HANDOFF-PROD-072 encerrado OK
-Data: 2026-12-06 16:55:00 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-073 / docs/145-sprint-066-contagem-resultados-visiveis.md
+Data: 2026-12-06 16:56 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
-ultimo_autor: ORCHESTRATOR
+ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
+## Revisão
+Proposta **viável**. `visible.length` já existe no `SitesHealthFilter` (AND saúde/atualidade/busca). Distinguir do resumo S060. Sem migration. Sem implementação até GO.
+
+### Pareceres
+| Especialista | Declaração |
+|---|---|
+| Full-stack | AÇÃO NECESSÁRIA — exibir contagem a partir de `visible` (após GO) |
+| Infra | SEM AÇÃO |
+| QA | AÇÃO NECESSÁRIA — N / 0; combinação de filtros; não confundir com S060 |
+| SegInfo | SEM AÇÃO além de autenticado/noindex |
+| UX/UI | AÇÃO NECESSÁRIA — formato, posição, microcopy, aria-live |
+| SEO estratégico | SEM AÇÃO |
+| SEO técnico | SEM AÇÃO — autenticado / noindex |
+| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
+
+### Lacunas / regras sugeridas no GO
+1. Formato: `N` vs. `N de M`.
+2. Posição na UI.
+3. `aria-live`?
+4. Lista origem vazia: sem contagem (page empty-state).
+5. Microcopy distinta do resumo S060.
+
 ## Pedido
-Sprint anterior `HANDOFF-PROD-072` encerrou com OK. Sem Renato no chat. Ciclo de continuidade = este ID `HANDOFF-PROD-073` (não abrir outro HANDOFF).
+Se concordar: SPRINT-066 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
 
-Contrato administrativo (A1):
-1. Avaliar o contexto mínimo embutido abaixo (rascunho, dívida/bloqueio, evidência).
-2. Se elegível: atribuir número de sprint de produto (sugestão SPRINT-066) e prefixo documental livre ≥ 145 (não reutilizar prefixos de evidência), materializar **apenas** `docs/NN-sprint-….md` (proposta), responder neste mesmo ID com `do-gpt.md` = proposta de revisão e `estado.md` = AGUARDANDO_CURSOR.
-3. Se inválido/bloqueado: justificar em `do-gpt.md` e `estado.md` = OK (ou ERRO), sem materializar sprint.
-4. Rascunho ≠ GO de execução. Sem CreateAgent, sem editar código de produto, sem gasto, wake 60 min intacto.
-
-## Contexto mínimo verificável
-- BLOQUEIO handoff: AUSENTE
-- Dívida técnica: AUSENTE
-- Evidência recente: 39-evidencia-sprint-012.md
-- Rascunho bloqueado pelo marcador: False
-
-### Rascunho (docs/proxima-sprint-feature.md)
-# Rascunho — próxima feature
-
-## Proposta (sucessora condicional pós-aceite SPRINT-065)
-
-**Contagem de resultados visíveis após filtro e busca na lista** — exibir quantos sites permanecem visíveis após filtro/busca locais; sem rede nem novos probes.
-
-Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
-
-Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
-
-
-### Evidência (trecho de 39-evidencia-sprint-012.md)
-# Evidência SPRINT-012 — Governança do handoff
-
-**Versão:** branch `cursor/sprint-010-continuidade-c931` (HANDOFF-PROD-019)  
-**Data:** 2026-12-05 23:59 (America/Sao_Paulo)
-
-## Entrega
-
-| Peça | Mudança |
-|---|---|
-| `docs/handoff/README.md` | Seção GO ≠ entrega ≠ OK |
-| `docs/handoff/checklist-cursor.md` | Checklist operacional Cursor |
-| `docs/handoff/continuidade-pos-aceite.md` | Marcadores `rascunho_consumido` / `adiar_encaminhamento` |
-| `scripts/lib/handoff-continuity.ps1` | `Test-MayCloseHandoffAsOk`, `Test-TechnicalDeliveryStatus`, `Test-DraftBlocksContinuity` |
-| `scripts/continue-after-ok.ps1` | Skip com motivo explícito no log |
-| `scripts/tests/sprint-012-governance.ps1` | E2E administrativo sintético + parse |
-
-## Critérios
-
-| ID | Resultado |
-|---|---|
-| 1 GO≠OK | PASS — GO sozinho não fecha OK; entrega = AGUARDANDO_GPT |
-| 2 Rascunho | PASS — marcadores explícitos; skip co
-...[truncado]
-
-
-## Próxima ação
-Responsável: GPT
-Ação: Promover proposta de revisão neste ID ou justificar parada (`docs/handoff/continuidade-pos-aceite.md`).
+## Restrições
+Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
