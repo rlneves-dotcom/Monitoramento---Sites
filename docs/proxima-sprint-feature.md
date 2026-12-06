@@ -1,5 +1,9 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: SPRINT-042 proposta materializada em docs/97-sprint-042.md (HANDOFF-PROD-049). Em entrega / AGUARDANDO_GPT.
+## Proposta (sucessora condicional pós-aceite SPRINT-042)
 
-Sucessor condicional pós-aceite (não autorizado): filtro de avisos por site na caixa autenticada — ver backlog #1.
+**Filtro de avisos por site na caixa autenticada** — restringir lista de avisos internos a um site do escopo; sem canal externo.
+
+Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
+
+Fila atual: 4 candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
