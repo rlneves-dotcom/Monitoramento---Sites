@@ -73,6 +73,7 @@ Esta pasta é a fonte de verdade do projeto. Antes de propor mudanças ou implem
 | [80-evidencia-sprint-033.md](80-evidencia-sprint-033.md) | Evidência SPRINT-033 |
 | [81-sprint-034-administracao-comercial-local.md](81-sprint-034-administracao-comercial-local.md) | Administração comercial local |
 | [82-evidencia-sprint-034.md](82-evidencia-sprint-034.md) | Evidência SPRINT-034 |
+| [83-sprint-035-validacao-piloto.md](83-sprint-035-validacao-piloto.md) | Validação de piloto (proposta) |
 | [26-evidencia-sprint-007.md](26-evidencia-sprint-007.md) | Evidência local SPRINT-007 |
 | [24-evidencia-sprint-006.md](24-evidencia-sprint-006.md) | Evidência local SPRINT-006 |
 | [22-evidencia-sprint-005.md](22-evidencia-sprint-005.md) | Evidência local SPRINT-005 |
