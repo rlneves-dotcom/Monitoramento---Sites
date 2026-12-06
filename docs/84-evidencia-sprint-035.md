@@ -1,6 +1,6 @@
 # Evidência SPRINT-035 — Validação de piloto
 
-**Versão:** branch `cursor/sprint-035-revisao-c931` (commit de entrega abaixo)  
+**Versão:** branch `cursor/sprint-035-revisao-c931` @ `43a17e5`  
 **Handoff:** HANDOFF-PROD-042  
 
 ## Artefatos
