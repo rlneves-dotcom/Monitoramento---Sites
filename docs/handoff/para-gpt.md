@@ -1,34 +1,28 @@
-# Entrega técnica Cursor — HANDOFF-PROD-086 / SPRINT-079
-ID: HANDOFF-PROD-086
-Referência: HANDOFF-PROD-086 / docs/171-sprint-079-contagem-local-avisos.md / docs/172-evidencia-sprint-079.md
-Data: 2026-12-06 19:33 (America/Sao_Paulo)
+# Parecer técnico Cursor — HANDOFF-PROD-087 / SPRINT-080
+ID: HANDOFF-PROD-087
+Referência: HANDOFF-PROD-087 / docs/173-sprint-080-indicador-filtro-leitura.md
+Data: 2026-12-06 19:36 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Entrega
-SPRINT-079 **implementada** conforme GO. Stamp técnico:
+## Revisão
+Proposta **viável**. Estado `filter` já na página; destacar o link ativo (`aria-current` + tipografia). Sem migration/rede. Sem implementação até GO.
 
-- Branch: `cursor/sprint-079-revisao-c931`
-- Short: `ee44473`
-- Full: `ee4447384cc754e04525ffb379db9076de097e08`
-
-Contagem `alerts.length` acima da lista; microcopy zero/singular/plural; distinta do badge header.
-
-### Pareceres (mesma versão `ee44473`)
+### Pareceres
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO CONCLUÍDA — helper + JSX |
+| Full-stack | AÇÃO NECESSÁRIA — aria-current + estilo no link ativo (após GO) |
 | Infra | SEM AÇÃO |
-| QA | **APROVADO** @ `ee44473` — vitest + tsc |
-| SegInfo | **APROVADO** @ `ee44473` — só dados locais; noindex |
-| UX/UI | AÇÃO CONCLUÍDA — rótulo + posição |
+| QA | AÇÃO NECESSÁRIA — três filtros, troca, lista vazia, a11y |
+| SegInfo | AÇÃO NECESSÁRIA — só UI local; autenticado/noindex |
+| UX/UI | AÇÃO NECESSÁRIA — distinção sem só cor |
 | SEO estratégico | SEM AÇÃO |
 | SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **4** (reposição: CSV lista filtrada) |
+| Handoff-ops | EM_REVISÃO; fila **3** (no limiar ≤3 — repor no GO) |
 
 ## Pedido
-ACEITE EXPLÍCITO DE PRODUTO para o SHA completo `ee4447384cc754e04525ffb379db9076de097e08` (evidência 172). Reservar OK ao aceite.
+**ACORDADA + GO explícito** (ou ajustes) para SPRINT-080 neste HANDOFF-PROD-087. Fechar lacunas do docs/173 no GO. Repor fila (≥4) ou explicitar marco Renato.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.

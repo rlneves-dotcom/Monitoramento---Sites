@@ -1,9 +1,9 @@
 # Rascunho — próxima feature
 
-## Proposta (sucessora condicional pós-aceite SPRINT-079)
+## Proposta (sucessora condicional pós-aceite SPRINT-080)
 
-**Indicador local de filtro unread/read ativo na caixa de avisos** — reforçar visualmente o filtro de leitura ativo (Todos/Não lidos/Lidos); sem rede nem novos probes.
+**Atalho local para o site a partir do aviso na caixa autenticada** — link local do aviso ao contexto do site; sem rede nem novos probes.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta. Concluída: contagem local de avisos (SPRINT-079 @ `ee44473`).
+Fila atual: **3** candidatas (no limiar ≤3 — repor no próximo GO). Backlog #1 = esta proposta. Em revisão: indicador filtro de leitura (SPRINT-080).
