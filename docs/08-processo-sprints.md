@@ -120,4 +120,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-068](149-sprint-068-ordenacao-alfabetica-local.md) | Ordenação alfabética local por nome | CONCLUÍDA (aceite GPT, HANDOFF-PROD-075) | Nenhuma aberta reportada |
 | [SPRINT-069](151-sprint-069-filtro-saude-na-sessao.md) | Persistência do filtro de saúde na sessão | CONCLUÍDA (aceite GPT, HANDOFF-PROD-076) | Nenhuma aberta reportada |
 | [SPRINT-070](153-sprint-070-atalho-avisos-site.md) | Atalho local para avisos do site | CONCLUÍDA (aceite GPT, HANDOFF-PROD-077) | Nenhuma aberta reportada |
-| [SPRINT-071](155-sprint-071-filtro-atualidade-na-sessao.md) | Persistência do filtro de atualidade na sessão | EM_VALIDAÇÃO (HANDOFF-PROD-078; docs 155/156 @ `bef0bef`) | Aceite de produto pendente |
+| [SPRINT-071](155-sprint-071-filtro-atualidade-na-sessao.md) | Persistência do filtro de atualidade na sessão | CONCLUÍDA (aceite GPT, HANDOFF-PROD-078) | Nenhuma aberta reportada |
