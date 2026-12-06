@@ -65,7 +65,8 @@ Esta pasta é a fonte de verdade do projeto. Antes de propor mudanças ou implem
 | [72-evidencia-sprint-029.md](72-evidencia-sprint-029.md) | Evidência SPRINT-029 |
 | [73-sprint-030.md](73-sprint-030.md) | Consumo e franquias |
 | [74-evidencia-sprint-030.md](74-evidencia-sprint-030.md) | Evidência SPRINT-030 |
-| [75-sprint-031-preferencias-retencao-privacidade.md](75-sprint-031-preferencias-retencao-privacidade.md) | Preferências de retenção e privacidade (proposta) |
+| [75-sprint-031-preferencias-retencao-privacidade.md](75-sprint-031-preferencias-retencao-privacidade.md) | Preferências de retenção e privacidade |
+| [76-evidencia-sprint-031.md](76-evidencia-sprint-031.md) | Evidência SPRINT-031 |
 | [26-evidencia-sprint-007.md](26-evidencia-sprint-007.md) | Evidência local SPRINT-007 |
 | [24-evidencia-sprint-006.md](24-evidencia-sprint-006.md) | Evidência local SPRINT-006 |
 | [22-evidencia-sprint-005.md](22-evidencia-sprint-005.md) | Evidência local SPRINT-005 |

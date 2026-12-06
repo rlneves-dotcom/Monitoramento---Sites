@@ -1,5 +1,5 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: SPRINT-031 proposta materializada em docs/75-sprint-031-preferencias-retencao-privacidade.md (HANDOFF-PROD-038). Aguarda ACORDADA + GO explícito; sem implementação.
+rascunho_consumido: SPRINT-031 implementada sob GO HANDOFF-PROD-038 (docs/75 + docs/76). Aguarda aceite de produto.
 
-Sucessor condicional pós-aceite (não autorizado): relatório gerencial — ver backlog #1.
+Sucessor condicional pós-aceite (não autorizado até OK): relatório gerencial — ver backlog #1.
