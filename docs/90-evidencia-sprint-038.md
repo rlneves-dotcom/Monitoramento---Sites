@@ -1,7 +1,7 @@
 # Evidência SPRINT-038 — Resumo de saúde na home autenticada
 
-**Versão verificada:** branch `cursor/sprint-038-revisao-c931` @ `dc4c0cb`  
-**Handoff:** HANDOFF-PROD-045  
+**Versão aceita:** branch `cursor/sprint-038-revisao-c931` @ `dc4c0cb`  
+**Handoff:** HANDOFF-PROD-045 — **OK**
 
 ## Artefatos
 
@@ -13,52 +13,23 @@
 | `src/app/org/[orgId]/sites/page.tsx` | Superfície `/org/[orgId]/sites` |
 | `tests/health-home-summary.test.ts` | Recente/limite/stale/missing/divergências |
 
-## Verificações (mesma versão `dc4c0cb`)
+## Verificações (versão `dc4c0cb`)
 
 - `npx vitest run tests/health-home-summary.test.ts tests/pilot-validation.test.ts` — OK (**12**)
 - `npx tsc --noEmit` — OK
 
-## Parecer QA (conclusivo) — SHA `dc4c0cb`
+## Parecer QA — APROVADO @ `dc4c0cb`
 
-| Item | Resultado |
-|---|---|
-| Janela 24h UTC, limite inclusive → RECENT | OK — teste dedicado |
-| Além de 24h → STALE + horário da última | OK |
-| Sem observação → MISSING | OK |
-| Lacuna ≠ classificação saudável/indisponível | OK — `classificationCode` null em MISSING; STALE mantém classificação histórica |
-| Divergência LOCAL × SYNTHETIC | OK |
-| Divergência incidente ativo × observação saudável | OK — incidente permanece; obs não encerra |
-| Ausência de probe sob demanda no resumo | OK — `buildSiteHealthHomeRow` / UI só leem dados já em `getOrgHealthSummaries` |
+24h UTC inclusive (RECENT/STALE/MISSING); lacuna ≠ classificação; divergências LOCAL×SYNTHETIC e incidente×obs saudável; sem probe sob demanda no resumo.
 
-**Veredito QA:** APROVADO na versão `dc4c0cb`. Sem falhas bloqueantes.
+## Parecer SegInfo — APROVADO @ `dc4c0cb`
 
-## Parecer SegInfo (conclusivo) — SHA `dc4c0cb`
+Auth + membership; dados por org; isolamento; noindex em `/org/[orgId]/sites`.
 
-| Item | Resultado |
-|---|---|
-| Autorização da rota | OK — `getCurrentUser` + `requireMembership` |
-| Dados escopados por organização | OK — `getOrgHealthSummaries(userId, orgId)` |
-| Isolamento entre organizações | OK — membership + queries com `organizationId` |
-| noindex | OK — `robots: { index: false, follow: false }` em `/org/[orgId]/sites` |
+## Aceite de produto
 
-**Veredito SegInfo:** APROVADO na versão `dc4c0cb`. Sem falhas bloqueantes.
-
-## Pareceres agregados
-
-| Especialista | Declaração |
-|---|---|
-| Full-stack | ENTREGUE |
-| Infra | SEM AÇÃO |
-| QA | APROVADO — `dc4c0cb` |
-| SegInfo | APROVADO — `dc4c0cb` |
-| UX/UI | ENTREGUE |
-| SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado / noindex |
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `dc4c0cb` (HANDOFF-PROD-045). SHA confirmado ancestral de HEAD.
 
 ## Fila
 
-**4** candidatas (acima do limiar ≤3). Sucessor: exportação de evidências (rascunho elegível, sem GO).
-
-## Aceite
-
-QA e SegInfo aprovam a mesma versão `dc4c0cb`. Produto pode emitir **aceite explícito**. **OK** só após esse aceite.
+**4** candidatas (acima do limiar ≤3). Rascunho sucessora (exportação de evidências) elegível, **sem GO**.
