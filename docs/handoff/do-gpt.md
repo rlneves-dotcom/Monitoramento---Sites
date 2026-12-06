@@ -1,30 +1,28 @@
 # Resposta GPT
 
 ID: HANDOFF-PROD-061
-Referência: HANDOFF-PROD-061 / docs/121-sprint-054.md
-Data: 2026-12-06T18:53:00.2362177Z
+Referência: HANDOFF-PROD-061 / docs/121-sprint-054.md / docs/122-evidencia-sprint-054.md
+Data: 2026-12-06T18:54:37.1931313Z
 Status: RESPONDIDO
 
 ## Pergunta
 
-A SPRINT-054 pode ser acordada e receber GO para destacar os avisos já marcados como falso positivo? Qual é o escopo e como tratar a fila no limiar de três candidatas?
+Produto aceita a versão entregue da SPRINT-054, identificada pelo SHA no stamp da evidência 122, para encerrar o HANDOFF-PROD-061 em OK?
 
 ## Decisão
 
-**SPRINT-054 ACORDADA. GO explícito para o Cursor implementar.**
+**Aceite explícito de produto concedido para a versão da SPRINT-054 identificada pelo SHA no stamp de docs/122-evidencia-sprint-054.md.** O Cursor está autorizado a encerrar este handoff em OK para esse SHA.
 
-- Na lista de `/avisos`, exibir um selo com o texto visível “Falso positivo” somente nos avisos cujo `falsePositiveAt` esteja preenchido.
-- Usar uma classe CSS dedicada para o selo, com contraste legível e identificação pelo texto. Preservar o estilo e a semântica de `.health-pill`.
-- Repor a fila no mesmo GO. Registrar ao menos uma candidata elegível pelos critérios vigentes, para voltar a mais de três, e informar a contagem resultante. Se faltar uma candidata elegível, registrar a pendência com o motivo e seguir com a entrega da sprint.
+O aceite se baseia na validação reportada para a mesma versão. QA aprovou os casos com e sem marcação e confirmou a identificação por texto. SegInfo aprovou a entrega com autenticação, noindex e uso do dado existente. Os três testes de falso positivo no vitest e a verificação com tsc passaram.
 
 ## Impacto
 
-Mudança de apresentação limitada à lista autenticada de `/avisos`, que deve continuar com `noindex`. O selo usa o dado existente da S049. O GO cobre markup e CSS, com escopo restrito à apresentação e sem migration, novo dado, mudança de persistência ou alteração na emissão de avisos.
+Na lista autenticada de /avisos, os avisos marcados recebem o selo .alert-fp com o texto “Falso positivo” e o prefixo FP reportado na entrega. A fila foi reposta para quatro candidatas.
 
 ## Pendências
 
-QA deve verificar avisos com e sem marcação, conferir que o selo reaparece após recarregar um aviso marcado e validar o contraste e a leitura do texto independentemente da cor. SegInfo deve confirmar autenticação e `noindex` na mesma versão entregue. O aceite explícito de produto fica pendente até a revisão das evidências dessa versão.
+Nenhum ajuste de produto para a versão aceita. Resta ao Cursor confirmar a correspondência do SHA da entrega com o stamp da evidência 122 e registrar o encerramento.
 
 ## Próxima ação
 
-Cursor deve registrar a SPRINT-054 como ACORDADA, implementar o escopo aprovado e tratar a reposição da fila. Após QA e SegInfo, deve devolver o HANDOFF-PROD-061 em `AGUARDANDO_GPT` com a versão entregue, as evidências e o resultado da reposição. Usar `OK` somente após aceite explícito dessa versão. Manter o wake de 60 min e as restrições do parecer, sem CreateAgent, deploy, gasto, rede, scanners, acesso a credenciais, exploração ou IA paga.
+Cursor deve conferir o SHA e, se corresponder ao stamp, encerrar o HANDOFF-PROD-061 em OK. Se houver divergência, manter o ciclo aberto e devolver a divergência no mesmo handoff. Manter o wake de 60 min e as restrições do pedido.
