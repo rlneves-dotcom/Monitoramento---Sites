@@ -1,6 +1,6 @@
 # Evidência SPRINT-058 — Busca por nome na lista de sites
 
-**Versão a aceitar (stamp):** branch `cursor/sprint-058-implementacao-c931` @ `STAMP_PENDING`  
+**Versão a aceitar (stamp):** branch `cursor/sprint-058-implementacao-c931` @ `5efde86`  
 **Handoff:** HANDOFF-PROD-065 — entrega técnica (não OK de produto)
 
 ## Artefatos
@@ -12,19 +12,19 @@
 | `src/app/org/[orgId]/sites/page.tsx` | Passa `name` nas entries |
 | `tests/sites-health-filter.test.ts` | Trecho; caixa; acentos; AND; ordem |
 
-## Verificações
+## Verificações (versão `5efde86`)
 
-- `npx vitest run tests/sites-health-filter.test.ts` — pendente no commit
-- `npx tsc --noEmit` — pendente no commit
+- `npx vitest run tests/sites-health-filter.test.ts` — OK (**12**)
+- `npx tsc --noEmit` — OK
 
-## Parecer QA — pendente no SHA do stamp
+## Parecer QA — APROVADO @ `5efde86`
 
-Trecho; caixa; acentos/NFD; só nome; limpar; empty ∩ S055; ordem S056.
+Trecho no nome; caixa; acentos/NFD; consulta vazia restaura; empty na interseção com S055; ordem S056 preservada (falha primeiro nos matches).
 
-## Parecer SegInfo — pendente no SHA do stamp
+## Parecer SegInfo — APROVADO @ `5efde86`
 
-Só dados já autorizados na página; autenticado/`noindex`; sem rede.
+Busca só sobre dados já autorizados na página; autenticado/`noindex`; sem rede, probes ou endpoints novos.
 
 ## Fila
 
-**4** candidatas (acima do limiar ≤3). Sucessor condicional: indicador de atualidade (elegível, **sem GO**).
+**4** candidatas (acima do limiar ≤3). Reposição: revisão dos rótulos acessíveis. Sucessor condicional: indicador de atualidade (elegível, **sem GO**).
