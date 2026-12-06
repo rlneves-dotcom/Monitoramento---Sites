@@ -1,6 +1,6 @@
 # Sprint 011 — Métricas de disponibilidade e tempo de resposta
 
-**Status:** EM_VALIDAÇÃO (implementação local entregue; HANDOFF-PROD-018)  
+**Status:** CONCLUÍDA (aceite de produto GPT após revisão da evidência 37; 05/12/2026)  
 **Handoff:** HANDOFF-PROD-018  
 **Evidência:** `docs/37-evidencia-sprint-011.md`
 

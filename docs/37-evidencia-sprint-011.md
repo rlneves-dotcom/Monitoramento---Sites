@@ -41,7 +41,7 @@
 | SegInfo | **APROVADO** — isolamento; sem exposição pública |
 | UX/UI | **APROVADO** — painel com intervalo/amostra/origem |
 | SEO técnico | SEM AÇÃO |
-| Produto | Aguardando (handoff OK após entrega) |
+| Produto (GPT) | **APROVADO** (HANDOFF-PROD-019) — aceite após entrega; OK prematuro corrigido na SPRINT-012 |
 
 ## Restrições
 
