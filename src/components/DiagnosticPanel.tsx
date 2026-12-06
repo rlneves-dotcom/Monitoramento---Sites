@@ -19,6 +19,8 @@ import { computeAssistedHypotheses } from "@/lib/diagnostic-hypotheses";
 import { evidenceKindLabel } from "@/lib/incident-evidence";
 import { classificationLabel } from "@/lib/health";
 import { DiagnosticHypothesesPanel } from "@/components/DiagnosticHypothesesPanel";
+import { IncidentTimelinePanel } from "@/components/IncidentTimelinePanel";
+import { getIncidentUnifiedTimeline } from "@/lib/incident-timeline";
 
 function ObservationList({ view }: { view: IncidentDiagnosticView }) {
   if (view.observations.status === "NO_INCIDENT_TIME") {
@@ -159,17 +161,25 @@ function ConfidenceSection({ view }: { view: IncidentDiagnosticView }) {
   );
 }
 
-function IncidentDiagnosticBlock({
+async function IncidentDiagnosticBlock({
   view,
   organizationId,
   siteId,
+  userId,
 }: {
   view: IncidentDiagnosticView;
   organizationId: string;
   siteId: string;
+  userId: string;
 }) {
   const inc = view.incident;
   const assisted = computeAssistedHypotheses(view);
+  const timeline = await getIncidentUnifiedTimeline(
+    userId,
+    organizationId,
+    siteId,
+    inc.id,
+  ).catch(() => ({ incidentId: inc.id, items: [] }));
   return (
     <div style={{ marginTop: "1rem" }}>
       <h3 style={{ fontSize: "1rem", marginBottom: "0.35rem" }}>
@@ -183,6 +193,8 @@ function IncidentDiagnosticBlock({
             })
           : "—"}
       </p>
+
+      <IncidentTimelinePanel timeline={timeline} />
 
       <ConfidenceSection view={view} />
 
@@ -300,6 +312,7 @@ export async function DiagnosticPanel({
               view={selected}
               organizationId={organizationId}
               siteId={siteId}
+              userId={userId}
             />
           ) : null}
         </>
