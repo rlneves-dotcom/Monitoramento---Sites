@@ -17,19 +17,23 @@ import {
   normalizeSiteNameSearchForSession,
   parseStoredSiteFreshnessFilter,
   parseStoredSiteHealthFilter,
+  parseStoredSiteListSort,
   readSiteFreshnessFilterFromSession,
   readSiteHealthFilterFromSession,
+  readSiteListSortFromSession,
   readSiteNameSearchFromSession,
   siteFreshnessFilterLabel,
   siteFreshnessFilterSessionKey,
   siteHealthBucket,
   siteHealthFilterSessionKey,
   siteListSortLabel,
+  siteListSortSessionKey,
   siteNameSearchSessionKey,
   sortSitesByHealthFailureFirst,
   sortSitesByNameAsc,
   writeSiteFreshnessFilterToSession,
   writeSiteHealthFilterToSession,
+  writeSiteListSortToSession,
   writeSiteNameSearchToSession,
 } from "@/lib/sites-health-filter";
 
@@ -493,6 +497,55 @@ describe("SPRINT-071 sessionStorage filtro atualidade", () => {
     expect(readSiteFreshnessFilterFromSession("org-x")).toBe(
       SITE_FRESHNESS_FILTER.ALL,
     );
+  });
+});
+
+describe("SPRINT-073 sessionStorage modo de ordenação", () => {
+  const store = new Map<string, string>();
+  const fakeStorage = {
+    getItem: (k: string) => (store.has(k) ? store.get(k)! : null),
+    setItem: (k: string, v: string) => {
+      store.set(k, v);
+    },
+    removeItem: (k: string) => {
+      store.delete(k);
+    },
+  };
+
+  beforeAll(() => {
+    Object.defineProperty(globalThis, "sessionStorage", {
+      configurable: true,
+      value: fakeStorage,
+    });
+  });
+
+  beforeEach(() => {
+    store.clear();
+  });
+
+  it("chave por orgId; parse válido/inválido", () => {
+    expect(siteListSortSessionKey("org-a")).toBe("sites.listSort:org-a");
+    expect(parseStoredSiteListSort("NAME")).toBe(SITE_LIST_SORT.NAME);
+    expect(parseStoredSiteListSort("HEALTH")).toBe(SITE_LIST_SORT.HEALTH);
+    expect(parseStoredSiteListSort("NOPE")).toBeNull();
+    expect(parseStoredSiteListSort(null)).toBeNull();
+  });
+
+  it("grava NAME, HEALTH remove; isolamento por org", () => {
+    expect(readSiteListSortFromSession("")).toBe(SITE_LIST_SORT.HEALTH);
+    expect(store.size).toBe(0);
+    writeSiteListSortToSession("org-a", SITE_LIST_SORT.NAME);
+    expect(readSiteListSortFromSession("org-a")).toBe(SITE_LIST_SORT.NAME);
+    writeSiteListSortToSession("org-b", SITE_LIST_SORT.NAME);
+    expect(readSiteListSortFromSession("org-a")).toBe(SITE_LIST_SORT.NAME);
+    writeSiteListSortToSession("org-a", SITE_LIST_SORT.HEALTH);
+    expect(store.has(siteListSortSessionKey("org-a"))).toBe(false);
+    expect(readSiteListSortFromSession("org-a")).toBe(SITE_LIST_SORT.HEALTH);
+  });
+
+  it("valor inválido → HEALTH", () => {
+    store.set(siteListSortSessionKey("org-x"), "WEIRD");
+    expect(readSiteListSortFromSession("org-x")).toBe(SITE_LIST_SORT.HEALTH);
   });
 });
 

@@ -30,6 +30,7 @@ import {
   SITE_NAME_SEARCH_SESSION_MAX_LENGTH,
   readSiteFreshnessFilterFromSession,
   readSiteHealthFilterFromSession,
+  readSiteListSortFromSession,
   readSiteNameSearchFromSession,
   siteFreshnessFilterLabel,
   siteHealthFilterLabel,
@@ -37,6 +38,7 @@ import {
   sortSitesByNameAsc,
   writeSiteFreshnessFilterToSession,
   writeSiteHealthFilterToSession,
+  writeSiteListSortToSession,
   writeSiteNameSearchToSession,
   type SiteFreshnessFilter,
   type SiteHealthFilter,
@@ -162,11 +164,13 @@ export function SitesHealthFilter({
       setFilter(SITE_HEALTH_FILTER.ALL);
       setFreshnessFilter(SITE_FRESHNESS_FILTER.ALL);
       setNameQuery("");
+      setListSort(SITE_LIST_SORT.HEALTH);
       return;
     }
     setFilter(readSiteHealthFilterFromSession(organizationId));
     setFreshnessFilter(readSiteFreshnessFilterFromSession(organizationId));
     setNameQuery(readSiteNameSearchFromSession(organizationId));
+    setListSort(readSiteListSortFromSession(organizationId));
   }, [organizationId]);
 
   function selectHealthFilter(next: SiteHealthFilter) {
@@ -188,6 +192,13 @@ export function SitesHealthFilter({
     setNameQuery(value);
     if (organizationId) {
       writeSiteNameSearchToSession(organizationId, value);
+    }
+  }
+
+  function selectListSort(next: SiteListSort) {
+    setListSort(next);
+    if (organizationId) {
+      writeSiteListSortToSession(organizationId, next);
     }
   }
 
@@ -394,7 +405,7 @@ export function SitesHealthFilter({
                   name="sites-list-sort"
                   value={option}
                   checked={selected}
-                  onChange={() => setListSort(option)}
+                  onChange={() => selectListSort(option)}
                   style={{ marginRight: "0.35rem" }}
                 />
                 {siteListSortLabel(option)}

@@ -499,3 +499,56 @@ export function writeSiteNameSearchToSession(
     // preferência permanece só em memória
   }
 }
+
+/** Prefixo sessionStorage do modo de ordenação (SPRINT-073). */
+export const SITE_LIST_SORT_SESSION_PREFIX = "sites.listSort:";
+
+export function siteListSortSessionKey(organizationId: string): string {
+  return `${SITE_LIST_SORT_SESSION_PREFIX}${organizationId}`;
+}
+
+/** Valida raw contra HEALTH/NAME; inválido → null. */
+export function parseStoredSiteListSort(
+  raw: string | null | undefined,
+): SiteListSort | null {
+  if (raw == null || raw === "") return null;
+  return (SITE_LIST_SORT_OPTIONS as readonly string[]).includes(raw)
+    ? (raw as SiteListSort)
+    : null;
+}
+
+/**
+ * Lê preferência da org em sessionStorage.
+ * Sem orgId / ausente / inválido / falha → HEALTH (sem lançar).
+ */
+export function readSiteListSortFromSession(
+  organizationId: string,
+): SiteListSort {
+  if (!organizationId) return SITE_LIST_SORT.HEALTH;
+  try {
+    const raw = sessionStorage.getItem(siteListSortSessionKey(organizationId));
+    return parseStoredSiteListSort(raw) ?? SITE_LIST_SORT.HEALTH;
+  } catch {
+    return SITE_LIST_SORT.HEALTH;
+  }
+}
+
+/**
+ * Grava ordenação da org. HEALTH remove a chave. Falha engolida.
+ */
+export function writeSiteListSortToSession(
+  organizationId: string,
+  sort: SiteListSort,
+): void {
+  if (!organizationId) return;
+  try {
+    const key = siteListSortSessionKey(organizationId);
+    if (sort === SITE_LIST_SORT.HEALTH) {
+      sessionStorage.removeItem(key);
+    } else {
+      sessionStorage.setItem(key, sort);
+    }
+  } catch {
+    // preferência permanece só em memória
+  }
+}
