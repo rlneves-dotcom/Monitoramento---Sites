@@ -1,8 +1,8 @@
 # Evidência SPRINT-076 — Persistência do filtro de site na caixa
 
-**Versão técnica (stamp):** branch `cursor/sprint-076-revisao-c931` @ `51cf351`  
+**Versão aceita:** branch `cursor/sprint-076-revisao-c931` @ `51cf351`  
 **SHA completo:** `51cf351ed6997e128924eae9a86b9325b078e36e`  
-**Handoff:** HANDOFF-PROD-083 — AGUARDANDO_GPT (OK reservado ao aceite explícito de produto).
+**Handoff:** HANDOFF-PROD-083 — **OK**
 
 ## Artefatos
 
@@ -26,6 +26,10 @@ URL vence; restore silencioso; clear remove chave; inválido limpa; isolamento o
 ## Parecer SegInfo — APROVADO @ `51cf351`
 
 Só `sessionStorage`; só siteId da org carregada; autenticado/`noindex`; try/catch; sem rede/probes/migration.
+
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `51cf351` (`51cf351ed6997e128924eae9a86b9325b078e36e`) da evidência 166 (HANDOFF-PROD-083). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; código inalterado (`git diff 51cf351 HEAD -- src tests` vazio). Sem divergência.
 
 ## Fila
 
