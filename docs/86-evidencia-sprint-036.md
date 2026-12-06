@@ -1,6 +1,6 @@
 # Evidência SPRINT-036 — Alertas observacionais com deduplicação
 
-**Versão:** branch `cursor/sprint-036-revisao-c931` (commit de entrega abaixo)  
+**Versão:** branch `cursor/sprint-036-revisao-c931` @ `0fa7957`  
 **Handoff:** HANDOFF-PROD-043  
 
 ## Artefatos
