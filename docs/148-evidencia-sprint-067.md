@@ -1,8 +1,8 @@
 # Evidência SPRINT-067 — Indicador local de avisos silenciados na lista
 
-**Versão entregue:** branch `cursor/sprint-067-revisao-c931` @ `c5c2f0b`  
+**Versão aceita:** branch `cursor/sprint-067-revisao-c931` @ `c5c2f0b`  
 **SHA completo:** `c5c2f0b4a0f321bf7b864f9abffb08791678c0eb`  
-**Handoff:** HANDOFF-PROD-074 — AGUARDANDO_GPT (aceite de produto pendente)
+**Handoff:** HANDOFF-PROD-074 — **OK**
 
 ## Artefatos
 
@@ -34,8 +34,8 @@ Selo com texto **Avisos silenciados**, fundo/borda com contraste; `role="status"
 
 ## Aceite de produto
 
-Pendente — exige aceite explícito de produto para o SHA completo acima nesta evidência 148 (HANDOFF-PROD-074). Cursor não fecha OK sem esse aceite.
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `c5c2f0b` (`c5c2f0b4a0f321bf7b864f9abffb08791678c0eb`) da evidência 148 (HANDOFF-PROD-074). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; código inalterado (`git diff c5c2f0b HEAD -- src tests` vazio). Sem divergência.
 
 ## Fila
 
-**4** candidatas (acima do limiar ≤3). Reposição neste GO: **Persistência local do último filtro de atualidade na sessão**. Sucessor condicional: ordenação alfabética por nome (elegível, **sem GO**).
+**4** candidatas (acima do limiar ≤3). Sucessor condicional: ordenação alfabética por nome (elegível, **sem GO**).

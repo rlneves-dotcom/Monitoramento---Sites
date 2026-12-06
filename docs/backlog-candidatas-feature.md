@@ -57,7 +57,7 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Atalho local para comparar saúde a partir da lista de sites | **Concluída** SPRINT-064 (HANDOFF-PROD-071 OK @ `cb2eeb0`). |
 | — | Filtro da lista por atualidade da observação | **Concluída** SPRINT-065 (HANDOFF-PROD-072 OK @ `622dda6`). |
 | — | Contagem de resultados visíveis após filtro e busca na lista | **Concluída** SPRINT-066 (HANDOFF-PROD-073 OK @ `03d3a13`). |
-| — | Indicador local de site com avisos silenciados na lista | **Promovida** a SPRINT-067 (HANDOFF-PROD-074, docs 147/148); EM_VALIDAÇÃO @ `c5c2f0b` (GO + entrega; aceite pendente). |
+| — | Indicador local de site com avisos silenciados na lista | **Concluída** SPRINT-067 (HANDOFF-PROD-074 OK @ `c5c2f0b`). |
 | 1 | Ordenação alfabética local por nome na lista autenticada | Alternar/ordenar por nome já carregado, complementar à ordem por saúde; sem rede nem novos probes. |
 | 2 | Persistência local do último filtro de saúde na sessão | Lembrar o filtro de saúde da lista na sessão do navegador; sem rede nem novos probes. |
 | 3 | Atalho local para avisos do site a partir da lista | Link no card para a caixa de avisos filtrada pelo site; sem rede nem novos probes. |
