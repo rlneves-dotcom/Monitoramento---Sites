@@ -36,6 +36,7 @@ import {
   UnclassifiedHealthBadge,
 } from "@/components/SiteHealthHomeSummary";
 import { SiteAlertMutedBadge } from "@/components/SiteAlertMutePanel";
+import { SiteUnreadAlertsBadge } from "@/components/SiteUnreadAlertsBadge";
 import {
   SitesHealthFilter,
   SitesHealthFilterItem,
@@ -49,6 +50,7 @@ import {
 import {
   MICROCOPY_ALERTS,
   buildAvisosHref,
+  countUnreadAlertsBySiteIds,
   listMutedSiteIdsForUser,
   siteListAlertsLinkLabel,
 } from "@/lib/alerts";
@@ -92,6 +94,7 @@ export default async function SitesPage({
   let stats: Awaited<ReturnType<typeof getOrgSiteStats>> | null = null;
   let healthMap: Awaited<ReturnType<typeof getOrgHealthSummaries>> = new Map();
   let mutedSiteIds = new Set<string>();
+  let unreadBySite = new Map<string, number>();
   let onboarding: OnboardingView = onboardingUnavailable();
   let sitesLoadFailed = false;
 
@@ -115,11 +118,13 @@ export default async function SitesPage({
         };
       }),
     ).map((entry) => siteById.get(entry.siteId)!);
-    mutedSiteIds = await listMutedSiteIdsForUser(
-      user.id,
-      orgId,
-      sites.map((s) => s.id),
-    );
+    const listSiteIds = sites.map((s) => s.id);
+    const [muted, unread] = await Promise.all([
+      listMutedSiteIdsForUser(user.id, orgId, listSiteIds),
+      countUnreadAlertsBySiteIds(user.id, orgId, listSiteIds),
+    ]);
+    mutedSiteIds = muted;
+    unreadBySite = unread;
     onboarding = deriveOnboardingProgress({
       organizationCount: 1,
       siteCount: sites.length,
@@ -350,6 +355,9 @@ export default async function SitesPage({
                       {mutedSiteIds.has(site.id) ? (
                         <SiteAlertMutedBadge />
                       ) : null}
+                      <SiteUnreadAlertsBadge
+                        count={unreadBySite.get(site.id) ?? 0}
+                      />
                       {homeRow ? (
                         <SiteHealthHomeSummary row={homeRow} />
                       ) : (

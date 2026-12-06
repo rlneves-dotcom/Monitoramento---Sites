@@ -690,6 +690,61 @@ export async function listMutedSiteIdsForUser(
 }
 
 /**
+ * Monta Map siteId → contagem (>0) a partir de linhas agregadas.
+ * Ignora siteIds fora do escopo permitido; zeros omitidos.
+ */
+export function collectUnreadCountsBySite(
+  rows: { siteId: string; count: number }[],
+  allowedSiteIds: Iterable<string>,
+): Map<string, number> {
+  const allowed = new Set(allowedSiteIds);
+  const out = new Map<string, number>();
+  for (const row of rows) {
+    if (!allowed.has(row.siteId)) continue;
+    const n = Math.max(0, Math.floor(Number(row.count) || 0));
+    if (n > 0) out.set(row.siteId, n);
+  }
+  return out;
+}
+
+/**
+ * Contagens de não lidos por site (lote) para a lista `/sites`.
+ * Membership + só sites da org; mute não zera avisos existentes.
+ */
+export async function countUnreadAlertsBySiteIds(
+  userId: string,
+  organizationId: string,
+  siteIds: string[],
+): Promise<Map<string, number>> {
+  await requireMembership(userId, organizationId);
+  const unique = [...new Set(siteIds.filter(Boolean))];
+  if (unique.length === 0) return new Map();
+
+  const allowed = await prisma.site.findMany({
+    where: { organizationId, id: { in: unique } },
+    select: { id: true },
+  });
+  const allowedIds = allowed.map((s) => s.id);
+  if (allowedIds.length === 0) return new Map();
+
+  const grouped = await prisma.internalAlert.groupBy({
+    by: ["siteId"],
+    where: {
+      organizationId,
+      userId,
+      readAt: null,
+      siteId: { in: allowedIds },
+    },
+    _count: { _all: true },
+  });
+
+  return collectUnreadCountsBySite(
+    grouped.map((row) => ({ siteId: row.siteId, count: row._count._all })),
+    allowedIds,
+  );
+}
+
+/**
  * Silencia ou reativa avisos do site para o usuário.
  * No-op sem histórico se já estiver no estado pedido.
  * Reativação não reenvia avisos anteriores.
