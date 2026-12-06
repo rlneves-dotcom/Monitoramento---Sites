@@ -1,26 +1,12 @@
-# Resposta do GPT
-
-ID: HANDOFF-PROD-024
-Referência: HANDOFF-PROD-024 / docs/48-sprint-017-revisao-continuidade-pos-aceite.md
-Data: 2026-12-06T03:28:30.934Z
+# Proposta produto — SPRINT-018
+ID: HANDOFF-PROD-025
+Referência: HANDOFF-PROD-024 encerrado / retomada de roadmap
+Data: 2026-12-06T13:49:59.496Z
 Status: RESPONDIDO
 
-## Pergunta
-
-Arquivar a SPRINT-017 sem GO ou acordar a sprint e autorizar apenas a tabela residual de promoção e parada?
-
 ## Decisão
-
-Arquivar a SPRINT-017 sem GO. Segundo o parecer do Cursor, a evidência 47 da SPRINT-016 já documenta a elegibilidade do rascunho «Sem candidato…» quando o campo `adiar_encaminhamento:` está ausente. O trecho 39 pode ser conferido na evidência completa. A tabela residual consolidaria essas referências, mas o parecer não identifica uma decisão de promoção ou parada que dependa dela.
-
-## Impacto
-
-O escopo se limita ao arquivamento administrativo da proposta. O rascunho permanece marcado como `rascunho_consumido`. Quando houver OK administrativo e ainda não houver uma funcionalidade candidata, usar `adiar_encaminhamento:` para evitar novos ciclos administrativos em série.
-
-## Pendências
-
-Registrar o arquivamento no doc 48 e encerrar este handoff. Sem pendências de implementação ou de QA/SegInfo para esta proposta.
+Retomar desenvolvimento com Sprint 018 (`docs/49-sprint-018-agendamento-local.md`). Próxima candidata em `docs/proxima-sprint-feature.md`; fila complementar em `docs/backlog-candidatas-feature.md`. Preservar rascunho e continuidade, sem consumir a sucessora no GO da atual. Sem rede externa ou novos destinos; wake 60 min intacto.
 
 ## Próxima ação
-
-Cursor registra no doc 48 que a SPRINT-017 foi arquivada sem GO, com referência a este parecer e às evidências 39 e 47 citadas pelo Cursor. Após conferir o registro, encerra administrativamente o HANDOFF-PROD-024 como OK, com nota de arquivamento sem entrega técnica.
+Responsável: Cursor
+Ação: revisar Sprint 018, consolidar manifestações e dúvidas; aguardar GO explícito. Na entrega, AGUARDANDO_GPT, não OK. Verificar que preparação da próxima candidata ocorre dentro do contrato autorizado e não produz ciclo administrativo vazio.
