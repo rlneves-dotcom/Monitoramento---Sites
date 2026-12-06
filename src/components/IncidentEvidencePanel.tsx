@@ -1,10 +1,12 @@
 import type { IncidentEvidence, SiteIncident } from "@prisma/client";
+import Link from "next/link";
 import {
   EVIDENCE_KIND,
   EVIDENCE_TEXT_MAX,
   MICROCOPY_EVIDENCE,
   evidenceKindLabel,
 } from "@/lib/incident-evidence";
+import { MICROCOPY_EVIDENCE_EXPORT } from "@/lib/incident-evidence-export";
 import {
   addIncidentEvidenceAction,
   removeIncidentEvidenceAction,
@@ -15,11 +17,14 @@ export function IncidentEvidencePanel({
   siteId,
   incidents,
   evidences,
+  canExport = false,
 }: {
   organizationId: string;
   siteId: string;
   incidents: SiteIncident[];
   evidences: IncidentEvidence[];
+  /** Administrador (owner) — SPRINT-039. */
+  canExport?: boolean;
 }) {
   const byIncident = new Map<string, IncidentEvidence[]>();
   for (const e of evidences) {
@@ -57,6 +62,18 @@ export function IncidentEvidencePanel({
                 timeZone: "America/Sao_Paulo",
               })}
             </p>
+
+            {canExport ? (
+              <p className="hint" style={{ marginBottom: "0.5rem" }}>
+                <Link
+                  className="btn btn-secondary"
+                  href={`/org/${organizationId}/sites/${siteId}/evidencias/${inc.id}/csv`}
+                >
+                  {MICROCOPY_EVIDENCE_EXPORT.download}
+                </Link>{" "}
+                <span className="hint">{MICROCOPY_EVIDENCE_EXPORT.hint}</span>
+              </p>
+            ) : null}
 
             {list.length === 0 ? (
               <p className="hint">{MICROCOPY_EVIDENCE.empty}</p>

@@ -20,6 +20,7 @@ import { LocalProbeSchedulePanel } from "@/components/LocalProbeSchedulePanel";
 import { ScheduleTaskHistoryPanel } from "@/components/ScheduleTaskHistoryPanel";
 import { SyntheticCommercePanel } from "@/components/SyntheticCommercePanel";
 import { IncidentEvidencePanel } from "@/components/IncidentEvidencePanel";
+import { isOrgAdministrator } from "@/lib/managerial-report";
 import { VersionDeployContextPanel } from "@/components/VersionDeployContextPanel";
 import { AppLogImportPanel } from "@/components/AppLogImportPanel";
 import { DiagnosticPanel } from "@/components/DiagnosticPanel";
@@ -328,6 +329,7 @@ export default async function SiteDetailPage({
             siteId={site.id}
             incidents={incidents}
             evidences={incidentEvidences}
+            canExport={isOrgAdministrator(membership.role)}
           />
           <VersionDeployContextPanel
             organizationId={orgId}
