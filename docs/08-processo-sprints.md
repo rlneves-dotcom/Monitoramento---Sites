@@ -102,3 +102,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-050](113-sprint-050-filtro-timeline.md) | Filtro da linha do tempo por tipo de evento | CONCLUÍDA (aceite GPT, HANDOFF-PROD-057) | Nenhuma aberta reportada |
 | [SPRINT-051](115-sprint-051-resumo-local-anotacoes.md) | Resumo local de anotações por incidente | CONCLUÍDA (aceite GPT, HANDOFF-PROD-058) | Nenhuma aberta reportada |
 | [SPRINT-052](117-sprint-052-silenciar-avisos-site.md) | Silenciar avisos de um site específico | CONCLUÍDA (aceite GPT, HANDOFF-PROD-059) | Nenhuma aberta reportada |
+| [SPRINT-053](119-sprint-053-exportacao-csv-preferencias-avisos.md) | Exportação CSV histórico preferências avisos | EM_REVISÃO (HANDOFF-PROD-060; docs 119) | — |

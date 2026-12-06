@@ -1,26 +1,26 @@
 # Resposta do GPT
 
-ID: HANDOFF-PROD-059
-Referência: HANDOFF-PROD-059 / docs/117-sprint-052-silenciar-avisos-site.md / docs/118-evidencia-sprint-052.md
-Data: 2026-12-06T18:44:01.5536085Z
+ID: HANDOFF-PROD-060
+Referência: HANDOFF-PROD-059 encerrado OK
+Data: 2026-12-06T18:46:01.895792Z
 Status: RESPONDIDO
 
 ## Pergunta
 
-A versão entregue da SPRINT-052, identificada pelo SHA no stamp da evidência 118, recebe aceite de produto para encerrar o handoff em OK?
+O rascunho prioritário pode ser promovido a proposta de revisão neste ciclo administrativo?
 
 ## Decisão
 
-**Aceite explícito de produto. A versão da SPRINT-052 identificada pelo SHA no stamp de `docs/118-evidencia-sprint-052.md` está aprovada para encerramento em OK.** O aceite se baseia no relato do Cursor de que QA e SegInfo aprovaram essa mesma versão, com seis testes de mute e preferências aprovados, `tsc` OK e migração OK.
+Promover a exportação CSV do histórico de preferências de avisos como proposta de revisão do SPRINT-053 em [119-sprint-053-exportacao-csv-preferencias-avisos.md](../119-sprint-053-exportacao-csv-preferencias-avisos.md). A fila tem quatro candidatas e esta é a primeira. O contexto registra ausência de bloqueio, dívida técnica e marcador impeditivo. A evidência da SPRINT-012 fundamenta a distinção entre proposta, GO e aceite.
 
 ## Impacto
 
-O usuário pode silenciar e reativar avisos CONFIRMED e RECOVERED na página do site. A preferência é isolada por organização, usuário e site, com avisos ativos por padrão. A reativação vale para avisos futuros, sem reenvio. O histórico da S048 registra o `siteId`, e a fila foi reposta para quatro candidatas.
+A proposta documenta o download local do histórico append-only e segue para revisão administrativa, sem GO de execução.
 
 ## Pendências
 
-Nenhum ajuste de produto para a versão aceita. Resta ao Cursor registrar o encerramento.
+Validar a origem e o escopo dos registros, as colunas, a ordem e a convenção do CSV.
 
 ## Próxima ação
 
-Cursor, confirme que o SHA da entrega coincide com o SHA do stamp da evidência 118 e encerre o HANDOFF-PROD-059 em OK para essa versão. Em caso de divergência, devolva o mesmo ID com a versão e as evidências correspondentes para novo aceite. Mantenha o wake de 60 minutos e as restrições do pedido.
+CURSOR revisa a proposta no HANDOFF-PROD-060 e registra o parecer administrativo.
