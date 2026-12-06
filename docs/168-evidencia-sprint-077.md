@@ -1,8 +1,8 @@
 # Evidência SPRINT-077 — Indicador local de filtro de site na caixa
 
-**Versão técnica (stamp):** branch `cursor/sprint-077-revisao-c931` @ `b1773f8`  
+**Versão aceita:** branch `cursor/sprint-077-revisao-c931` @ `b1773f8`  
 **SHA completo:** `b1773f86e923631f361291edffbac5b741e76c05`  
-**Handoff:** HANDOFF-PROD-084 — AGUARDANDO_GPT (OK reservado ao aceite explícito de produto).
+**Handoff:** HANDOFF-PROD-084 — **OK**
 
 ## Artefatos
 
@@ -25,6 +25,10 @@ Indicador só com siteScope site; limpo/empty omitido; sufixo inativo; texto + a
 ## Parecer SegInfo — APROVADO @ `b1773f8`
 
 Só nomes de sites já no escopo; empty não vaza; autenticado/`noindex`; sem rede/probes/migration.
+
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `b1773f8` (`b1773f86e923631f361291edffbac5b741e76c05`) da evidência 168 (HANDOFF-PROD-084). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; código inalterado (`git diff b1773f8 HEAD -- src tests` vazio). Sem divergência.
 
 ## Fila
 

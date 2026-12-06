@@ -6,4 +6,4 @@
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta. Em entrega: indicador de filtro de site ativo (SPRINT-077).
+Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta. Concluída: indicador local de filtro de site ativo (SPRINT-077 @ `b1773f8`).
