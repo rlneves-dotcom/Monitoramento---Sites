@@ -45,10 +45,10 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Silenciar avisos de um site específico (preferência local) | **Concluída** SPRINT-052 (HANDOFF-PROD-059 OK @ `f43aeed`). |
 | — | Exportação CSV do histórico de preferências de avisos | **Concluída** SPRINT-053 (HANDOFF-PROD-060 OK @ `3f4bf52`). |
 | — | Destaque visual de avisos marcados como falso positivo na lista | **Concluída** SPRINT-054 (HANDOFF-PROD-061 OK @ `a064d26`). |
-| 1 | Filtro da lista autenticada de sites por estado de saúde | Filtrar a lista por condição já calculada (saudável/falha/inconclusive); sem novos probes nem rede. |
-| 2 | Ordenação da lista autenticada de sites por estado de saúde | Ordenar a lista pela condição já calculada (falha primeiro); sem novos probes nem rede. |
-| 3 | Contagem de incidentes abertos no cabeçalho autenticado | Resumo local de incidentes abertos da org no cabeçalho; sem rede nem novos probes. |
-| 4 | Busca por nome na lista autenticada de sites | Filtrar a lista pelo nome do site já carregado; sem rede nem novos probes. |
+| — | Filtro da lista autenticada de sites por estado de saúde | **Promovida** a SPRINT-055 (HANDOFF-PROD-062, docs 123); EM_REVISÃO, sem GO. |
+| 1 | Ordenação da lista autenticada de sites por estado de saúde | Ordenar a lista pela condição já calculada (falha primeiro); sem novos probes nem rede. |
+| 2 | Contagem de incidentes abertos no cabeçalho autenticado | Resumo local de incidentes abertos da org no cabeçalho; sem rede nem novos probes. |
+| 3 | Busca por nome na lista autenticada de sites | Filtrar a lista pelo nome do site já carregado; sem rede nem novos probes. |
 
 ## Reposição antecipada
 
