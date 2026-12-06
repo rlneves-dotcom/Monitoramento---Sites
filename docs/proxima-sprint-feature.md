@@ -1,9 +1,9 @@
 # Rascunho — próxima feature
 
-## Proposta (sucessora condicional pós-aceite SPRINT-045)
+## Proposta (sucessora condicional pós-aceite SPRINT-046)
 
-**Exportação CSV da linha do tempo do incidente** — exportar a sequência unificada já local do incidente; sem rede.
+**Anotações manuais no incidente** — notas autenticadas no contexto do incidente; texto local; sem rede nem causa automática.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: 4 candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
+Fila atual: 3 candidatas (**no limiar** ≤3). Backlog #1 = esta proposta.
