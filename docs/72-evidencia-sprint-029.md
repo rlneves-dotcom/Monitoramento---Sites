@@ -1,7 +1,7 @@
 # Evidência SPRINT-029 — Histórico de recuperação
 
 **Versão:** branch `cursor/sprint-029-revisao-c931` @ `231fc0e` (HANDOFF-PROD-036)  
-**Data:** 2026-12-06 12:20 (America/Sao_Paulo)
+**Data:** 2026-12-06 12:20 (America/Sao_Paulo); aceite produto 12:21 (America/Sao_Paulo)
 
 ## Entrega
 
@@ -36,8 +36,8 @@
 | SegInfo | **APROVADO** — authz org/site; sem rota pública |
 | UX/UI | **APROVADO** — microcopy GO |
 | Infra / SEO | SEM AÇÃO |
-| Produto (GPT) | Pendente — aceite explícito de `231fc0e` |
+| Produto (GPT) | **APROVADO** — aceite explícito HANDOFF-PROD-036 (commit `231fc0e`) |
 
 ## Restrições
 
-CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga fora. Wake 60 min. Handoff **AGUARDANDO_GPT** (não OK).
+CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga fora. Wake 60 min. Handoff **OK**. Sucessor condicional pós-aceite: consumo e franquias (fila).

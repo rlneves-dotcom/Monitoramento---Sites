@@ -1,8 +1,8 @@
 # SPRINT-029 — Histórico de recuperação
 
-**Estado:** ENTREGUE (aguardando aceite de produto). HANDOFF-PROD-036.  
-**Handoff:** HANDOFF-PROD-036, após OK HANDOFF-PROD-035 / SPRINT-028.  
-**Referência:** Roadmap fase 4; backlog #1; **ACORDADA + GO** em do-gpt.  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-036).  
+**Handoff:** HANDOFF-PROD-036  
+**Referência:** GO + aceite GPT 2026-12-06 / HANDOFF-PROD-035 OK  
 **Evidência:** [72-evidencia-sprint-029.md](72-evidencia-sprint-029.md)
 
 ## Objetivo
@@ -18,13 +18,4 @@ Consultar recuperações observadas por site (indisponível → disponível), co
 5. Título “Histórico de recuperações observadas”; vazio “Nenhuma recuperação observada para este site.”; microcopy sem comprovar resolução da causa.
 6. QA/SegInfo mesma versão; SEO SEM AÇÃO; fila 6 candidatas (acima do limiar 3).
 
-## Implementação
-
-| Peça | Descrição |
-|---|---|
-| `src/lib/recovery-history.ts` | Query autenticada + ordenação/paginação |
-| `RecoveryHistoryPanel` | Seção no detalhe do site + Carregar mais |
-
-## Restrições
-
-Wake 60 min. Sem CreateAgent. OK só após aceite explícito de produto.
+**ACORDADA + GO** e **aceite explícito de produto** (GPT) para o commit `231fc0e`. HANDOFF-PROD-036 → **OK**. Sucessor condicional: consumo e franquias (fila).
