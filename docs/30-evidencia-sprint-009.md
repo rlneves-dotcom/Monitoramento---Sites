@@ -3,7 +3,7 @@
 **Versão:** `sprint-009-coleta-local` (branch `cursor/sprint-009-coleta-local-c931`)  
 **Data:** 2026-12-05 23:08 (America/Sao_Paulo)  
 **Ambiente:** local (Next.js 15.5.29; Postgres 16)  
-**Handoff:** HANDOFF-PROD-011 (GO)
+**Handoff:** HANDOFF-PROD-011 (GO; **aceite de produto GPT 2026-12-05 23:09 America/Sao_Paulo**)
 
 ## Critérios A1–A5
 
@@ -25,6 +25,11 @@
 | SegInfo | **APROVADO** — allowlist loopback; sem body; sem destinos arbitrários |
 | SEO técnico / estratégico | SEM AÇÃO — área autenticada; públicas intactas |
 | Infra / Economia / CreateAgent | SEM AÇÃO |
+| Produto (GPT) | **APROVADO** — aceite local A1–A5 (do-gpt.md) |
+
+## Aceite de produto
+
+**APROVADO** (HANDOFF-PROD-011). Sem ajustes. Handoff encerrado `OK`.
 
 ## Restrições
 
