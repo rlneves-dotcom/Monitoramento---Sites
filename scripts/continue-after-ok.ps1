@@ -169,7 +169,7 @@ Sprint anterior ``$id`` encerrou com OK. Sem Renato no chat. Ciclo de continuida
 
 Contrato administrativo (A1):
 1. Avaliar o contexto mínimo embutido abaixo (rascunho, dívida/bloqueio, evidência).
-2. Se elegível: atribuir número de sprint (sugestão livre ≥ $($ctx.NextSprintHint)), materializar **apenas** ``docs/NN-sprint-….md`` (proposta), responder neste mesmo ID com ``do-gpt.md`` = proposta de revisão e ``estado.md`` = AGUARDANDO_CURSOR.
+2. Se elegível: atribuir número de sprint de produto (sugestão SPRINT-$(($ctx.NextSprintNum).ToString('000'))) e prefixo documental livre ≥ $($ctx.NextDocHint) (não reutilizar prefixos de evidência), materializar **apenas** ``docs/NN-sprint-….md`` (proposta), responder neste mesmo ID com ``do-gpt.md`` = proposta de revisão e ``estado.md`` = AGUARDANDO_CURSOR.
 3. Se inválido/bloqueado: justificar em ``do-gpt.md`` e ``estado.md`` = OK (ou ERRO), sem materializar sprint.
 4. Rascunho ≠ GO de execução. Sem CreateAgent, sem editar código de produto, sem gasto, wake 60 min intacto.
 

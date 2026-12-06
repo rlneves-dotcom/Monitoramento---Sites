@@ -113,16 +113,25 @@ function Get-ContinuityAdminContext {
         }
     }
 
-    $nextSprintHint = 32
+    # Prefixo documental = max(qualquer docs/NN-*)+1; evita colidir com evidências (ex.: 32-evidencia-*).
+    # Número de sprint de produto = max(docs/NN-sprint-0XX)+1.
+    $docNums = @()
+    $sprintNums = @()
     if (Test-Path -LiteralPath $docsDir) {
-        $nums = @()
-        Get-ChildItem -LiteralPath $docsDir -Filter "*-sprint-*.md" -File -ErrorAction SilentlyContinue | ForEach-Object {
-            if ($_.Name -match '^(\d+)-sprint-') { $nums += [int]$Matches[1] }
-        }
-        if ($nums.Count -gt 0) {
-            $nextSprintHint = ([int]($nums | Measure-Object -Maximum).Maximum) + 1
+        Get-ChildItem -LiteralPath $docsDir -Filter "*.md" -File -ErrorAction SilentlyContinue | ForEach-Object {
+            if ($_.Name -match '^(\d+)-') { $docNums += [int]$Matches[1] }
+            if ($_.Name -match '^\d+-sprint-0*(\d+)') { $sprintNums += [int]$Matches[1] }
         }
     }
+    $nextDocHint = 36
+    if ($docNums.Count -gt 0) {
+        $nextDocHint = ([int]($docNums | Measure-Object -Maximum).Maximum) + 1
+    }
+    $nextSprintNum = 11
+    if ($sprintNums.Count -gt 0) {
+        $nextSprintNum = ([int]($sprintNums | Measure-Object -Maximum).Maximum) + 1
+    }
+    $nextSprintHint = $nextDocHint
 
     return [pscustomobject]@{
         DraftSnippet    = $draftSnippet
@@ -133,5 +142,7 @@ function Get-ContinuityAdminContext {
         EvidenceHint    = $evidenceHint
         EvidenceSnippet = $evidenceSnippet
         NextSprintHint  = $nextSprintHint
+        NextSprintNum   = $nextSprintNum
+        NextDocHint     = $nextDocHint
     }
 }
