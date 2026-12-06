@@ -34,6 +34,7 @@ Esta pasta é a fonte de verdade do projeto. Antes de propor mudanças ou implem
 | [41-evidencia-sprint-013.md](41-evidencia-sprint-013.md) | Evidência SPRINT-013 |
 | [42-sprint-014-relatorio-saude.md](42-sprint-014-relatorio-saude.md) | Relatório de saúde e histórico exportável |
 | [43-evidencia-sprint-014.md](43-evidencia-sprint-014.md) | Evidência SPRINT-014 (entrega técnica) |
+| [44-sprint-015-exportacao-consolidada-organizacao.md](44-sprint-015-exportacao-consolidada-organizacao.md) | Exportação CSV consolidada por organização |
 | [26-evidencia-sprint-007.md](26-evidencia-sprint-007.md) | Evidência local SPRINT-007 |
 | [24-evidencia-sprint-006.md](24-evidencia-sprint-006.md) | Evidência local SPRINT-006 |
 | [22-evidencia-sprint-005.md](22-evidencia-sprint-005.md) | Evidência local SPRINT-005 |

@@ -1,5 +1,5 @@
 # Rascunho — próxima feature
 
-Candidato (não autorizado): exportação consolidada por organização (explicitamente fora da SPRINT-014), reutilizando o gerador CSV autenticado por site, com o mesmo isolamento entre clientes e minimização de campos sensíveis.
+rascunho_consumido: promovido a SPRINT-015 (docs/44-sprint-015-exportacao-consolidada-organizacao.md) no HANDOFF-PROD-022.
 
-Sem número e sem autorização de implementação até GO/aceite após promoção.
+Sem número e sem autorização de implementação até novo incremento após GO/aceite da 015.

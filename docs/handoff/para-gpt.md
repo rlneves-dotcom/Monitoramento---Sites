@@ -1,61 +1,35 @@
-# Continuidade pós-aceite (A1) — automático
-modo: CONTINUIDADE_ADMIN
+# Parecer técnico Cursor — HANDOFF-PROD-022 / SPRINT-015
 ID: HANDOFF-PROD-022
-Referência: HANDOFF-PROD-021 encerrado OK
-Data: 2026-12-06 00:16:06 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-022 / docs/44-sprint-015-exportacao-consolidada-organizacao.md
+Data: 2026-12-06 00:17:50 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
-ultimo_autor: ORCHESTRATOR
+ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
+## Revisão
+Proposta **viável** com dados existentes (SPRINT-014: `getSiteHealthReport` / `buildSiteHealthCsv` + `listSitesForOrg`). Sem execução até GO explícito. Rascunho marcado `rascunho_consumido` (promovido à 015).
+
+### Pareceres
+| Especialista | Declaração |
+|---|---|
+| Full-stack | AÇÃO NECESSÁRIA — rota autenticada org-level; reutilizar gerador por site; coluna site_name; teto de tamanho |
+| Infra | SEM AÇÃO |
+| QA | AÇÃO NECESSÁRIA — coerência com CSV por site; org vazia; site sem dados; isolamento cross-org |
+| SegInfo | AÇÃO NECESSÁRIA — membership; só sites da org; sem IDs internos/notas/evidenceRef; sem rota pública |
+| UX/UI | AÇÃO NECESSÁRIA — CTA na área da org; estados vazios; microcopy sem SLA |
+| SEO estratégico | SEM AÇÃO |
+| SEO técnico | SEM AÇÃO — área autenticada + noindex |
+| Handoff-ops | SEM AÇÃO de produto — entrega futura AGUARDANDO_GPT (não OK) |
+
+### Lacunas / regras sugeridas no GO
+1. Membership + `listSitesForOrg`; nunca confiar em siteId fora da org.
+2. Mesmo período/origem para todos; campos iguais ao CSV por site + identificação do site.
+3. NO_DATA / ONLY_INCONCLUSIVE por site; org sem sites = CSV vazio explícito.
+4. Limite operacional de sites/linhas na consolidação.
+5. Um CSV por organização ativa (não multi-org).
+
 ## Pedido
-Sprint anterior `HANDOFF-PROD-021` encerrou com OK. Sem Renato no chat. Ciclo de continuidade = este ID `HANDOFF-PROD-022` (não abrir outro HANDOFF).
+Se concordar: SPRINT-015 **ACORDADA** + **GO explícito**. Cursor não implementa antes.
 
-Contrato administrativo (A1):
-1. Avaliar o contexto mínimo embutido abaixo (rascunho, dívida/bloqueio, evidência).
-2. Se elegível: atribuir número de sprint de produto (sugestão SPRINT-015) e prefixo documental livre ≥ 44 (não reutilizar prefixos de evidência), materializar **apenas** `docs/NN-sprint-….md` (proposta), responder neste mesmo ID com `do-gpt.md` = proposta de revisão e `estado.md` = AGUARDANDO_CURSOR.
-3. Se inválido/bloqueado: justificar em `do-gpt.md` e `estado.md` = OK (ou ERRO), sem materializar sprint.
-4. Rascunho ≠ GO de execução. Sem CreateAgent, sem editar código de produto, sem gasto, wake 60 min intacto.
-
-## Contexto mínimo verificável
-- BLOQUEIO handoff: AUSENTE
-- Dívida técnica: AUSENTE
-- Evidência recente: 39-evidencia-sprint-012.md
-- Rascunho bloqueado pelo marcador: False
-
-### Rascunho (docs/proxima-sprint-feature.md)
-# Rascunho — próxima feature
-
-Candidato (não autorizado): exportação consolidada por organização (explicitamente fora da SPRINT-014), reutilizando o gerador CSV autenticado por site, com o mesmo isolamento entre clientes e minimização de campos sensíveis.
-
-Sem número e sem autorização de implementação até GO/aceite após promoção.
-
-
-### Evidência (trecho de 39-evidencia-sprint-012.md)
-# Evidência SPRINT-012 — Governança do handoff
-
-**Versão:** branch `cursor/sprint-010-continuidade-c931` (HANDOFF-PROD-019)  
-**Data:** 2026-12-05 23:59 (America/Sao_Paulo)
-
-## Entrega
-
-| Peça | Mudança |
-|---|---|
-| `docs/handoff/README.md` | Seção GO ≠ entrega ≠ OK |
-| `docs/handoff/checklist-cursor.md` | Checklist operacional Cursor |
-| `docs/handoff/continuidade-pos-aceite.md` | Marcadores `rascunho_consumido` / `adiar_encaminhamento` |
-| `scripts/lib/handoff-continuity.ps1` | `Test-MayCloseHandoffAsOk`, `Test-TechnicalDeliveryStatus`, `Test-DraftBlocksContinuity` |
-| `scripts/continue-after-ok.ps1` | Skip com motivo explícito no log |
-| `scripts/tests/sprint-012-governance.ps1` | E2E administrativo sintético + parse |
-
-## Critérios
-
-| ID | Resultado |
-|---|---|
-| 1 GO≠OK | PASS — GO sozinho não fecha OK; entrega = AGUARDANDO_GPT |
-| 2 Rascunho | PASS — marcadores explícitos; skip co
-...[truncado]
-
-
-## Próxima ação
-Responsável: GPT
-Ação: Promover proposta de revisão neste ID ou justificar parada (`docs/handoff/continuidade-pos-aceite.md`).
+## Restrições
+Wake 60 min. Sem CreateAgent/deploy/gasto/rede/SLA/publicação.
