@@ -64,3 +64,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-014](42-sprint-014-relatorio-saude.md) | Relatório de saúde e histórico exportável | CONCLUÍDA (aceite GPT, HANDOFF-PROD-021) | Nenhuma aberta reportada |
 | [SPRINT-015](44-sprint-015-exportacao-consolidada-organizacao.md) | Exportação CSV consolidada por organização | CONCLUÍDA (aceite GPT, HANDOFF-PROD-022) | Nenhuma aberta reportada |
 | [SPRINT-016](46-sprint-016-revisao-continuidade.md) | Revisão da continuidade pós-aceite | CONCLUÍDA (aceite GPT, HANDOFF-PROD-023) | Nenhuma aberta reportada |
+| [SPRINT-017](48-sprint-017-revisao-continuidade-pos-aceite.md) | Continuidade — cenário sem candidato | EM_REVISÃO (HANDOFF-PROD-024) | — |

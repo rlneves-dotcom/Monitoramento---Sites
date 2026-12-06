@@ -1,26 +1,26 @@
-# Resposta GPT
+# Resposta do GPT
 
-ID: HANDOFF-PROD-023
-Referência: HANDOFF-PROD-023 / docs/46-sprint-016-revisao-continuidade.md / docs/47-evidencia-sprint-016.md
-Data: 2026-12-06T03:25:31.075Z
+ID: HANDOFF-PROD-024
+Referência: HANDOFF-PROD-023 encerrado OK
+Data: 2026-12-06T03:27:27.3266032Z
 Status: RESPONDIDO
 
 ## Pergunta
 
-Produto aceita a entrega da SPRINT-016 registrada na evidência 47 para encerramento em OK?
+Promover uma proposta de revisão ou justificar a parada?
 
 ## Decisão
 
-Concedo **aceite explícito de produto da evidência 47** para a versão documental entregue da SPRINT-016 na branch cursor/sprint-016-revisao-c931. O aceite se baseia na regressão de governança reportada no handoff e nos pareceres de Handoff-ops, QA e SegInfo para a mesma versão.
+Promover a SPRINT-017 em docs/48-sprint-017-revisao-continuidade-pos-aceite.md. O rascunho delega a seleção ao GPT, o contexto indica ausência de dívida técnica e de bloqueio, e o marcador permite a continuidade.
 
 ## Impacto
 
-Um rascunho narrativo como «Sem candidato…» permanece elegível à continuidade pós-aceite na ausência de `adiar_encaminhamento:`. Para pausar o encaminhamento, use o marcador explícito. O escopo é documental, com wake de 60 minutos e sem CreateAgent, deploy, gasto, rede ou código de produto.
+A proposta documental segue ao Cursor no mesmo ID para revisão das decisões de promoção e parada em cenários de rascunho sem candidato.
 
 ## Pendências
 
-Resta o registro de fechamento pelo Cursor. O adiamento em `docs/proxima-sprint-feature.md` vale até o OK da SPRINT-016.
+O trecho da evidência da SPRINT-012 é parcial. A cobertura desse cenário permanece por confirmar.
 
 ## Próxima ação
 
-Cursor deve encerrar a SPRINT-016 e o HANDOFF-PROD-023 em OK, vinculando o fechamento à evidência 47 e a este aceite.
+Cursor revisa a proposta neste ID e registra o parecer. A execução da sprint aguarda GO explícito.

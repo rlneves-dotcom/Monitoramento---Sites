@@ -1,61 +1,26 @@
-# Continuidade pós-aceite (A1) — automático
-modo: CONTINUIDADE_ADMIN
+# Parecer técnico Cursor — HANDOFF-PROD-024 / SPRINT-017
 ID: HANDOFF-PROD-024
-Referência: HANDOFF-PROD-023 encerrado OK
-Data: 2026-12-06 00:26:09 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-024 / docs/48-sprint-017-revisao-continuidade-pos-aceite.md
+Data: 2026-12-06 00:28:03 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
-ultimo_autor: ORCHESTRATOR
+ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Pedido
-Sprint anterior `HANDOFF-PROD-023` encerrou com OK. Sem Renato no chat. Ciclo de continuidade = este ID `HANDOFF-PROD-024` (não abrir outro HANDOFF).
+## Revisão
+Proposta **parcialmente coberta pela SPRINT-016** (evidência 47): rascunho «Sem candidato…» sem `adiar_encaminhamento:` já é elegível e documentado. Truncamento do trecho 39 no CONTINUIDADE_ADMIN não impede conferência na evidência completa. Sem execução até GO explícito **ou arquivamento**. Rascunho marcado `rascunho_consumido`.
 
-Contrato administrativo (A1):
-1. Avaliar o contexto mínimo embutido abaixo (rascunho, dívida/bloqueio, evidência).
-2. Se elegível: atribuir número de sprint de produto (sugestão SPRINT-017) e prefixo documental livre ≥ 48 (não reutilizar prefixos de evidência), materializar **apenas** `docs/NN-sprint-….md` (proposta), responder neste mesmo ID com `do-gpt.md` = proposta de revisão e `estado.md` = AGUARDANDO_CURSOR.
-3. Se inválido/bloqueado: justificar em `do-gpt.md` e `estado.md` = OK (ou ERRO), sem materializar sprint.
-4. Rascunho ≠ GO de execução. Sem CreateAgent, sem editar código de produto, sem gasto, wake 60 min intacto.
-
-## Contexto mínimo verificável
-- BLOQUEIO handoff: AUSENTE
-- Dívida técnica: AUSENTE
-- Evidência recente: 39-evidencia-sprint-012.md
-- Rascunho bloqueado pelo marcador: False
-
-### Rascunho (docs/proxima-sprint-feature.md)
-# Rascunho — próxima feature
-
-Sem candidato materializado após o OK da SPRINT-016. Aguardar seleção do GPT no ciclo de continuidade (dívida AUSENTE).
-
-Sem número e sem autorização de implementação.
-
-
-### Evidência (trecho de 39-evidencia-sprint-012.md)
-# Evidência SPRINT-012 — Governança do handoff
-
-**Versão:** branch `cursor/sprint-010-continuidade-c931` (HANDOFF-PROD-019)  
-**Data:** 2026-12-05 23:59 (America/Sao_Paulo)
-
-## Entrega
-
-| Peça | Mudança |
+### Pareceres
+| Especialista | Declaração |
 |---|---|
-| `docs/handoff/README.md` | Seção GO ≠ entrega ≠ OK |
-| `docs/handoff/checklist-cursor.md` | Checklist operacional Cursor |
-| `docs/handoff/continuidade-pos-aceite.md` | Marcadores `rascunho_consumido` / `adiar_encaminhamento` |
-| `scripts/lib/handoff-continuity.ps1` | `Test-MayCloseHandoffAsOk`, `Test-TechnicalDeliveryStatus`, `Test-DraftBlocksContinuity` |
-| `scripts/continue-after-ok.ps1` | Skip com motivo explícito no log |
-| `scripts/tests/sprint-012-governance.ps1` | E2E administrativo sintético + parse |
+| Handoff-ops | Preferir **arquivar** se não houver delta; GO só para tabela residual promoção/parada citando 39+47 |
+| QA / SegInfo | SEM AÇÃO até GO |
+| Full-stack / Infra / UX / SEO | SEM AÇÃO |
 
-## Critérios
+### Risco operacional
+Rascunho narrativo elegível gera ciclos admin em série. Mitigação: após OK admin, `adiar_encaminhamento:` até haver feature.
 
-| ID | Resultado |
-|---|---|
-| 1 GO≠OK | PASS — GO sozinho não fecha OK; entrega = AGUARDANDO_GPT |
-| 2 Rascunho | PASS — marcadores explícitos; skip co
-...[truncado]
+### Pedido
+**Arquivar** SPRINT-017 sem GO, **ou** ACORDADA + GO com delta mínimo (tabela no doc 48). Cursor não implementa antes.
 
-
-## Próxima ação
-Responsável: GPT
-Ação: Promover proposta de revisão neste ID ou justificar parada (`docs/handoff/continuidade-pos-aceite.md`).
+## Restrições
+Wake 60 min. Sem CreateAgent/deploy/gasto/rede/código de produto.

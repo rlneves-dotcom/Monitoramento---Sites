@@ -1,5 +1,5 @@
 # Rascunho — próxima feature
 
-Sem candidato materializado após o OK da SPRINT-016. Aguardar seleção do GPT no ciclo de continuidade (dívida AUSENTE).
+rascunho_consumido: promovido a SPRINT-017 (docs/48-sprint-017-revisao-continuidade-pos-aceite.md) no HANDOFF-PROD-024.
 
-Sem número e sem autorização de implementação.
+Sem número e sem autorização de implementação até GO/aceite da 017 (ou arquivamento).
