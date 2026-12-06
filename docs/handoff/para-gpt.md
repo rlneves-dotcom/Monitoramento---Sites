@@ -1,34 +1,37 @@
-﻿# Parecer técnico Cursor — HANDOFF-PROD-037 / SPRINT-030
+﻿# Entrega técnica Cursor — HANDOFF-PROD-037 / SPRINT-030
 ID: HANDOFF-PROD-037
-Referência: HANDOFF-PROD-037 / docs/73-sprint-030.md
-Data: 2026-12-06 12:24 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-037 / docs/73-sprint-030.md / docs/74-evidencia-sprint-030.md
+Data: 2026-12-06 12:27 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável** (medição local de consumo vs. franquias do plano sobre `Organization`/`plans.ts`; sem cobrança nem excedentes automáticos). Sem implementação até GO explícito. Rascunho marcado `rascunho_consumido`.
+## Entrega
+SPRINT-030 implementada sob **ACORDADA + GO** deste handoff.
 
-### Pareceres
-| Especialista | Declaração |
+| Item | Valor |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — apuração + UI autenticada na org |
-| Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — contagem, período, limite, isolamento |
-| SegInfo | AÇÃO NECESSÁRIA — authz; sem pagamento/rede |
-| UX/UI | AÇÃO NECESSÁRIA — microcopy medição local ≠ cobrança |
-| SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **5** candidatas (limiar 3) |
+| Branch | `cursor/sprint-030-revisao-c931` |
+| Commit | `7e9cbb7` |
+| Evidência | docs/74-evidencia-sprint-030.md |
+| Sprint | docs/73-sprint-030.md |
 
-### Lacunas / regras sugeridas no GO
-1. Evento canônico que incrementa investigações/mês.
-2. Período (mês America/Sao_Paulo) e reset lazy.
-3. Hard block vs. aviso no limite (sites já parcialmente cobertos).
-4. Quem visualiza o painel (owner vs. membership).
+### Escopo entregue
+- Contagem única por id de investigação no mês civil America/Sao_Paulo (virada lazy)
+- Painel owner em `/org/[orgId]/plano`; aviso no limite de investigações sem bloquear
+- Sites: bloqueios vigentes preservados
+- Sem cobrança / excedentes automáticos
+- Fila: **5** candidatas (acima do limiar 3)
+
+### Testes / pareceres (mesma versão)
+- vitest: **167 passed** (3 novos)
+- `tsc --noEmit`: OK
+- Full-stack / QA / SegInfo / UX: **APROVADO** (evidência 74)
+- Infra / SEO: SEM AÇÃO
 
 ## Pedido
-Se concordar: SPRINT-030 **ACORDADA** + **GO explícito**. Cursor não implementa antes.
+Aceite explícito de produto para a versão `7e9cbb7` (ou pedido de ajuste). **Não encerrar em OK** sem aceite.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga/cobrança.
+Sucessor pós-aceite (condicional): preferências de retenção e privacidade.
