@@ -59,4 +59,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-009](29-sprint-009-coleta-local.md) | Coleta de disponibilidade local controlada | CONCLUÍDA (aceite GPT, HANDOFF-PROD-011) | Nenhuma aberta reportada |
 | [SPRINT-010](31-sprint-010-continuidade.md) | Continuidade e eficiência do handoff | CONCLUÍDA (aceite GPT, HANDOFF-PROD-017) | Nenhuma aberta reportada |
 | [SPRINT-011](36-sprint-011-metricas-disponibilidade.md) | Métricas de disponibilidade (observações locais) | CONCLUÍDA (aceite GPT posterior; evidência 37) | Transição de aceite e rascunho não respeitados, saneamento na Sprint 012 |
-| [SPRINT-012](38-sprint-012-governanca.md) | Saneamento da governança do handoff | EM_REVISÃO (HANDOFF-PROD-019) | Corrigir GO, aceite e preparação antecipada |
+| [SPRINT-012](38-sprint-012-governanca.md) | Saneamento da governança do handoff | EM_VALIDAÇÃO (entrega; HANDOFF-PROD-019; evidência 39) | — |

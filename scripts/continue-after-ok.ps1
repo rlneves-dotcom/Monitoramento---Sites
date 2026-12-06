@@ -130,9 +130,16 @@ if (-not (Test-Path -LiteralPath $DraftPath)) {
 }
 
 $draft = Get-Content -LiteralPath $DraftPath -Raw -Encoding UTF8
-if ($draft -match "(?i)aguardar\s+saneamento|dívida\s+aberta\s+bloqueia|nao\s+encaminhar") {
-    Write-ContLog "Skip: rascunho marca espera/dívida" "WARN"
-    Save-ContResult -Result "SKIP_RASCUNHO_BLOQUEADO" -Detail "draft blocked"
+if (Test-DraftBlocksContinuity -DraftText $draft) {
+    $reason = "draft blocked"
+    if ($draft -match "(?im)^\s*adiar_encaminhamento\s*:\s*(.+)\s*$") {
+        $reason = "adiar: " + $Matches[1].Trim()
+    }
+    elseif ($draft -match "(?im)^\s*rascunho_consumido\s*:\s*(.+)\s*$") {
+        $reason = "consumido: " + $Matches[1].Trim()
+    }
+    Write-ContLog "Skip: rascunho bloqueia continuidade ($reason)" "WARN"
+    Save-ContResult -Result "SKIP_RASCUNHO_BLOQUEADO" -Detail $reason
     exit 0
 }
 

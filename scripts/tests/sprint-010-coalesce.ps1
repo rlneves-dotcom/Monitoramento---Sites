@@ -217,7 +217,7 @@ nota: sintético bloqueio
 "# Rascunho`nnao encaminhar até autorização." | Set-Content -LiteralPath (Join-Path $tmpBlock "docs\proxima-sprint-feature.md") -Encoding UTF8
 $blockOut = & powershell -NoProfile -ExecutionPolicy Bypass -File $contScript -ProjectRoot $tmpBlock -ClosedId "HANDOFF-SYN-020" 2>&1 | Out-String
 Assert-True ($LASTEXITCODE -eq 0) "fluxo bloqueado exit 0"
-Assert-True ($blockOut -match "Skip: rascunho marca espera") "fluxo bloqueado faz skip"
+Assert-True ($blockOut -match "Skip: rascunho (marca espera|bloqueia)") "fluxo bloqueado faz skip"
 $estBlock = Get-Content -LiteralPath (Join-Path $tmpBlock "docs\handoff\estado.md") -Raw -Encoding UTF8
 Assert-True ($estBlock -match '(?m)^status:\s*OK\s*$') "bloqueio nao altera estado OK"
 $lcBlock = Get-Content -LiteralPath (Join-Path $tmpBlock "docs\handoff\wake\last-continuity.json") -Raw -Encoding UTF8

@@ -34,6 +34,45 @@ function Test-HandoffIdFormat {
     return [bool]($Id -match '^HANDOFF-[A-Z0-9-]+$')
 }
 
+function Test-DraftBlocksContinuity {
+    <#
+    .SYNOPSIS
+      Rascunho que NÃO deve ser promovido automaticamente.
+      Preferir marcadores explícitos; 'nao encaminhar' permanece legado.
+    #>
+    param([string]$DraftText)
+    if ([string]::IsNullOrWhiteSpace($DraftText)) { return $true }
+    return [bool]($DraftText -match '(?i)aguardar\s+saneamento|dívida\s+aberta\s+bloqueia|nao\s+encaminhar|rascunho_consumido\s*:|adiar_encaminhamento\s*:')
+}
+
+function Test-MayCloseHandoffAsOk {
+    <#
+    .SYNOPSIS
+      OK só após aceite explícito de produto da mesma versão.
+      GO de implementação sozinho NÃO autoriza OK.
+    #>
+    param(
+        [string]$DoGptText,
+        [string]$ClosingStatus
+    )
+    if ($ClosingStatus -ne "OK") { return $true }
+    if ([string]::IsNullOrWhiteSpace($DoGptText)) { return $false }
+    # Aceite de produto explícito (não basta "GO")
+    $hasAccept = [bool]($DoGptText -match '(?i)aceite\s+(expl[ií]cito|de\s+produto)|APROVADO.*mesma\s+vers[aã]o|(?m)^##\s*Decis[aã]o\s*$[\s\S]{0,800}?aceite')
+    $goOnly = [bool]($DoGptText -match '(?i)GO\s+(expl[ií]cito|de\s+implementa)') -and -not $hasAccept
+    if ($goOnly) { return $false }
+    return $hasAccept
+}
+
+function Test-TechnicalDeliveryStatus {
+    <#
+    .SYNOPSIS
+      Após QA/SegInfo, a entrega técnica deve ir para AGUARDANDO_GPT (não OK).
+    #>
+    param([string]$ProposedStatus)
+    return ($ProposedStatus -eq "AGUARDANDO_GPT")
+}
+
 function Test-IsContinuityAdminPara {
     <#
     .SYNOPSIS
@@ -66,7 +105,7 @@ function Get-ContinuityAdminContext {
     $draftBlocked = $false
     if (Test-Path -LiteralPath $draftPath) {
         $raw = Get-Content -LiteralPath $draftPath -Raw -Encoding UTF8
-        $draftBlocked = [bool]($raw -match "(?i)aguardar\s+saneamento|dívida\s+aberta\s+bloqueia|nao\s+encaminhar")
+        $draftBlocked = Test-DraftBlocksContinuity -DraftText $raw
         if ($raw.Length -gt $DraftMaxChars) {
             $draftSnippet = $raw.Substring(0, $DraftMaxChars) + "`n...[truncado]"
         }

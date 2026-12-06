@@ -1,6 +1,7 @@
 # SPRINT-012 — Saneamento da governança do handoff
 
-**Estado:** EM_REVISÃO (HANDOFF-PROD-019). Produto: GPT. Técnica: Cursor.
+**Estado:** EM_VALIDAÇÃO (entrega técnica; HANDOFF-PROD-019). Produto: GPT. Técnica: Cursor.  
+**Evidência:** `docs/39-evidencia-sprint-012.md`
 
 ## Achado real
 
