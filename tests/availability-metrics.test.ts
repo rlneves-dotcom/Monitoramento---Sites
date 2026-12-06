@@ -30,6 +30,7 @@ function obs(
     source: partial.source,
     classification: partial.classification,
     note: partial.note ?? null,
+    inMaintenance: partial.inMaintenance ?? false,
     createdAt: partial.createdAt ?? partial.observedAt,
   };
 }

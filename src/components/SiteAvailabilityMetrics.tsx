@@ -52,7 +52,7 @@ export function SiteAvailabilityMetricsPanel({
             <strong>{MICROCOPY_METRICS.availability}:</strong>{" "}
             {formatAvailabilityPercent(src.availabilityRatio)}
             {src.windowState === "HAS_METRICS"
-              ? ` (${src.upCount} UP / ${src.conclusiveCount} conclusivas)`
+              ? ` (produto: fora de manutenção; bruta ${formatAvailabilityPercent(src.availabilityRatioRaw)}; manutenção conclusivas=${src.maintenanceConclusiveCount})`
               : ""}
           </p>
           <p>

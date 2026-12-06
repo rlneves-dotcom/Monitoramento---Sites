@@ -13,6 +13,7 @@ import {
   isReviewerRole,
 } from "@/lib/authorization";
 import { ObserveLocalButton } from "@/components/ObserveLocalButton";
+import { MaintenanceWindowsPanel } from "@/components/MaintenanceWindowsPanel";
 import { SiteAvailabilityMetricsPanel } from "@/components/SiteAvailabilityMetrics";
 import { getSiteAvailabilityMetrics } from "@/lib/availability-metrics";
 import {
@@ -25,6 +26,10 @@ import {
   listObservationsForSite,
   localObservationFlash,
 } from "@/lib/health";
+import {
+  listMaintenanceWindowsForSite,
+  MICROCOPY_MAINTENANCE,
+} from "@/lib/maintenance";
 import { setActiveOrganization } from "@/lib/org-actions";
 import { getCurrentUser } from "@/lib/session";
 import { MICROCOPY } from "@/lib/sites";
@@ -64,12 +69,14 @@ export default async function SiteDetailPage({
       })
     )?.name ?? "Organização";
 
-  const [health, observations, incidents, metrics] = await Promise.all([
-    getSiteHealthSummary(user.id, orgId, site),
-    listObservationsForSite(user.id, orgId, siteId),
-    listIncidentsForSite(user.id, orgId, siteId),
-    getSiteAvailabilityMetrics(user.id, orgId, siteId),
-  ]);
+  const [health, observations, incidents, metrics, maintenanceWindows] =
+    await Promise.all([
+      getSiteHealthSummary(user.id, orgId, site),
+      listObservationsForSite(user.id, orgId, siteId),
+      listIncidentsForSite(user.id, orgId, siteId),
+      getSiteAvailabilityMetrics(user.id, orgId, siteId),
+      listMaintenanceWindowsForSite(user.id, orgId, siteId),
+    ]);
 
   const expired = isPendingExpired(site);
   const statusLabel = authorizationStatusLabel(site);
@@ -110,6 +117,13 @@ export default async function SiteDetailPage({
         </div>
 
         <SiteAvailabilityMetricsPanel metrics={metrics} />
+
+        <MaintenanceWindowsPanel
+          organizationId={orgId}
+          siteId={site.id}
+          windows={maintenanceWindows}
+          canManage={isReviewerRole(membership.role)}
+        />
 
         <section className="form-panel" aria-label="Saúde do site" style={{ marginTop: "1rem" }}>
           {flashOk ? (
@@ -193,6 +207,9 @@ export default async function SiteDetailPage({
                   >
                     {classificationLabel(o.classification)} · {o.availabilityResult} ·{" "}
                     {o.source}
+                    {o.inMaintenance
+                      ? ` · ${MICROCOPY_MAINTENANCE.inMaintenanceBadge}`
+                      : ""}
                   </span>
                   {o.note ? <p className="hint">{o.note}</p> : null}
                 </li>

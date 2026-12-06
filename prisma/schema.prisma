@@ -195,8 +195,9 @@ model Site {
   requestedBy  User?                 @relation("SiteAuthRequester", fields: [requestedByUserId], references: [id])
   decidedBy    User?                 @relation("SiteAuthDecider", fields: [decidedByUserId], references: [id])
   events       AuthorizationEvent[]
-  observations SiteObservation[]
-  incidents    SiteIncident[]
+  observations         SiteObservation[]
+  incidents            SiteIncident[]
+  maintenanceWindows   MaintenanceWindow[]
 
   @@unique([organizationId, hostnameNormalized])
   @@index([organizationId, active])
@@ -217,12 +218,36 @@ model SiteObservation {
   /// HEALTHY | SUSPECT_PENDING | CONFIRMED_FAILURE | INCONCLUSIVE | RECOVERED
   classification     String
   note               String?
+  /// true se observedAt caiu em janela de manutenção ativa [start, end)
+  inMaintenance      Boolean  @default(false)
   createdAt          DateTime @default(now())
 
   site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
 
   @@index([siteId, observedAt])
   @@index([organizationId, observedAt])
+}
+
+/// Janela de manutenção planejada (SPRINT-013) — intervalo [startsAt, endsAt)
+model MaintenanceWindow {
+  id               String    @id @default(cuid())
+  siteId           String
+  organizationId   String
+  startsAt         DateTime
+  endsAt           DateTime
+  /// Motivo curto (sem dados sensíveis)
+  reason           String
+  createdByUserId  String
+  updatedByUserId  String?
+  canceledAt       DateTime?
+  canceledByUserId String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([siteId, startsAt, endsAt])
+  @@index([organizationId, startsAt])
 }
 
 model SiteIncident {

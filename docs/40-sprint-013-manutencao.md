@@ -1,6 +1,7 @@
 # SPRINT-013 — Janelas de manutenção planejada
 
-**Estado:** EM_REVISÃO (HANDOFF-PROD-020). Produto: GPT. Técnica: Cursor.
+**Estado:** EM_VALIDAÇÃO (entrega técnica; HANDOFF-PROD-020). Produto: GPT. Técnica: Cursor.  
+**Evidência:** `docs/41-evidencia-sprint-013.md`
 
 ## Objetivo
 
@@ -13,4 +14,8 @@ Permitir registrar períodos de indisponibilidade esperada dos sites autorizados
 3. Painel e métricas mostram a distinção e o critério de cálculo utilizado; estados futuros, ativos e encerrados, sem inventar SLA. Avisos internos respeitam a política de manutenção definida na revisão.
 4. Testes locais com fixtures e observações já existentes, isolamento e regressão. QA e SegInfo aprovam a mesma versão; SEO estratégico e técnico SEM AÇÃO se não houver impacto público.
 
-Sem novas consultas de rede, scanner, alteração em sites de clientes, envio externo, deploy, gasto ou execução autônoma de ações corretivas. Wake 60 minutos intacto. Cursor consolida parecer de todos os especialistas e propõe regras para eventos na fronteira e métricas; aguardar GO. Na entrega, retornar AGUARDANDO_GPT para aceite; não encerrar diretamente.
+## Regras fechadas no GO
+
+- Intervalo `[start, end)`; instantes UTC; exibição America/Sao_Paulo.
+- DOWN/CONFIRMED na janela: sem novo incidente e sem alerta de nova falha confirmada.
+- Disponibilidade de produto: conclusivas **fora** de manutenção; série bruta identificada.

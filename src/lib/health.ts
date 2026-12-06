@@ -170,6 +170,7 @@ async function syncIncident(
   observedAt: Date,
   classification: Classification,
   source: string = OBS_SOURCE.SYNTHETIC,
+  inMaintenance: boolean = false,
 ) {
   const open = await tx.siteIncident.findFirst({
     where: {
@@ -179,6 +180,15 @@ async function syncIncident(
     },
     orderBy: { startedAt: "desc" },
   });
+
+  // SPRINT-013: DOWN/CONFIRMED (e suspeita) na janela não abrem incidente novo nem alerta.
+  if (
+    inMaintenance &&
+    (classification === CLASSIFICATION.SUSPECT_PENDING ||
+      classification === CLASSIFICATION.CONFIRMED_FAILURE)
+  ) {
+    return;
+  }
 
   if (classification === CLASSIFICATION.SUSPECT_PENDING) {
     if (!open) {
@@ -294,6 +304,14 @@ export async function recordSyntheticObservation(
       prevForClass,
     );
 
+    const { isSiteInMaintenanceAt } = await import("@/lib/maintenance");
+    const inMaintenance = await isSiteInMaintenanceAt(
+      siteId,
+      organizationId,
+      input.observedAt,
+      tx,
+    );
+
     const obs = await tx.siteObservation.create({
       data: {
         siteId,
@@ -304,6 +322,7 @@ export async function recordSyntheticObservation(
         source: OBS_SOURCE.SYNTHETIC,
         classification,
         note: input.note ?? null,
+        inMaintenance,
       },
     });
 
@@ -313,6 +332,7 @@ export async function recordSyntheticObservation(
       input.observedAt,
       classification,
       OBS_SOURCE.SYNTHETIC,
+      inMaintenance,
     );
     await enforceRetention(tx, siteId);
     return obs;
@@ -434,6 +454,14 @@ export async function recordLocalProbeObservation(
       prevForClass,
     );
 
+    const { isSiteInMaintenanceAt } = await import("@/lib/maintenance");
+    const inMaintenance = await isSiteInMaintenanceAt(
+      siteId,
+      organizationId,
+      observedAt,
+      tx,
+    );
+
     const obs = await tx.siteObservation.create({
       data: {
         siteId,
@@ -444,6 +472,7 @@ export async function recordLocalProbeObservation(
         source: OBS_SOURCE.LOCAL,
         classification,
         note: null,
+        inMaintenance,
       },
     });
 
@@ -453,6 +482,7 @@ export async function recordLocalProbeObservation(
       observedAt,
       classification,
       OBS_SOURCE.LOCAL,
+      inMaintenance,
     );
     await enforceRetention(tx, siteId);
     return obs;
@@ -630,5 +660,7 @@ export function healthErrorMessage(code: string): string | null {
 
 export function localObservationFlash(ok: string | undefined): string | null {
   if (ok === "local_obs") return MICROCOPY_HEALTH.observedOk;
+  if (ok === "maintenance_created") return "Janela de manutenção agendada.";
+  if (ok === "maintenance_canceled") return "Janela de manutenção cancelada.";
   return null;
 }

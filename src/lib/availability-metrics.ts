@@ -46,10 +46,13 @@ export type SourceAvailabilityMetrics = {
   totalCount: number;
   conclusiveCount: number;
   inconclusiveCount: number;
+  maintenanceConclusiveCount: number;
   upCount: number;
   downCount: number;
-  /** null quando não há conclusivas (NO_DATA ou ONLY_INCONCLUSIVE) */
+  /** Disponibilidade de produto: UP / conclusivas fora de manutenção */
   availabilityRatio: number | null;
+  /** Série bruta: UP / todas as conclusivas (inclui manutenção) */
+  availabilityRatioRaw: number | null;
   latencyMs: {
     count: number;
     min: number | null;
@@ -113,8 +116,11 @@ export function aggregateObservationsForSource(
 
   let conclusiveCount = 0;
   let inconclusiveCount = 0;
+  let maintenanceConclusiveCount = 0;
   let upCount = 0;
   let downCount = 0;
+  let upProduct = 0;
+  let conclusiveProduct = 0;
   const latencyValues: number[] = [];
   const latencyHistory: LatencyPoint[] = [];
 
@@ -124,6 +130,15 @@ export function aggregateObservationsForSource(
       continue;
     }
     conclusiveCount += 1;
+    const inMaint = Boolean(
+      (obs as SiteObservation & { inMaintenance?: boolean }).inMaintenance,
+    );
+    if (inMaint) {
+      maintenanceConclusiveCount += 1;
+    } else {
+      conclusiveProduct += 1;
+      if (isAvailableObservation(obs)) upProduct += 1;
+    }
     if (isAvailableObservation(obs)) {
       upCount += 1;
     } else if (obs.availabilityResult === AVAILABILITY.DOWN) {
@@ -142,13 +157,16 @@ export function aggregateObservationsForSource(
   const totalCount = inWindow.length;
   let windowState: MetricsWindowState;
   let availabilityRatio: number | null = null;
+  let availabilityRatioRaw: number | null = null;
   if (totalCount === 0) {
     windowState = "NO_DATA";
   } else if (conclusiveCount === 0) {
     windowState = "ONLY_INCONCLUSIVE";
   } else {
     windowState = "HAS_METRICS";
-    availabilityRatio = upCount / conclusiveCount;
+    availabilityRatioRaw = upCount / conclusiveCount;
+    availabilityRatio =
+      conclusiveProduct > 0 ? upProduct / conclusiveProduct : null;
   }
 
   latencyHistory.sort(
@@ -174,9 +192,11 @@ export function aggregateObservationsForSource(
     totalCount,
     conclusiveCount,
     inconclusiveCount,
+    maintenanceConclusiveCount,
     upCount,
     downCount,
     availabilityRatio,
+    availabilityRatioRaw,
     latencyMs,
     latencyHistory,
   };
