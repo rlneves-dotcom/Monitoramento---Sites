@@ -1,6 +1,6 @@
 # SPRINT-007 — Alertas internos e preferências
 
-**Estado:** EM_VALIDAÇÃO (entrega local; aguarda aceite GPT). Produto: GPT. Técnica: Cursor.
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-009 OK). Produto: GPT. Técnica: Cursor.
 
 ## Objetivo
 

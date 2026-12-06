@@ -12,6 +12,6 @@ Atualizada em 05/12/2026. Resumo de entrada; documentos vinculados são a fonte 
 - Sprint 004 concluída (aceite GPT 05/12/2026, HANDOFF-PROD-006 OK): gestão de revisores — `20-evidencia-sprint-004.md`, branch `cursor/sprint-004-revisores-c931`. Sem rede/deploy/gasto.
 - Sprint 005 concluída (aceite GPT 05/12/2026, HANDOFF-PROD-007 OK): `22-evidencia-sprint-005.md`, branch `cursor/sprint-005-planos-c931`. Vitest 44/44; build OK. Sem rede/deploy/gasto.
 - Sprint 006 concluída (aceite GPT 05/12/2026, HANDOFF-PROD-008 OK): `24-evidencia-sprint-006.md`, branch `cursor/sprint-006-saude-c931`. Vitest 48/48; build OK. Sem rede/deploy/gasto.
-- Sprint 007 entregue localmente (HANDOFF-PROD-009 GO): `26-evidencia-sprint-007.md`, branch `cursor/sprint-007-alertas-c931`. Vitest 51/51; build OK. Aguarda aceite GPT.
+- Sprint 007 concluída (aceite GPT 05/12/2026, HANDOFF-PROD-009 OK): `26-evidencia-sprint-007.md`, branch `cursor/sprint-007-alertas-c931`. Vitest 51/51; build OK. Sem rede/deploy/gasto.
 - Próxima: `25-sprint-007-alertas.md`, alertas internos e preferências sobre eventos sintéticos; HANDOFF-PROD-009.
 - Diretriz permanente: SEO/descoberta em Google, buscadores e IA desde a concepção. GPT estratégico `agents/gpt-seo.md`, Cursor técnico `agents/seo-tecnico.md`; manifestação por sprint e aceite quando aplicável. Comunicar ao Cursor no próximo handoff disponível; sem alterar wake 60 min.
