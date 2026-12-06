@@ -49,6 +49,8 @@ export const MICROCOPY_ALERTS = {
   siteMuteUnmute: "Reativar avisos",
   siteMuteActive: "Avisos deste site silenciados para você.",
   siteMuteInactive: "Avisos deste site ativos para você.",
+  /** Selo na lista `/sites` (SPRINT-067) — texto curto, independente da cor. */
+  siteMuteListBadge: "Avisos silenciados",
   siteMutedOk: "Avisos deste site silenciados.",
   siteUnmutedOk: "Avisos deste site reativados.",
 } as const;
@@ -634,6 +636,49 @@ export async function getSiteAlertMute(
     select: { id: true },
   });
   return { muted: row != null };
+}
+
+/** Intersecta mutes com sites permitidos (helper puro — SPRINT-067). */
+export function collectMutedSiteIds(
+  muteRows: { siteId: string }[],
+  allowedSiteIds: Iterable<string>,
+): Set<string> {
+  const allowed = new Set(allowedSiteIds);
+  const out = new Set<string>();
+  for (const row of muteRows) {
+    if (allowed.has(row.siteId)) out.add(row.siteId);
+  }
+  return out;
+}
+
+/**
+ * Mutes do usuário para os sites exibidos (lote). Membership + só sites da org.
+ */
+export async function listMutedSiteIdsForUser(
+  userId: string,
+  organizationId: string,
+  siteIds: string[],
+): Promise<Set<string>> {
+  await requireMembership(userId, organizationId);
+  const unique = [...new Set(siteIds.filter(Boolean))];
+  if (unique.length === 0) return new Set();
+
+  const allowed = await prisma.site.findMany({
+    where: { organizationId, id: { in: unique } },
+    select: { id: true },
+  });
+  const allowedIds = allowed.map((s) => s.id);
+  if (allowedIds.length === 0) return new Set();
+
+  const rows = await prisma.alertSiteMute.findMany({
+    where: {
+      organizationId,
+      userId,
+      siteId: { in: allowedIds },
+    },
+    select: { siteId: true },
+  });
+  return collectMutedSiteIds(rows, allowedIds);
 }
 
 /**

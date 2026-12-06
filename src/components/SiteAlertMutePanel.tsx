@@ -1,6 +1,20 @@
 import { setSiteAlertMutedAction } from "@/lib/alert-actions";
 import { MICROCOPY_ALERTS } from "@/lib/alerts";
 
+/** Selo somente leitura na lista `/sites` (SPRINT-067). */
+export function SiteAlertMutedBadge() {
+  return (
+    <p
+      className="site-alert-muted-seal"
+      role="status"
+      data-site-mute="muted"
+      aria-label={MICROCOPY_ALERTS.siteMuteListBadge}
+    >
+      {MICROCOPY_ALERTS.siteMuteListBadge}
+    </p>
+  );
+}
+
 export function SiteAlertMutePanel({
   organizationId,
   siteId,

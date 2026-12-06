@@ -35,6 +35,7 @@ import {
   SiteHealthHomeSummary,
   UnclassifiedHealthBadge,
 } from "@/components/SiteHealthHomeSummary";
+import { SiteAlertMutedBadge } from "@/components/SiteAlertMutePanel";
 import {
   SitesHealthFilter,
   SitesHealthFilterItem,
@@ -45,6 +46,7 @@ import {
   type OpenIncidentNotesSummary,
   type OpenIncidentRef,
 } from "@/lib/incident-manual-notes";
+import { listMutedSiteIdsForUser } from "@/lib/alerts";
 import { MICROCOPY_PLAN } from "@/lib/plans";
 import { getOrgSiteStats, listSitesForOrg, MICROCOPY } from "@/lib/sites";
 import { sortSitesByHealthFailureFirst } from "@/lib/sites-health-filter";
@@ -84,6 +86,7 @@ export default async function SitesPage({
   let sites: Awaited<ReturnType<typeof listSitesForOrg>> = [];
   let stats: Awaited<ReturnType<typeof getOrgSiteStats>> | null = null;
   let healthMap: Awaited<ReturnType<typeof getOrgHealthSummaries>> = new Map();
+  let mutedSiteIds = new Set<string>();
   let onboarding: OnboardingView = onboardingUnavailable();
   let sitesLoadFailed = false;
 
@@ -107,6 +110,11 @@ export default async function SitesPage({
         };
       }),
     ).map((entry) => siteById.get(entry.siteId)!);
+    mutedSiteIds = await listMutedSiteIdsForUser(
+      user.id,
+      orgId,
+      sites.map((s) => s.id),
+    );
     onboarding = deriveOnboardingProgress({
       organizationCount: 1,
       siteCount: sites.length,
@@ -333,6 +341,9 @@ export default async function SitesPage({
                       <p className={`badge ${site.active ? "" : "inactive"}`}>
                         {statusLabel}
                       </p>
+                      {mutedSiteIds.has(site.id) ? (
+                        <SiteAlertMutedBadge />
+                      ) : null}
                       {homeRow ? (
                         <SiteHealthHomeSummary row={homeRow} />
                       ) : (

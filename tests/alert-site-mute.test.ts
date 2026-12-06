@@ -5,6 +5,7 @@ import {
   ALERT_PREF_KEY,
   MICROCOPY_ALERTS,
   alertPrefKeyLabel,
+  collectMutedSiteIds,
   emitInternalAlertsForIncident,
   getSiteAlertMute,
   setSiteAlertMuted,
@@ -22,6 +23,19 @@ describe("SPRINT-052 site mute helpers", () => {
     expect(siteAlertMuteFlash("mute")).toBe(MICROCOPY_ALERTS.siteMutedOk);
     expect(siteAlertMuteFlash("unmute")).toBe(MICROCOPY_ALERTS.siteUnmutedOk);
     expect(siteAlertMuteFlash("other")).toBeNull();
+  });
+});
+
+describe("SPRINT-067 collectMutedSiteIds", () => {
+  it("intersecta mutes com sites permitidos; ignora fora do escopo", () => {
+    expect(MICROCOPY_ALERTS.siteMuteListBadge).toBe("Avisos silenciados");
+    const set = collectMutedSiteIds(
+      [{ siteId: "a" }, { siteId: "x" }, { siteId: "b" }],
+      ["a", "b", "c"],
+    );
+    expect([...set].sort()).toEqual(["a", "b"]);
+    expect(collectMutedSiteIds([], ["a"]).size).toBe(0);
+    expect(collectMutedSiteIds([{ siteId: "a" }], []).size).toBe(0);
   });
 });
 
