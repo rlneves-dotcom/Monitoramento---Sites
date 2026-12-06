@@ -38,10 +38,10 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Comparação de saúde entre sites da organização | **Concluída** SPRINT-045 (HANDOFF-PROD-052 OK @ `27e5c8a`). |
 | — | Exportação CSV da linha do tempo do incidente | **Concluída** SPRINT-046 (HANDOFF-PROD-053 OK @ `468c134`). |
 | — | Anotações manuais no incidente | **Concluída** SPRINT-047 (HANDOFF-PROD-054 OK @ `9b20fce`). |
-| 1 | Histórico de preferências de avisos | Registro local de mudanças nas preferências de avisos do usuário; sem canal externo. |
-| 2 | Marcação local de falso positivo em alerta | Marcar aviso interno como falso positivo só no histórico local; sem canal externo. |
-| 3 | Filtro da linha do tempo por tipo de evento | Filtrar a timeline unificada por OBSERVATION / EVIDENCE / ALERT na UI local; sem rede. |
-| 4 | Resumo local de anotações por incidente na lista de sites | Contagem/preview local das anotações do incidente aberto na lista autenticada; sem rede. |
+| — | Histórico de preferências de avisos | **Promovida** a SPRINT-048 (HANDOFF-PROD-055, docs 109); EM_REVISÃO, sem GO. |
+| 1 | Marcação local de falso positivo em alerta | Marcar aviso interno como falso positivo só no histórico local; sem canal externo. |
+| 2 | Filtro da linha do tempo por tipo de evento | Filtrar a timeline unificada por OBSERVATION / EVIDENCE / ALERT na UI local; sem rede. |
+| 3 | Resumo local de anotações por incidente na lista de sites | Contagem/preview local das anotações do incidente aberto na lista autenticada; sem rede. |
 
 ## Reposição antecipada
 
