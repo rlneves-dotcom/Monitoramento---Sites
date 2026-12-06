@@ -1,5 +1,5 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: SPRINT-032 proposta materializada em docs/77-sprint-032-relatorio-gerencial.md (HANDOFF-PROD-039). Aguarda ACORDADA + GO explícito; sem implementação.
+Sucessor condicional pós-aceite SPRINT-032 (HANDOFF-PROD-039): experiência de onboarding — ver backlog #1.
 
-Sucessor condicional pós-aceite (não autorizado): experiência de onboarding — ver backlog #1.
+Sem implementação até ACORDADA + GO explícito no próximo ciclo de continuidade.

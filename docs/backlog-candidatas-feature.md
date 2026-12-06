@@ -22,10 +22,12 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Histórico de recuperação | **Concluída** SPRINT-029 (HANDOFF-PROD-036 OK). |
 | — | Consumo e franquias | **Concluída** SPRINT-030 (HANDOFF-PROD-037 OK). |
 | — | Preferências de retenção e privacidade | **Concluída** SPRINT-031 (HANDOFF-PROD-038 OK). |
-| — | Relatório gerencial | **Promovida** a SPRINT-032 (HANDOFF-PROD-039, doc 77); EM_REVISÃO. |
+| — | Relatório gerencial | **Em entrega** SPRINT-032 (HANDOFF-PROD-039, docs 77–78); aguarda aceite. |
 | 1 | Experiência de onboarding | Orientação guiada para cadastro, autorização e configuração, inclusive estados de recursos ainda não disponíveis. |
 | 2 | Administração comercial local | Estado de plano e histórico de consumo para suporte, sem transação real, cobrança ou alteração de preços. |
 | 3 | Validação de piloto | Checklist local de prontidão, qualidade, capacidade e custo; nenhuma publicação ou provisionamento sem aprovação. |
+| 4 | Alertas observacionais com deduplicação | Agrupar e silenciar alertas repetidos no período com dados locais; sem canal externo pago nem publicação. |
+| 5 | Hipóteses assistidas de diagnóstico | Sugerir hipóteses a partir de evidências já importadas; revisão humana obrigatória; sem alteração automática. |
 
 ## Reposição antecipada
 

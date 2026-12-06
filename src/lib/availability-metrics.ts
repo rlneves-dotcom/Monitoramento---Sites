@@ -51,6 +51,10 @@ export type SourceAvailabilityMetrics = {
   maintenanceConclusiveCount: number;
   upCount: number;
   downCount: number;
+  /** Conclusivas fora de manutenção (denominador de produto / gerencial). */
+  productConclusiveCount: number;
+  /** UP fora de manutenção (numerador de disponibilidade de produto). */
+  productUpCount: number;
   /** Disponibilidade de produto: UP / conclusivas fora de manutenção */
   availabilityRatio: number | null;
   /** Série bruta: UP / todas as conclusivas (inclui manutenção) */
@@ -197,6 +201,8 @@ export function aggregateObservationsForSource(
     maintenanceConclusiveCount,
     upCount,
     downCount,
+    productConclusiveCount: conclusiveProduct,
+    productUpCount: upProduct,
     availabilityRatio,
     availabilityRatioRaw,
     latencyMs,

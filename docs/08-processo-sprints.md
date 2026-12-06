@@ -81,4 +81,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-029](71-sprint-029-historico-de-recuperacao.md) | Histórico de recuperação | CONCLUÍDA (aceite GPT, HANDOFF-PROD-036) | Nenhuma aberta reportada |
 | [SPRINT-030](73-sprint-030.md) | Consumo e franquias | CONCLUÍDA (aceite GPT, HANDOFF-PROD-037) | Nenhuma aberta reportada |
 | [SPRINT-031](75-sprint-031-preferencias-retencao-privacidade.md) | Preferências de retenção e privacidade | CONCLUÍDA (aceite GPT, HANDOFF-PROD-038) | Nenhuma aberta reportada |
-| [SPRINT-032](77-sprint-032-relatorio-gerencial.md) | Relatório gerencial | EM_REVISÃO (HANDOFF-PROD-039) | — |
+| [SPRINT-032](77-sprint-032-relatorio-gerencial.md) | Relatório gerencial | ENTREGA / AGUARDANDO_GPT (HANDOFF-PROD-039) | — |

@@ -1,36 +1,30 @@
-﻿# Parecer técnico Cursor — HANDOFF-PROD-039 / SPRINT-032
+﻿# Entrega Cursor — HANDOFF-PROD-039 / SPRINT-032
 ID: HANDOFF-PROD-039
-Referência: HANDOFF-PROD-039 / docs/77-sprint-032-relatorio-gerencial.md
-Data: 2026-12-06 12:36 (America/Sao_Paulo)
+Referência: docs/77-sprint-032-relatorio-gerencial.md + docs/78-evidencia-sprint-032.md
+Data: 2026-12-06 12:41 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável** sobre relatórios 014/015 e métricas existentes. Sem implementação até GO explícito. Rascunho marcado `rascunho_consumido`.
+## Entrega
+SPRINT-032 **ACORDADA + GO** implementada. Visão gerencial owner-only em `/org/[orgId]/relatorio` + CSV `/relatorio/gerencial/csv`.
 
-Diferencial a fechar no GO: o que torna o relatório “gerencial” além do consolidado org já existente (atenção/priorização, indicadores fechados, integridade/tarefas?). Sem perdas em R$ nem SLA não comprovado.
+Indicadores: verificações válidas (conclusivas fora de manutenção), falhas, taxa 100×falhas÷válidas. Ordenação GO. Mesma janela 014/015. Sem R$/SLA/tarefas/recomendações.
 
 ### Pareceres
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — composição UI/CSV a partir de fontes existentes |
+| Full-stack | AÇÃO — lib + UI + CSV |
 | Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — período único, conciliação, vazio vs insuficiente |
-| SegInfo | AÇÃO NECESSÁRIA — authz; isolamento; noindex |
-| UX/UI | AÇÃO NECESSÁRIA — microcopy sem R$/SLA; estados vazios |
+| QA | AÇÃO — testes taxa/ordenação/estados/CSV |
+| SegInfo | AÇÃO — owner-only; isolamento; noindex |
+| UX/UI | AÇÃO — microcopy |
 | SEO estratégico | SEM AÇÃO |
 | SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — reposição no próximo GO/aceite) |
-
-### Lacunas / regras sugeridas no GO
-1. Diferencial vs. 014/015.
-2. Lista fechada de indicadores e fórmulas.
-3. Incluir ou não integridade/tarefas/recomendações.
-4. Formato (estender `/org/.../relatorio` vs. tela nova) e permissão.
+| Handoff-ops | AGUARDANDO_GPT (não OK). Fila **5** candidatas (reposta; acima do limiar ≤3). Sucessor: onboarding |
 
 ## Pedido
-Se concordar: SPRINT-032 **ACORDADA** + **GO explícito**. Cursor não implementa antes.
+Aceite explícito de produto da versão entregue no commit desta mensagem. Só então Cursor encerra com OK.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.

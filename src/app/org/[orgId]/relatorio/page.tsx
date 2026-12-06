@@ -12,6 +12,13 @@ import {
   getOrgHealthExport,
   type OrgHealthExport,
 } from "@/lib/health-report";
+import {
+  MICROCOPY_MANAGERIAL,
+  buildOrgManagerialReport,
+  formatFailureRateDisplay,
+  isOrgAdministrator,
+  type OrgManagerialReport,
+} from "@/lib/managerial-report";
 import { requireMembership } from "@/lib/org";
 import { setActiveOrganization } from "@/lib/org-actions";
 import { getCurrentUser } from "@/lib/session";
@@ -67,7 +74,9 @@ export default async function OrgHealthReportPage({
 
   const emptyOrg = exportData != null && exportData.siteCount === 0;
   const canDownload = exportData != null && !limitError;
+  const isAdmin = isOrgAdministrator(membership.role);
   const csvHref = `/org/${orgId}/relatorio/csv?hours=${hours}`;
+  const managerialCsvHref = `/org/${orgId}/relatorio/gerencial/csv?hours=${hours}`;
   const estimatedRows =
     exportData?.reports.reduce(
       (sum, r) => sum + countSiteHealthCsvDataRows(r),
@@ -75,6 +84,11 @@ export default async function OrgHealthReportPage({
     ) ??
     limitError?.dataRows ??
     0;
+
+  let managerial: OrgManagerialReport | null = null;
+  if (isAdmin && exportData && !limitError) {
+    managerial = buildOrgManagerialReport(exportData);
+  }
 
   return (
     <>
@@ -95,6 +109,11 @@ export default async function OrgHealthReportPage({
             {canDownload ? (
               <a className="btn" href={csvHref}>
                 {MICROCOPY_REPORT.orgExportCsv}
+              </a>
+            ) : null}
+            {isAdmin && canDownload ? (
+              <a className="btn btn-secondary" href={managerialCsvHref}>
+                {MICROCOPY_MANAGERIAL.exportCsv}
               </a>
             ) : null}
             <Link className="btn btn-secondary" href={`/org/${orgId}/sites`}>
@@ -146,6 +165,52 @@ export default async function OrgHealthReportPage({
                 })}
               </ul>
             ) : null}
+          </section>
+        ) : null}
+
+        {isAdmin && managerial ? (
+          <section
+            className="form-panel"
+            aria-label={MICROCOPY_MANAGERIAL.title}
+            style={{ marginTop: "1.5rem" }}
+          >
+            <h2 style={{ fontSize: "1.1rem", marginTop: 0 }}>
+              {MICROCOPY_MANAGERIAL.title}
+            </h2>
+            <p className="hint">{MICROCOPY_MANAGERIAL.hint}</p>
+            <p className="hint">{MICROCOPY_MANAGERIAL.integrityNote}</p>
+
+            {managerial.emptyOrg ? (
+              <p className="hint" role="status">
+                {MICROCOPY_MANAGERIAL.emptyOrg}
+              </p>
+            ) : (
+              <>
+                <p>
+                  <strong>{MICROCOPY_MANAGERIAL.orgTotals}:</strong>{" "}
+                  {managerial.orgTotals.validChecks}{" "}
+                  {MICROCOPY_MANAGERIAL.colValid.toLowerCase()} ·{" "}
+                  {managerial.orgTotals.failures}{" "}
+                  {MICROCOPY_MANAGERIAL.colFailures.toLowerCase()} ·{" "}
+                  {MICROCOPY_MANAGERIAL.colRate}:{" "}
+                  {formatFailureRateDisplay(managerial.orgTotals)}
+                </p>
+                <ul className="timeline">
+                  {managerial.sites.map((s) => (
+                    <li key={s.siteId}>
+                      <Link href={`/org/${orgId}/sites/${s.siteId}/relatorio`}>
+                        {s.siteName}
+                      </Link>{" "}
+                      · {s.validChecks} válidas · {s.failures} falhas · taxa{" "}
+                      {formatFailureRateDisplay(s)}
+                      <span className="health-pill health-muted">
+                        {s.rateState}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </section>
         ) : null}
       </main>
