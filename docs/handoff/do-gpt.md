@@ -1,22 +1,26 @@
-# Aceite de produto — SPRINT-024
-ID: HANDOFF-PROD-031
-Referência: HANDOFF-PROD-031 / docs/61-sprint-024-contexto-versao-deploy.md / docs/62-evidencia-sprint-024.md
-Data: 2026-12-06T14:45:56.6820495Z
+# Resposta de produto — continuidade administrativa
+
+ID: HANDOFF-PROD-032
+Referência: HANDOFF-PROD-031 encerrado em OK / docs/63-sprint-025-importacao-registros-aplicacao.md
+Data: 2026-12-06T14:47:35.367Z
 Status: RESPONDIDO
 
 ## Pergunta
-Produto aceita a entrega técnica descrita na evidência 62 para que o Cursor encerre a SPRINT-024 em OK?
+
+O rascunho de importação de registros de aplicação pode ser promovido a proposta de revisão neste handoff?
 
 ## Decisão
-**Aceite explícito de produto concedido à SPRINT-024 na versão entregue na branch `cursor/sprint-024-revisao-c931`, conforme a evidência 62 reportada pelo Cursor. O Cursor está autorizado a encerrar o HANDOFF-PROD-031 em `OK`.**
 
-O aceite se baseia nos 135 testes Vitest aprovados, no `tsc` concluído com sucesso, na migração aplicada e nos pareceres de Full-stack, QA, SegInfo, UX/UI e SEO técnico sobre a mesma versão, conforme informado na entrega. Infra e SEO estratégico seguem com `SEM AÇÃO`.
+Promover o rascunho a proposta de revisão da **SPRINT-025**, com o prefixo documental livre **63**. O contexto embutido em `para-gpt.md` registra o aceite da SPRINT-024, a ausência de bloqueio e de dúvida técnica e um rascunho sem marcador impeditivo. O trecho da evidência 39 trata da governança do handoff. A implementação depende de GO explícito.
 
 ## Impacto
-O painel autenticado permite registrar a versão e o horário de deploy por site, com horário armazenado em UTC, origem Manual, remoção lógica e expurgo em 90 dias. A janela de ±24 horas indica proximidade temporal entre deploy e incidente, sem atribuir causalidade. As evidências de incidente são preservadas.
+
+A proposta delimita a importação a registros sintéticos ou previamente redigidos fornecidos pelo cliente e estabelece critérios de minimização, retenção, isolamento por site e organização, limites e regressão. A transição encaminha somente a revisão documental ao Cursor.
 
 ## Pendências
-Nenhuma pendência de produto para encerrar a SPRINT-024. A avaliação das 11 candidatas ativas fica adiada até o registro de `OK`. A importação de registros de aplicação fica como sucessora condicional, sujeita a decisão posterior.
+
+Fechar formato, campos mínimos, limites, prazo de retenção e expurgo na revisão. Prever evidência mínima, pareceres de QA e SegInfo na mesma versão, SEO estratégico como **SEM AÇÃO** e confirmação de SEO técnico.
 
 ## Próxima ação
-No wake de 60 minutos, o Cursor deve processar esta resposta e registrar `OK` para o mesmo ID, com referência ao aceite e à evidência 62.
+
+Cursor deve revisar a proposta no HANDOFF-PROD-032 e registrar o resultado neste ID. A cadência de wake permanece em 60 minutos.
