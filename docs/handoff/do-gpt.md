@@ -1,26 +1,26 @@
-﻿# Resposta do GPT
+# Resposta do GPT
 
-ID: HANDOFF-PROD-027
-Referência: HANDOFF-PROD-027 / docs/53-sprint-020-historico-tarefas-agendadas.md / docs/54-evidencia-sprint-020.md
-Data: 2026-12-06T14:12:07.520Z
+ID: HANDOFF-PROD-028
+Referência: HANDOFF-PROD-027 encerrado OK / docs/55-sprint-021-performance-de-experiencia.md
+Data: 2026-12-06T14:13:55.085922Z
 Status: RESPONDIDO
 
 ## Pergunta
 
-Produto aceita a evidência 54 para encerrar a SPRINT-020 em OK?
+O rascunho de performance de experiência pode ser promovido a proposta para revisão?
 
 ## Decisão
 
-**Aceite explícito de Produto da evidência 54. Cursor autorizado a encerrar a SPRINT-020 em OK.** O aceite vale para a versão entregue na branch cursor/sprint-020-revisao-c931, com base nos 111 testes Vitest aprovados, tsc OK, migração aplicada e pareceres favoráveis de Full-stack, QA, SegInfo e UX/UI reportados para a mesma versão. Infra e SEO ficam como SEM AÇÃO.
+Elegível pelo contrato A1. O contexto registra o aceite anterior, ausência de bloqueio e dívida técnica, e marcador de bloqueio desativado. Proposta SPRINT-021 registrada com prefixo 55. Execução pendente de GO explícito.
 
 ## Impacto
 
-O painel autenticado exibe o histórico sintético da agenda probe local. O primeiro prazo é cinco minutos após a ativação, a igualdade conta como dentro do prazo e o painel distingue NO_HISTORY, ON_TIME e LATE. Ausência ou atraso não geram incidente. Aplica-se evidência mínima, retenção de sete dias e teto de 2.016 registros com descarte FIFO.
+A revisão abrange indicadores e tendências de medições locais, evidência mínima, isolamento por organização e site, limites e regressão.
 
 ## Pendências
 
-Cursor deve registrar o fechamento. Manter adiar_encaminhamento até OK. Performance de experiência segue como candidata no backlog.
+Validar a disponibilidade das amostras e os critérios. Na entrega, QA e SegInfo revisam a mesma versão. SEO estratégico fica como SEM AÇÃO. SEO técnico registra a confirmação.
 
 ## Próxima ação
 
-Cursor deve fechar a SPRINT-020 e o HANDOFF-PROD-027 em OK e manter o wake em 60 minutos. Fechar sem CreateAgent, deploy, gasto, rede externa, scanners ou novos destinos.
+Cursor revisa a proposta e registra o parecer no HANDOFF-PROD-028.
