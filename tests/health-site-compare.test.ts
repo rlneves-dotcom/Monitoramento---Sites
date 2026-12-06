@@ -3,6 +3,7 @@ import {
   COMPARE_MAX_SITES,
   MICROCOPY_COMPARE,
   canAddAnotherSelection,
+  canShowCompareShortcut,
   filterComparableSitesByName,
   listComparableSiteOptions,
   resolveCompareSelection,
@@ -48,5 +49,20 @@ describe("SPRINT-045 health site compare", () => {
     expect(MICROCOPY_COMPARE.emptyTooFew).toMatch(/dois sites ativos/i);
     expect(MICROCOPY_COMPARE.unavailable).toMatch(/indisponível/i);
     expect(MICROCOPY_COMPARE.missing).toMatch(/ausente/i);
+  });
+
+  it("atalho do cabeçalho: openLink e ≥2 ativos", () => {
+    expect(MICROCOPY_COMPARE.openLink).toMatch(/comparar/i);
+    expect(MICROCOPY_COMPARE.headerNeedTwo).toMatch(/dois sites ativos/i);
+    expect(canShowCompareShortcut(sites)).toBe(true);
+    expect(
+      canShowCompareShortcut([{ id: "a", name: "Alpha", active: true }]),
+    ).toBe(false);
+    expect(
+      canShowCompareShortcut([
+        { id: "a", name: "Alpha", active: true },
+        { id: "z", name: "Zeta", active: false },
+      ]),
+    ).toBe(false);
   });
 });

@@ -10,6 +10,8 @@ export const MICROCOPY_COMPARE = {
   title: "Comparação de saúde entre sites",
   hint: "Somente resumos locais já gravados — sem verificação sob demanda. Lacuna de dados não classifica saúde.",
   openLink: "Comparar saúde",
+  /** Cabeçalho `/sites` quando há menos de 2 ativos elegíveis (SPRINT-064). */
+  headerNeedTwo: "A comparação requer pelo menos dois sites ativos.",
   selectLabel: "Selecione de 2 a 4 sites ativos",
   searchLabel: "Buscar por nome",
   searchPlaceholder: "Filtrar sites…",
@@ -23,6 +25,13 @@ export const MICROCOPY_COMPARE = {
   backToSites: "Voltar aos sites",
   selectedOrder: "Ordem de seleção",
 } as const;
+
+/** Atalho do cabeçalho `/sites`: só com ≥ COMPARE_MIN_SITES ativos. */
+export function canShowCompareShortcut(
+  sites: Pick<Site, "id" | "name" | "active">[],
+): boolean {
+  return listComparableSiteOptions(sites).length >= COMPARE_MIN_SITES;
+}
 
 export type ComparableSiteOption = {
   id: string;

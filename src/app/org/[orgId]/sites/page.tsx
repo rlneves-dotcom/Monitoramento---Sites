@@ -49,6 +49,10 @@ import { MICROCOPY_PLAN } from "@/lib/plans";
 import { getOrgSiteStats, listSitesForOrg, MICROCOPY } from "@/lib/sites";
 import { sortSitesByHealthFailureFirst } from "@/lib/sites-health-filter";
 import { MICROCOPY_SITES_LIST_EXPORT } from "@/lib/sites-list-export";
+import {
+  MICROCOPY_COMPARE,
+  canShowCompareShortcut,
+} from "@/lib/health-site-compare";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -183,12 +187,14 @@ export default async function SitesPage({
             </p>
           </div>
           <div className="actions">
-            <Link
-              className="btn btn-secondary"
-              href={`/org/${orgId}/sites/comparar`}
-            >
-              Comparar saúde
-            </Link>
+            {!sitesLoadFailed && canShowCompareShortcut(sites) ? (
+              <Link
+                className="btn btn-secondary"
+                href={`/org/${orgId}/sites/comparar`}
+              >
+                {MICROCOPY_COMPARE.openLink}
+              </Link>
+            ) : null}
             {!sitesLoadFailed ? (
               <Link
                 className="btn btn-secondary"
@@ -224,6 +230,12 @@ export default async function SitesPage({
             </Link>
           </div>
         </div>
+
+        {!sitesLoadFailed && !canShowCompareShortcut(sites) ? (
+          <p className="hint" role="note" style={{ marginTop: "0.35rem" }}>
+            {MICROCOPY_COMPARE.headerNeedTwo}
+          </p>
+        ) : null}
 
         {!sitesLoadFailed ? (
           <p className="hint" role="note" style={{ marginTop: "0.35rem" }}>
