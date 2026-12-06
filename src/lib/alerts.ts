@@ -237,6 +237,64 @@ export function writeAlertReadFilterToSession(
   }
 }
 
+/** Prefixo sessionStorage do filtro de site da caixa (SPRINT-076). */
+export const ALERT_SITE_FILTER_SESSION_PREFIX = "alerts.siteFilter:";
+
+export function alertSiteFilterSessionKey(organizationId: string): string {
+  return `${ALERT_SITE_FILTER_SESSION_PREFIX}${organizationId}`;
+}
+
+/** Lê siteId salvo; ausente/vazio/falha → null. */
+export function readAlertSiteFilterFromSession(
+  organizationId: string,
+): string | null {
+  if (!organizationId) return null;
+  try {
+    const raw = sessionStorage.getItem(
+      alertSiteFilterSessionKey(organizationId),
+    );
+    const id = String(raw ?? "").trim();
+    return id || null;
+  } catch {
+    return null;
+  }
+}
+
+/** Grava siteId; null/vazio remove a chave. Falha engolida. */
+export function writeAlertSiteFilterToSession(
+  organizationId: string,
+  siteId: string | null | undefined,
+): void {
+  if (!organizationId) return;
+  try {
+    const key = alertSiteFilterSessionKey(organizationId);
+    const id = String(siteId ?? "").trim();
+    if (!id) {
+      sessionStorage.removeItem(key);
+    } else {
+      sessionStorage.setItem(key, id);
+    }
+  } catch {
+    // preferência permanece só em memória / URL
+  }
+}
+
+/**
+ * Mantém siteId só se estiver na lista permitida (já carregada).
+ * Caso contrário null (chamador remove chave).
+ */
+export function resolveStoredAlertSiteFilter(
+  storedSiteId: string | null | undefined,
+  allowedSiteIds: Iterable<string>,
+): string | null {
+  const id = String(storedSiteId ?? "").trim();
+  if (!id) return null;
+  const allowed = new Set(
+    [...allowedSiteIds].map((s) => String(s).trim()).filter(Boolean),
+  );
+  return allowed.has(id) ? id : null;
+}
+
 /** Monta href da caixa preservando filtro de leitura e site. */
 export function buildAvisosHref(
   organizationId: string,

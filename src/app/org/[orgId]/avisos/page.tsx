@@ -8,6 +8,11 @@ import { AlertMarkReadButton } from "@/components/AlertMarkReadButton";
 import { AlertPreferenceHistoryPanel } from "@/components/AlertPreferenceHistoryPanel";
 import { AlertPreferencesForm } from "@/components/AlertPreferencesForm";
 import { AlertReadFilterSessionSync } from "@/components/AlertReadFilterSessionSync";
+import {
+  AlertSiteFilterClearLink,
+  AlertSiteFilterForm,
+  AlertSiteFilterSessionSync,
+} from "@/components/AlertSiteFilterSessionSync";
 import { OrgAppHeader } from "@/components/OrgAppHeader";
 import {
   MICROCOPY_ALERTS,
@@ -115,8 +120,8 @@ export default async function AvisosPage({
           </div>
         ) : null}
 
-        <form
-          method="get"
+        <AlertSiteFilterForm
+          organizationId={orgId}
           action={`/org/${orgId}/avisos`}
           style={{ marginBottom: "1rem" }}
           aria-label={MICROCOPY_ALERTS.siteFilterLabel}
@@ -147,18 +152,23 @@ export default async function AvisosPage({
           {activeSiteId || siteScope.kind === "empty" ? (
             <>
               {" "}
-              <Link
+              <AlertSiteFilterClearLink
+                organizationId={orgId}
+                filtro={filter}
                 className="btn btn-secondary"
-                href={buildAvisosHref(orgId, { filtro: filter })}
               >
                 {MICROCOPY_ALERTS.siteFilterClear}
-              </Link>
+              </AlertSiteFilterClearLink>
             </>
           ) : null}
-        </form>
+        </AlertSiteFilterForm>
 
         <Suspense fallback={null}>
           <AlertReadFilterSessionSync organizationId={orgId} />
+          <AlertSiteFilterSessionSync
+            organizationId={orgId}
+            allowedSiteIds={sites.map((s) => s.id)}
+          />
         </Suspense>
 
         <p className="actions" style={{ marginBottom: "1rem" }}>
