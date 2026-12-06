@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { AlertMarkReadButton } from "@/components/AlertMarkReadButton";
+import { AlertPreferenceHistoryPanel } from "@/components/AlertPreferenceHistoryPanel";
 import { AlertPreferencesForm } from "@/components/AlertPreferencesForm";
 import { OrgAppHeader } from "@/components/OrgAppHeader";
 import {
@@ -9,6 +10,7 @@ import {
   alertKindLabel,
   buildAvisosHref,
   getAlertPreferences,
+  listAlertPreferenceHistory,
   listAlertsForUser,
   resolveAlertSiteScope,
   type AlertReadFilter,
@@ -52,13 +54,14 @@ export default async function AvisosPage({
   const activeSiteId =
     siteScope.kind === "site" ? siteScope.siteId : null;
 
-  const [alerts, prefs] = await Promise.all([
+  const [alerts, prefs, prefsHistory] = await Promise.all([
     siteScope.kind === "empty"
       ? Promise.resolve([])
       : listAlertsForUser(user.id, orgId, filter, {
           siteId: activeSiteId,
         }),
     getAlertPreferences(user.id, orgId),
+    listAlertPreferenceHistory(user.id, orgId),
   ]);
 
   const success =
@@ -224,6 +227,7 @@ export default async function AvisosPage({
             notifyConfirmed={prefs.notifyConfirmed}
             notifyRecovered={prefs.notifyRecovered}
           />
+          <AlertPreferenceHistoryPanel history={prefsHistory} />
         </section>
       </main>
     </>

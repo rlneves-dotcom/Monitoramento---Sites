@@ -31,7 +31,81 @@ export const MICROCOPY_ALERTS = {
   siteFilterClear: "Limpar filtro de site",
   unreadZero: "Nenhum aviso não lido",
   unreadUnavailable: "Contagem de avisos indisponível",
+  prefsHistoryTitle: "Histórico de preferências",
+  prefsHistoryHint:
+    "Alterações salvas nesta organização. Consulta local — não altera preferências atuais.",
+  prefsHistoryEmpty: "Nenhuma alteração registrada ainda.",
+  prefsHistoryMore: "Há alterações mais antigas além desta página.",
+  prefsKeyConfirmed: "Avisar incidentes confirmados",
+  prefsKeyRecovered: "Avisar recuperações",
 } as const;
+
+export const ALERT_PREF_KEY = {
+  notifyConfirmed: "notifyConfirmed",
+  notifyRecovered: "notifyRecovered",
+} as const;
+
+export type AlertPrefKey =
+  (typeof ALERT_PREF_KEY)[keyof typeof ALERT_PREF_KEY];
+
+export const ALERT_PREF_HISTORY_PAGE_SIZE = 50;
+export const ALERT_PREF_HISTORY_TZ = "America/Sao_Paulo";
+
+export type AlertPrefSnapshot = {
+  notifyConfirmed: boolean;
+  notifyRecovered: boolean;
+};
+
+export type AlertPrefDiff = {
+  preferenceKey: AlertPrefKey;
+  previousValue: boolean;
+  newValue: boolean;
+};
+
+/** Diff efetivo: uma entrada por chave que mudou. */
+export function diffAlertPreferenceChanges(
+  previous: AlertPrefSnapshot,
+  next: AlertPrefSnapshot,
+): AlertPrefDiff[] {
+  const out: AlertPrefDiff[] = [];
+  if (previous.notifyConfirmed !== next.notifyConfirmed) {
+    out.push({
+      preferenceKey: ALERT_PREF_KEY.notifyConfirmed,
+      previousValue: previous.notifyConfirmed,
+      newValue: next.notifyConfirmed,
+    });
+  }
+  if (previous.notifyRecovered !== next.notifyRecovered) {
+    out.push({
+      preferenceKey: ALERT_PREF_KEY.notifyRecovered,
+      previousValue: previous.notifyRecovered,
+      newValue: next.notifyRecovered,
+    });
+  }
+  return out;
+}
+
+export function alertPrefKeyLabel(key: string): string {
+  if (key === ALERT_PREF_KEY.notifyConfirmed) {
+    return MICROCOPY_ALERTS.prefsKeyConfirmed;
+  }
+  if (key === ALERT_PREF_KEY.notifyRecovered) {
+    return MICROCOPY_ALERTS.prefsKeyRecovered;
+  }
+  return key;
+}
+
+export function formatAlertPrefHistoryAt(at: Date): string {
+  return `${at.toLocaleString("pt-BR", {
+    timeZone: ALERT_PREF_HISTORY_TZ,
+    dateStyle: "short",
+    timeStyle: "medium",
+  })} (${ALERT_PREF_HISTORY_TZ})`;
+}
+
+export function formatAlertPrefBool(value: boolean): string {
+  return value ? "ativado" : "desativado";
+}
 
 export function unreadBadgeAriaLabel(count: number): string {
   return count === 1 ? "1 aviso não lido" : `${count} avisos não lidos`;
@@ -352,19 +426,91 @@ export async function setAlertPreferences(
   input: { notifyConfirmed: boolean; notifyRecovered: boolean },
 ) {
   await requireMembership(userId, organizationId);
-  return prisma.alertPreference.upsert({
-    where: { organizationId_userId: { organizationId, userId } },
-    create: {
-      organizationId,
-      userId,
+
+  return prisma.$transaction(async (tx) => {
+    const existing = await tx.alertPreference.findUnique({
+      where: { organizationId_userId: { organizationId, userId } },
+    });
+    const previous: AlertPrefSnapshot = {
+      notifyConfirmed: existing?.notifyConfirmed ?? true,
+      notifyRecovered: existing?.notifyRecovered ?? true,
+    };
+    const next: AlertPrefSnapshot = {
       notifyConfirmed: input.notifyConfirmed,
       notifyRecovered: input.notifyRecovered,
-    },
-    update: {
-      notifyConfirmed: input.notifyConfirmed,
-      notifyRecovered: input.notifyRecovered,
-    },
+    };
+    const diffs = diffAlertPreferenceChanges(previous, next);
+
+    const pref = await tx.alertPreference.upsert({
+      where: { organizationId_userId: { organizationId, userId } },
+      create: {
+        organizationId,
+        userId,
+        notifyConfirmed: next.notifyConfirmed,
+        notifyRecovered: next.notifyRecovered,
+      },
+      update: {
+        notifyConfirmed: next.notifyConfirmed,
+        notifyRecovered: next.notifyRecovered,
+      },
+    });
+
+    if (diffs.length > 0) {
+      await tx.alertPreferenceChange.createMany({
+        data: diffs.map((d) => ({
+          organizationId,
+          userId,
+          preferenceKey: d.preferenceKey,
+          previousValue: d.previousValue,
+          newValue: d.newValue,
+        })),
+      });
+    }
+
+    return { pref, changesRecorded: diffs.length };
   });
+}
+
+export type AlertPreferenceHistoryItem = {
+  id: string;
+  preferenceKey: string;
+  previousValue: boolean;
+  newValue: boolean;
+  createdAt: Date;
+};
+
+export type AlertPreferenceHistoryView = {
+  items: AlertPreferenceHistoryItem[];
+  hasMore: boolean;
+  limit: number;
+};
+
+/**
+ * Histórico do próprio usuário na org — membership; ≤50; sem escrita.
+ */
+export async function listAlertPreferenceHistory(
+  userId: string,
+  organizationId: string,
+): Promise<AlertPreferenceHistoryView> {
+  await requireMembership(userId, organizationId);
+  const rows = await prisma.alertPreferenceChange.findMany({
+    where: { organizationId, userId },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    take: ALERT_PREF_HISTORY_PAGE_SIZE + 1,
+  });
+  const hasMore = rows.length > ALERT_PREF_HISTORY_PAGE_SIZE;
+  const page = hasMore ? rows.slice(0, ALERT_PREF_HISTORY_PAGE_SIZE) : rows;
+  return {
+    items: page.map((r) => ({
+      id: r.id,
+      preferenceKey: r.preferenceKey,
+      previousValue: r.previousValue,
+      newValue: r.newValue,
+      createdAt: r.createdAt,
+    })),
+    hasMore,
+    limit: ALERT_PREF_HISTORY_PAGE_SIZE,
+  };
 }
 
 export function alertErrorMessage(code: string): string | null {

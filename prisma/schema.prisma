@@ -27,8 +27,9 @@ model User {
   invitesAccepted       OrganizationInvite[] @relation("InviteAcceptor")
   loginAttempts         LoginAttempt[]
   internalAlerts        InternalAlert[]
-  alertPreferences      AlertPreference[]
-  alertEmissions        AlertEmission[]
+  alertPreferences       AlertPreference[]
+  alertEmissions         AlertEmission[]
+  alertPreferenceChanges AlertPreferenceChange[]
 }
 
 model LoginAttempt {
@@ -79,8 +80,9 @@ model Organization {
   memberEvents     MembershipEvent[]
   planEvents       PlanChangeEvent[]
   internalAlerts   InternalAlert[]
-  alertPreferences AlertPreference[]
-  alertEmissions   AlertEmission[]
+  alertPreferences       AlertPreference[]
+  alertEmissions         AlertEmission[]
+  alertPreferenceChanges AlertPreferenceChange[]
 }
 
 model PlanChangeEvent {
@@ -693,6 +695,23 @@ model AlertPreference {
   user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([organizationId, userId])
+}
+
+/// Histórico append-only de preferências de avisos (SPRINT-048) — sem canal externo
+model AlertPreferenceChange {
+  id             String   @id @default(cuid())
+  organizationId String
+  userId         String
+  /// notifyConfirmed | notifyRecovered
+  preferenceKey  String
+  previousValue  Boolean
+  newValue       Boolean
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, userId, createdAt])
 }
 
 /// Controle de janela de emissão (SPRINT-036) — 60 min por incidentId|kind
