@@ -18,6 +18,7 @@ import { LocalProbeSchedulePanel } from "@/components/LocalProbeSchedulePanel";
 import { ScheduleTaskHistoryPanel } from "@/components/ScheduleTaskHistoryPanel";
 import { SyntheticCommercePanel } from "@/components/SyntheticCommercePanel";
 import { IncidentEvidencePanel } from "@/components/IncidentEvidencePanel";
+import { VersionDeployContextPanel } from "@/components/VersionDeployContextPanel";
 import { MaintenanceWindowsPanel } from "@/components/MaintenanceWindowsPanel";
 import { SiteAvailabilityMetricsPanel } from "@/components/SiteAvailabilityMetrics";
 import { getSiteAvailabilityMetrics } from "@/lib/availability-metrics";
@@ -42,6 +43,7 @@ import {
   listStepResultsForSite,
 } from "@/lib/synthetic-commerce";
 import { listActiveEvidenceForSite } from "@/lib/incident-evidence";
+import { listActiveVersionDeploysForSite } from "@/lib/version-deploy-context";
 import {
   listMaintenanceWindowsForSite,
   MICROCOPY_MAINTENANCE,
@@ -117,6 +119,7 @@ export default async function SiteDetailPage({
     commerceJourneys,
     commerceResults,
     incidentEvidences,
+    versionDeploys,
     scheduleHistory,
   ] = await Promise.all([
     getSiteHealthSummary(user.id, orgId, site),
@@ -131,6 +134,7 @@ export default async function SiteDetailPage({
     listJourneysForSite(user.id, orgId, siteId).catch(() => []),
     listStepResultsForSite(user.id, orgId, siteId).catch(() => []),
     listActiveEvidenceForSite(user.id, orgId, siteId).catch(() => []),
+    listActiveVersionDeploysForSite(user.id, orgId, siteId).catch(() => []),
     localProbe
       ? getLatestScheduleHistoryView(user.id, orgId, siteId)
       : Promise.resolve({ schedule: null, live: null, signals: [] }),
@@ -256,6 +260,12 @@ export default async function SiteDetailPage({
             siteId={site.id}
             incidents={incidents}
             evidences={incidentEvidences}
+          />
+          <VersionDeployContextPanel
+            organizationId={orgId}
+            siteId={site.id}
+            records={versionDeploys}
+            incidents={incidents}
           />
           {!health.eligible ? (
             <div className="alert alert-warning" role="status">

@@ -207,10 +207,40 @@ model Site {
   syntheticSteps       SyntheticCommerceStep[]
   syntheticStepResults SyntheticCommerceStepResult[]
   incidentEvidences    IncidentEvidence[]
+  versionDeployContexts SiteVersionDeployContext[]
 
   @@unique([organizationId, hostnameNormalized])
   @@index([organizationId, active])
   @@index([organizationId, authorizationStatus])
+}
+
+/// Metadados locais de versão/deploy do site (SPRINT-024) — sem rede/causalidade
+model SiteVersionDeployContext {
+  id                 String    @id @default(cuid())
+  organizationId     String
+  siteId             String
+  /// ≤ 80 chars (aplicação); vazio após purge de conteúdo
+  versionLabel       String
+  /// ≤ 280 chars (aplicação)
+  notes              String?
+  /// Nesta entrega: sempre "Manual"
+  source             String    @default("Manual")
+  /// Horário do deploy em UTC
+  deployedAt         DateTime
+  /// Fuso informado na entrada (ex. America/Sao_Paulo)
+  deployedAtTimezone String
+  createdByUserId    String?
+  removedAt          DateTime?
+  removedByUserId    String?
+  /// Após 90 dias do deployedAt: conteúdo limpo; metadados de auditoria preservados
+  contentPurgedAt    DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, siteId, removedAt, deployedAt])
+  @@index([siteId, deployedAt])
 }
 
 /// Jornada comercial sintética por site (SPRINT-022) — sem rede/credenciais

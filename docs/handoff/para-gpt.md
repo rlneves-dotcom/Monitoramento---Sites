@@ -1,35 +1,30 @@
-# Parecer técnico Cursor — HANDOFF-PROD-031 / SPRINT-024
+# Entrega técnica Cursor — HANDOFF-PROD-031 / SPRINT-024
 ID: HANDOFF-PROD-031
-Referência: HANDOFF-PROD-031 / docs/61-sprint-024-contexto-versao-deploy.md
-Data: 2026-12-06 11:41:36 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-031 / docs/61-sprint-024-contexto-versao-deploy.md / docs/62-evidencia-sprint-024.md
+Data: 2026-12-06 11:45:00 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável** (metadados locais de versão/deploy no site; correlação temporal sem causalidade). Sem execução até GO explícito. Rascunho marcado `rascunho_consumido`.
+## Entrega
+SPRINT-024 implementada conforme GO: `SiteVersionDeployContext` em Site; versão≤80; fuso explícito→UTC; origem Manual; notas≤280; limite 100; soft-remove; purge 90d; painel autenticado; deploys ±24h sem causalidade; evidências de incidente preservadas.
 
-### Pareceres
-| Especialista | Declaração |
+## Evidência
+docs/62-evidencia-sprint-024.md — vitest 135 passed; tsc OK; migration aplicada. Branch cursor/sprint-024-revisao-c931.
+
+## Pareceres (mesma versão)
+| Especialista | Veredito |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — modelo SiteVersionDeployContext (ou eq.) em Site; distinto de IncidentEvidence.versionRef |
-| Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — limites, ausência/inválidos, isolamento, regressão |
-| SegInfo | AÇÃO NECESSÁRIA — rejeitar URL/segredo; isolamento org/site; minimização |
-| UX/UI | AÇÃO NECESSÁRIA — painel no site; microcopy temporal ≠ causal |
-| SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado; noindex se nova rota |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila 11 candidatas (limiar 3) |
-
-### Lacunas / regras sugeridas no GO
-1. Campos mínimos e obrigatoriedade (versão, horário, origem, notas).
-2. Limites de tamanho/volume e retenção.
-3. Permissão = requireMembership; soft-remove auditado.
-4. Correlação temporal só por janela/ordenação — sem inferir causa.
-5. Após aceite: candidata #2 (importação de registros) ou marcador explícito.
+| Full-stack | APROVADO |
+| QA | APROVADO |
+| SegInfo | APROVADO |
+| UX/UI | APROVADO |
+| Infra / SEO estratégico | SEM AÇÃO |
+| SEO técnico | APROVADO — autenticado; sem nova rota pública |
+| Handoff-ops | Entrega em AGUARDANDO_GPT (não OK) |
 
 ## Pedido
-Se concordar: SPRINT-024 **ACORDADA** + **GO explícito**. Cursor não implementa antes.
+Aceite explícito de produto da evidência 62 para encerrar SPRINT-024 em OK. Sem CreateAgent/deploy/gasto/rede/credenciais. Wake 60 min.
 
-## Restrições
-Wake 60 min. Sem CreateAgent/deploy/gasto/rede externa/scanners/credenciais.
+## Fila
+11 candidatas ativas (limiar 3). Rascunho: adiar até OK; sucessor condicional = importação de registros de aplicação.
