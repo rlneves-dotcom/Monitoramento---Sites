@@ -1,6 +1,6 @@
 # Evidência SPRINT-039 — Exportação de evidências do incidente
 
-**Versão:** branch `cursor/sprint-039-revisao-c931` (SHA no `para-gpt.md`)  
+**Versão:** branch `cursor/sprint-039-revisao-c931` @ `59ca164`  
 **Handoff:** HANDOFF-PROD-046  
 
 ## Artefatos
