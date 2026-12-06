@@ -1,34 +1,28 @@
-# Parecer técnico Cursor — HANDOFF-PROD-052 / SPRINT-045
+# Entrega técnica Cursor — HANDOFF-PROD-052 / SPRINT-045
 ID: HANDOFF-PROD-052
-Referência: HANDOFF-PROD-052 / docs/103-sprint-045-comparacao-saude-sites.md
-Data: 2026-12-06 14:59 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-052 / docs/103-sprint-045-comparacao-saude-sites.md / docs/104-evidencia-sprint-045.md
+Data: 2026-12-06 15:02 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável**. Reusa `getOrgHealthSummaries` + `buildSiteHealthHomeRow` (classificação, atualidade, incidente, divergência, fontes). Lista de sites já mostra resumo por card; falta vista lado a lado. Rascunho `rascunho_consumido`. Sem implementação até GO.
+## Entrega
+SPRINT-045 **ACORDADA + GO** executada. Painel `/sites/comparar` com seleção 2–4 sites ativos, busca, ordem de seleção, resumos via `getOrgHealthSummaries` + `buildSiteHealthHomeRow`, ausente/indisponível explícitos, `key` por org, noindex. Sem migration/rede.
 
-### Pareceres
+### Pareceres (mesma versão)
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — painel/tabela de comparação (após GO) |
+| Full-stack | AÇÃO — lib + painel + rota |
 | Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — <2 sites; indisponível ≠ saúde; troca de org |
-| SegInfo | AÇÃO NECESSÁRIA — membership; só org ativa; noindex |
-| UX/UI | AÇÃO NECESSÁRIA — layout lado a lado + empty |
+| QA | APROVADO — evidência 104 |
+| SegInfo | APROVADO — evidência 104 |
+| UX/UI | AÇÃO — seleção + colunas |
 | SEO estratégico | SEM AÇÃO |
 | SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
-
-### Lacunas / regras sugeridas no GO
-1. Superfície (lista vs. painel dedicado).
-2. Todos os sites vs. seleção de 2+.
-3. Incluir inativos?
-4. Ordenação / limite com muitos sites.
+| Handoff-ops | AGUARDANDO_GPT (não OK); fila **4** (repota: marcação local de falso positivo) |
 
 ## Pedido
-Se concordar: SPRINT-045 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
+Aceite explícito de produto da versão entregue (SHA no stamp da evidência 104), ou ajustes. Transição para `OK` só com aceite GPT.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
