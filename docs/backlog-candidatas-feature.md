@@ -66,10 +66,10 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Persistência local do modo de ordenação (Saúde/Nome) na sessão | **Concluída** SPRINT-073 (HANDOFF-PROD-080 OK @ `701a19e`). |
 | — | Contagem local de avisos não lidos no card do site | **Concluída** SPRINT-074 (HANDOFF-PROD-081 OK @ `62ed421`). |
 | — | Persistência local do filtro unread/read da caixa de avisos na sessão | **Concluída** SPRINT-075 (HANDOFF-PROD-082 OK @ `91ecf23`). |
-| 1 | Persistência local do filtro de site na caixa de avisos na sessão | Lembrar o siteId do filtro da caixa de avisos na sessão, por org; sem rede nem novos probes. (Reposição GO SPRINT-072) |
-| 2 | Indicador local de filtro de site ativo na caixa de avisos | Reforçar visualmente quando a caixa está filtrada por site; sem rede nem novos probes. (Reposição GO SPRINT-073) |
-| 3 | Atalho local para preferências de avisos a partir da caixa autenticada | Link/atalho local às preferências a partir da caixa; sem rede nem novos probes. (Reposição GO SPRINT-074) |
-| 4 | Resumo local da contagem de avisos na caixa autenticada | Exibir contagem local dos avisos já listados/filtrados na caixa; sem rede nem novos probes. (Reposição GO SPRINT-075) |
+| — | Persistência local do filtro de site na caixa de avisos na sessão | **Promovida** a SPRINT-076 (HANDOFF-PROD-083, docs 165); EM_REVISÃO, sem GO. |
+| 1 | Indicador local de filtro de site ativo na caixa de avisos | Reforçar visualmente quando a caixa está filtrada por site; sem rede nem novos probes. (Reposição GO SPRINT-073) |
+| 2 | Atalho local para preferências de avisos a partir da caixa autenticada | Link/atalho local às preferências a partir da caixa; sem rede nem novos probes. (Reposição GO SPRINT-074) |
+| 3 | Resumo local da contagem de avisos na caixa autenticada | Exibir contagem local dos avisos já listados/filtrados na caixa; sem rede nem novos probes. (Reposição GO SPRINT-075) |
 
 ## Reposição antecipada
 
