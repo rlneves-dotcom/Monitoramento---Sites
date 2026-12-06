@@ -1,30 +1,35 @@
-# Entrega técnica Cursor — HANDOFF-PROD-076 / SPRINT-069
-ID: HANDOFF-PROD-076
-Referência: HANDOFF-PROD-076 / docs/151-sprint-069-filtro-saude-na-sessao.md / docs/152-evidencia-sprint-069.md
-Data: 2026-12-06 17:14 (America/Sao_Paulo)
+# Parecer técnico Cursor — HANDOFF-PROD-077 / SPRINT-070
+ID: HANDOFF-PROD-077
+Referência: HANDOFF-PROD-077 / docs/153-sprint-070-atalho-avisos-site.md
+Data: 2026-12-06 17:18 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Entrega
-SPRINT-069 conforme GO: `sessionStorage` chave `sites.healthFilter:{orgId}`; SSR/1ª paint em ALL; restore silencioso pós-mount; gravação só na seleção do usuário; ALL remove chave; validação + try/catch; só filtro de saúde. Autenticado/`noindex`.
+## Revisão
+Proposta **viável**. `buildAvisosHref(orgId, { siteId })` e o filtro `?siteId=` na caixa de avisos já existem (S043). Sprint = link no card da lista. Sem migration. Sem implementação até GO.
 
-Stamp / evidência: `4d169ae` (`4d169ae25c2f2e9cd3dc7c92130aff781ed442d9`) — `docs/152-evidencia-sprint-069.md`.
-
-### Pareceres (mesma versão do stamp)
+### Pareceres
 | Especialista | Declaração |
 |---|---|
-| Full-stack | Entregue — helpers + restore/select + orgId na page |
+| Full-stack | AÇÃO NECESSÁRIA — Link + microcopy no card (após GO) |
 | Infra | SEM AÇÃO |
-| QA | APROVADO — org isolada; ALL; inválido; vitest 25 |
-| SegInfo | APROVADO — só sessionStorage; sem dados sensíveis; autenticado/noindex |
-| UX/UI | Entregue — restore silencioso |
+| QA | AÇÃO NECESSÁRIA — site com/sem avisos; ativos/inativos; href siteId |
+| SegInfo | AÇÃO NECESSÁRIA — autenticado/noindex; só id do site na query |
+| UX/UI | AÇÃO NECESSÁRIA — rótulo e posição do atalho |
 | SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO |
-| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **4** (reposição: persistência do modo de ordenação Saúde/Nome) |
+| SEO técnico | SEM AÇÃO — autenticado / noindex |
+| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
+
+### Lacunas / regras sugeridas no GO
+1. Microcopy do link.
+2. Posição (actions vs. meta).
+3. Ativos e inativos.
+4. Só `siteId` (sem herdar filtro unread/read).
+5. Texto acessível.
 
 ## Pedido
-Aceite explícito de produto para o SHA completo do stamp da evidência 152, ou apontar divergência.
+Se concordar: SPRINT-070 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.

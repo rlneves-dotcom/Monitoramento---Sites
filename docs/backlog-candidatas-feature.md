@@ -60,10 +60,10 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Indicador local de site com avisos silenciados na lista | **Concluída** SPRINT-067 (HANDOFF-PROD-074 OK @ `c5c2f0b`). |
 | — | Ordenação alfabética local por nome na lista autenticada | **Concluída** SPRINT-068 (HANDOFF-PROD-075 OK @ `e7ff044`). |
 | — | Persistência local do último filtro de saúde na sessão | **Concluída** SPRINT-069 (HANDOFF-PROD-076 OK @ `4d169ae`). |
-| 1 | Atalho local para avisos do site a partir da lista | Link no card para a caixa de avisos filtrada pelo site; sem rede nem novos probes. |
-| 2 | Persistência local do último filtro de atualidade na sessão | Lembrar o filtro de atualidade da lista na sessão do navegador; sem rede nem novos probes. (Reposição GO SPRINT-067) |
-| 3 | Persistência local da busca por nome na sessão | Lembrar o texto da busca por nome na sessão do navegador; sem rede nem novos probes. (Reposição GO SPRINT-068) |
-| 4 | Persistência local do modo de ordenação (Saúde/Nome) na sessão | Lembrar Ordenar por Saúde/Nome na sessão do navegador, por org; sem rede nem novos probes. (Reposição GO SPRINT-069) |
+| — | Atalho local para avisos do site a partir da lista | **Promovida** a SPRINT-070 (HANDOFF-PROD-077, docs 153); EM_REVISÃO, sem GO. |
+| 1 | Persistência local do último filtro de atualidade na sessão | Lembrar o filtro de atualidade da lista na sessão do navegador; sem rede nem novos probes. (Reposição GO SPRINT-067) |
+| 2 | Persistência local da busca por nome na sessão | Lembrar o texto da busca por nome na sessão do navegador; sem rede nem novos probes. (Reposição GO SPRINT-068) |
+| 3 | Persistência local do modo de ordenação (Saúde/Nome) na sessão | Lembrar Ordenar por Saúde/Nome na sessão do navegador, por org; sem rede nem novos probes. (Reposição GO SPRINT-069) |
 
 ## Reposição antecipada
 

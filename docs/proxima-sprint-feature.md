@@ -1,9 +1,9 @@
 # Rascunho — próxima feature
 
-## Proposta (sucessora condicional pós-aceite SPRINT-069)
+## Proposta (sucessora condicional pós-aceite SPRINT-070)
 
-**Atalho local para avisos do site a partir da lista** — link no card para a caixa de avisos filtrada pelo site; sem rede nem novos probes.
+**Persistência local do último filtro de atualidade na sessão** — lembrar o filtro de atualidade da lista na sessão do navegador; sem rede nem novos probes.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
+Fila atual: **3** candidatas (**no limiar** ≤3). Backlog #1 = esta proposta. Promovida agora: atalho para avisos do site (SPRINT-070).
