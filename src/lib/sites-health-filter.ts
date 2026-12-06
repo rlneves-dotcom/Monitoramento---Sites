@@ -1,4 +1,8 @@
 import { CLASSIFICATION } from "@/lib/health";
+import {
+  MICROCOPY_HEALTH_HOME,
+  type HealthFreshnessKind,
+} from "@/lib/health-home-summary";
 
 export const SITE_HEALTH_FILTER = {
   ALL: "ALL",
@@ -77,11 +81,56 @@ export function siteHealthFilterLabel(filter: SiteHealthFilter): string {
   }
 }
 
+export const SITE_FRESHNESS_FILTER = {
+  ALL: "ALL",
+  RECENT: "RECENT",
+  STALE: "STALE",
+  MISSING: "MISSING",
+} as const;
+
+export type SiteFreshnessFilter =
+  (typeof SITE_FRESHNESS_FILTER)[keyof typeof SITE_FRESHNESS_FILTER];
+
+export const SITE_FRESHNESS_FILTER_OPTIONS: SiteFreshnessFilter[] = [
+  SITE_FRESHNESS_FILTER.ALL,
+  SITE_FRESHNESS_FILTER.RECENT,
+  SITE_FRESHNESS_FILTER.STALE,
+  SITE_FRESHNESS_FILTER.MISSING,
+];
+
+export const MICROCOPY_SITE_FRESHNESS_FILTER = {
+  legend: "Atualidade",
+  all: "Todos",
+  recent: MICROCOPY_HEALTH_HOME.recent,
+  stale: MICROCOPY_HEALTH_HOME.stale,
+  missing: MICROCOPY_HEALTH_HOME.missing,
+  empty: "Nenhum site corresponde aos filtros",
+  backAll: "Ver todos",
+  hint: "Filtro local sobre a atualidade já calculada — sem nova verificação.",
+} as const;
+
+export function siteFreshnessFilterLabel(
+  filter: SiteFreshnessFilter,
+): string {
+  switch (filter) {
+    case SITE_FRESHNESS_FILTER.ALL:
+      return MICROCOPY_SITE_FRESHNESS_FILTER.all;
+    case SITE_FRESHNESS_FILTER.RECENT:
+      return MICROCOPY_SITE_FRESHNESS_FILTER.recent;
+    case SITE_FRESHNESS_FILTER.STALE:
+      return MICROCOPY_SITE_FRESHNESS_FILTER.stale;
+    case SITE_FRESHNESS_FILTER.MISSING:
+      return MICROCOPY_SITE_FRESHNESS_FILTER.missing;
+  }
+}
+
 export type SiteHealthFilterEntry = {
   siteId: string;
   classificationCode: string | null;
   /** Nome do site (busca S058). */
   name: string;
+  /** Atualidade S059 (filtro S065). */
+  freshnessKind: HealthFreshnessKind;
 };
 
 export const MICROCOPY_SITE_NAME_SEARCH = {
@@ -177,14 +226,21 @@ export function filterSitesByName<T extends { name: string }>(
 }
 
 /** Preserva ordem relativa; Todos = lista completa. */
-export function filterSitesByHealth(
-  entries: SiteHealthFilterEntry[],
-  filter: SiteHealthFilter,
-): SiteHealthFilterEntry[] {
+export function filterSitesByHealth<
+  T extends Pick<SiteHealthFilterEntry, "classificationCode">,
+>(entries: T[], filter: SiteHealthFilter): T[] {
   if (filter === SITE_HEALTH_FILTER.ALL) return entries;
   return entries.filter(
     (e) => siteHealthBucket(e.classificationCode) === filter,
   );
+}
+
+/** Preserva ordem relativa; Todos = lista completa. Fonte = freshness.kind. */
+export function filterSitesByFreshness<
+  T extends Pick<SiteHealthFilterEntry, "freshnessKind">,
+>(entries: T[], filter: SiteFreshnessFilter): T[] {
+  if (filter === SITE_FRESHNESS_FILTER.ALL) return entries;
+  return entries.filter((e) => e.freshnessKind === filter);
 }
 
 /**

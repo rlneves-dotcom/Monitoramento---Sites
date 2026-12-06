@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { CLASSIFICATION } from "@/lib/health";
 import {
+  MICROCOPY_SITE_FRESHNESS_FILTER,
+  SITE_FRESHNESS_FILTER,
   SITE_HEALTH_FILTER,
   countSitesByHealthBucket,
+  filterSitesByFreshness,
   filterSitesByHealth,
   filterSitesByName,
   isUnclassifiedHealthCode,
   normalizeSiteNameForSearch,
+  siteFreshnessFilterLabel,
   siteHealthBucket,
   sortSitesByHealthFailureFirst,
 } from "@/lib/sites-health-filter";
@@ -173,6 +177,75 @@ describe("sortSitesByHealthFailureFirst", () => {
         (e) => e.siteId,
       ),
     ).toEqual(["c"]);
+  });
+});
+
+describe("filterSitesByFreshness", () => {
+  const entries = [
+    {
+      siteId: "a",
+      name: "Alpha",
+      classificationCode: CLASSIFICATION.HEALTHY,
+      freshnessKind: "RECENT" as const,
+    },
+    {
+      siteId: "b",
+      name: "Beta",
+      classificationCode: CLASSIFICATION.CONFIRMED_FAILURE,
+      freshnessKind: "STALE" as const,
+    },
+    {
+      siteId: "c",
+      name: "Charlie",
+      classificationCode: null,
+      freshnessKind: "MISSING" as const,
+    },
+    {
+      siteId: "d",
+      name: "Delta",
+      classificationCode: CLASSIFICATION.SUSPECT_PENDING,
+      freshnessKind: "RECENT" as const,
+    },
+  ];
+
+  it("Todos preserva ordem", () => {
+    expect(
+      filterSitesByFreshness(entries, SITE_FRESHNESS_FILTER.ALL),
+    ).toEqual(entries);
+  });
+
+  it("filtra RECENT / STALE / MISSING", () => {
+    expect(
+      filterSitesByFreshness(entries, SITE_FRESHNESS_FILTER.RECENT).map(
+        (e) => e.siteId,
+      ),
+    ).toEqual(["a", "d"]);
+    expect(
+      filterSitesByFreshness(entries, SITE_FRESHNESS_FILTER.STALE).map(
+        (e) => e.siteId,
+      ),
+    ).toEqual(["b"]);
+    expect(
+      filterSitesByFreshness(entries, SITE_FRESHNESS_FILTER.MISSING).map(
+        (e) => e.siteId,
+      ),
+    ).toEqual(["c"]);
+  });
+
+  it("AND com saúde e busca; labels S059", () => {
+    const byHealth = filterSitesByHealth(entries, SITE_HEALTH_FILTER.HEALTHY);
+    const byFresh = filterSitesByFreshness(
+      byHealth,
+      SITE_FRESHNESS_FILTER.RECENT,
+    );
+    expect(byFresh.map((e) => e.siteId)).toEqual(["a"]);
+    expect(filterSitesByName(byFresh, "alp").map((e) => e.siteId)).toEqual([
+      "a",
+    ]);
+    expect(siteFreshnessFilterLabel(SITE_FRESHNESS_FILTER.RECENT)).toBe(
+      MICROCOPY_SITE_FRESHNESS_FILTER.recent,
+    );
+    expect(MICROCOPY_SITE_FRESHNESS_FILTER.empty).toMatch(/nenhum site/i);
   });
 });
 

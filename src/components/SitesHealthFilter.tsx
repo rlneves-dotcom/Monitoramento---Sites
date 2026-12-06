@@ -8,15 +8,21 @@ import {
   type ReactNode,
 } from "react";
 import {
+  MICROCOPY_SITE_FRESHNESS_FILTER,
   MICROCOPY_SITE_HEALTH_COUNTS,
   MICROCOPY_SITE_HEALTH_FILTER,
   MICROCOPY_SITE_NAME_SEARCH,
+  SITE_FRESHNESS_FILTER,
+  SITE_FRESHNESS_FILTER_OPTIONS,
   SITE_HEALTH_FILTER,
   SITE_HEALTH_FILTER_OPTIONS,
   countSitesByHealthBucket,
+  filterSitesByFreshness,
   filterSitesByHealth,
   filterSitesByName,
+  siteFreshnessFilterLabel,
   siteHealthFilterLabel,
+  type SiteFreshnessFilter,
   type SiteHealthFilter,
   type SiteHealthFilterEntry,
 } from "@/lib/sites-health-filter";
@@ -96,17 +102,31 @@ export function SitesHealthFilter({
   const [filter, setFilter] = useState<SiteHealthFilter>(
     SITE_HEALTH_FILTER.ALL,
   );
+  const [freshnessFilter, setFreshnessFilter] = useState<SiteFreshnessFilter>(
+    SITE_FRESHNESS_FILTER.ALL,
+  );
   const [nameQuery, setNameQuery] = useState("");
   const visible = useMemo(() => {
     const byHealth = filterSitesByHealth(entries, filter);
-    return filterSitesByName(byHealth, nameQuery);
-  }, [entries, filter, nameQuery]);
+    const byFreshness = filterSitesByFreshness(byHealth, freshnessFilter);
+    return filterSitesByName(byFreshness, nameQuery);
+  }, [entries, filter, freshnessFilter, nameQuery]);
   const visibleIds = useMemo(
     () => new Set(visible.map((e) => e.siteId)),
     [visible],
   );
   const searchActive = nameQuery.trim().length > 0;
+  const filtersActive =
+    searchActive ||
+    filter !== SITE_HEALTH_FILTER.ALL ||
+    freshnessFilter !== SITE_FRESHNESS_FILTER.ALL;
   const listEmpty = entries.length > 0 && visible.length === 0;
+
+  function resetAllFilters() {
+    setFilter(SITE_HEALTH_FILTER.ALL);
+    setFreshnessFilter(SITE_FRESHNESS_FILTER.ALL);
+    setNameQuery("");
+  }
 
   return (
     <div>
@@ -154,6 +174,49 @@ export function SitesHealthFilter({
         </div>
       </fieldset>
 
+      <p className="hint" role="note">
+        {MICROCOPY_SITE_FRESHNESS_FILTER.hint}
+      </p>
+      <fieldset
+        style={{
+          border: 0,
+          padding: 0,
+          margin: "0 0 0.75rem",
+        }}
+      >
+        <legend className="hint" style={{ padding: 0 }}>
+          {MICROCOPY_SITE_FRESHNESS_FILTER.legend}
+        </legend>
+        <div
+          className="actions"
+          style={{ flexWrap: "wrap", gap: "0.5rem", marginTop: "0.35rem" }}
+        >
+          {SITE_FRESHNESS_FILTER_OPTIONS.map((option) => {
+            const selected = freshnessFilter === option;
+            const id = `sites-freshness-filter-${option}`;
+            return (
+              <label
+                key={option}
+                htmlFor={id}
+                className={`btn btn-secondary${selected ? " is-active" : ""}`}
+                style={{ cursor: "pointer", outlineOffset: "2px" }}
+              >
+                <input
+                  id={id}
+                  type="radio"
+                  name="sites-freshness-filter"
+                  value={option}
+                  checked={selected}
+                  onChange={() => setFreshnessFilter(option)}
+                  style={{ marginRight: "0.35rem" }}
+                />
+                {siteFreshnessFilterLabel(option)}
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
+
       <div style={{ margin: "0 0 0.75rem" }}>
         <label
           htmlFor="sites-name-search"
@@ -195,26 +258,14 @@ export function SitesHealthFilter({
 
       {listEmpty ? (
         <div role="status">
-          <p className="hint">
-            {searchActive
-              ? MICROCOPY_SITE_NAME_SEARCH.empty
-              : MICROCOPY_SITE_HEALTH_FILTER.empty}
-          </p>
-          {searchActive ? (
+          <p className="hint">{MICROCOPY_SITE_FRESHNESS_FILTER.empty}</p>
+          {filtersActive ? (
             <button
               type="button"
               className="btn btn-secondary"
-              onClick={() => setNameQuery("")}
+              onClick={resetAllFilters}
             >
-              {MICROCOPY_SITE_NAME_SEARCH.clear}
-            </button>
-          ) : filter !== SITE_HEALTH_FILTER.ALL ? (
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => setFilter(SITE_HEALTH_FILTER.ALL)}
-            >
-              {MICROCOPY_SITE_HEALTH_FILTER.backAll}
+              {MICROCOPY_SITE_FRESHNESS_FILTER.backAll}
             </button>
           ) : null}
         </div>
