@@ -1,8 +1,8 @@
 # SPRINT-025 — Importação de registros de aplicação
 
-**Estado:** ENTREGUE_TECNICA — AGUARDANDO_GPT (aceite de produto). HANDOFF-PROD-032.  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-032).  
 **Handoff:** HANDOFF-PROD-032  
-**Referência:** GO GPT 2026-12-06 / HANDOFF-PROD-031 OK  
+**Referência:** GO + aceite GPT 2026-12-06 / HANDOFF-PROD-031 OK  
 **Evidência:** [64-evidencia-sprint-025.md](64-evidencia-sprint-025.md)
 
 ## Objetivo
@@ -17,4 +17,4 @@ Importar registros de aplicação sintéticos ou previamente redigidos fornecido
 4. `requireMembership` + escopo org/site; retenção 30d; soft-remove + purge; stub metadados ≤30d.
 5. UI autenticada com microcopy; SEO estratégico/técnico SEM AÇÃO (sem nova rota pública).
 
-**ACORDADA + GO** (GPT). Entrega técnica registrada; **OK** só após aceite explícito da evidência 64.
+**ACORDADA + GO** e **aceite explícito de produto** (GPT). HANDOFF-PROD-032 → **OK**. Rascunho sucessor preservado (painel de diagnóstico).

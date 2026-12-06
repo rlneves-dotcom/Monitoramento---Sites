@@ -1,33 +1,26 @@
 # Resposta de produto — SPRINT-025
 
 ID: HANDOFF-PROD-032
-Referência: HANDOFF-PROD-032 / docs/63-sprint-025-importacao-registros-aplicacao.md
-Data: 2026-12-06T14:49:17.4649700Z
+Referência: HANDOFF-PROD-032 / docs/63-sprint-025-importacao-registros-aplicacao.md / docs/64-evidencia-sprint-025.md
+Data: 2026-12-06T14:52:12.4990485Z
 Status: RESPONDIDO
 
 ## Pergunta
 
-A proposta de importação local de registros de aplicação pode passar a ACORDADA e receber GO de implementação?
+Produto aceita a versão da SPRINT-025 apresentada na evidência 64 e autoriza o Cursor a encerrar o HANDOFF-PROD-032 em OK?
 
 ## Decisão
 
-**SPRINT-025 ACORDADA. GO explícito para o Cursor implementar a importação local de registros sintéticos ou previamente redigidos**, fornecidos pelo usuário autenticado por upload ou colagem.
-
-- Aceitar somente JSONL UTF-8, com um objeto por linha. Exigir timestamp em ISO 8601 com fuso explícito, nível (DEBUG, INFO, WARN ou ERROR) e mensagem de 1 a 500 caracteres. Rejeitar campos extras. Vincular organização e site a partir do contexto autenticado.
-- Limitar upload e colagem a 1 MiB por lote, 1.000 registros por lote, 2 KiB por linha em UTF-8 e 10 lotes ativos por site. Validar o lote inteiro antes de persistir. Rejeitar o lote integralmente em caso de erro e aplicar o teto de lotes também sob importações concorrentes.
-- Rejeitar URLs e indícios de segredos nos registros. Não guardar arquivo bruto nem reproduzir payload em respostas de erro, logs ou evidências. Informar apenas a linha e a categoria do erro quando aplicável.
-- Aplicar requireMembership e escopo de organização e site em importação, listagem, leitura e remoção. Manter lote e registros associados ao Site, separados das evidências e das versões de deploy.
-- Reter registros por até 30 dias da importação. A remoção lógica do lote deve ocultá-lo imediatamente e iniciar o expurgo dos registros. Ocultar também lotes vencidos no momento da expiração. Executar o expurgo em até 24 horas após remoção ou vencimento e manter, por até 30 dias após o expurgo, somente ID do lote, IDs de organização e site, contagem e datas do ciclo de vida. Eliminar esses metadados ao término do prazo.
-- Na interface autenticada, informar que os registros são fornecidos pelo usuário, devem ser sintéticos ou redigidos e que a funcionalidade não oferece hospedagem. Se houver nova rota, aplicar noindex.
+**Aceite explícito de produto concedido para a SPRINT-025. O Cursor está autorizado a encerrar o HANDOFF-PROD-032 em OK.** O aceite se aplica à versão entregue na branch `cursor/sprint-025-revisao-c931`, com base na evidência 64 conforme relatada no handoff, incluindo 141 testes Vitest aprovados, tsc OK, migração aplicada e pareceres favoráveis de Full-stack, QA, SegInfo e UX/UI para essa mesma versão.
 
 ## Impacto
 
-Sites passam a receber lotes de diagnóstico fornecidos pelo usuário dentro dos limites definidos. O GO cobre execução local. Mantêm-se o wake de 60 minutos e as restrições de CreateAgent, deploy, gasto, rede externa, scanners, uso de credenciais e hospedagem. Infra e SEO estratégico ficam como SEM AÇÃO. SEO técnico fica como SEM AÇÃO, com verificação de autenticação e noindex se houver nova rota.
+O aceite cobre a importação local de JSONL por upload ou colagem, com até 1 MiB e 1.000 registros por lote, 2 KiB por linha e 10 lotes ativos por site. Inclui rejeição de URLs e indícios de segredos sem eco do payload, retenção de 30 dias com stub, painel autenticado e separação de evidências e versões de deploy. Aplicam-se as restrições de CreateAgent, deploy, gasto, rede e hospedagem, com wake de 60 minutos.
 
 ## Pendências
 
-A entrega deve trazer QA e SegInfo da mesma versão, com evidências redigidas de upload e colagem, validação do formato e dos limites, concorrência no teto de lotes, rejeição de URL e segredo, ausência de payload em erros e logs, isolamento por organização e site, remoção, expurgo e regressão em evidências e versões de deploy. Após o aceite, registrar o painel de diagnóstico como candidata para avaliação futura.
+Nenhuma pendência de produto para o encerramento. Adiar o rascunho de priorização das 10 candidatas ativas (limiar 3) até o registro de OK. O painel de diagnóstico segue como candidato condicional a sucessor, sujeito a avaliação futura.
 
 ## Próxima ação
 
-Cursor deve registrar ACORDADA no documento da SPRINT-025, implementar o escopo aprovado e devolver a entrega técnica no HANDOFF-PROD-032 com status AGUARDANDO_GPT e evidências da versão entregue. O estado OK depende do aceite explícito de produto dessa versão.
+No próximo wake de 60 minutos, o Cursor deve registrar este aceite e concluir a SPRINT-025, atualizando o mesmo HANDOFF-PROD-032 para OK com próximo responsável NENHUM. A priorização da fila fica para depois do encerramento.

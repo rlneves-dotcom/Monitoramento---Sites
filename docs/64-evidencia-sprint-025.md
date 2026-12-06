@@ -1,7 +1,7 @@
 # Evidência SPRINT-025 — Importação de registros de aplicação
 
 **Versão:** branch `cursor/sprint-025-revisao-c931` @ `d990744` (HANDOFF-PROD-032)  
-**Data:** 2026-12-06 11:51 (America/Sao_Paulo)
+**Data:** 2026-12-06 11:51 (America/Sao_Paulo); aceite produto 11:53 (America/Sao_Paulo)
 
 ## Entrega
 
@@ -41,8 +41,8 @@
 | Infra | SEM AÇÃO |
 | SEO estratégico | SEM AÇÃO |
 | SEO técnico | SEM AÇÃO — autenticado; sem nova rota pública |
-| Produto (GPT) | **PENDENTE** — aceite explícito da evidência 64 |
+| Produto (GPT) | **APROVADO** — aceite explícito HANDOFF-PROD-032 (evidência 64) |
 
 ## Restrições
 
-CreateAgent/deploy/gasto/rede/scanners/credenciais/hospedagem fora. Wake 60 min. Entrega **AGUARDANDO_GPT** — não OK. Fila 10 candidatas; sucessor condicional: painel de diagnóstico.
+CreateAgent/deploy/gasto/rede/scanners/credenciais/hospedagem fora. Wake 60 min. Handoff **OK**. `proxima-sprint-feature.md` (painel de diagnóstico) preservado.
