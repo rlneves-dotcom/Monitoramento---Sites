@@ -1,6 +1,6 @@
 # Evidência SPRINT-027 — Confiança do diagnóstico
 
-**Versão:** branch `cursor/sprint-027-revisao-c931` (commit a preencher no handoff)  
+**Versão:** branch `cursor/sprint-027-revisao-c931` @ `3688107`  
 **Data:** 2026-12-06 12:06 (America/Sao_Paulo)  
 **Handoff:** HANDOFF-PROD-034
 
