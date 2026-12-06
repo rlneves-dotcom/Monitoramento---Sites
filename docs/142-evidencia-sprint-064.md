@@ -1,8 +1,8 @@
 # Evidência SPRINT-064 — Atalho comparar saúde
 
-**Versão sob validação:** branch `cursor/sprint-064-revisao-c931` @ `cb2eeb0`  
+**Versão aceita:** branch `cursor/sprint-064-revisao-c931` @ `cb2eeb0`  
 **SHA completo:** `cb2eeb091a632272148a3c02df26486625dec8b4`  
-**Handoff:** HANDOFF-PROD-071 — AGUARDANDO_GPT (aceite de produto pendente)
+**Handoff:** HANDOFF-PROD-071 — **OK**
 
 ## Artefatos
 
@@ -16,11 +16,11 @@
 
 - `npx vitest run tests/health-site-compare.test.ts` — OK (**4**)
 - `npx tsc --noEmit` — OK
-- Código de entrega inalterado após o stamp `cb2eeb0`
+- Código de entrega inalterado após o stamp
 
 ## Parecer QA — APROVADO @ `cb2eeb0`
 
-Com ≥2 ativos: link `openLink` → `/sites/comparar`, sem pré-seleção. Com 0–1 ativo (inativos não contam): link oculto + `headerNeedTwo`. Limite 2–4 permanece no fluxo existente. Sem rede/probes.
+Com ≥2 ativos: link `openLink` → `/sites/comparar`, sem pré-seleção. Com 0–1 ativo: link oculto + `headerNeedTwo`. Limite 2–4 no fluxo existente. Sem rede/probes.
 
 ## Parecer SegInfo — APROVADO @ `cb2eeb0`
 
@@ -28,7 +28,7 @@ Só superfície autenticada/`noindex` já existente; membership na rota `/sites/
 
 ## Aceite de produto
 
-Pendente — GPT deve conferir o SHA completo do stamp desta evidência.
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `cb2eeb0` (`cb2eeb091a632272148a3c02df26486625dec8b4`) da evidência 142 (HANDOFF-PROD-071). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; código inalterado. Sem divergência.
 
 ## Fila
 

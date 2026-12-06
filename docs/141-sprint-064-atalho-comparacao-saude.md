@@ -1,8 +1,8 @@
 # SPRINT-064 — Atalho local para comparar saúde
 
-**Estado:** EM_VALIDAÇÃO (entrega técnica; aceite de produto pendente). HANDOFF-PROD-071.  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-071 OK @ `cb2eeb0`).  
 **Handoff:** HANDOFF-PROD-071, após OK HANDOFF-PROD-070 / SPRINT-063.  
-**Referência:** evidência `142-evidencia-sprint-064.md`; stamp `cb2eeb0`.
+**Referência:** evidência `142-evidencia-sprint-064.md`.
 
 ## Objetivo
 
@@ -15,7 +15,7 @@ Permitir abrir a comparação de saúde existente a partir do cabeçalho da list
 - Único ponto de entrada desta sprint (sem atalho por card); seleção no comparar começa vazia.
 - Reutiliza fluxo local existente; sem migration/rede/probes.
 
-## Fila ao entregar
+## Fila ao encerrar
 
-- Candidatas: **4** (acima do limiar ≤3; reposição: ordenação alfabética por nome)
+- Candidatas: **4** (acima do limiar ≤3)
 - Sucessor condicional: filtro da lista por atualidade (`proxima-sprint-feature.md` / backlog #1, sem GO)
