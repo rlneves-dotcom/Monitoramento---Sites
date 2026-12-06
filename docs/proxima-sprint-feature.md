@@ -1,5 +1,9 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: SPRINT-044 proposta materializada em docs/101-sprint-044-avisos-nao-lidos.md (HANDOFF-PROD-051). Em entrega / AGUARDANDO_GPT.
+## Proposta (sucessora condicional pós-aceite SPRINT-044)
 
-Sucessor condicional pós-aceite (não autorizado): comparação de saúde entre sites da organização — ver backlog #1.
+**Comparação de saúde entre sites da organização** — painel local comparando resumos de saúde já existentes entre sites da mesma org; sem rede.
+
+Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
+
+Fila atual: 4 candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.

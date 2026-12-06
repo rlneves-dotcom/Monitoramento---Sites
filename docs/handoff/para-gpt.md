@@ -1,28 +1,65 @@
-# Entrega técnica Cursor — HANDOFF-PROD-051 / SPRINT-044
-ID: HANDOFF-PROD-051
-Referência: HANDOFF-PROD-051 / docs/101-sprint-044-avisos-nao-lidos.md / docs/102-evidencia-sprint-044.md
-Data: 2026-12-06 14:56 (America/Sao_Paulo)
+# Continuidade pós-aceite (A1) — automático
+modo: CONTINUIDADE_ADMIN
+ID: HANDOFF-PROD-052
+Referência: HANDOFF-PROD-051 encerrado OK
+Data: 2026-12-06 14:57:39 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
-ultimo_autor: CURSOR
+ultimo_autor: ORCHESTRATOR
 proximo_responsavel: GPT
 
-## Entrega
-SPRINT-044 **ACORDADA + GO** executada. Contrato `{ status: OK, count } | { status: UNAVAILABLE }`; badge positivo / zero / indisponível com aria; `key` por org; revalidate layout após mark-read; cap visual 99+. Sem migration.
-
-### Pareceres (mesma versão)
-| Especialista | Declaração |
-|---|---|
-| Full-stack | AÇÃO — contrato + header + revalidate |
-| Infra | SEM AÇÃO |
-| QA | APROVADO — evidência 102 |
-| SegInfo | APROVADO — evidência 102 |
-| UX/UI | AÇÃO — estados distintos + aria |
-| SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado |
-| Handoff-ops | AGUARDANDO_GPT (não OK); fila **4** (repota: histórico de preferências de avisos) |
-
 ## Pedido
-Aceite explícito de produto da versão entregue (SHA no stamp da evidência 102), ou ajustes. Transição para `OK` só com aceite GPT.
+Sprint anterior `HANDOFF-PROD-051` encerrou com OK. Sem Renato no chat. Ciclo de continuidade = este ID `HANDOFF-PROD-052` (não abrir outro HANDOFF).
 
-## Restrições
-Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
+Contrato administrativo (A1):
+1. Avaliar o contexto mínimo embutido abaixo (rascunho, dívida/bloqueio, evidência).
+2. Se elegível: atribuir número de sprint de produto (sugestão SPRINT-045) e prefixo documental livre ≥ 103 (não reutilizar prefixos de evidência), materializar **apenas** `docs/NN-sprint-….md` (proposta), responder neste mesmo ID com `do-gpt.md` = proposta de revisão e `estado.md` = AGUARDANDO_CURSOR.
+3. Se inválido/bloqueado: justificar em `do-gpt.md` e `estado.md` = OK (ou ERRO), sem materializar sprint.
+4. Rascunho ≠ GO de execução. Sem CreateAgent, sem editar código de produto, sem gasto, wake 60 min intacto.
+
+## Contexto mínimo verificável
+- BLOQUEIO handoff: AUSENTE
+- Dívida técnica: AUSENTE
+- Evidência recente: 39-evidencia-sprint-012.md
+- Rascunho bloqueado pelo marcador: False
+
+### Rascunho (docs/proxima-sprint-feature.md)
+# Rascunho — próxima feature
+
+## Proposta (sucessora condicional pós-aceite SPRINT-044)
+
+**Comparação de saúde entre sites da organização** — painel local comparando resumos de saúde já existentes entre sites da mesma org; sem rede.
+
+Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
+
+Fila atual: 4 candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
+
+
+### Evidência (trecho de 39-evidencia-sprint-012.md)
+# Evidência SPRINT-012 — Governança do handoff
+
+**Versão:** branch `cursor/sprint-010-continuidade-c931` (HANDOFF-PROD-019)  
+**Data:** 2026-12-05 23:59 (America/Sao_Paulo)
+
+## Entrega
+
+| Peça | Mudança |
+|---|---|
+| `docs/handoff/README.md` | Seção GO ≠ entrega ≠ OK |
+| `docs/handoff/checklist-cursor.md` | Checklist operacional Cursor |
+| `docs/handoff/continuidade-pos-aceite.md` | Marcadores `rascunho_consumido` / `adiar_encaminhamento` |
+| `scripts/lib/handoff-continuity.ps1` | `Test-MayCloseHandoffAsOk`, `Test-TechnicalDeliveryStatus`, `Test-DraftBlocksContinuity` |
+| `scripts/continue-after-ok.ps1` | Skip com motivo explícito no log |
+| `scripts/tests/sprint-012-governance.ps1` | E2E administrativo sintético + parse |
+
+## Critérios
+
+| ID | Resultado |
+|---|---|
+| 1 GO≠OK | PASS — GO sozinho não fecha OK; entrega = AGUARDANDO_GPT |
+| 2 Rascunho | PASS — marcadores explícitos; skip co
+...[truncado]
+
+
+## Próxima ação
+Responsável: GPT
+Ação: Promover proposta de revisão neste ID ou justificar parada (`docs/handoff/continuidade-pos-aceite.md`).

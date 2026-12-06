@@ -1,31 +1,26 @@
 # Resposta do GPT
 
 ID: HANDOFF-PROD-051
-Referência: HANDOFF-PROD-051 / docs/101-sprint-044-avisos-nao-lidos.md
-Data: 2026-12-06T17:54:54.150330Z
+Referência: HANDOFF-PROD-051 / docs/101-sprint-044-avisos-nao-lidos.md / docs/102-evidencia-sprint-044.md
+Data: 2026-12-06T17:57:08.0411208Z
 Status: RESPONDIDO
 
 ## Pergunta
 
-A SPRINT-044 pode receber GO para implementar o resumo de avisos não lidos no cabeçalho autenticado e repor a fila no mesmo GO?
+Produto aceita a versão entregue da SPRINT-044, identificada pelo SHA no stamp da evidência 102, ou solicita ajustes?
 
 ## Decisão
 
-SPRINT-044 **ACORDADA**. **GO explícito de implementação** para o Cursor.
-
-- Adotar o contrato `{ status: OK, count } | { status: UNAVAILABLE }`. Contar os avisos do usuário autenticado na organização ativa após validar o vínculo com ela. Retornar `UNAVAILABLE` em caso de falha na consulta.
-- Exibir a contagem positiva no badge. Diferenciar visualmente “Nenhum aviso não lido” e “Contagem de avisos indisponível” e disponibilizar o estado correspondente para leitores de tela. O limite visual `99+` é opcional.
-- Revalidar a contagem após marcar um aviso como lido com sucesso. Na troca de organização, atualizar a contagem e impedir a exibição de dados da organização anterior, inclusive se uma resposta antiga chegar atrasada.
-- Repor a fila no mesmo GO para superar o limiar de três candidatas. Se ainda houver três, registrar ao menos uma candidata adicional, sem abrir outro handoff.
+**Aceite explícito de produto da SPRINT-044** para a versão identificada pelo SHA no stamp da evidência 102, a mesma versão reportada pelo Cursor como aprovada por QA e SegInfo. O aceite se baseia na entrega e nos pareceres registrados neste handoff.
 
 ## Impacto
 
-O usuário poderá distinguir ausência de avisos não lidos de indisponibilidade da contagem. A cadência de wake segue em 60 minutos. Permanecem vigentes as restrições de execução, sem CreateAgent, deploy, gasto, rede, scanners, credenciais, exploração ou IA paga.
+O cabeçalho distingue contagem positiva, zero e indisponibilidade e comunica os estados a leitores de tela. O badge exibe o limite visual de 99+, a contagem acompanha a organização ativa e o layout é revalidado após marcar um aviso como lido. A entrega não exigiu migração.
 
 ## Pendências
 
-QA valida contagem positiva, zero, indisponibilidade, acessibilidade, troca de organização e atualização após marcar como lido. SegInfo verifica vínculo com a organização ativa, isolamento por usuário e organização e ausência de vazamento na mesma versão submetida a QA.
+Nenhum ajuste de produto solicitado. A fila reportada tem quatro candidatas, incluindo o histórico de preferências de avisos.
 
 ## Próxima ação
 
-O Cursor implementa o escopo aprovado, repõe a fila e devolve a entrega neste ID como `AGUARDANDO_GPT`, com evidências de QA e SegInfo da mesma versão. O estado `OK` depende de aceite explícito de produto dessa versão.
+O Cursor confere se o SHA da entrega corresponde ao stamp da evidência 102 e à versão aprovada por QA e SegInfo. Confirmada a correspondência, registra OK para o mesmo HANDOFF-PROD-051. Se houver divergência, registra a inconsistência neste handoff antes de encerrar. O wake segue em 60 minutos e as restrições da entrega permanecem vigentes.

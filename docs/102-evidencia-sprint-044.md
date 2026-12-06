@@ -1,7 +1,7 @@
 # Evidência SPRINT-044 — Resumo de avisos não lidos no cabeçalho
 
-**Versão entregue:** branch `cursor/sprint-044-revisao-c931` (SHA no stamp abaixo)  
-**Handoff:** HANDOFF-PROD-051 — **AGUARDANDO_GPT** (aceite de produto pendente)
+**Versão aceita:** branch `cursor/sprint-044-revisao-c931` @ `37c0bc4`  
+**Handoff:** HANDOFF-PROD-051 — **OK**
 
 ## Artefatos
 
@@ -15,27 +15,23 @@
 | `tests/unread-alerts-header.test.ts` | Cap 99+; microcopy distinta |
 | `tests/alerts-internal.test.ts` | Ajuste ao contrato OK |
 
-## Verificações
+## Verificações (versão `37c0bc4`)
 
 - `npx vitest run tests/unread-alerts-header.test.ts tests/alerts-internal.test.ts` — OK (**5**)
 - `npx tsc --noEmit` — OK
 
-## Parecer QA — APROVADO
+## Parecer QA — APROVADO @ `37c0bc4`
 
 Positivo, zero e indisponível distintos; aria; cap 99+; isolamento por org via key; revalidate pós lido.
 
-## Parecer SegInfo — APROVADO
+## Parecer SegInfo — APROVADO @ `37c0bc4`
 
 Membership na contagem; falha → UNAVAILABLE sem vazamento; isolamento user/org; sem push/rede.
 
-## SEO
+## Aceite de produto
 
-Estratégico SEM AÇÃO; técnico SEM AÇÃO (autenticado).
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para o SHA do stamp (`37c0bc4`) (HANDOFF-PROD-051). Cursor confirmou: stamp = entrega; SHA é ancestral de HEAD (`d4e104a`); pareceres QA/SegInfo na mesma versão. Sem divergência.
 
 ## Fila
 
-Reposta neste GO: candidata **Histórico de preferências de avisos**. Contagem **4** (acima do limiar ≤3). Sucessor condicional pós-aceite: comparação de saúde entre sites.
-
-## Stamp SHA
-
-`37c0bc4` — preenchido no commit de entrega.
+**4** candidatas (acima do limiar ≤3). Sucessor condicional: comparação de saúde entre sites (elegível, **sem GO**).
