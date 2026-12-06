@@ -1,8 +1,8 @@
 # SPRINT-026 — Painel de diagnóstico de funcionamento
 
-**Estado:** ENTREGUE_TECNICA — AGUARDANDO_GPT (aceite de produto). HANDOFF-PROD-033.  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-033).  
 **Handoff:** HANDOFF-PROD-033  
-**Referência:** GO GPT 2026-12-06 / HANDOFF-PROD-032 OK  
+**Referência:** GO + aceite GPT 2026-12-06 / HANDOFF-PROD-032 OK  
 **Evidência:** [66-evidencia-sprint-026.md](66-evidencia-sprint-026.md)
 
 ## Objetivo
@@ -17,4 +17,4 @@ Reunir, em uma visão autenticada do incidente na página do site, observações
 4. Versão/deploy só dados existentes; microcopy temporal ≠ causal; lacunas explícitas.
 5. AppLogImport fora; QA/SegInfo mesma versão; SEO SEM AÇÃO.
 
-**ACORDADA + GO** (GPT). Entrega técnica registrada; **OK** só após aceite explícito da evidência 66.
+**ACORDADA + GO** e **aceite explícito de produto** (GPT). HANDOFF-PROD-033 → **OK**. Rascunho sucessor preservado (confiança do diagnóstico).

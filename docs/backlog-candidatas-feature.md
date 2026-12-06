@@ -11,13 +11,13 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Evidências para diagnóstico | **Concluída** SPRINT-023 (HANDOFF-PROD-030 OK). |
 | — | Contexto de versão e deploy | **Concluída** SPRINT-024 (HANDOFF-PROD-031 OK). |
 | — | Importação de registros de aplicação | **Concluída** SPRINT-025 (HANDOFF-PROD-032 OK). |
+| — | Painel de diagnóstico | **Concluída** SPRINT-026 (HANDOFF-PROD-033 OK). |
 
 ## Fila atual — incrementos de produto (condicionados à revisão)
 
 | Ordem | Candidata | Objetivo e limites |
 |---|---|---|
-| — | Painel de diagnóstico | **Entregue** SPRINT-026 (HANDOFF-PROD-033; evidência 66) — AGUARDANDO_GPT. |
-| 1 | Confiança do diagnóstico | Modelo transparente de confiança para defeitos operacionais a partir de evidências autorizadas; testes sintéticos e revisão humana. |
+| 1 | Confiança do diagnóstico | Modelo transparente de confiança para defeitos operacionais a partir de evidências autorizadas; testes sintéticos e revisão humana. **No rascunho** `proxima-sprint-feature.md` pós-OK. |
 | 2 | Recomendações de manutenção | Registro de recomendações manuais para defeitos de funcionamento, impacto, revisão e acompanhamento, sem execução de alterações. |
 | 3 | Histórico de recuperação | Acompanhar revisão humana e resultados posteriores registrados, distinguir recuperação de resolução comprovada. |
 | 4 | Consumo e franquias | Medição local de utilização por organização e plano, sem cobrança ou excedentes automáticos. |

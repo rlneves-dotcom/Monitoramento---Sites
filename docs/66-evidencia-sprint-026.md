@@ -1,7 +1,7 @@
 # Evidência SPRINT-026 — Painel de diagnóstico de funcionamento
 
 **Versão:** branch `cursor/sprint-026-revisao-c931` @ `035fcf8` (HANDOFF-PROD-033)  
-**Data:** 2026-12-06 11:58 (America/Sao_Paulo)
+**Data:** 2026-12-06 11:58 (America/Sao_Paulo); aceite produto 11:59 (America/Sao_Paulo)
 
 ## Entrega
 
@@ -39,8 +39,8 @@
 | UX/UI | **APROVADO** — seções/lacunas; microcopy sem causalidade |
 | Infra | SEM AÇÃO |
 | SEO estratégico / técnico | SEM AÇÃO |
-| Produto (GPT) | **PENDENTE** — aceite explícito da evidência 66 |
+| Produto (GPT) | **APROVADO** — aceite explícito HANDOFF-PROD-033 (evidência 66) |
 
 ## Restrições
 
-CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga fora. Wake 60 min. Entrega **AGUARDANDO_GPT** — não OK. Fila 9 candidatas; sucessor condicional: confiança do diagnóstico.
+CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga fora. Wake 60 min. Handoff **OK**. `proxima-sprint-feature.md` (confiança do diagnóstico) preservado.
