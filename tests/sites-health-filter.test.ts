@@ -8,6 +8,7 @@ import {
   filterSitesByFreshness,
   filterSitesByHealth,
   filterSitesByName,
+  formatVisibleSitesCount,
   isUnclassifiedHealthCode,
   normalizeSiteNameForSearch,
   siteFreshnessFilterLabel,
@@ -297,6 +298,14 @@ describe("filterSitesByName", () => {
       "2",
     ]);
     expect(filterSitesByName(failures, "portal")).toEqual([]);
+  });
+});
+
+describe("formatVisibleSitesCount", () => {
+  it("singular, plural e zero", () => {
+    expect(formatVisibleSitesCount(1)).toBe("1 site visível");
+    expect(formatVisibleSitesCount(0)).toBe("0 sites visíveis");
+    expect(formatVisibleSitesCount(3)).toBe("3 sites visíveis");
   });
 });
 

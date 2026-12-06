@@ -141,6 +141,19 @@ export const MICROCOPY_SITE_NAME_SEARCH = {
   clear: "Limpar busca",
 } as const;
 
+/** Contagem de resultados visíveis (SPRINT-066) — distinta do resumo S060. */
+export const MICROCOPY_VISIBLE_SITES_COUNT = {
+  singular: "1 site visível",
+  plural: (n: number) => `${n} sites visíveis`,
+} as const;
+
+/** Formata N a partir de `visible.length` (inclui 0). */
+export function formatVisibleSitesCount(visibleCount: number): string {
+  const n = Math.max(0, Math.floor(visibleCount));
+  if (n === 1) return MICROCOPY_VISIBLE_SITES_COUNT.singular;
+  return MICROCOPY_VISIBLE_SITES_COUNT.plural(n);
+}
+
 export const MICROCOPY_SITE_HEALTH_COUNTS = {
   title: "Saúde dos sites carregados",
   unclassified: "Sem classificação",

@@ -20,6 +20,7 @@ import {
   filterSitesByFreshness,
   filterSitesByHealth,
   filterSitesByName,
+  formatVisibleSitesCount,
   siteFreshnessFilterLabel,
   siteHealthFilterLabel,
   type SiteFreshnessFilter,
@@ -255,6 +256,16 @@ export function SitesHealthFilter({
           ) : null}
         </div>
       </div>
+
+      <p
+        className="hint"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        style={{ margin: "0 0 0.75rem" }}
+      >
+        {formatVisibleSitesCount(visible.length)}
+      </p>
 
       {listEmpty ? (
         <div role="status">
