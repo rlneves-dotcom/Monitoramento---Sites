@@ -47,10 +47,11 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Destaque visual de avisos marcados como falso positivo na lista | **Concluída** SPRINT-054 (HANDOFF-PROD-061 OK @ `a064d26`). |
 | — | Filtro da lista autenticada de sites por estado de saúde | **Concluída** SPRINT-055 (HANDOFF-PROD-062 OK @ `5b54fe9`). |
 | — | Ordenação da lista autenticada de sites por estado de saúde | **Concluída** SPRINT-056 (HANDOFF-PROD-063 OK @ `5f091b2`). |
-| — | Contagem de incidentes abertos no cabeçalho autenticado | **Promovida** a SPRINT-057 (HANDOFF-PROD-064, docs 127); EM_REVISÃO, sem GO. |
+| — | Contagem de incidentes abertos no cabeçalho autenticado | **Promovida** a SPRINT-057 (HANDOFF-PROD-064, docs 127/128); entrega técnica AGUARDANDO_GPT. |
 | 1 | Busca por nome na lista autenticada de sites | Filtrar a lista pelo nome do site já carregado; sem rede nem novos probes. |
 | 2 | Indicador de atualidade da observação na lista de sites | Destacar visualmente RECENT/STALE/MISSING já calculados na lista; sem novos probes. |
 | 3 | Contagem de sites por estado de saúde no topo da lista | Resumo local dos buckets S055 sobre a lista já carregada; sem rede nem novos probes. |
+| 4 | Destaque de sites sem classificação de saúde na lista | Destacar visualmente itens sem classificationCode na lista já carregada; sem rede nem novos probes. |
 
 ## Reposição antecipada
 

@@ -3,8 +3,12 @@ import {
   countUnreadAlerts,
   type UnreadAlertsView,
 } from "@/lib/alerts";
+import {
+  countOpenIncidents,
+  type OpenIncidentsView,
+} from "@/lib/open-incidents-count";
 
-/** Header da org com contagem de avisos não lidos (OK | UNAVAILABLE). */
+/** Header da org com avisos não lidos e incidentes abertos (OK | UNAVAILABLE). */
 export async function OrgAppHeader({
   email,
   userId,
@@ -16,10 +20,11 @@ export async function OrgAppHeader({
   organizationName: string;
   organizationId: string;
 }) {
-  const unread: UnreadAlertsView = await countUnreadAlerts(
-    userId,
-    organizationId,
-  );
+  const [unread, openIncidents]: [UnreadAlertsView, OpenIncidentsView] =
+    await Promise.all([
+      countUnreadAlerts(userId, organizationId),
+      countOpenIncidents(userId, organizationId),
+    ]);
   return (
     <AppHeader
       key={organizationId}
@@ -27,6 +32,7 @@ export async function OrgAppHeader({
       organizationName={organizationName}
       organizationId={organizationId}
       unreadAlerts={unread}
+      openIncidents={openIncidents}
     />
   );
 }
