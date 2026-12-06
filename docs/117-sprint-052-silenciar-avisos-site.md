@@ -1,6 +1,6 @@
 # SPRINT-052 — Silenciar avisos de um site específico
 
-**Estado:** EM_VALIDAÇÃO (entrega técnica; aguarda aceite explícito de produto). HANDOFF-PROD-059.  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-059 OK @ `f43aeed`).  
 **Handoff:** HANDOFF-PROD-059, após OK HANDOFF-PROD-058 / SPRINT-051.  
 **Referência:** evidência `118-evidencia-sprint-052.md`.
 
@@ -14,12 +14,8 @@ Permitir que a pessoa silencie e reative, por preferência local, os avisos de u
 - Gate em `emitInternalAlertsForIncident` após preferências globais; CONFIRMED+RECOVERED.
 - Histórico S048 estendido (`siteId` + chave `siteMuted`).
 - UI na página do site: Silenciar / Reativar; monitoramento continua.
-- Fila reposta neste GO → **4** candidatas.
 
-## Fora de escopo
+## Fila ao encerrar
 
-Rede, CreateAgent, deploy, gasto, lista em `/avisos`, reenvio retroativo, scanners.
-
-## Restrições
-
-Wake 60 min intacto. Aceite explícito de produto da versão stampada é requisito para OK.
+- Candidatas: **4** (acima do limiar ≤3)
+- Sucessor condicional: exportação CSV do histórico de preferências (`proxima-sprint-feature.md` / backlog #1, sem GO)

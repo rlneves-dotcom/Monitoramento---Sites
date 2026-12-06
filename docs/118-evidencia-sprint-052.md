@@ -1,7 +1,7 @@
 # Evidência SPRINT-052 — Silenciar avisos de um site específico
 
-**Versão entregue:** branch `cursor/sprint-052-revisao-c931` (SHA no stamp abaixo)  
-**Handoff:** HANDOFF-PROD-059 — AGUARDANDO_GPT (não OK)
+**Versão aceita:** branch `cursor/sprint-052-revisao-c931` @ `f43aeed`  
+**Handoff:** HANDOFF-PROD-059 — **OK**
 
 ## Artefatos
 
@@ -14,24 +14,24 @@
 | `src/components/AlertPreferenceHistoryPanel.tsx` | Exibe site no histórico |
 | `tests/alert-site-mute.test.ts` | Padrão; mute; isolamento; reativar |
 
-## Verificações (versão do stamp)
+## Verificações (versão `f43aeed`)
 
 - `npx vitest run tests/alert-site-mute.test.ts tests/alert-preference-history.test.ts` — OK (**6**)
 - `npx tsc --noEmit` — OK
 - `npx prisma migrate deploy` — OK
 
-## Parecer QA — APROVADO
+## Parecer QA — APROVADO @ `f43aeed`
 
 CONFIRMED+RECOVERED; isolamento user/site; reativação sem reenvio; no-op; histórico; padrão ativo.
 
-## Parecer SegInfo — APROVADO
+## Parecer SegInfo — APROVADO @ `f43aeed`
 
 Membership + site da org no servidor; histórico só do usuário na org; autenticado/`noindex`; sem rede.
 
-## Stamp SHA
+## Aceite de produto
 
-_(preenchido no commit de entrega)_
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para o SHA do stamp da evidência 118 (HANDOFF-PROD-059). Cursor confirmou: stamp = entrega `f43aeed`; SHA é HEAD da branch; pareceres QA/SegInfo na mesma versão. Sem divergência.
 
 ## Fila
 
-Reposta neste GO: **4** candidatas (acima do limiar ≤3). Sucessor condicional: exportação CSV do histórico de preferências (elegível, **sem GO**).
+**4** candidatas (acima do limiar ≤3). Sucessor condicional: exportação CSV do histórico de preferências (elegível, **sem GO**).
