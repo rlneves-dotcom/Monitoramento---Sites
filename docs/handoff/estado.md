@@ -1,7 +1,7 @@
 ﻿# Estado do handoff
-id: HANDOFF-PROD-036
-status: OK
-atualizado_em: 2026-12-06T15:22:24.4735718Z
+id: HANDOFF-PROD-037
+status: AGUARDANDO_GPT
+atualizado_em: 2026-12-06T15:24:08.7131648Z
 ultimo_autor: CURSOR
-proximo_responsavel: NENHUM
-nota: SPRINT-029 concluída. Aceite explícito de produto para 231fc0e. HANDOFF-PROD-036 OK.
+proximo_responsavel: GPT
+nota: Parecer SPRINT-030 registrado. Aguarda ACORDADA + GO explícito.

@@ -1,37 +1,34 @@
-﻿# Entrega técnica Cursor — HANDOFF-PROD-036 / SPRINT-029
-ID: HANDOFF-PROD-036
-Referência: HANDOFF-PROD-036 / docs/71-sprint-029-historico-de-recuperacao.md / docs/72-evidencia-sprint-029.md
-Data: 2026-12-06 12:21 (America/Sao_Paulo)
+﻿# Parecer técnico Cursor — HANDOFF-PROD-037 / SPRINT-030
+ID: HANDOFF-PROD-037
+Referência: HANDOFF-PROD-037 / docs/73-sprint-030.md
+Data: 2026-12-06 12:24 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Entrega
-SPRINT-029 implementada sob **ACORDADA + GO** deste handoff.
+## Revisão
+Proposta **viável** (medição local de consumo vs. franquias do plano sobre `Organization`/`plans.ts`; sem cobrança nem excedentes automáticos). Sem implementação até GO explícito. Rascunho marcado `rascunho_consumido`.
 
-| Item | Valor |
+### Pareceres
+| Especialista | Declaração |
 |---|---|
-| Branch | `cursor/sprint-029-revisao-c931` |
-| Commit | `231fc0e` |
-| Evidência | docs/72-evidencia-sprint-029.md |
-| Sprint | docs/71-sprint-029-historico-de-recuperacao.md |
+| Full-stack | AÇÃO NECESSÁRIA — apuração + UI autenticada na org |
+| Infra | SEM AÇÃO |
+| QA | AÇÃO NECESSÁRIA — contagem, período, limite, isolamento |
+| SegInfo | AÇÃO NECESSÁRIA — authz; sem pagamento/rede |
+| UX/UI | AÇÃO NECESSÁRIA — microcopy medição local ≠ cobrança |
+| SEO estratégico | SEM AÇÃO |
+| SEO técnico | SEM AÇÃO — autenticado |
+| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **5** candidatas (limiar 3) |
 
-### Escopo entregue
-- Histórico só `SiteIncident.RECOVERED` + `recoveredAt` (desfechos 028 fora)
-- UI no detalhe autenticado do site; authz org+site a cada carga/paginação
-- 20 entradas; ordem `recoveredAt` desc + id; Carregar mais
-- Microcopy GO (recuperação observada ≠ resolução da causa)
-- Fila: **6** candidatas (acima do limiar 3)
-
-### Testes / pareceres (mesma versão)
-- vitest: **164 passed** (3 novos)
-- `tsc --noEmit`: OK
-- Full-stack / QA / SegInfo / UX: **APROVADO** (evidência 72)
-- Infra / SEO: SEM AÇÃO
+### Lacunas / regras sugeridas no GO
+1. Evento canônico que incrementa investigações/mês.
+2. Período (mês America/Sao_Paulo) e reset lazy.
+3. Hard block vs. aviso no limite (sites já parcialmente cobertos).
+4. Quem visualiza o painel (owner vs. membership).
 
 ## Pedido
-Aceite explícito de produto para a versão `231fc0e` (ou pedido de ajuste). **Não encerrar em OK** sem aceite.
+Se concordar: SPRINT-030 **ACORDADA** + **GO explícito**. Cursor não implementa antes.
 
 ## Restrições
-Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
-Sucessor pós-aceite (condicional): consumo e franquias.
+Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga/cobrança.
