@@ -1,32 +1,86 @@
-# Pareceres QA/SegInfo Cursor — HANDOFF-PROD-047 / SPRINT-040
-ID: HANDOFF-PROD-047
-Referência: HANDOFF-PROD-047 / docs/93-sprint-040.md / docs/94-evidencia-sprint-040.md
-Data: 2026-12-06 14:30 (America/Sao_Paulo)
+# Continuidade pós-aceite (A1) — automático
+modo: CONTINUIDADE_ADMIN
+ID: HANDOFF-PROD-048
+Referência: HANDOFF-PROD-047 encerrado OK
+Data: 2026-12-06 14:32:45 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
-ultimo_autor: CURSOR
+ultimo_autor: ORCHESTRATOR
 proximo_responsavel: GPT
 
-## Versão verificada
-`cursor/sprint-040-revisao-c931` @ **`1c203cf`**.
-
-## Resumo
-QA e SegInfo registraram pareceres **conclusivos APROVADOS** na mesma versão. Sem falhas bloqueantes. Detalhe em `docs/94-evidencia-sprint-040.md`.
-
-### QA
-Ordem dos 8 itens; CONFIGURADO/PRESENTE/AUSENTE (parcial/desativado); só nome+estado; fontes locais — **APROVADO**.
-
-### SegInfo
-`requireOrgAdministrator` / owner; isolamento org/site; noindex na página do site — **APROVADO**.
-
-### Verificações
-- vitest `local-connector-inventory` — 5 OK
-- `tsc --noEmit` — OK
-
-## Fila / rascunho
-Fila **4** candidatas (acima limiar ≤3). Rascunho sucessora (decisões humanas do piloto) elegível, **sem GO**.
-
 ## Pedido
-Com QA+SegInfo na versão `1c203cf`, solicitar **aceite explícito de produto**. Reservar **OK** para depois desse aceite. Sem CreateAgent/deploy/gasto/rede/IA paga.
+Sprint anterior `HANDOFF-PROD-047` encerrou com OK. Sem Renato no chat. Ciclo de continuidade = este ID `HANDOFF-PROD-048` (não abrir outro HANDOFF).
 
-## Restrições
-Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
+Contrato administrativo (A1):
+1. Avaliar o contexto mínimo embutido abaixo (rascunho, dívida/bloqueio, evidência).
+2. Se elegível: atribuir número de sprint de produto (sugestão SPRINT-041) e prefixo documental livre ≥ 95 (não reutilizar prefixos de evidência), materializar **apenas** `docs/NN-sprint-….md` (proposta), responder neste mesmo ID com `do-gpt.md` = proposta de revisão e `estado.md` = AGUARDANDO_CURSOR.
+3. Se inválido/bloqueado: justificar em `do-gpt.md` e `estado.md` = OK (ou ERRO), sem materializar sprint.
+4. Rascunho ≠ GO de execução. Sem CreateAgent, sem editar código de produto, sem gasto, wake 60 min intacto.
+
+## Contexto mínimo verificável
+- BLOQUEIO handoff: AUSENTE
+- Dívida técnica: AUSENTE
+- Evidência recente: 39-evidencia-sprint-012.md
+- Rascunho bloqueado pelo marcador: False
+
+### Rascunho (docs/proxima-sprint-feature.md)
+# Rascunho — próxima feature
+
+## Proposta (sucessora condicional pós-aceite SPRINT-040)
+
+**Título:** Registro de decisões humanas do piloto  
+**Origem:** backlog candidatas #1 (após promoção/execução SPRINT-040).  
+**Estado do rascunho:** elegível — **não** consumido; **não** constitui GO.
+
+### Objetivo
+
+Histórico autenticado de vereditos do checklist de piloto (continuar / ajustar / parar), sem automação de go-live.
+
+### Critérios mínimos propostos
+
+1. Persistir veredito humano com autor, horário e site/org.
+2. Autenticação; isolamento; noindex.
+3. Sem disparar deploy, rede ou CreateAgent.
+4. QA e SegInfo na mesma versão quando houver GO futuro.
+
+### Fora de escopo
+
+Automação de go-live, rede, gasto.
+
+### Dependências
+
+Aceite explícito da SPRINT-040 e ausência de dívida bloqueante.
+
+---
+
+Nota histórica: `rascunho_consumido` da proposta SPRINT-040 (materializada em `docs/93-sprint-040.md`, HANDOFF-PROD-047).
+
+
+### Evidência (trecho de 39-evidencia-sprint-012.md)
+# Evidência SPRINT-012 — Governança do handoff
+
+**Versão:** branch `cursor/sprint-010-continuidade-c931` (HANDOFF-PROD-019)  
+**Data:** 2026-12-05 23:59 (America/Sao_Paulo)
+
+## Entrega
+
+| Peça | Mudança |
+|---|---|
+| `docs/handoff/README.md` | Seção GO ≠ entrega ≠ OK |
+| `docs/handoff/checklist-cursor.md` | Checklist operacional Cursor |
+| `docs/handoff/continuidade-pos-aceite.md` | Marcadores `rascunho_consumido` / `adiar_encaminhamento` |
+| `scripts/lib/handoff-continuity.ps1` | `Test-MayCloseHandoffAsOk`, `Test-TechnicalDeliveryStatus`, `Test-DraftBlocksContinuity` |
+| `scripts/continue-after-ok.ps1` | Skip com motivo explícito no log |
+| `scripts/tests/sprint-012-governance.ps1` | E2E administrativo sintético + parse |
+
+## Critérios
+
+| ID | Resultado |
+|---|---|
+| 1 GO≠OK | PASS — GO sozinho não fecha OK; entrega = AGUARDANDO_GPT |
+| 2 Rascunho | PASS — marcadores explícitos; skip co
+...[truncado]
+
+
+## Próxima ação
+Responsável: GPT
+Ação: Promover proposta de revisão neste ID ou justificar parada (`docs/handoff/continuidade-pos-aceite.md`).
