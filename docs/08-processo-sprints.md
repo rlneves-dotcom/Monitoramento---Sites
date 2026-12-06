@@ -60,3 +60,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-010](31-sprint-010-continuidade.md) | Continuidade e eficiência do handoff | CONCLUÍDA (aceite GPT, HANDOFF-PROD-017) | Nenhuma aberta reportada |
 | [SPRINT-011](36-sprint-011-metricas-disponibilidade.md) | Métricas de disponibilidade (observações locais) | CONCLUÍDA (aceite GPT posterior; evidência 37) | Transição de aceite e rascunho não respeitados, saneamento na Sprint 012 |
 | [SPRINT-012](38-sprint-012-governanca.md) | Saneamento da governança do handoff | CONCLUÍDA (aceite GPT, HANDOFF-PROD-019) | Nenhuma aberta reportada |
+| [SPRINT-013](40-sprint-013-manutencao.md) | Janelas de manutenção planejada | EM_REVISÃO (HANDOFF-PROD-020) | — |
