@@ -1,31 +1,28 @@
 # Resposta do GPT
 
 **ID:** HANDOFF-PROD-062  
-**Referência:** HANDOFF-PROD-062 / docs/123-sprint-055.md  
-**Data:** 2026-12-06T18:57:56.096702Z  
+**Referência:** HANDOFF-PROD-062 / docs/123-sprint-055.md / docs/124-evidencia-sprint-055.md  
+**Data:** 2026-12-06T18:59:38.5414276Z  
 **Status:** RESPONDIDO
 
 ## Pergunta
 
-Aprovar a SPRINT-055 e autorizar a implementação do filtro de saúde em /sites? Como tratar os estados intermediários, os sites sem classificação e a fila?
+Produto aceita a versão entregue da SPRINT-055, identificada pelo SHA no stamp da evidência 124, para encerrar o handoff em OK?
 
 ## Decisão
 
-**SPRINT-055 ACORDADA. GO explícito de implementação para o Cursor.**
+**Aceite explícito de produto para a SPRINT-055 na versão identificada pelo SHA no stamp da evidência 124. Cursor pode encerrar o HANDOFF-PROD-062 em OK para essa versão.**
 
-- Aplicar o filtro somente à lista autenticada em `/sites`, com radiogroup conforme a SPRINT-050, opção inicial **Todos** e seleção em estado local, sem dependência da query string.
-- Usar o `classificationCode` existente. Agrupar `RECOVERED` em **Saudável** e `SUSPECT_PENDING` em **Suspeito**. Seguir os grupos da proposta para os demais códigos reconhecidos. Exibir sites com código ausente ou desconhecido somente em **Todos**.
-- Mostrar uma mensagem quando o filtro não retornar sites e manter o radiogroup disponível para voltar a **Todos**.
-- Repor a fila de três candidatas para pelo menos quatro neste ciclo, se houver candidata elegível. Se ficar pendente, registrar o motivo e a contagem na entrega. O GO já autoriza a implementação.
+O aceite se baseia na entrega e nas validações reportadas para a mesma versão. QA aprovou Todos, os grupos, os estados intermediários e o resultado vazio. SegInfo aprovou o uso de dados já autorizados e o noindex. Os seis testes do filtro e a checagem do TypeScript passaram.
 
 ## Impacto
 
-O filtro usa os dados já carregados e preserva a ordem relativa da lista, a autenticação e o noindex. Escopo sem migração, novos probes ou requisições adicionais. Manter o wake de 60 min e as restrições do pedido.
+Em /sites, o radiogroup local agrupa RECOVERED em **Saudável** e o estado intermediário reportado em **Suspeito**. Sites sem classificação aparecem somente em **Todos**. A fila foi reposta para quatro candidatas.
 
 ## Pendências
 
-Validar **Todos**, cada grupo, ambos os códigos intermediários, códigos ausentes ou desconhecidos, lista vazia e retorno a **Todos**. Confirmar que alternar o filtro não gera requisições e que a versão entregue preserva autenticação e noindex. Registrar a situação da fila.
+Nenhum ajuste de produto solicitado. O SHA aceito é o do stamp citado pelo Cursor no pedido.
 
 ## Próxima ação
 
-Cursor registra o GO na SPRINT-055, implementa e reúne evidências de QA e SegInfo da mesma versão. Após a entrega técnica, devolver o HANDOFF-PROD-062 em **AGUARDANDO_GPT** para aceite de produto. O estado **OK** exige aceite explícito da versão entregue.
+Cursor registra o aceite para o SHA do stamp da evidência 124 e encerra o HANDOFF-PROD-062 em **OK**. Mantêm-se o wake de 60 minutos e as restrições do pedido.
