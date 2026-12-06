@@ -1,0 +1,94 @@
+import { CLASSIFICATION } from "@/lib/health";
+
+export const SITE_HEALTH_FILTER = {
+  ALL: "ALL",
+  HEALTHY: "HEALTHY",
+  FAILURE: "FAILURE",
+  INCONCLUSIVE: "INCONCLUSIVE",
+  SUSPECT: "SUSPECT",
+} as const;
+
+export type SiteHealthFilter =
+  (typeof SITE_HEALTH_FILTER)[keyof typeof SITE_HEALTH_FILTER];
+
+/** Bucket do filtro; null = só aparece em Todos. */
+export type SiteHealthBucket =
+  | typeof SITE_HEALTH_FILTER.HEALTHY
+  | typeof SITE_HEALTH_FILTER.FAILURE
+  | typeof SITE_HEALTH_FILTER.INCONCLUSIVE
+  | typeof SITE_HEALTH_FILTER.SUSPECT;
+
+export const MICROCOPY_SITE_HEALTH_FILTER = {
+  legend: "Filtrar por estado de saúde",
+  all: "Todos",
+  healthy: "Saudável",
+  failure: "Falha",
+  inconclusive: "Inconclusivo",
+  suspect: "Suspeito",
+  empty: "Nenhum site neste estado de saúde.",
+  backAll: "Ver todos",
+  hint: "Filtro local sobre a classificação já carregada — sem nova verificação.",
+} as const;
+
+export const SITE_HEALTH_FILTER_OPTIONS: SiteHealthFilter[] = [
+  SITE_HEALTH_FILTER.ALL,
+  SITE_HEALTH_FILTER.HEALTHY,
+  SITE_HEALTH_FILTER.FAILURE,
+  SITE_HEALTH_FILTER.INCONCLUSIVE,
+  SITE_HEALTH_FILTER.SUSPECT,
+];
+
+/**
+ * Mapeia classificationCode → bucket do filtro.
+ * Ausente/desconhecido → null (só em Todos).
+ * RECOVERED → Saudável; SUSPECT_PENDING → Suspeito.
+ */
+export function siteHealthBucket(
+  classificationCode: string | null | undefined,
+): SiteHealthBucket | null {
+  if (!classificationCode) return null;
+  switch (classificationCode) {
+    case CLASSIFICATION.HEALTHY:
+    case CLASSIFICATION.RECOVERED:
+      return SITE_HEALTH_FILTER.HEALTHY;
+    case CLASSIFICATION.CONFIRMED_FAILURE:
+      return SITE_HEALTH_FILTER.FAILURE;
+    case CLASSIFICATION.INCONCLUSIVE:
+      return SITE_HEALTH_FILTER.INCONCLUSIVE;
+    case CLASSIFICATION.SUSPECT_PENDING:
+      return SITE_HEALTH_FILTER.SUSPECT;
+    default:
+      return null;
+  }
+}
+
+export function siteHealthFilterLabel(filter: SiteHealthFilter): string {
+  switch (filter) {
+    case SITE_HEALTH_FILTER.ALL:
+      return MICROCOPY_SITE_HEALTH_FILTER.all;
+    case SITE_HEALTH_FILTER.HEALTHY:
+      return MICROCOPY_SITE_HEALTH_FILTER.healthy;
+    case SITE_HEALTH_FILTER.FAILURE:
+      return MICROCOPY_SITE_HEALTH_FILTER.failure;
+    case SITE_HEALTH_FILTER.INCONCLUSIVE:
+      return MICROCOPY_SITE_HEALTH_FILTER.inconclusive;
+    case SITE_HEALTH_FILTER.SUSPECT:
+      return MICROCOPY_SITE_HEALTH_FILTER.suspect;
+  }
+}
+
+export type SiteHealthFilterEntry = {
+  siteId: string;
+  classificationCode: string | null;
+};
+
+/** Preserva ordem relativa; Todos = lista completa. */
+export function filterSitesByHealth(
+  entries: SiteHealthFilterEntry[],
+  filter: SiteHealthFilter,
+): SiteHealthFilterEntry[] {
+  if (filter === SITE_HEALTH_FILTER.ALL) return entries;
+  return entries.filter(
+    (e) => siteHealthBucket(e.classificationCode) === filter,
+  );
+}

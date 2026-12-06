@@ -30,6 +30,10 @@ import {
 } from "@/lib/health-home-summary";
 import { OpenIncidentNotesSummaryBlock } from "@/components/OpenIncidentNotesSummary";
 import { SiteHealthHomeSummary } from "@/components/SiteHealthHomeSummary";
+import {
+  SitesHealthFilter,
+  SitesHealthFilterItem,
+} from "@/components/SitesHealthFilter";
 import { ensureLocalProbeSiteAction } from "@/lib/health-actions";
 import {
   getOpenIncidentNotesSummaries,
@@ -252,7 +256,18 @@ export default async function SitesPage({
             </div>
           </div>
         ) : (
-          <div className="site-list">
+          <SitesHealthFilter
+            entries={sites.map((site) => {
+              const health = healthMap.get(site.id);
+              const homeRow = health
+                ? buildSiteHealthHomeRow(health)
+                : null;
+              return {
+                siteId: site.id,
+                classificationCode: homeRow?.classificationCode ?? null,
+              };
+            })}
+          >
             {sites.map((site) => {
               const statusLabel = site.active
                 ? authorizationStatusLabel(site)
@@ -262,65 +277,69 @@ export default async function SitesPage({
                 ? buildSiteHealthHomeRow(health)
                 : null;
               return (
-                <article key={site.id} className="site-item">
-                  <div className="site-meta">
-                    <h2>{site.name}</h2>
-                    <p>{site.urlDisplay}</p>
-                    <p className={`badge ${site.active ? "" : "inactive"}`}>
-                      {statusLabel}
-                    </p>
-                    {homeRow ? (
-                      <SiteHealthHomeSummary row={homeRow} />
-                    ) : (
-                      <p className="hint">{MICROCOPY_HEALTH.empty}</p>
-                    )}
-                    {homeRow?.openIncident ? (
-                      <OpenIncidentNotesSummaryBlock
-                        summary={notesByIncident.get(homeRow.openIncident.id)}
-                      />
-                    ) : null}
-                    {site.active ? (
-                      <p className="hint">{MICROCOPY.statusComplement}</p>
-                    ) : null}
-                  </div>
-                  <div className="actions">
-                    <Link
-                      className="btn btn-secondary"
-                      href={`/org/${orgId}/sites/${site.id}`}
-                    >
-                      {MICROCOPY_AUTH.viewDetails}
-                    </Link>
-                    {site.active && canRequestValidation(site) ? (
+                <SitesHealthFilterItem key={site.id} siteId={site.id}>
+                  <article className="site-item">
+                    <div className="site-meta">
+                      <h2>{site.name}</h2>
+                      <p>{site.urlDisplay}</p>
+                      <p className={`badge ${site.active ? "" : "inactive"}`}>
+                        {statusLabel}
+                      </p>
+                      {homeRow ? (
+                        <SiteHealthHomeSummary row={homeRow} />
+                      ) : (
+                        <p className="hint">{MICROCOPY_HEALTH.empty}</p>
+                      )}
+                      {homeRow?.openIncident ? (
+                        <OpenIncidentNotesSummaryBlock
+                          summary={notesByIncident.get(
+                            homeRow.openIncident.id,
+                          )}
+                        />
+                      ) : null}
+                      {site.active ? (
+                        <p className="hint">{MICROCOPY.statusComplement}</p>
+                      ) : null}
+                    </div>
+                    <div className="actions">
                       <Link
-                        className="btn btn-primary"
+                        className="btn btn-secondary"
                         href={`/org/${orgId}/sites/${site.id}`}
                       >
-                        {MICROCOPY_AUTH.requestAction}
+                        {MICROCOPY_AUTH.viewDetails}
                       </Link>
-                    ) : null}
-                    <Link
-                      className="btn btn-secondary"
-                      href={`/org/${orgId}/sites/${site.id}/editar`}
-                    >
-                      Editar
-                    </Link>
-                    {site.active ? (
-                      <ConfirmDeactivateButton
-                        organizationId={orgId}
-                        siteId={site.id}
-                      />
-                    ) : (
-                      <ReactivateButton
-                        organizationId={orgId}
-                        siteId={site.id}
-                        disabled={stats?.atLimit}
-                      />
-                    )}
-                  </div>
-                </article>
+                      {site.active && canRequestValidation(site) ? (
+                        <Link
+                          className="btn btn-primary"
+                          href={`/org/${orgId}/sites/${site.id}`}
+                        >
+                          {MICROCOPY_AUTH.requestAction}
+                        </Link>
+                      ) : null}
+                      <Link
+                        className="btn btn-secondary"
+                        href={`/org/${orgId}/sites/${site.id}/editar`}
+                      >
+                        Editar
+                      </Link>
+                      {site.active ? (
+                        <ConfirmDeactivateButton
+                          organizationId={orgId}
+                          siteId={site.id}
+                        />
+                      ) : (
+                        <ReactivateButton
+                          organizationId={orgId}
+                          siteId={site.id}
+                          disabled={stats?.atLimit}
+                        />
+                      )}
+                    </div>
+                  </article>
+                </SitesHealthFilterItem>
               );
             })}
-          </div>
+          </SitesHealthFilter>
         )}
       </main>
     </>
