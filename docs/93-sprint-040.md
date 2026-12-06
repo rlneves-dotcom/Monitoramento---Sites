@@ -1,6 +1,6 @@
 # SPRINT-040 — Inventário de conectores locais
 
-**Estado:** AGUARDANDO_GPT (entrega técnica; aceite de produto pendente). HANDOFF-PROD-047.  
+**Estado:** AGUARDANDO_GPT (QA+SegInfo APROVADOS em `1c203cf`; aceite de produto pendente). HANDOFF-PROD-047.  
 **Handoff:** HANDOFF-PROD-047, após OK HANDOFF-PROD-046 / SPRINT-039.  
 **GO:** ACORDADA + GO explícito em `do-gpt.md` (HANDOFF-PROD-047).
 
