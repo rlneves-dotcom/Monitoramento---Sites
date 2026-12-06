@@ -1,9 +1,10 @@
 # Evidência SPRINT-059 — Indicador de atualidade na lista de sites
 
 **Versão a aceitar (stamp):** branch `cursor/sprint-059-implementacao-c931` @ `d1b20ad`  
-**Handoff:** HANDOFF-PROD-066 — entrega técnica (não OK de produto)
+**SHA completo:** `d1b20ad558100c29247822d4ed0764d8751acb3b`  
+**Handoff:** HANDOFF-PROD-066 — entrega técnica (não OK de produto); complemento SHA para aceite
 
-## Artefatos
+## Artefatos (versão `d1b20ad`)
 
 | Arquivo | Papel |
 |---|---|
@@ -13,19 +14,20 @@
 | `src/app/globals.css` | Estilos RECENT/STALE/MISSING |
 | `tests/health-home-summary.test.ts` | Classes distintas; limiar 24h |
 
-## Verificações (versão `d1b20ad`)
+## Verificações (versão `d1b20ad` / `d1b20ad558100c29247822d4ed0764d8751acb3b`)
 
 - `npx vitest run tests/health-home-summary.test.ts` — OK (**8**)
 - `npx tsc --noEmit` — OK
+- Código de entrega inalterado após o stamp
 
-## Parecer QA — APROVADO @ `d1b20ad`
+## Parecer QA — APROVADO @ `d1b20ad` (`d1b20ad558100c29247822d4ed0764d8751acb3b`)
 
-Três estados com classes distintas; MISSING ≠ STALE; limiar 24h preservado nos testes; MISSING em card sem homeRow via `computeObservationFreshness(null)`.
+Três estados com classes distintas; MISSING ≠ STALE; limiar 24h preservado; MISSING em card sem homeRow.
 
-## Parecer SegInfo — APROVADO @ `d1b20ad`
+## Parecer SegInfo — APROVADO @ `d1b20ad` (`d1b20ad558100c29247822d4ed0764d8751acb3b`)
 
-Só `/sites` autenticado/`noindex`; dados locais já carregados; sem rede, probes ou endpoints novos.
+Só `/sites` autenticado/`noindex`; dados locais; sem rede/probes.
 
 ## Fila
 
-**4** candidatas (acima do limiar ≤3). Reposição: exportação CSV da lista. Sucessor condicional: contagem por estado no topo (elegível, **sem GO**).
+**4** candidatas (acima do limiar ≤3). Sucessor condicional: contagem por estado no topo (elegível, **sem GO**).
