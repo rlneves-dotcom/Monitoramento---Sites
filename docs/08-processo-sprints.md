@@ -78,4 +78,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-026](65-sprint-026.md) | Painel de diagnóstico de funcionamento | CONCLUÍDA (aceite GPT, HANDOFF-PROD-033) | Nenhuma aberta reportada |
 | [SPRINT-027](67-sprint-027-confianca-do-diagnostico.md) | Confiança do diagnóstico | CONCLUÍDA (aceite GPT, HANDOFF-PROD-034) | Nenhuma aberta reportada |
 | [SPRINT-028](69-sprint-028-recomendacoes-de-manutencao.md) | Recomendações de manutenção | CONCLUÍDA (aceite GPT, HANDOFF-PROD-035) | Nenhuma aberta reportada |
-| [SPRINT-029](71-sprint-029-historico-de-recuperacao.md) | Histórico de recuperação | EM_REVISÃO (HANDOFF-PROD-036) | — |
+| [SPRINT-029](71-sprint-029-historico-de-recuperacao.md) | Histórico de recuperação | ENTREGUE / AGUARDANDO aceite (HANDOFF-PROD-036) | — |
