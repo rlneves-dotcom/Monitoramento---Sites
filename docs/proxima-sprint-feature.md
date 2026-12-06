@@ -1,6 +1,6 @@
 # Rascunho — evolução de métricas de disponibilidade
 
-Sem número e sem autorização de implementação. Retomar após Sprint 010 se não houver dívida aberta.
+Sem número e sem autorização de implementação. HANDOFF-PROD-016: promoção adiada; nao encaminhar até autorização específica.
 
 Objetivo: indicadores de disponibilidade e tempo de resposta a partir das observações locais registradas, distinguindo dados sintéticos e reais locais. Sem rede externa ou ampliação da coleta.
 

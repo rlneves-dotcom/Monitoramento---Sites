@@ -43,7 +43,7 @@
 | Etapa | Evidência (America/Sao_Paulo) |
 |---|---|
 | Emissão | `continuidade.log` 23:38:01 `Escrito … (next=HANDOFF-PROD-016 closed=HANDOFF-PROD-015)` |
-| Parse | `codex-invoke.log` 23:38:01 `Invoke key turn=HANDOFF-PROD-016\|AGUARDANDO_GPT|…` — **sem** `Abort: ID ausente` |
+| Parse | `codex-invoke.log` 23:38:01 `Invoke key turn=HANDOFF-PROD-016\|AGUARDANDO_GPT|…` — **sem** `Abort: ID ausente` (pendência GPT em PROD-016 fechada) |
 | Invoke | Prompt `codex-prompt-HANDOFF-PROD-016.txt`; `estado.md -> PROCESSANDO_GPT id=HANDOFF-PROD-016`; Codex exec iniciado |
 | Idempotência | 23:38:04 segundo start → `Idempotente: in_progress ativo` |
 | last-continuity | `{"id":"HANDOFF-PROD-015","result":"INVOKED","detail":"HANDOFF-PROD-016",…}` |
