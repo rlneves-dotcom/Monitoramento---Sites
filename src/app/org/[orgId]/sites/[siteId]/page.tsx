@@ -19,6 +19,7 @@ import { ScheduleTaskHistoryPanel } from "@/components/ScheduleTaskHistoryPanel"
 import { MaintenanceWindowsPanel } from "@/components/MaintenanceWindowsPanel";
 import { SiteAvailabilityMetricsPanel } from "@/components/SiteAvailabilityMetrics";
 import { getSiteAvailabilityMetrics } from "@/lib/availability-metrics";
+import { getExperiencePerformanceView } from "@/lib/experience-performance";
 import {
   MICROCOPY_HEALTH,
   classificationLabel,
@@ -101,6 +102,7 @@ export default async function SiteDetailPage({
     observations,
     incidents,
     metrics,
+    experience,
     maintenanceWindows,
     keywordExpectation,
     keywordFixtures,
@@ -111,6 +113,7 @@ export default async function SiteDetailPage({
     listObservationsForSite(user.id, orgId, siteId),
     listIncidentsForSite(user.id, orgId, siteId),
     getSiteAvailabilityMetrics(user.id, orgId, siteId),
+    getExperiencePerformanceView(user.id, orgId, siteId).catch(() => null),
     listMaintenanceWindowsForSite(user.id, orgId, siteId),
     getKeywordExpectation(user.id, orgId, siteId),
     listFixturesForSite(user.id, orgId, siteId),
@@ -164,7 +167,10 @@ export default async function SiteDetailPage({
           </div>
         </div>
 
-        <SiteAvailabilityMetricsPanel metrics={metrics} />
+        <SiteAvailabilityMetricsPanel
+          metrics={metrics}
+          experience={experience}
+        />
 
         <MaintenanceWindowsPanel
           organizationId={orgId}

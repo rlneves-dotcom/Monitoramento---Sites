@@ -1,3 +1,7 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: SPRINT-021 proposta materializada em docs/55-sprint-021-performance-de-experiencia.md (HANDOFF-PROD-028). Aguarda ACORDADA + GO explícito; sem implementação.
+adiar_encaminhamento: SPRINT-021 entregue tecnicamente (evidência 56 / HANDOFF-PROD-028) aguarda aceite explícito de produto.
+
+Candidata pós-aceite (não autorizada): fluxos comerciais simulados — jornadas sintéticas próprias, sem transações reais (ver backlog).
+
+Sem número e sem autorização de implementação.

@@ -9,6 +9,8 @@ import { prisma } from "@/lib/db";
 import { requireMembership } from "@/lib/org";
 
 export const METRICS_DEFAULT_WINDOW_HOURS = 24;
+/** Teto de pontos de latência exibidos/usados (SPRINT-011 UI). */
+export const METRICS_LATENCY_POINTS_CAP = 12;
 
 export const MICROCOPY_METRICS = {
   title: "Métricas de disponibilidade (observacionais)",

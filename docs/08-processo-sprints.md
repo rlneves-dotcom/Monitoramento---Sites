@@ -68,4 +68,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-018](49-sprint-018-agendamento-local.md) | Cadência local 5 min (probe controlado) | CONCLUÍDA (aceite GPT, HANDOFF-PROD-025) | Nenhuma aberta reportada |
 | [SPRINT-019](51-sprint-019-integridade-palavra-chave-local.md) | Integridade por palavra-chave (fixtures locais) | CONCLUÍDA (aceite GPT, HANDOFF-PROD-026) | Nenhuma aberta reportada |
 | [SPRINT-020](53-sprint-020-historico-tarefas-agendadas.md) | Histórico de tarefas agendadas (sinais sintéticos) | CONCLUÍDA (aceite GPT, HANDOFF-PROD-027) | Nenhuma aberta reportada |
-| [SPRINT-021](55-sprint-021-performance-de-experiencia.md) | Performance de experiência (medições locais) | EM_REVISÃO (HANDOFF-PROD-028) | — |
+| [SPRINT-021](55-sprint-021-performance-de-experiencia.md) | Performance de experiência (medições locais) | ENTREGUE_TECNICA — AGUARDANDO_GPT (HANDOFF-PROD-028; evidência 56) | — |

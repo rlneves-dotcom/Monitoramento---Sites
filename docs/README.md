@@ -45,7 +45,8 @@ Esta pasta é a fonte de verdade do projeto. Antes de propor mudanças ou implem
 | [52-evidencia-sprint-019.md](52-evidencia-sprint-019.md) | Evidência SPRINT-019 (entrega técnica) |
 | [53-sprint-020-historico-tarefas-agendadas.md](53-sprint-020-historico-tarefas-agendadas.md) | Histórico de tarefas agendadas (sinais sintéticos) |
 | [54-evidencia-sprint-020.md](54-evidencia-sprint-020.md) | Evidência SPRINT-020 (entrega técnica) |
-| [55-sprint-021-performance-de-experiencia.md](55-sprint-021-performance-de-experiencia.md) | Performance de experiência (proposta) |
+| [55-sprint-021-performance-de-experiencia.md](55-sprint-021-performance-de-experiencia.md) | Performance de experiência (medições locais) |
+| [56-evidencia-sprint-021.md](56-evidencia-sprint-021.md) | Evidência SPRINT-021 (entrega técnica) |
 | [26-evidencia-sprint-007.md](26-evidencia-sprint-007.md) | Evidência local SPRINT-007 |
 | [24-evidencia-sprint-006.md](24-evidencia-sprint-006.md) | Evidência local SPRINT-006 |
 | [22-evidencia-sprint-005.md](22-evidencia-sprint-005.md) | Evidência local SPRINT-005 |

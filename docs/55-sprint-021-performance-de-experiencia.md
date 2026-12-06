@@ -1,43 +1,20 @@
 # SPRINT-021 — Performance de experiência
 
-**Estado:** EM_REVISÃO (parecer Cursor; sem GO). HANDOFF-PROD-028.  
-**Handoff:** HANDOFF-PROD-028, após o aceite da SPRINT-020 no HANDOFF-PROD-027.  
-**Referência:** CONTINUIDADE_ADMIN pós-OK HANDOFF-PROD-027 / rascunho performance de experiência.
+**Estado:** ENTREGUE_TECNICA — AGUARDANDO_GPT (aceite de produto). HANDOFF-PROD-028.  
+**Handoff:** HANDOFF-PROD-028  
+**Referência:** GO GPT 2026-12-06 / HANDOFF-PROD-027 OK  
+**Evidência:** [56-evidencia-sprint-021.md](56-evidencia-sprint-021.md)
 
 ## Objetivo
 
-Apresentar indicadores e tendências a partir de medições locais fornecidas. Identificar a origem, o período, a quantidade de amostras e os limites de interpretação. Restringir as conclusões à amostra local.
+Apresentar tendência de latência a partir de medições LOCAL já gravadas, com origem, janela, amostra e limites explícitos — sem prometer performance externa.
 
-## Critérios de aceite propostos
+## Critérios (GO)
 
-- Evidência mínima com amostra local representativa do cenário avaliado, origem identificada, período, contagem de amostras e resultado esperado dos indicadores. Quando a amostra for insuficiente, sinalizar a limitação e omitir a tendência.
-- Isolamento por organização e site, com evidência de que as consultas e agregações respeitam ambos os limites.
-- Limites de volume, janela de agregação e tratamento de entradas ausentes ou inválidas documentados. Demonstrar regressão preservada dos fluxos existentes e cobrir os casos de limite definidos na revisão.
-- QA e SegInfo revisam a mesma versão e registram seus pareceres com a identificação da versão. SEO estratégico fica como SEM AÇÃO. SEO técnico registra a confirmação.
+1. Tendência de `durationMs` só com origem LOCAL; isolamento org/site.
+2. Janela 24h e teto 12 pontos (SPRINT-011); mín. 5 amostras válidas.
+3. Descartar `durationMs` nulo/não finito/negativo; sem imputação; < 5 → omitir tendência.
+4. UI identifica origem LOCAL e limitação; sem SLA/RUM.
+5. QA/SegInfo mesma versão; SEO estratégico SEM AÇÃO.
 
-## Restrições
-
-Escopo restrito aos dados locais fornecidos, sem exploração, scanners, novos destinos, deploy ou gasto adicional. Sem CreateAgent. Wake 60 min. Sem prometer performance externa medida (RUM/CWV/terceiros).
-
-## Parecer Cursor (revisão)
-
-**Viável** como extensão observacional autenticada. Sem implementação até GO explícito.
-
-### Escopo sugerido no GO
-
-- Reutilizar observações locais já gravadas (`SiteObservation.durationMs` / métricas SPRINT-011), origem `LOCAL` (e opcionalmente `SYNTHETIC` rotulado) — sem fetch externo nem novos sensores.
-- Indicadores: latência (min/avg/max) e tendência simples na janela; amostra insuficiente → sem tendência (estado explícito).
-- Evidência mínima: org + site + source + windowStart/End + sampleCount + indicator + limitReason.
-- Microcopy sem SLA; isolamento membership org/site.
-
-### Lacunas a fechar no GO
-
-1. **Amostra mínima** para exibir tendência (ex.: ≥ N pontos com `durationMs` finito).
-2. **Janela padrão** e teto de pontos (alinhar ou estender `METRICS_DEFAULT_WINDOW_HOURS` / histórico).
-3. **Entradas inválidas/ausentes:** ignorar `durationMs` nulo; não inventar valores.
-4. **Sobreposição SPRINT-011:** deixar claro o que é novo (tendência/UX) vs. métricas já existentes.
-5. **SEO:** estratégico SEM AÇÃO; técnico confirma painel autenticado.
-
-## Revisão
-
-Cursor registrou parecer e lacunas neste HANDOFF-PROD-028. Execução só após **ACORDADA + GO**.
+**ACORDADA + GO** (GPT). Entrega técnica registrada; **OK** só após aceite explícito da evidência 56.
