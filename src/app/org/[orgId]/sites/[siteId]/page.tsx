@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import type { Metadata } from "next";
 import { OrgAppHeader } from "@/components/OrgAppHeader";
 import { AuthorizationActions } from "@/components/AuthorizationActions";
+import { PilotValidationPanel } from "@/components/PilotValidationPanel";
 import {
   AUTH_STATUS,
   MICROCOPY_AUTH,
@@ -64,9 +66,14 @@ import {
 } from "@/lib/local-probe-schedule";
 import { getLatestScheduleHistoryView } from "@/lib/schedule-task-history";
 import { setActiveOrganization } from "@/lib/org-actions";
+import { getPilotValidationView } from "@/lib/pilot-validation";
 import { getCurrentUser } from "@/lib/session";
 import { MICROCOPY } from "@/lib/sites";
 import { prisma } from "@/lib/db";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function SiteDetailPage({
   params,
@@ -169,6 +176,12 @@ export default async function SiteDetailPage({
     })),
   ]);
 
+  const pilotValidation = await getPilotValidationView(
+    user.id,
+    orgId,
+    siteId,
+  ).catch(() => null);
+
   const expired = isPendingExpired(site);
   const statusLabel = authorizationStatusLabel(site);
   const showEvidence = canViewEvidence(membership.role) && !!site.evidenceRef;
@@ -212,6 +225,10 @@ export default async function SiteDetailPage({
             </Link>
           </div>
         </div>
+
+        {pilotValidation ? (
+          <PilotValidationPanel view={pilotValidation} />
+        ) : null}
 
         <SiteAvailabilityMetricsPanel
           metrics={metrics}

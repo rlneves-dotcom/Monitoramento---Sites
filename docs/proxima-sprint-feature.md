@@ -1,5 +1,5 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: SPRINT-035 proposta materializada em docs/83-sprint-035-validacao-piloto.md (HANDOFF-PROD-042). Aguarda ACORDADA + GO explícito; sem implementação.
+Sucessor condicional pós-aceite SPRINT-035 (HANDOFF-PROD-042): alertas observacionais com deduplicação — ver backlog #1.
 
-Sucessor condicional pós-aceite (não autorizado): alertas observacionais com deduplicação — ver backlog #1.
+Sem implementação até ACORDADA + GO explícito no próximo ciclo de continuidade.
