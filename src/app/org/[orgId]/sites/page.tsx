@@ -48,6 +48,7 @@ import {
 import { MICROCOPY_PLAN } from "@/lib/plans";
 import { getOrgSiteStats, listSitesForOrg, MICROCOPY } from "@/lib/sites";
 import { sortSitesByHealthFailureFirst } from "@/lib/sites-health-filter";
+import { MICROCOPY_SITES_LIST_EXPORT } from "@/lib/sites-list-export";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -188,6 +189,14 @@ export default async function SitesPage({
             >
               Comparar saúde
             </Link>
+            {!sitesLoadFailed ? (
+              <Link
+                className="btn btn-secondary"
+                href={`/org/${orgId}/sites/csv`}
+              >
+                {MICROCOPY_SITES_LIST_EXPORT.download}
+              </Link>
+            ) : null}
             <Link
               className="btn btn-secondary"
               href={`/org/${orgId}/relatorio`}
@@ -215,6 +224,12 @@ export default async function SitesPage({
             </Link>
           </div>
         </div>
+
+        {!sitesLoadFailed ? (
+          <p className="hint" role="note" style={{ marginTop: "0.35rem" }}>
+            {MICROCOPY_SITES_LIST_EXPORT.hint}
+          </p>
+        ) : null}
 
         <OnboardingChecklist
           view={onboarding}
