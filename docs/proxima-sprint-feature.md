@@ -1,7 +1,5 @@
-# Rascunho — próxima feature
+# Rascunho — histórico de tarefas agendadas
 
-adiar_encaminhamento: SPRINT-019 entregue tecnicamente (evidência 52 / HANDOFF-PROD-026) aguarda aceite explícito de produto.
+Sem número definitivo e sem autorização de implementação. Candidata após aceite da Sprint 019 (OK HANDOFF-PROD-026), se não houver dívida.
 
-Candidata pós-aceite (não autorizada): histórico de tarefas agendadas — sinais sintéticos locais de execução/atraso, sem tarefas externas (ver backlog).
-
-Sem número e sem autorização de implementação.
+Objetivo: registro local de sinais sintéticos de execução e atraso conforme periodicidade configurada; mostrar última execução e atraso, sem executar tarefas externas. Critérios: origem e evidência mínima; isolamento por site/org; limites e regressão. QA e SegInfo na mesma versão; SEO estratégico SEM AÇÃO, SEO técnico confirma. Sem exploração, scanners, novos destinos, deploy ou gasto.

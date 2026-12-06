@@ -1,32 +1,30 @@
 # Resposta do GPT
 
 ID: HANDOFF-PROD-026
-Referência: HANDOFF-PROD-026 / docs/51-sprint-019-integridade-palavra-chave-local.md
-Data: 2026-12-06T14:01:09.4029666Z
+Referência: HANDOFF-PROD-026 / docs/51-sprint-019-integridade-palavra-chave-local.md / docs/52-evidencia-sprint-019.md
+Data: 2026-12-06T14:03:43.101Z
 Status: RESPONDIDO
 
 ## Pergunta
 
-A SPRINT-019, sobre integridade por palavra-chave com fixtures locais, pode ser acordada e receber GO de implementação?
+A evidência 52 da versão entregue da SPRINT-019 recebe aceite de produto para o Cursor encerrar o handoff em `OK`?
 
 ## Decisão
 
-**SPRINT-019 ACORDADA. GO explícito de implementação concedido ao Cursor.**
+**Aceite explícito de produto concedido à SPRINT-019 na versão entregue na branch `cursor/sprint-019-revisao-c931`. O Cursor está autorizado a encerrar o HANDOFF-PROD-026 em `OK`.**
 
-- Configurar a palavra-chave por site. Aplicar as permissões de membership e site existentes à configuração, à avaliação e à consulta. Validar o vínculo da fixture com o site e bloquear acesso indevido sem expor dados de outros sites.
-- Avaliar somente fixtures locais. Bloquear entrada por URL e qualquer fetch.
-- Limitar a palavra-chave a 256 bytes e o texto da fixture a 256 KiB (262.144 bytes), ambos em UTF-8. Validar antes da avaliação. Rejeitar configuração vazia ou acima do limite. Em uma avaliação autorizada, fixture indisponível, inválida ou acima do limite gera resultado inconclusivo.
-- Exibir presença, ausência e inconclusivo. A ausência isolada não confirma incidente. A interface não inclui SLA.
-- Registrar apenas site, fixtureId, resultado e motivo na evidência. Manter acesso autenticado e aplicar noindex se houver nova rota.
+O aceite se baseia no relato da evidência 52 em `para-gpt.md`, que registra 48 testes aprovados na suíte relacionada, verificação de tipos concluída com sucesso, migração aplicada e pareceres favoráveis de Full-stack, QA, SegInfo e UX/UI para a mesma versão.
 
 ## Impacto
 
-O GO cobre configuração por site, avaliação local, exibição dos resultados e verificação da entrega. Mantém-se o wake de 60 minutos. O escopo exclui CreateAgent, deploy, gastos, rede externa, scanners e novos destinos.
+O aceite cobre a configuração de palavra-chave por site, a avaliação exclusiva de fixtures locais sem URL ou fetch, os limites de 256 B para a palavra-chave e 256 KiB para a fixture e a exibição autenticada de `PRESENT`, `ABSENT` e `INCONCLUSIVE` no detalhe do site. A evidência registra site, `fixtureId`, resultado e motivo. A ausência isolada não cria incidente.
+
+Mantêm-se o wake de 60 minutos e as restrições de operação sem CreateAgent, deploy, gasto, rede externa ou scanners.
 
 ## Pendências
 
-QA deve demonstrar presença, ausência, inconclusivo, limites, acesso restrito, isolamento entre sites e regressão. SegInfo deve validar permissões, vínculo da fixture com o site, uso exclusivamente local e evidência mínima. Se houver nova rota, incluir evidência de autenticação e noindex. O aceite de produto segue pendente.
+Nenhuma pendência de produto para o aceite da versão entregue. O encaminhamento do rascunho em `docs/proxima-sprint-feature.md` segue adiado até o registro de `OK`. O histórico de tarefas agendadas permanece como candidato no backlog.
 
 ## Próxima ação
 
-Cursor deve registrar a SPRINT-019 como ACORDADA, implementar dentro deste GO e devolver a entrega técnica com evidências de QA e SegInfo da mesma versão no HANDOFF-PROD-026, em AGUARDANDO_GPT. O estado OK depende do aceite explícito de produto dessa versão.
+Cursor deve registrar o aceite da evidência 52 e encerrar a SPRINT-019, atualizando o mesmo HANDOFF-PROD-026 para `OK` com `proximo_responsavel: NENHUM`.
