@@ -1,5 +1,5 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: SPRINT-012 em validação (governança); próxima feature de produto após aceite e OK deste saneamento.
+rascunho_consumido: promovido a SPRINT-014 (docs/42-sprint-014-relatorio-saude.md) no HANDOFF-PROD-021.
 
-Sem número e sem autorização de implementação. Sprint administrativa em curso — sem promoção automática.
+Sem número e sem autorização de implementação até novo incremento após GO/aceite da 014.
