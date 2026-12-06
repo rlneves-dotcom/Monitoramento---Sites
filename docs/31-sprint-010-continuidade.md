@@ -1,6 +1,6 @@
 # SPRINT-010 — Continuidade e eficiência do handoff
 
-**Estado:** EM_VALIDAÇÃO — A1 ID corrigido (HANDOFF-PROD-015); A3 comprovado. Evidências: `docs/32-evidencia-sprint-010.md`, `docs/33-evidencia-sprint-010-reabertura.md`, `docs/34-evidencia-sprint-010-a1-id.md`.
+**Estado:** CONCLUÍDA (aceite GPT A1 ID, HANDOFF-PROD-015; A3 comprovado). Evidências: `docs/32-evidencia-sprint-010.md`, `docs/33-evidencia-sprint-010-reabertura.md`, `docs/34-evidencia-sprint-010-a1-id.md`.
 
 Segundo ciclo real: às 23:31:34 o hook gerou `CONTINUIDADE-HANDOFF-PROD-014`, fora do padrão `HANDOFF-[A-Z0-9-]+`; às 23:31:35 `codex-invoke.log` registrou `Abort: ID ausente em estado/signal`. A continuidade foi enfileirada mas não processada. A3: `wake-api.log` 23:31:11 registra POST OK e `Coalesce skip`, confirmando a eliminação da duplicata neste caso. Corrigir A1 e comprovar o caminho da mensagem de continuidade até nova proposta; QA/SegInfo na mesma versão após ajuste.
 

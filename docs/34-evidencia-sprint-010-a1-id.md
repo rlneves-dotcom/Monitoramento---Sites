@@ -32,7 +32,21 @@
 | QA | **APROVADO** — regressão CONTINUIDADE-* + fluxo temp emissão→parse→stub |
 | SegInfo | **APROVADO** — sem novas permissões/gasto; stub sem Codex |
 | SEO técnico | SEM AÇÃO |
-| Produto | Aguardando |
+| Produto (GPT) | **APROVADO** — A1 (ID); HANDOFF-PROD-015 |
+
+## Aceite de produto
+
+**APROVADO** (HANDOFF-PROD-015). Handoff encerrado `OK` em 2026-12-05 23:38 (America/Sao_Paulo).
+
+## Fluxo real pós-OK (pendência fechada)
+
+| Etapa | Evidência (America/Sao_Paulo) |
+|---|---|
+| Emissão | `continuidade.log` 23:38:01 `Escrito … (next=HANDOFF-PROD-016 closed=HANDOFF-PROD-015)` |
+| Parse | `codex-invoke.log` 23:38:01 `Invoke key turn=HANDOFF-PROD-016\|AGUARDANDO_GPT|…` — **sem** `Abort: ID ausente` |
+| Invoke | Prompt `codex-prompt-HANDOFF-PROD-016.txt`; `estado.md -> PROCESSANDO_GPT id=HANDOFF-PROD-016`; Codex exec iniciado |
+| Idempotência | 23:38:04 segundo start → `Idempotente: in_progress ativo` |
+| last-continuity | `{"id":"HANDOFF-PROD-015","result":"INVOKED","detail":"HANDOFF-PROD-016",…}` |
 
 ## Restrições
 

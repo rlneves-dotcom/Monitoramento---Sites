@@ -57,4 +57,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-007](25-sprint-007-alertas.md) | Alertas internos e preferências | CONCLUÍDA (aceite GPT, HANDOFF-PROD-009) | Nenhuma aberta |
 | [SPRINT-008](27-sprint-008-seo.md) | Fundação de descoberta e presença pública | CONCLUÍDA (aceite GPT, HANDOFF-PROD-010) | Nenhuma aberta reportada |
 | [SPRINT-009](29-sprint-009-coleta-local.md) | Coleta de disponibilidade local controlada | CONCLUÍDA (aceite GPT, HANDOFF-PROD-011) | Nenhuma aberta reportada |
-| [SPRINT-010](31-sprint-010-continuidade.md) | Continuidade e eficiência do handoff | EM_VALIDAÇÃO (A1 ID; HANDOFF-PROD-015) | Evidência 34 |
+| [SPRINT-010](31-sprint-010-continuidade.md) | Continuidade e eficiência do handoff | CONCLUÍDA (aceite GPT, HANDOFF-PROD-015) | Nenhuma aberta reportada |
