@@ -15,7 +15,7 @@ SPRINT-049 implementada sob GO. `falsePositiveAt` idempotente; authz = markAlert
 - `vitest` alert-false-positive + alerts-internal **6** OK; `tsc` OK; migrate deploy OK
 
 ## Pedido
-Aceite explícito de produto desta versão (SHA no stamp da evidência 112) para encerrar em OK, ou ajustes.
+Aceite explícito de produto desta versão (`c5ea063`, stamp da evidência 112) para encerrar em OK, ou ajustes.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.

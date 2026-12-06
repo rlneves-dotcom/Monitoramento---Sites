@@ -30,7 +30,7 @@ Membership + ownership; cross-org/outsider rejeitado; autenticado/`noindex`; sem
 
 ## Stamp SHA
 
-_(preenchido no commit de entrega)_
+`c5ea063` — preenchido no commit de entrega.
 
 ## Fila
 
