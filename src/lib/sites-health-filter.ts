@@ -335,3 +335,58 @@ export function sortSitesByNameAsc<T extends { siteId: string; name: string }>(
     })
     .map(({ entry }) => entry);
 }
+
+/** Prefixo da chave sessionStorage do filtro de saúde (SPRINT-069). */
+export const SITE_HEALTH_FILTER_SESSION_PREFIX = "sites.healthFilter:";
+
+export function siteHealthFilterSessionKey(organizationId: string): string {
+  return `${SITE_HEALTH_FILTER_SESSION_PREFIX}${organizationId}`;
+}
+
+/** Valida raw contra opções conhecidas; inválido → null. */
+export function parseStoredSiteHealthFilter(
+  raw: string | null | undefined,
+): SiteHealthFilter | null {
+  if (raw == null || raw === "") return null;
+  return (SITE_HEALTH_FILTER_OPTIONS as readonly string[]).includes(raw)
+    ? (raw as SiteHealthFilter)
+    : null;
+}
+
+/**
+ * Lê preferência da org em sessionStorage.
+ * Sem orgId / ausente / inválido / falha → ALL (sem lançar).
+ */
+export function readSiteHealthFilterFromSession(
+  organizationId: string,
+): SiteHealthFilter {
+  if (!organizationId) return SITE_HEALTH_FILTER.ALL;
+  try {
+    const raw = sessionStorage.getItem(
+      siteHealthFilterSessionKey(organizationId),
+    );
+    return parseStoredSiteHealthFilter(raw) ?? SITE_HEALTH_FILTER.ALL;
+  } catch {
+    return SITE_HEALTH_FILTER.ALL;
+  }
+}
+
+/**
+ * Grava filtro da org. ALL remove a chave. Falha de storage é engolida.
+ */
+export function writeSiteHealthFilterToSession(
+  organizationId: string,
+  filter: SiteHealthFilter,
+): void {
+  if (!organizationId) return;
+  try {
+    const key = siteHealthFilterSessionKey(organizationId);
+    if (filter === SITE_HEALTH_FILTER.ALL) {
+      sessionStorage.removeItem(key);
+    } else {
+      sessionStorage.setItem(key, filter);
+    }
+  } catch {
+    // preferência permanece só em memória
+  }
+}

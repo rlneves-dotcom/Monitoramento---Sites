@@ -309,6 +309,7 @@ export default async function SitesPage({
           </div>
         ) : (
           <SitesHealthFilter
+            organizationId={orgId}
             entries={sites.map((site) => {
               const health = healthMap.get(site.id);
               const homeRow = health

@@ -5,6 +5,7 @@ import {
   createContext,
   isValidElement,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -26,10 +27,12 @@ import {
   filterSitesByHealth,
   filterSitesByName,
   formatVisibleSitesCount,
+  readSiteHealthFilterFromSession,
   siteFreshnessFilterLabel,
   siteHealthFilterLabel,
   siteListSortLabel,
   sortSitesByNameAsc,
+  writeSiteHealthFilterToSession,
   type SiteFreshnessFilter,
   type SiteHealthFilter,
   type SiteHealthFilterEntry,
@@ -132,9 +135,11 @@ function SitesHealthCountsSummary({
 }
 
 export function SitesHealthFilter({
+  organizationId,
   entries,
   children,
 }: {
+  organizationId: string;
   entries: SiteHealthFilterEntry[];
   children: ReactNode;
 }) {
@@ -146,6 +151,22 @@ export function SitesHealthFilter({
   );
   const [nameQuery, setNameQuery] = useState("");
   const [listSort, setListSort] = useState<SiteListSort>(SITE_LIST_SORT.HEALTH);
+
+  useEffect(() => {
+    if (!organizationId) {
+      setFilter(SITE_HEALTH_FILTER.ALL);
+      return;
+    }
+    setFilter(readSiteHealthFilterFromSession(organizationId));
+  }, [organizationId]);
+
+  function selectHealthFilter(next: SiteHealthFilter) {
+    setFilter(next);
+    if (organizationId) {
+      writeSiteHealthFilterToSession(organizationId, next);
+    }
+  }
+
   const healthOrderIds = useMemo(
     () => entries.map((e) => e.siteId),
     [entries],
@@ -182,7 +203,7 @@ export function SitesHealthFilter({
   const listEmpty = entries.length > 0 && visible.length === 0;
 
   function resetAllFilters() {
-    setFilter(SITE_HEALTH_FILTER.ALL);
+    selectHealthFilter(SITE_HEALTH_FILTER.ALL);
     setFreshnessFilter(SITE_FRESHNESS_FILTER.ALL);
     setNameQuery("");
   }
@@ -223,7 +244,7 @@ export function SitesHealthFilter({
                   name="sites-health-filter"
                   value={option}
                   checked={selected}
-                  onChange={() => setFilter(option)}
+                  onChange={() => selectHealthFilter(option)}
                   style={{ marginRight: "0.35rem" }}
                 />
                 {siteHealthFilterLabel(option)}

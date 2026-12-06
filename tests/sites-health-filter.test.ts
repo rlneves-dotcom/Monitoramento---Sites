@@ -1,23 +1,27 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { CLASSIFICATION } from "@/lib/health";
 import {
   MICROCOPY_SITE_FRESHNESS_FILTER,
+  MICROCOPY_SITE_LIST_SORT,
   SITE_FRESHNESS_FILTER,
   SITE_HEALTH_FILTER,
+  SITE_LIST_SORT,
   countSitesByHealthBucket,
   filterSitesByFreshness,
   filterSitesByHealth,
   filterSitesByName,
-  MICROCOPY_SITE_LIST_SORT,
-  SITE_LIST_SORT,
   formatVisibleSitesCount,
   isUnclassifiedHealthCode,
   normalizeSiteNameForSearch,
+  parseStoredSiteHealthFilter,
+  readSiteHealthFilterFromSession,
   siteFreshnessFilterLabel,
   siteHealthBucket,
+  siteHealthFilterSessionKey,
   siteListSortLabel,
   sortSitesByHealthFailureFirst,
   sortSitesByNameAsc,
+  writeSiteHealthFilterToSession,
 } from "@/lib/sites-health-filter";
 
 describe("siteHealthBucket", () => {
@@ -360,6 +364,66 @@ describe("countSitesByHealthBucket", () => {
       unclassified: 0,
       total: 0,
     });
+  });
+});
+
+describe("SPRINT-069 sessionStorage filtro saúde", () => {
+  const store = new Map<string, string>();
+  const fakeStorage = {
+    getItem: (k: string) => (store.has(k) ? store.get(k)! : null),
+    setItem: (k: string, v: string) => {
+      store.set(k, v);
+    },
+    removeItem: (k: string) => {
+      store.delete(k);
+    },
+  };
+
+  beforeAll(() => {
+    Object.defineProperty(globalThis, "sessionStorage", {
+      configurable: true,
+      value: fakeStorage,
+    });
+  });
+
+  beforeEach(() => {
+    store.clear();
+  });
+
+  it("chave por orgId; parse válido/inválido", () => {
+    expect(siteHealthFilterSessionKey("org-a")).toBe(
+      "sites.healthFilter:org-a",
+    );
+    expect(parseStoredSiteHealthFilter("FAILURE")).toBe(
+      SITE_HEALTH_FILTER.FAILURE,
+    );
+    expect(parseStoredSiteHealthFilter("NOPE")).toBeNull();
+    expect(parseStoredSiteHealthFilter(null)).toBeNull();
+  });
+
+  it("grava, lê, ALL remove; org vazia → ALL sem tocar storage", () => {
+    expect(readSiteHealthFilterFromSession("")).toBe(SITE_HEALTH_FILTER.ALL);
+    expect(store.size).toBe(0);
+    writeSiteHealthFilterToSession("org-a", SITE_HEALTH_FILTER.HEALTHY);
+    expect(readSiteHealthFilterFromSession("org-a")).toBe(
+      SITE_HEALTH_FILTER.HEALTHY,
+    );
+    writeSiteHealthFilterToSession("org-b", SITE_HEALTH_FILTER.FAILURE);
+    expect(readSiteHealthFilterFromSession("org-a")).toBe(
+      SITE_HEALTH_FILTER.HEALTHY,
+    );
+    writeSiteHealthFilterToSession("org-a", SITE_HEALTH_FILTER.ALL);
+    expect(store.has(siteHealthFilterSessionKey("org-a"))).toBe(false);
+    expect(readSiteHealthFilterFromSession("org-a")).toBe(
+      SITE_HEALTH_FILTER.ALL,
+    );
+  });
+
+  it("valor inválido → ALL", () => {
+    store.set(siteHealthFilterSessionKey("org-x"), "WEIRD");
+    expect(readSiteHealthFilterFromSession("org-x")).toBe(
+      SITE_HEALTH_FILTER.ALL,
+    );
   });
 });
 
