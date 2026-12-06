@@ -21,11 +21,13 @@ import { ScheduleTaskHistoryPanel } from "@/components/ScheduleTaskHistoryPanel"
 import { SyntheticCommercePanel } from "@/components/SyntheticCommercePanel";
 import { IncidentEvidencePanel } from "@/components/IncidentEvidencePanel";
 import { LocalConnectorInventoryPanel } from "@/components/LocalConnectorInventoryPanel";
+import { SiteAlertMutePanel } from "@/components/SiteAlertMutePanel";
 import { isOrgAdministrator } from "@/lib/managerial-report";
 import { getLocalConnectorInventoryForSite } from "@/lib/local-connector-inventory";
 import { VersionDeployContextPanel } from "@/components/VersionDeployContextPanel";
 import { AppLogImportPanel } from "@/components/AppLogImportPanel";
 import { DiagnosticPanel } from "@/components/DiagnosticPanel";
+import { getSiteAlertMute, siteAlertMuteFlash } from "@/lib/alerts";
 import { incidentNoteFlash } from "@/lib/incident-manual-notes-actions";
 import { MaintenanceRecommendationPanel } from "@/components/MaintenanceRecommendationPanel";
 import { MaintenanceWindowsPanel } from "@/components/MaintenanceWindowsPanel";
@@ -110,7 +112,12 @@ export default async function SiteDetailPage({
   await setActiveOrganization(orgId);
   const localProbe = isLocalProbeSite(site);
   const flashOk =
-    localObservationFlash(sp.ok) ?? incidentNoteFlash(sp.ok);
+    localObservationFlash(sp.ok) ??
+    incidentNoteFlash(sp.ok) ??
+    siteAlertMuteFlash(sp.ok);
+  const siteMute = await getSiteAlertMute(user.id, orgId, siteId).catch(() => ({
+    muted: false,
+  }));
 
   const orgName =
     (
@@ -241,6 +248,12 @@ export default async function SiteDetailPage({
         {pilotValidation ? (
           <PilotValidationPanel view={pilotValidation} />
         ) : null}
+
+        <SiteAlertMutePanel
+          organizationId={orgId}
+          siteId={site.id}
+          muted={siteMute.muted}
+        />
 
         <SiteAvailabilityMetricsPanel
           metrics={metrics}

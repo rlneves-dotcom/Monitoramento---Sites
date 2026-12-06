@@ -38,14 +38,25 @@ export const MICROCOPY_ALERTS = {
   prefsHistoryMore: "Há alterações mais antigas além desta página.",
   prefsKeyConfirmed: "Avisar incidentes confirmados",
   prefsKeyRecovered: "Avisar recuperações",
+  prefsKeySiteMuted: "Silenciar avisos do site",
   falsePositiveLabel: "Falso positivo",
   markFalsePositive: "Marcar como falso positivo",
   markedFalsePositive: "Aviso marcado como falso positivo.",
+  siteMuteTitle: "Avisos deste site",
+  siteMuteHint:
+    "O monitoramento continua ativo. Só a emissão de avisos internos deste site para você é afetada.",
+  siteMuteAction: "Silenciar avisos",
+  siteMuteUnmute: "Reativar avisos",
+  siteMuteActive: "Avisos deste site silenciados para você.",
+  siteMuteInactive: "Avisos deste site ativos para você.",
+  siteMutedOk: "Avisos deste site silenciados.",
+  siteUnmutedOk: "Avisos deste site reativados.",
 } as const;
 
 export const ALERT_PREF_KEY = {
   notifyConfirmed: "notifyConfirmed",
   notifyRecovered: "notifyRecovered",
+  siteMuted: "siteMuted",
 } as const;
 
 export type AlertPrefKey =
@@ -95,7 +106,16 @@ export function alertPrefKeyLabel(key: string): string {
   if (key === ALERT_PREF_KEY.notifyRecovered) {
     return MICROCOPY_ALERTS.prefsKeyRecovered;
   }
+  if (key === ALERT_PREF_KEY.siteMuted) {
+    return MICROCOPY_ALERTS.prefsKeySiteMuted;
+  }
   return key;
+}
+
+export function siteAlertMuteFlash(ok: string | undefined): string | null {
+  if (ok === "mute") return MICROCOPY_ALERTS.siteMutedOk;
+  if (ok === "unmute") return MICROCOPY_ALERTS.siteUnmutedOk;
+  return null;
 }
 
 export function formatAlertPrefHistoryAt(at: Date): string {
@@ -210,6 +230,22 @@ async function preferenceAllows(
   return pref.notifyRecovered;
 }
 
+/** Ausência de registro = avisos ativos (padrão). */
+export async function isSiteAlertMuted(
+  tx: Tx,
+  organizationId: string,
+  userId: string,
+  siteId: string,
+): Promise<boolean> {
+  const row = await tx.alertSiteMute.findUnique({
+    where: {
+      organizationId_userId_siteId: { organizationId, userId, siteId },
+    },
+    select: { id: true },
+  });
+  return row != null;
+}
+
 /**
  * Emite avisos com janela de 60 min por incidentId|kind.
  * Dentro da janela: agrupa no aviso da janela (groupedCount++) sem estender.
@@ -245,6 +281,7 @@ export async function emitInternalAlertsForIncident(
   for (const m of members) {
     const allowed = await preferenceAllows(tx, organizationId, m.userId, kind);
     if (!allowed) continue;
+    if (await isSiteAlertMuted(tx, organizationId, m.userId, siteId)) continue;
 
     const emission = await tx.alertEmission.findUnique({
       where: { userId_dedupeKey: { userId: m.userId, dedupeKey } },
@@ -520,6 +557,8 @@ export type AlertPreferenceHistoryItem = {
   preferenceKey: string;
   previousValue: boolean;
   newValue: boolean;
+  siteId: string | null;
+  siteName: string | null;
   createdAt: Date;
 };
 
@@ -544,12 +583,29 @@ export async function listAlertPreferenceHistory(
   });
   const hasMore = rows.length > ALERT_PREF_HISTORY_PAGE_SIZE;
   const page = hasMore ? rows.slice(0, ALERT_PREF_HISTORY_PAGE_SIZE) : rows;
+  const siteIds = [
+    ...new Set(
+      page
+        .map((r) => r.siteId)
+        .filter((id): id is string => typeof id === "string" && id.length > 0),
+    ),
+  ];
+  const sites =
+    siteIds.length === 0
+      ? []
+      : await prisma.site.findMany({
+          where: { organizationId, id: { in: siteIds } },
+          select: { id: true, name: true },
+        });
+  const siteNames = new Map(sites.map((s) => [s.id, s.name]));
   return {
     items: page.map((r) => ({
       id: r.id,
       preferenceKey: r.preferenceKey,
       previousValue: r.previousValue,
       newValue: r.newValue,
+      siteId: r.siteId,
+      siteName: r.siteId ? (siteNames.get(r.siteId) ?? null) : null,
       createdAt: r.createdAt,
     })),
     hasMore,
@@ -557,10 +613,91 @@ export async function listAlertPreferenceHistory(
   };
 }
 
+/**
+ * Estado do mute para o usuário no site. Sem registro → ativo (false).
+ */
+export async function getSiteAlertMute(
+  userId: string,
+  organizationId: string,
+  siteId: string,
+): Promise<{ muted: boolean }> {
+  await requireMembership(userId, organizationId);
+  const site = await prisma.site.findFirst({
+    where: { id: siteId, organizationId },
+    select: { id: true },
+  });
+  if (!site) throw new Error("SITE_NOT_FOUND");
+  const row = await prisma.alertSiteMute.findUnique({
+    where: {
+      organizationId_userId_siteId: { organizationId, userId, siteId },
+    },
+    select: { id: true },
+  });
+  return { muted: row != null };
+}
+
+/**
+ * Silencia ou reativa avisos do site para o usuário.
+ * No-op sem histórico se já estiver no estado pedido.
+ * Reativação não reenvia avisos anteriores.
+ */
+export async function setSiteAlertMuted(
+  userId: string,
+  organizationId: string,
+  siteId: string,
+  muted: boolean,
+): Promise<{ muted: boolean; changed: boolean }> {
+  await requireMembership(userId, organizationId);
+  const site = await prisma.site.findFirst({
+    where: { id: siteId, organizationId },
+    select: { id: true },
+  });
+  if (!site) throw new Error("SITE_NOT_FOUND");
+
+  return prisma.$transaction(async (tx) => {
+    const existing = await tx.alertSiteMute.findUnique({
+      where: {
+        organizationId_userId_siteId: { organizationId, userId, siteId },
+      },
+    });
+    const wasMuted = existing != null;
+    if (wasMuted === muted) {
+      return { muted, changed: false };
+    }
+
+    if (muted) {
+      await tx.alertSiteMute.create({
+        data: { organizationId, userId, siteId },
+      });
+    } else {
+      await tx.alertSiteMute.delete({
+        where: {
+          organizationId_userId_siteId: { organizationId, userId, siteId },
+        },
+      });
+    }
+
+    await tx.alertPreferenceChange.create({
+      data: {
+        organizationId,
+        userId,
+        siteId,
+        preferenceKey: ALERT_PREF_KEY.siteMuted,
+        previousValue: wasMuted,
+        newValue: muted,
+      },
+    });
+
+    return { muted, changed: true };
+  });
+}
+
 export function alertErrorMessage(code: string): string | null {
   switch (code) {
     case "ALERT_NOT_FOUND":
       return "Aviso não encontrado.";
+    case "SITE_NOT_FOUND":
+      return "Site não encontrado.";
     case "FORBIDDEN_ORG":
       return "Você não tem acesso a esta organização.";
     default:

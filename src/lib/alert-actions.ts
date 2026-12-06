@@ -9,6 +9,7 @@ import {
   markAlertFalsePositive,
   markAlertRead,
   setAlertPreferences,
+  setSiteAlertMuted,
 } from "@/lib/alerts";
 import { getCurrentUser } from "@/lib/session";
 import { MICROCOPY } from "@/lib/sites";
@@ -72,6 +73,29 @@ export async function saveAlertPreferencesAction(
     const code = e instanceof Error ? e.message : "UNKNOWN";
     if (code === "NEXT_REDIRECT") throw e;
     return { ok: false, error: MICROCOPY.unexpected };
+  }
+}
+
+export async function setSiteAlertMutedAction(
+  organizationId: string,
+  siteId: string,
+  muted: boolean,
+): Promise<void> {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  try {
+    await setSiteAlertMuted(user.id, organizationId, siteId, muted);
+    revalidatePath(`/org/${organizationId}/sites/${siteId}`);
+    revalidatePath(`/org/${organizationId}/avisos`);
+    redirect(
+      `/org/${organizationId}/sites/${siteId}?ok=${muted ? "mute" : "unmute"}`,
+    );
+  } catch (e) {
+    const code = e instanceof Error ? e.message : "UNKNOWN";
+    if (code === "NEXT_REDIRECT") throw e;
+    redirect(
+      `/org/${organizationId}/sites/${siteId}?err=${encodeURIComponent(alertErrorMessage(code) || MICROCOPY.unexpected)}`,
+    );
   }
 }
 

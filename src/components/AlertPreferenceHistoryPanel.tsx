@@ -29,6 +29,12 @@ export function AlertPreferenceHistoryPanel({
           {history.items.map((entry) => (
             <li key={entry.id}>
               <strong>{alertPrefKeyLabel(entry.preferenceKey)}</strong>
+              {entry.siteName || entry.siteId ? (
+                <span className="hint">
+                  {" "}
+                  · {entry.siteName ?? entry.siteId}
+                </span>
+              ) : null}
               <span className="hint">
                 {" "}
                 · {formatAlertPrefHistoryAt(entry.createdAt)} ·{" "}
