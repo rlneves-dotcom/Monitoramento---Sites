@@ -6,4 +6,4 @@
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: **3** candidatas (no limiar ≤3 — repor no próximo GO). Backlog #1 = esta proposta. Em revisão: contagem local de avisos (SPRINT-079).
+Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta. Em entrega: contagem local de avisos (SPRINT-079 @ `ee44473`).
