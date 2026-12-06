@@ -25,7 +25,55 @@ export const MICROCOPY_ALERTS = {
   groupedTitle: "Ocorrências agrupadas",
   groupedHint:
     "Ocorrências repetidas neste incidente antes de completar 60 minutos desde o último aviso ficam agrupadas aqui.",
+  siteFilterLabel: "Filtrar por site",
+  siteFilterAll: "Todos os sites",
+  siteFilterApply: "Aplicar",
+  siteFilterClear: "Limpar filtro de site",
 } as const;
+
+export type AlertReadFilter = "all" | "unread" | "read";
+
+export type AlertSiteScope =
+  | { kind: "all" }
+  | { kind: "site"; siteId: string }
+  | { kind: "empty" };
+
+/**
+ * Resolve filtro de site sem vazar existência fora do escopo.
+ * siteId ausente → all; id no escopo → site; demais → empty (mesmo empty state).
+ */
+export function resolveAlertSiteScope(
+  requestedSiteId: string | null | undefined,
+  sitesInScope: { id: string }[],
+): AlertSiteScope {
+  const raw = String(requestedSiteId ?? "").trim();
+  if (!raw) return { kind: "all" };
+  if (sitesInScope.some((s) => s.id === raw)) {
+    return { kind: "site", siteId: raw };
+  }
+  return { kind: "empty" };
+}
+
+/** Monta href da caixa preservando filtro de leitura e site. */
+export function buildAvisosHref(
+  organizationId: string,
+  options?: {
+    filtro?: AlertReadFilter;
+    siteId?: string | null;
+  },
+): string {
+  const params = new URLSearchParams();
+  const filtro = options?.filtro;
+  if (filtro === "unread" || filtro === "read") {
+    params.set("filtro", filtro);
+  }
+  const siteId = String(options?.siteId ?? "").trim();
+  if (siteId) params.set("siteId", siteId);
+  const qs = params.toString();
+  return qs
+    ? `/org/${organizationId}/avisos?${qs}`
+    : `/org/${organizationId}/avisos`;
+}
 
 export function alertDedupeKey(incidentId: string, kind: AlertKind): string {
   return `${incidentId}|${kind}`;
@@ -208,16 +256,32 @@ export async function countUnreadAlerts(
 export async function listAlertsForUser(
   userId: string,
   organizationId: string,
-  filter: "all" | "unread" | "read" = "all",
+  filter: AlertReadFilter = "all",
+  options?: { siteId?: string | null },
 ) {
   await requireMembership(userId, organizationId);
   await purgeExpiredReadAlerts(organizationId, userId);
+
+  const requested = String(options?.siteId ?? "").trim();
+  if (requested) {
+    const site = await prisma.site.findFirst({
+      where: { id: requested, organizationId },
+      select: { id: true },
+    });
+    if (!site) {
+      // Fora do escopo / inexistente: mesmo empty, sem metadados.
+      return [];
+    }
+  }
+
   const where: Prisma.InternalAlertWhereInput = {
     organizationId,
     userId,
   };
   if (filter === "unread") where.readAt = null;
   if (filter === "read") where.readAt = { not: null };
+  if (requested) where.siteId = requested;
+
   return prisma.internalAlert.findMany({
     where,
     orderBy: [{ createdAt: "desc" }, { id: "desc" }],

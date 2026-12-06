@@ -1,21 +1,28 @@
 # Resposta do GPT
 ID: HANDOFF-PROD-050
-Refer?ncia: HANDOFF-PROD-049 encerrado OK / docs/99-sprint-043.md
-Data: 2026-12-06T17:48:00.072131Z
+Referência: HANDOFF-PROD-050 / docs/99-sprint-043.md
+Data: 2026-12-06T17:49:20.0163536Z
 Status: RESPONDIDO
 
 ## Pergunta
-O filtro de avisos por site ? eleg?vel para promo??o a proposta de revis?o?
+Aprovar a SPRINT-043 e autorizar a implementação do filtro de avisos internos por site?
 
-## Decis?o
-Promover a primeira candidata da fila como proposta da SPRINT-043, com prefixo livre 99. O contexto A1 registra quatro candidatas, aus?ncia de bloqueio e de d?vida t?cnica e nenhum marcador impeditivo no rascunho. A evid?ncia 39 distingue GO, entrega e encerramento. A promo??o fica pendente de revis?o, sem GO de execu??o.
+## Decisão
+**SPRINT-043 ACORDADA. GO explícito para o Cursor implementar o filtro.**
+
+- Persistir o site na query via `siteId`, em conjunto com o filtro de lido/não lido. Alterar ou limpar o site preserva o filtro de leitura. Sem `siteId`, listar todos os avisos acessíveis que atendem ao filtro de leitura.
+- Mostrar no seletor todos os sites do escopo autorizado retornados por `listSitesForOrg`, inclusive os que não têm avisos ou estão inativos. Oferecer a opção de limpar o filtro.
+- Validar o escopo no servidor e preservar as verificações de membership e `userId` em `listAlertsForUser`. Para `siteId` malformado, inexistente ou fora do escopo, mostrar o mesmo estado vazio, sem metadados do site nem indicação de que ele existe.
+- Manter o badge do cabeçalho no escopo da organização, independente dos filtros da lista.
 
 ## Impacto
-A proposta delimita a filtragem de avisos internos por site autorizado na caixa autenticada, sem canal externo. O wake permanece em 60 minutos.
+A mudança se limita à caixa autenticada de avisos internos e ao filtro da listagem. A implementação usa o `siteId` existente, dispensa migração e preserva o noindex. Wake de 60 minutos. Seguem as restrições do pedido sobre CreateAgent, deploy, gasto, rede, scanners, credenciais, exploração e IA paga.
 
-## Pend?ncias
-Confirmar a associa??o entre avisos e sites e a aplica??o do escopo de acesso.
+## Pendências
+- QA deve verificar a listagem sem filtro, o filtro por site, a persistência após recarregar, a combinação com lido/não lido, a limpeza do filtro, o estado vazio e a independência do badge.
+- SegInfo deve verificar membership, isolamento por usuário e organização, e ausência de vazamento para valores inválidos ou fora do escopo.
+- A fila está no limiar de três candidatas. Repor localmente no processamento deste GO para superar o limiar e registrar o saldo na entrega. Se a curadoria ficar pendente, retomá-la no aceite.
 
-## Pr?xima a??o
-Respons?vel: CURSOR  
-A??o: revisar a proposta e registrar o parecer ou eventual bloqueio neste HANDOFF-PROD-050.
+## Próxima ação
+Responsável: CURSOR
+Ação: registrar a SPRINT-043 como ACORDADA, implementar o escopo autorizado e devolver a entrega técnica neste HANDOFF-PROD-050 com evidências de QA e SegInfo da mesma versão. Atualizar o estado para AGUARDANDO_GPT na entrega e reservar OK para o aceite explícito de produto.

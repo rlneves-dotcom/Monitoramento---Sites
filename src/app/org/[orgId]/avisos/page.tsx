@@ -7,12 +7,16 @@ import { OrgAppHeader } from "@/components/OrgAppHeader";
 import {
   MICROCOPY_ALERTS,
   alertKindLabel,
+  buildAvisosHref,
   getAlertPreferences,
   listAlertsForUser,
+  resolveAlertSiteScope,
+  type AlertReadFilter,
 } from "@/lib/alerts";
 import { requireMembership } from "@/lib/org";
 import { setActiveOrganization } from "@/lib/org-actions";
 import { getCurrentUser } from "@/lib/session";
+import { listSitesForOrg } from "@/lib/sites";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -23,7 +27,7 @@ export default async function AvisosPage({
   searchParams,
 }: {
   params: Promise<{ orgId: string }>;
-  searchParams: Promise<{ ok?: string; filtro?: string }>;
+  searchParams: Promise<{ ok?: string; filtro?: string; siteId?: string }>;
 }) {
   const { orgId } = await params;
   const query = await searchParams;
@@ -38,12 +42,22 @@ export default async function AvisosPage({
   }
 
   await setActiveOrganization(orgId);
-  const filter =
+  const filter: AlertReadFilter =
     query.filtro === "unread" || query.filtro === "read"
       ? query.filtro
       : "all";
+
+  const sites = await listSitesForOrg(user.id, orgId);
+  const siteScope = resolveAlertSiteScope(query.siteId, sites);
+  const activeSiteId =
+    siteScope.kind === "site" ? siteScope.siteId : null;
+
   const [alerts, prefs] = await Promise.all([
-    listAlertsForUser(user.id, orgId, filter),
+    siteScope.kind === "empty"
+      ? Promise.resolve([])
+      : listAlertsForUser(user.id, orgId, filter, {
+          siteId: activeSiteId,
+        }),
     getAlertPreferences(user.id, orgId),
   ]);
 
@@ -91,12 +105,70 @@ export default async function AvisosPage({
           </div>
         ) : null}
 
+        <form
+          method="get"
+          action={`/org/${orgId}/avisos`}
+          style={{ marginBottom: "1rem" }}
+          aria-label={MICROCOPY_ALERTS.siteFilterLabel}
+        >
+          {filter !== "all" ? (
+            <input type="hidden" name="filtro" value={filter} />
+          ) : null}
+          <label className="hint" htmlFor="avisos-siteId">
+            {MICROCOPY_ALERTS.siteFilterLabel}
+          </label>{" "}
+          <select
+            id="avisos-siteId"
+            name="siteId"
+            defaultValue={activeSiteId ?? ""}
+            className="input"
+          >
+            <option value="">{MICROCOPY_ALERTS.siteFilterAll}</option>
+            {sites.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
+                {!s.active ? " (inativo)" : ""}
+              </option>
+            ))}
+          </select>{" "}
+          <button type="submit" className="btn btn-secondary">
+            {MICROCOPY_ALERTS.siteFilterApply}
+          </button>
+          {activeSiteId || siteScope.kind === "empty" ? (
+            <>
+              {" "}
+              <Link
+                className="btn btn-secondary"
+                href={buildAvisosHref(orgId, { filtro: filter })}
+              >
+                {MICROCOPY_ALERTS.siteFilterClear}
+              </Link>
+            </>
+          ) : null}
+        </form>
+
         <p className="actions" style={{ marginBottom: "1rem" }}>
-          <Link href={`/org/${orgId}/avisos`}>Todos</Link>
+          <Link href={buildAvisosHref(orgId, { siteId: activeSiteId })}>
+            Todos
+          </Link>
           {" · "}
-          <Link href={`/org/${orgId}/avisos?filtro=unread`}>Não lidos</Link>
+          <Link
+            href={buildAvisosHref(orgId, {
+              filtro: "unread",
+              siteId: activeSiteId,
+            })}
+          >
+            Não lidos
+          </Link>
           {" · "}
-          <Link href={`/org/${orgId}/avisos?filtro=read`}>Lidos</Link>
+          <Link
+            href={buildAvisosHref(orgId, {
+              filtro: "read",
+              siteId: activeSiteId,
+            })}
+          >
+            Lidos
+          </Link>
         </p>
 
         <section aria-label="Lista de avisos" className="site-list">
