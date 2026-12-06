@@ -1,3 +1,5 @@
 # Rascunho — próxima feature
 
-adiar_encaminhamento: SPRINT-022 OK (HANDOFF-PROD-029 / evidência 58). Fila de candidatas vazia — sem sucessor; GPT deve indicar nova candidata quando houver.
+rascunho_consumido: SPRINT-023 proposta materializada em docs/59-sprint-023-evidencias-diagnostico.md (HANDOFF-PROD-030). Aguarda ACORDADA + GO explícito; sem implementação.
+
+Sucessor condicional pós-aceite (não autorizado): contexto de versão e deploy fornecido pelo cliente — ver backlog #1.

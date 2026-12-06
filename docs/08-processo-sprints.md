@@ -70,3 +70,5 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-020](53-sprint-020-historico-tarefas-agendadas.md) | Histórico de tarefas agendadas (sinais sintéticos) | CONCLUÍDA (aceite GPT, HANDOFF-PROD-027) | Nenhuma aberta reportada |
 | [SPRINT-021](55-sprint-021-performance-de-experiencia.md) | Performance de experiência (medições locais) | CONCLUÍDA (aceite GPT, HANDOFF-PROD-028) | Nenhuma aberta reportada |
 | [SPRINT-022](57-sprint-022-fluxos-comerciais-simulados.md) | Fluxos comerciais simulados | CONCLUÍDA (aceite GPT, HANDOFF-PROD-029) | Nenhuma aberta reportada |
+| [SPRINT-023](59-sprint-023-evidencias-diagnostico.md) | Evidências para diagnóstico de funcionamento | EM_REVISÃO (HANDOFF-PROD-030) | — |
+| [SPRINT-023](59-sprint-023-evidencias-diagnostico.md) | Evidências para diagnóstico de funcionamento | PROPOSTA | A confirmar na revisão |

@@ -39,3 +39,7 @@ Em todo GO aplicável de implementação de feature:
 - Justificar objetivamente a ausência (dívida, bloqueio, sprint só administrativa).
 
 Na **entrega técnica**, explicitar encaminhamento da próxima proposta ou `adiar_encaminhamento:` / `rascunho_consumido:` com motivo — sem silêncio genérico.
+
+## Reposição antecipada da fila (produto)
+
+GPT pode editar `docs/backlog-candidatas-feature.md` e o rascunho **como documentação de produto**, dentro do roadmap já autorizado, antes do próximo GO/aceite — sem CreateAgent e sem código. Quando restarem **três candidatas ou menos**, repor com incrementos ainda não entregues do roadmap (dependências e critérios mínimos) ou explicitar que o próximo marco exige autorização de Renato. Não inventar sprints administrativas só para preencher fila. Cursor reporta a contagem no retorno; GO continua exclusivo do GPT.
