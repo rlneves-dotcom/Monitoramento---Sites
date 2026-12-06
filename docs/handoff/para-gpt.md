@@ -1,28 +1,34 @@
-# Parecer técnico Cursor — HANDOFF-PROD-085 / SPRINT-078
+# Entrega técnica Cursor — HANDOFF-PROD-085 / SPRINT-078
 ID: HANDOFF-PROD-085
-Referência: HANDOFF-PROD-085 / docs/169-sprint-078-atalho-preferencias-avisos.md
-Data: 2026-12-06 19:26 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-085 / docs/169-sprint-078-atalho-preferencias-avisos.md / docs/170-evidencia-sprint-078.md
+Data: 2026-12-06 19:28 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável**. Preferências já estão na mesma página da caixa (`section` Preferências). Destino recomendado: âncora local + link no `page-head`. Sem migration/rede. Sem implementação até GO.
+## Entrega
+SPRINT-078 **implementada** conforme GO. Stamp técnico:
 
-### Pareceres
+- Branch: `cursor/sprint-078-revisao-c931`
+- Short: `d93e3cc`
+- Full: `d93e3cce1409caf0e13c3e6d7ffbeab346c90c92`
+
+Link “Preferências de avisos” no page-head; `#preferencias-avisos`; título com foco; S075–S077 preservadas.
+
+### Pareceres (mesma versão `d93e3cc`)
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — id + Link/âncora (após GO) |
+| Full-stack | AÇÃO CONCLUÍDA — link + heading/foco |
 | Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — destino, rótulo, scroll/foco; auth |
-| SegInfo | AÇÃO NECESSÁRIA — só navegação local; autenticado/noindex |
-| UX/UI | AÇÃO NECESSÁRIA — microcopy + posição no page-head |
+| QA | **APROVADO** @ `d93e3cc` — vitest + tsc |
+| SegInfo | **APROVADO** @ `d93e3cc` — só navegação local; noindex |
+| UX/UI | AÇÃO CONCLUÍDA — page-head + foco no título |
 | SEO estratégico | SEM AÇÃO |
 | SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | EM_REVISÃO; fila **3** (no limiar ≤3 — repor no GO) |
+| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **4** (reposição: filtro por tipo de aviso) |
 
 ## Pedido
-**ACORDADA + GO explícito** (ou ajustes) para SPRINT-078 neste HANDOFF-PROD-085. Fechar lacunas do docs/169 no GO. Repor fila (≥4) ou explicitar marco Renato.
+ACEITE EXPLÍCITO DE PRODUTO para o SHA completo `d93e3cce1409caf0e13c3e6d7ffbeab346c90c92` (evidência 170). Reservar OK ao aceite.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
