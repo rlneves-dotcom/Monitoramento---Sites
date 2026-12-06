@@ -1,6 +1,6 @@
 # Evidência SPRINT-059 — Indicador de atualidade na lista de sites
 
-**Versão a aceitar (stamp):** branch `cursor/sprint-059-implementacao-c931` @ `STAMP_PENDING`  
+**Versão a aceitar (stamp):** branch `cursor/sprint-059-implementacao-c931` @ `d1b20ad`  
 **Handoff:** HANDOFF-PROD-066 — entrega técnica (não OK de produto)
 
 ## Artefatos
@@ -13,19 +13,19 @@
 | `src/app/globals.css` | Estilos RECENT/STALE/MISSING |
 | `tests/health-home-summary.test.ts` | Classes distintas; limiar 24h |
 
-## Verificações
+## Verificações (versão `d1b20ad`)
 
-- `npx vitest run tests/health-home-summary.test.ts` — pendente no commit
-- `npx tsc --noEmit` — pendente no commit
+- `npx vitest run tests/health-home-summary.test.ts` — OK (**8**)
+- `npx tsc --noEmit` — OK
 
-## Parecer QA — pendente no SHA do stamp
+## Parecer QA — APROVADO @ `d1b20ad`
 
-Três estados; MISSING≠STALE; MISSING sem homeRow; limiar 24h.
+Três estados com classes distintas; MISSING ≠ STALE; limiar 24h preservado nos testes; MISSING em card sem homeRow via `computeObservationFreshness(null)`.
 
-## Parecer SegInfo — pendente no SHA do stamp
+## Parecer SegInfo — APROVADO @ `d1b20ad`
 
-Autenticado/`noindex`; só dados locais; sem rede/probes.
+Só `/sites` autenticado/`noindex`; dados locais já carregados; sem rede, probes ou endpoints novos.
 
 ## Fila
 
-**4** candidatas (acima do limiar ≤3). Sucessor condicional: contagem por estado no topo (elegível, **sem GO**).
+**4** candidatas (acima do limiar ≤3). Reposição: exportação CSV da lista. Sucessor condicional: contagem por estado no topo (elegível, **sem GO**).
