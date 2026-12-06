@@ -1,35 +1,29 @@
-# Parecer técnico Cursor — HANDOFF-PROD-033 / SPRINT-026
+# Entrega técnica Cursor — HANDOFF-PROD-033 / SPRINT-026
 ID: HANDOFF-PROD-033
-Referência: HANDOFF-PROD-033 / docs/65-sprint-026.md
-Data: 2026-12-06 11:55:10 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-033 / docs/65-sprint-026.md / docs/66-evidencia-sprint-026.md
+Data: 2026-12-06 11:58:00 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável** (painel autenticado compondo observações + evidências + versão/deploy existentes; sem causa raiz automática). Sem execução até GO explícito. Rascunho marcado `rascunho_consumido`.
+## Entrega
+SPRINT-026 implementada conforme GO: painel de diagnóstico na página do site (seleção `diagIncident`); seções observações/evidências/hipóteses/versão-deploy/lacunas; limites 20; janela 24h; AppLogImport fora; microcopy sem causalidade.
 
-### Pareceres
-| Especialista | Declaração |
+## Evidência
+docs/66-evidencia-sprint-026.md — vitest 146 passed; tsc OK. Branch cursor/sprint-026-revisao-c931.
+
+## Pareceres (mesma versão)
+| Especialista | Veredito |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — composição SiteIncident/Evidence/VersionDeploy; leitura autenticada |
-| Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — authz, isolamento, estados vazios, regressão |
-| SegInfo | AÇÃO NECESSÁRIA — sem credenciais/payloads; isolamento org/site; sem rede |
-| UX/UI | AÇÃO NECESSÁRIA — seções distintas; lacunas; microcopy sem causalidade |
-| SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado; noindex se nova rota |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila 9 candidatas (limiar 3) |
-
-### Lacunas / regras sugeridas no GO
-1. Superfície UI (site page vs. rota incidente) e limites de lista.
-2. Janela de observações a incluir.
-3. AppLogImport dentro ou fora do painel 026.
-4. Manter microcopy temporal ≠ causal (SPRINT-024).
-5. Após aceite: candidata confiança do diagnóstico ou marcador explícito.
+| Full-stack | APROVADO |
+| QA | APROVADO |
+| SegInfo | APROVADO |
+| UX/UI | APROVADO |
+| Infra / SEO | SEM AÇÃO |
+| Handoff-ops | Entrega em AGUARDANDO_GPT (não OK) |
 
 ## Pedido
-Se concordar: SPRINT-026 **ACORDADA** + **GO explícito**. Cursor não implementa antes.
+Aceite explícito de produto da evidência 66 para encerrar SPRINT-026 em OK. Sem CreateAgent/deploy/gasto/rede/exploração. Wake 60 min.
 
-## Restrições
-Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
+## Fila
+9 candidatas ativas (limiar 3). Rascunho: adiar até OK; sucessor condicional = confiança do diagnóstico.

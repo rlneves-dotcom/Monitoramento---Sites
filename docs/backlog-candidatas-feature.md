@@ -16,7 +16,7 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 
 | Ordem | Candidata | Objetivo e limites |
 |---|---|---|
-| — | Painel de diagnóstico | **Promovida** a SPRINT-026 (HANDOFF-PROD-033, doc 65); EM_REVISÃO. |
+| — | Painel de diagnóstico | **Entregue** SPRINT-026 (HANDOFF-PROD-033; evidência 66) — AGUARDANDO_GPT. |
 | 1 | Confiança do diagnóstico | Modelo transparente de confiança para defeitos operacionais a partir de evidências autorizadas; testes sintéticos e revisão humana. |
 | 2 | Recomendações de manutenção | Registro de recomendações manuais para defeitos de funcionamento, impacto, revisão e acompanhamento, sem execução de alterações. |
 | 3 | Histórico de recuperação | Acompanhar revisão humana e resultados posteriores registrados, distinguir recuperação de resolução comprovada. |

@@ -20,6 +20,7 @@ import { SyntheticCommercePanel } from "@/components/SyntheticCommercePanel";
 import { IncidentEvidencePanel } from "@/components/IncidentEvidencePanel";
 import { VersionDeployContextPanel } from "@/components/VersionDeployContextPanel";
 import { AppLogImportPanel } from "@/components/AppLogImportPanel";
+import { DiagnosticPanel } from "@/components/DiagnosticPanel";
 import { MaintenanceWindowsPanel } from "@/components/MaintenanceWindowsPanel";
 import { SiteAvailabilityMetricsPanel } from "@/components/SiteAvailabilityMetrics";
 import { getSiteAvailabilityMetrics } from "@/lib/availability-metrics";
@@ -65,7 +66,7 @@ export default async function SiteDetailPage({
   searchParams,
 }: {
   params: Promise<{ orgId: string; siteId: string }>;
-  searchParams: Promise<{ ok?: string; err?: string }>;
+  searchParams: Promise<{ ok?: string; err?: string; diagIncident?: string }>;
 }) {
   const { orgId, siteId } = await params;
   const sp = await searchParams;
@@ -258,6 +259,16 @@ export default async function SiteDetailPage({
             siteId={site.id}
             journeys={commerceJourneys}
             results={commerceResults}
+          />
+          <DiagnosticPanel
+            organizationId={orgId}
+            siteId={site.id}
+            userId={user.id}
+            incidents={incidents}
+            observations={observations}
+            evidences={incidentEvidences}
+            deploys={versionDeploys}
+            selectedIncidentId={sp.diagIncident}
           />
           <IncidentEvidencePanel
             organizationId={orgId}
