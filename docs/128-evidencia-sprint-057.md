@@ -1,8 +1,8 @@
 # Evidência SPRINT-057 — Contagem de incidentes abertos no cabeçalho
 
-**Versão a aceitar (stamp):** branch `cursor/sprint-057-implementacao-c931` @ `9ad4b5c`  
+**Versão aceita:** branch `cursor/sprint-057-implementacao-c931` @ `9ad4b5c`  
 **SHA completo:** `9ad4b5c1d1f24020f0c562928eaf3bcff450a111`  
-**Handoff:** HANDOFF-PROD-064 — entrega técnica (não OK de produto); complemento para aceite
+**Handoff:** HANDOFF-PROD-064 — **OK**
 
 ## Artefatos (versão `9ad4b5c`)
 
@@ -17,21 +17,19 @@
 
 - `npx vitest run tests/open-incidents-count.test.ts` — OK (**2**)
 - `npx tsc --noEmit` — OK
-- Código de entrega inalterado após o stamp (HEAD só docs/evidência)
+- Código de entrega inalterado após o stamp
 
-## Parecer QA — APROVADO @ `9ad4b5c` (`9ad4b5c1d1f24020f0c562928eaf3bcff450a111`)
+## Parecer QA — APROVADO @ `9ad4b5c`
 
-- Zero em OK; positivo; cap 99→99 / 100→99+; aria com total exato (vitest).
-- UNAVAILABLE distinto de zero (microcopy + `data-open-incidents-status`).
-- Badge após avisos, sem link/destino.
-- **Troca de organização sem exibir contagem anterior:** `AppHeader` montado com `key={organizationId}` em `OrgAppHeader`; badge com `key={open-${organizationId}}` e `data-org={organizationId}`. Na troca de org o React desmonta o header/badge anteriores e monta instância nova com a contagem da org ativa — não há estado client persistido entre orgs.
+Zero/positivo/99+/aria; UNAVAILABLE ≠ zero; badge após avisos sem link; troca de org remonta header/badge (`key={organizationId}`) sem preservar contagem anterior.
 
-## Parecer SegInfo — APROVADO @ `9ad4b5c` (`9ad4b5c1d1f24020f0c562928eaf3bcff450a111`)
+## Parecer SegInfo — APROVADO @ `9ad4b5c`
 
-- **Membership:** `countOpenIncidents` chama `requireMembership(userId, organizationId)` antes do `count`.
-- **Acesso sem membership / falha de consulta:** `catch` → `{ status: "UNAVAILABLE" }` — sem retornar count nem detalhes.
-- **Isolamento entre organizações:** `prisma.siteIncident.count({ where: { organizationId, status: { in: [OPEN, CONFIRMED] } } })` — filtro estrito pela org ativa; header sempre recebe o `organizationId` da página autenticada.
-- Autenticado / `noindex`; sem rede, probes, scanners ou endpoints novos.
+`requireMembership` antes do count; sem membership/erro → UNAVAILABLE; filtro por `organizationId`; autenticado/`noindex`.
+
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para o SHA `9ad4b5c` (`9ad4b5c1d1f24020f0c562928eaf3bcff450a111`) da evidência 128 (HANDOFF-PROD-064). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; código inalterado. Sem divergência.
 
 ## Fila
 
