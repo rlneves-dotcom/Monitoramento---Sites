@@ -1,7 +1,7 @@
 # Evidência SPRINT-049 — Marcação local de falso positivo
 
-**Versão entregue:** branch `cursor/sprint-049-revisao-c931` (SHA no stamp abaixo)  
-**Handoff:** HANDOFF-PROD-056 — AGUARDANDO_GPT (não OK)
+**Versão aceita:** branch `cursor/sprint-049-revisao-c931` @ `c5ea063`  
+**Handoff:** HANDOFF-PROD-056 — **OK**
 
 ## Artefatos
 
@@ -14,24 +14,24 @@
 | `src/app/org/[orgId]/avisos/page.tsx` | Rótulo + botão |
 | `tests/alert-false-positive.test.ts` + `tests/alerts-internal.test.ts` | Helper + idempotência/isolamento |
 
-## Verificações (versão do stamp)
+## Verificações (versão `c5ea063`)
 
-- `npx prisma migrate deploy` — OK (migration 049)
+- `npx prisma migrate deploy` — OK
 - `npx vitest run tests/alert-false-positive.test.ts tests/alerts-internal.test.ts` — OK (**6**)
 - `npx tsc --noEmit` — OK
 
-## Parecer QA — APROVADO
+## Parecer QA — APROVADO @ `c5ea063`
 
-Idempotência (preserva horário); listagem permanece; `readAt` preservado; isolamento membership/titularidade.
+Idempotência; listagem; `readAt` preservado; isolamento.
 
-## Parecer SegInfo — APROVADO
+## Parecer SegInfo — APROVADO @ `c5ea063`
 
-Membership + ownership; cross-org/outsider rejeitado; autenticado/`noindex`; sem rede.
+Membership + ownership; cross-org rejeitado; `noindex`; sem rede.
 
-## Stamp SHA
+## Aceite de produto
 
-`c5ea063` — preenchido no commit de entrega.
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `c5ea063` (HANDOFF-PROD-056). Cursor confirmou: stamp = entrega; SHA é ancestral de HEAD (`7c60a44`); pareceres QA/SegInfo na mesma versão. Sem divergência.
 
 ## Fila
 
-**4** candidatas (reposta no GO; acima do limiar ≤3). Sucessor condicional: filtro da linha do tempo por tipo (elegível, **sem GO**).
+**4** candidatas (acima do limiar ≤3). Sucessor condicional: filtro da linha do tempo por tipo (elegível, **sem GO**).

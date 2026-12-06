@@ -98,4 +98,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-046](105-sprint-046-exportacao-csv-linha-do-tempo-incidente.md) | Exportação CSV da linha do tempo do incidente | CONCLUÍDA (aceite GPT, HANDOFF-PROD-053) | Nenhuma aberta reportada |
 | [SPRINT-047](107-sprint-047-anotacoes-manuais-no-incidente.md) | Anotações manuais no incidente | CONCLUÍDA (aceite GPT, HANDOFF-PROD-054) | Nenhuma aberta reportada |
 | [SPRINT-048](109-sprint-048.md) | Histórico de preferências de avisos | CONCLUÍDA (aceite GPT, HANDOFF-PROD-055) | Nenhuma aberta reportada |
-| [SPRINT-049](111-sprint-049.md) | Marcação local de falso positivo em alerta | EM_VALIDAÇÃO (HANDOFF-PROD-056; evidência 112) | — |
+| [SPRINT-049](111-sprint-049.md) | Marcação local de falso positivo em alerta | CONCLUÍDA (aceite GPT, HANDOFF-PROD-056) | Nenhuma aberta reportada |
