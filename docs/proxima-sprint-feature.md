@@ -1,9 +1,9 @@
 # Rascunho — próxima feature
 
-## Proposta (sucessora condicional pós-aceite SPRINT-055)
+## Proposta (sucessora condicional pós-aceite SPRINT-056)
 
-**Ordenação da lista autenticada de sites por estado de saúde** — ordenar a lista pela condição já calculada (falha primeiro); sem novos probes nem rede.
+**Contagem de incidentes abertos no cabeçalho autenticado** — resumo local de incidentes abertos da org no cabeçalho; sem rede nem novos probes.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: 4 candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
+Fila atual: 3 candidatas (**no limiar** ≤3). Backlog #1 = esta proposta.
