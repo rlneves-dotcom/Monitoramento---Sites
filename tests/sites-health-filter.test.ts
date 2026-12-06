@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { CLASSIFICATION } from "@/lib/health";
 import {
   SITE_HEALTH_FILTER,
+  countSitesByHealthBucket,
   filterSitesByHealth,
   filterSitesByName,
   normalizeSiteNameForSearch,
@@ -222,5 +223,46 @@ describe("filterSitesByName", () => {
       "2",
     ]);
     expect(filterSitesByName(failures, "portal")).toEqual([]);
+  });
+});
+
+describe("countSitesByHealthBucket", () => {
+  it("conta buckets S055 + Sem classificação; soma = total", () => {
+    const entries = [
+      { classificationCode: CLASSIFICATION.HEALTHY },
+      { classificationCode: CLASSIFICATION.RECOVERED },
+      { classificationCode: CLASSIFICATION.CONFIRMED_FAILURE },
+      { classificationCode: CLASSIFICATION.INCONCLUSIVE },
+      { classificationCode: CLASSIFICATION.SUSPECT_PENDING },
+      { classificationCode: null },
+      { classificationCode: "WEIRD" },
+    ];
+    const counts = countSitesByHealthBucket(entries);
+    expect(counts).toEqual({
+      healthy: 2,
+      failure: 1,
+      inconclusive: 1,
+      suspect: 1,
+      unclassified: 2,
+      total: 7,
+    });
+    expect(
+      counts.healthy +
+        counts.failure +
+        counts.inconclusive +
+        counts.suspect +
+        counts.unclassified,
+    ).toBe(counts.total);
+  });
+
+  it("lista vazia → todos zero", () => {
+    expect(countSitesByHealthBucket([])).toEqual({
+      healthy: 0,
+      failure: 0,
+      inconclusive: 0,
+      suspect: 0,
+      unclassified: 0,
+      total: 0,
+    });
   });
 });

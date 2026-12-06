@@ -8,10 +8,12 @@ import {
   type ReactNode,
 } from "react";
 import {
+  MICROCOPY_SITE_HEALTH_COUNTS,
   MICROCOPY_SITE_HEALTH_FILTER,
   MICROCOPY_SITE_NAME_SEARCH,
   SITE_HEALTH_FILTER,
   SITE_HEALTH_FILTER_OPTIONS,
+  countSitesByHealthBucket,
   filterSitesByHealth,
   filterSitesByName,
   siteHealthFilterLabel,
@@ -20,6 +22,69 @@ import {
 } from "@/lib/sites-health-filter";
 
 const VisibleIdsContext = createContext<Set<string> | null>(null);
+
+function SitesHealthCountsSummary({
+  entries,
+}: {
+  entries: SiteHealthFilterEntry[];
+}) {
+  const counts = useMemo(() => countSitesByHealthBucket(entries), [entries]);
+  const items: { label: string; value: number }[] = [
+    { label: MICROCOPY_SITE_HEALTH_FILTER.healthy, value: counts.healthy },
+    { label: MICROCOPY_SITE_HEALTH_FILTER.failure, value: counts.failure },
+    {
+      label: MICROCOPY_SITE_HEALTH_FILTER.inconclusive,
+      value: counts.inconclusive,
+    },
+    { label: MICROCOPY_SITE_HEALTH_FILTER.suspect, value: counts.suspect },
+    {
+      label: MICROCOPY_SITE_HEALTH_COUNTS.unclassified,
+      value: counts.unclassified,
+    },
+    { label: MICROCOPY_SITE_HEALTH_COUNTS.total, value: counts.total },
+  ];
+
+  return (
+    <section
+      className="sites-health-counts"
+      aria-labelledby="sites-health-counts-title"
+      style={{ margin: "0 0 0.85rem" }}
+    >
+      <h2
+        id="sites-health-counts-title"
+        className="hint"
+        style={{ margin: "0 0 0.35rem", fontSize: "1rem" }}
+      >
+        {MICROCOPY_SITE_HEALTH_COUNTS.title}
+      </h2>
+      <p className="hint" role="note" style={{ marginTop: 0 }}>
+        {MICROCOPY_SITE_HEALTH_COUNTS.hint}
+      </p>
+      <ul
+        className="actions"
+        style={{
+          listStyle: "none",
+          margin: 0,
+          padding: 0,
+          flexWrap: "wrap",
+          gap: "0.5rem",
+        }}
+      >
+        {items.map((item) => (
+          <li
+            key={item.label}
+            className="badge"
+            style={{ margin: 0 }}
+            aria-label={`${item.label}: ${item.value}`}
+          >
+            <span>{item.label}</span>
+            <strong style={{ marginLeft: "0.35rem" }}>{item.value}</strong>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export function SitesHealthFilter({
   entries,
@@ -45,6 +110,7 @@ export function SitesHealthFilter({
 
   return (
     <div>
+      <SitesHealthCountsSummary entries={entries} />
       <p className="hint" role="note">
         {MICROCOPY_SITE_HEALTH_FILTER.hint}
       </p>

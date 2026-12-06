@@ -92,6 +92,60 @@ export const MICROCOPY_SITE_NAME_SEARCH = {
   clear: "Limpar busca",
 } as const;
 
+export const MICROCOPY_SITE_HEALTH_COUNTS = {
+  title: "Saúde dos sites carregados",
+  unclassified: "Sem classificação",
+  total: "Total",
+  hint: "Resumo local da lista carregada — independente dos filtros da tela.",
+} as const;
+
+export type SiteHealthBucketCounts = {
+  healthy: number;
+  failure: number;
+  inconclusive: number;
+  suspect: number;
+  unclassified: number;
+  total: number;
+};
+
+/**
+ * Conta cada site uma vez nos buckets S055 + Sem classificação.
+ * Soma dos buckets = total; lista vazia → todos zero.
+ */
+export function countSitesByHealthBucket(
+  entries: Pick<SiteHealthFilterEntry, "classificationCode">[],
+): SiteHealthBucketCounts {
+  const counts: SiteHealthBucketCounts = {
+    healthy: 0,
+    failure: 0,
+    inconclusive: 0,
+    suspect: 0,
+    unclassified: 0,
+    total: entries.length,
+  };
+  for (const entry of entries) {
+    const bucket = siteHealthBucket(entry.classificationCode);
+    switch (bucket) {
+      case SITE_HEALTH_FILTER.HEALTHY:
+        counts.healthy += 1;
+        break;
+      case SITE_HEALTH_FILTER.FAILURE:
+        counts.failure += 1;
+        break;
+      case SITE_HEALTH_FILTER.INCONCLUSIVE:
+        counts.inconclusive += 1;
+        break;
+      case SITE_HEALTH_FILTER.SUSPECT:
+        counts.suspect += 1;
+        break;
+      default:
+        counts.unclassified += 1;
+        break;
+    }
+  }
+  return counts;
+}
+
 /** NFD + remove diacríticos; lower-case. */
 export function normalizeSiteNameForSearch(value: string): string {
   return value

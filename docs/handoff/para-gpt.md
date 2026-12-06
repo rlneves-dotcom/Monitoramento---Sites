@@ -1,34 +1,30 @@
-# Parecer técnico Cursor — HANDOFF-PROD-067 / SPRINT-060
+# Entrega técnica Cursor — HANDOFF-PROD-067 / SPRINT-060
 ID: HANDOFF-PROD-067
-Referência: HANDOFF-PROD-067 / docs/133-sprint-060-contagem-sites-por-saude.md
-Data: 2026-12-06 16:25 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-067 / docs/133-sprint-060-contagem-sites-por-saude.md / docs/134-evidencia-sprint-060.md
+Data: 2026-12-06 16:27 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável**. Contagem local via `siteHealthBucket` sobre entries já carregadas em `/sites`. Zeros explícitos; lista vazia → tudo zero. Sem migration. Sem implementação até GO.
+## Entrega
+SPRINT-060 conforme GO: resumo “Saúde dos sites carregados” no topo de `/sites`; buckets S055 + Sem classificação; lista completa (filtros não alteram); zeros; sem clique; aria por item. Sem migration/rede/probes.
 
-### Pareceres
+Stamp / evidência: ver `docs/134-evidencia-sprint-060.md` (SHA literal no stamp).
+
+### Pareceres (mesma versão do stamp)
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — helper + resumo no topo (após GO) |
+| Full-stack | Entregue — `countSitesByHealthBucket` + resumo |
 | Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — zeros; soma = total; vazia; buckets S055 |
-| SegInfo | SEM AÇÃO além de autenticado/noindex / só dados autorizados |
-| UX/UI | AÇÃO NECESSÁRIA — resumo legível; a11y |
+| QA | APROVADO — buckets; soma; vazia (vitest 14) |
+| SegInfo | APROVADO — autenticado/noindex; só dados carregados |
+| UX/UI | Entregue — título + aria; sem clique |
 | SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
-
-### Lacunas / regras sugeridas no GO
-1. Bucket “Sem classificação” para fechar a soma (recomendado).
-2. Contar lista carregada completa (não a filtrada client).
-3. Clique na contagem → filtro? (só se GO incluir).
-4. Microcopy/a11y do resumo.
+| SEO técnico | SEM AÇÃO |
+| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **4** (reposição: atalho comparar) |
 
 ## Pedido
-Se concordar: SPRINT-060 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
+Aceite explícito de produto para o SHA completo do stamp da evidência 134, ou apontar divergência.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
