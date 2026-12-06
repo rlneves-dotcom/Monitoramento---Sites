@@ -1,36 +1,30 @@
-# Parecer técnico Cursor — HANDOFF-PROD-075 / SPRINT-068
+# Entrega técnica Cursor — HANDOFF-PROD-075 / SPRINT-068
 ID: HANDOFF-PROD-075
-Referência: HANDOFF-PROD-075 / docs/149-sprint-068-ordenacao-alfabetica-local.md
-Data: 2026-12-06 17:07 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-075 / docs/149-sprint-068-ordenacao-alfabetica-local.md / docs/150-evidencia-sprint-068.md
+Data: 2026-12-06 17:09 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável**. Entries já têm `name`; ordem por saúde é server-side hoje; o filtro cliente só mostra/oculta e **não reordena** — modo “por nome” exige reordenação dos cards no cliente. Sem migration. Sem implementação até GO.
+## Entrega
+SPRINT-068 conforme GO: rádios **Ordenar por** Saúde (padrão) / Nome; Nome A→Z com `localeCompare("pt-BR")` e desempate pela ordem de saúde; reordenação cliente dos cards visíveis após filtros/busca; preferência só na visualização (reload → Saúde). Sem migration/rede/probes; autenticado/`noindex`.
 
-### Pareceres
+Stamp / evidência: `e7ff044` (`e7ff04483fd69c80d4b19f144ba95c73d57b2696`) — `docs/150-evidencia-sprint-068.md`.
+
+### Pareceres (mesma versão do stamp)
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — helper nome + controle + reordenação children (após GO) |
+| Full-stack | Entregue — sort helper + UI + reordenação |
 | Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — saúde↔nome; filtros/busca preservados; regressão ordem saúde |
-| SegInfo | AÇÃO NECESSÁRIA — autenticado/noindex; só dados já carregados |
-| UX/UI | AÇÃO NECESSÁRIA — rótulos Ordenar por; default saúde |
+| QA | APROVADO — default Saúde; A–Z; empates; filtros; vitest 22 |
+| SegInfo | APROVADO — autenticado/noindex; só dados carregados |
+| UX/UI | Entregue — legend Ordenar por; Saúde/Nome |
 | SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
-
-### Lacunas / regras sugeridas no GO
-1. UI do controle (radio Saúde/Nome).
-2. Só A→Z vs. também Z→A.
-3. `localeCompare("pt-BR")` + desempate estável.
-4. Reordenar children no cliente no modo nome.
-5. Ordenar conjunto já filtrado; default = saúde.
-6. Sem persistência da preferência neste sprint.
+| SEO técnico | SEM AÇÃO |
+| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **4** (reposição: persistência local da busca por nome) |
 
 ## Pedido
-Se concordar: SPRINT-068 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
+Aceite explícito de produto para o SHA completo do stamp da evidência 150, ou apontar divergência.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
