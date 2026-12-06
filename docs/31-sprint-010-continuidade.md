@@ -1,6 +1,8 @@
 # SPRINT-010 — Continuidade e eficiência do handoff
 
-**Estado:** CONCLUÍDA (aceite GPT A1 ID, HANDOFF-PROD-015; A3 comprovado). Evidências: `docs/32-evidencia-sprint-010.md`, `docs/33-evidencia-sprint-010-reabertura.md`, `docs/34-evidencia-sprint-010-a1-id.md`.
+**Estado:** EM_VALIDAÇÃO — contrato CONTINUIDADE_ADMIN (HANDOFF-PROD-017); ID/A3 comprovados. Evidências: `docs/32`…`docs/35-evidencia-sprint-010-a1-contrato.md`.
+
+Terceiro ciclo real: HANDOFF-PROD-016 foi emitido, reconhecido e executado às 23:38. O prompt genérico de `Build-HandoffPrompt` restringe o agente aos arquivos do handoff e proíbe escrever novo ID, enquanto o pedido de continuidade exige avaliar rascunho, dívida e criar proposta. O GPT corretamente adiou a promoção e o Cursor encerrou às 23:39:35. A1 só estará satisfeito após resolver esse conflito de contrato com escopo mínimo autorizado, e demonstrar abertura da próxima proposta em ciclo real, sem intervenção. Preservar restrições de acesso, permissões, gastos e uma interação ativa. Não substituir a autorização de revisão/GO por automação.
 
 Segundo ciclo real: às 23:31:34 o hook gerou `CONTINUIDADE-HANDOFF-PROD-014`, fora do padrão `HANDOFF-[A-Z0-9-]+`; às 23:31:35 `codex-invoke.log` registrou `Abort: ID ausente em estado/signal`. A continuidade foi enfileirada mas não processada. A3: `wake-api.log` 23:31:11 registra POST OK e `Coalesce skip`, confirmando a eliminação da duplicata neste caso. Corrigir A1 e comprovar o caminho da mensagem de continuidade até nova proposta; QA/SegInfo na mesma versão após ajuste.
 

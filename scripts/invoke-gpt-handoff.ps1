@@ -254,6 +254,49 @@ $ReadmeSnippet
 "@.Trim()
 }
 
+function Build-ContinuityAdminPrompt {
+    <#
+    .SYNOPSIS
+      Contrato A1: contexto já embutido em para-gpt; permite materializar um docs/NN-sprint-*.md;
+      proposta de revisão no mesmo ID (sem novo HANDOFF; sem GO de execução).
+    #>
+    param(
+        [string]$Id,
+        [string]$EstadoText,
+        [string]$ParaText,
+        [string]$ReadmeSnippet
+    )
+    # Continuidade embute rascunho/dívida/evidência — permitir para-gpt maior
+    $paraTrim = if ($ParaText.Length -gt 9000) { $ParaText.Substring(0, 9000) + "`n...[truncado]" } else { $ParaText }
+    $estadoTrim = if ($EstadoText.Length -gt 1500) { $EstadoText.Substring(0, 1500) + "`n...[truncado]" } else { $EstadoText }
+
+    return @"
+Você é o GPT de produto no canal handoff local do projeto Monitoramento - Sites (NÃO Eloevo).
+
+Tarefa: CONTINUIDADE ADMINISTRATIVA (modo CONTINUIDADE_ADMIN) no ID $Id — promover proposta de revisão ou justificar parada.
+
+Regras obrigatórias (contrato A1 — distinto do handoff genérico):
+1) Use o contexto mínimo já embutido em para-gpt.md (rascunho, dívida/bloqueio, evidência). Não explore o repositório além do permitido abaixo.
+2) Escreva docs/handoff/do-gpt.md (template: ID, Referência, Data, Status RESPONDIDO, Pergunta, Decisão, Impacto, Pendências, Próxima ação).
+3) Transição de estado autorizada neste ID $Id:
+   - Elegível: materializar UMA proposta ``docs/NN-sprint-….md`` (somente documentação de sprint; sem código de produto) e atualizar estado.md → AGUARDANDO_CURSOR (ultimo_autor GPT, proximo_responsavel CURSOR, atualizado_em ISO UTC).
+   - Bloqueado/inválido: NÃO materializar sprint; estado.md → OK (ou ERRO com relatório).
+4) Gravação atômica (.tmp + rename). Ordem: sprint doc (se houver) → do-gpt.md → estado.md.
+5) Não inicie outro HANDOFF. Não reutilize ID antigo. Responda só $Id.
+6) Rascunho ≠ GO de execução. Sem CreateAgent, sem deploy, sem editar src/, sem ampliar permissões, sem gasto extra.
+7) Não chame API OpenAI cobrada aparte.
+
+--- estado.md ---
+$estadoTrim
+
+--- para-gpt.md (inclui contexto mínimo) ---
+$paraTrim
+
+--- README (trecho) ---
+$ReadmeSnippet
+"@.Trim()
+}
+
 # --- main ---
 Write-InvokeLog "invoke-gpt-handoff start DryRun=$DryRun Force=$Force ProjectRoot=$ProjectRoot"
 
@@ -437,7 +480,19 @@ if (Test-Path -LiteralPath $ReadmePath) {
     $readmeSnippet = if ($rm.Length -gt 1800) { $rm.Substring(0, 1800) + "`n...[truncado]" } else { $rm }
 }
 
-$prompt = Build-HandoffPrompt -Id $id -EstadoText $estado.Text -ParaText $paraText -ReadmeSnippet $readmeSnippet
+$contLibPath = Join-Path $PSScriptRoot "lib\handoff-continuity.ps1"
+if (Test-Path -LiteralPath $contLibPath) { . $contLibPath }
+$isContinuityAdmin = $false
+if (Get-Command Test-IsContinuityAdminPara -ErrorAction SilentlyContinue) {
+    $isContinuityAdmin = Test-IsContinuityAdminPara -ParaText $paraText
+}
+if ($isContinuityAdmin) {
+    $prompt = Build-ContinuityAdminPrompt -Id $id -EstadoText $estado.Text -ParaText $paraText -ReadmeSnippet $readmeSnippet
+    Write-InvokeLog "Prompt modo CONTINUIDADE_ADMIN id=$id"
+}
+else {
+    $prompt = Build-HandoffPrompt -Id $id -EstadoText $estado.Text -ParaText $paraText -ReadmeSnippet $readmeSnippet
+}
 $promptPath = Join-Path $HistoricoDir "codex-prompt-$id.txt"
 Set-Content -LiteralPath $promptPath -Value $prompt -Encoding UTF8
 Write-InvokeLog "Prompt gravado: $promptPath ($($prompt.Length) chars)"

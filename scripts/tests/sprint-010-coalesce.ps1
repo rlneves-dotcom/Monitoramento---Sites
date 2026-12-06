@@ -105,13 +105,28 @@ Assert-True (
         -IncomingSourceFile "do-gpt.md" -IncomingUtc ([datetime]::UtcNow) -WindowSeconds 3
 ) "apos lock+POST_OK o par coalesece (sem segundo POST)"
 
-# --- A1 continuidade: ID HANDOFF-* + DryRun + fluxo temp ---
+# --- A1 continuidade: ID HANDOFF-* + contrato CONTINUIDADE_ADMIN + DryRun + fluxo temp ---
 $contLib = Join-Path $Root "scripts\lib\handoff-continuity.ps1"
 . $contLib
 Assert-True ((Get-NextHandoffId -ClosedId "HANDOFF-PROD-014") -eq "HANDOFF-PROD-015") "next ID incrementa sufixo"
 Assert-True ((Get-NextHandoffId -ClosedId "HANDOFF-PROD-015") -eq "HANDOFF-PROD-016") "next ID 015→016"
 Assert-True (Test-HandoffIdFormat -Id "HANDOFF-PROD-016") "formato HANDOFF-PROD-016 ok"
 Assert-True (-not (Test-HandoffIdFormat -Id "CONTINUIDADE-HANDOFF-PROD-014")) "CONTINUIDADE-* rejeitado (regressão)"
+Assert-True (Test-IsContinuityAdminPara -ParaText "modo: CONTINUIDADE_ADMIN`nID: HANDOFF-X") "detecta CONTINUIDADE_ADMIN"
+Assert-True (-not (Test-IsContinuityAdminPara -ParaText "# Pedido comum`nID: HANDOFF-X")) "pedido comum nao e continuidade"
+
+$ctx = Get-ContinuityAdminContext -ProjectRoot $Root
+Assert-True (-not [string]::IsNullOrWhiteSpace($ctx.DraftSnippet)) "contexto embute rascunho"
+Assert-True ($ctx.BlockStatus -eq "AUSENTE" -or $ctx.BlockStatus -eq "PRESENTE") "contexto reporta BLOQUEIO"
+Assert-True ($ctx.NextSprintHint -ge 1) "sugestao de numero de sprint"
+
+# Prompt: genérico vs continuidade (funções do invoke)
+$invokeScript = Join-Path $Root "scripts\invoke-gpt-handoff.ps1"
+$invokeSrc = Get-Content -LiteralPath $invokeScript -Raw -Encoding UTF8
+Assert-True ($invokeSrc -match 'function Build-ContinuityAdminPrompt') "Build-ContinuityAdminPrompt existe"
+Assert-True ($invokeSrc -match 'CONTINUIDADE_ADMIN') "invoke referencia CONTINUIDADE_ADMIN"
+Assert-True ($invokeSrc -match 'materializar UMA proposta') "prompt continuidade permite materializar sprint doc"
+Assert-True ($invokeSrc -match 'Não inicie outro HANDOFF') "ambos os prompts proibem novo HANDOFF paralelo"
 
 # Parser de invoke/watch (mesmo regex)
 $parseOk = "id: HANDOFF-PROD-016" -match '(?im)^\s*id\s*:\s*(HANDOFF-[A-Z0-9-]+)\s*$'
@@ -128,7 +143,7 @@ Assert-True ($LASTEXITCODE -eq 0) "continue-after-ok DryRun exit 0"
 Assert-True ($dryOut -match "DryRun: elegível|Skip:") "continue-after-ok DryRun produz log observavel"
 Assert-True ($dryOut -match "next=HANDOFF-SYN-\d+|next=HANDOFF-SYN-OK-CONT|Skip:") "DryRun reporta next HANDOFF-* ou skip"
 
-# Fluxo integral em temp: grava estado+para, dispara stub invoke (sem Codex/gasto)
+# Fluxo elegível em temp: CONTINUIDADE_ADMIN + contexto embutido + stub invoke
 $tmpRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("sprint010-a1-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Force -Path (Join-Path $tmpRoot "docs\handoff\historico") | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $tmpRoot "docs\handoff\wake") | Out-Null
@@ -142,7 +157,7 @@ proximo_responsavel: NENHUM
 atualizado_em: 2026-12-05 23:35:00 (America/Sao_Paulo)
 nota: sintético
 "@ | Set-Content -LiteralPath (Join-Path $tmpRoot "docs\handoff\estado.md") -Encoding UTF8
-"# Rascunho sintético`nSem dívida." | Set-Content -LiteralPath (Join-Path $tmpRoot "docs\proxima-sprint-feature.md") -Encoding UTF8
+"# Rascunho sintético elegível`nObjetivo: métricas locais.`nSem dívida." | Set-Content -LiteralPath (Join-Path $tmpRoot "docs\proxima-sprint-feature.md") -Encoding UTF8
 @'
 param([string]$ProjectRoot = "")
 $marker = Join-Path $ProjectRoot "docs\handoff\historico\invoke-stub.marker"
@@ -156,11 +171,39 @@ $paraTxt = Get-Content -LiteralPath (Join-Path $tmpRoot "docs\handoff\para-gpt.m
 Assert-True ($estTxt -match '(?m)^id:\s*HANDOFF-SYN-015\s*$') "fluxo grava id HANDOFF-SYN-015"
 Assert-True ($estTxt -match '(?m)^status:\s*AGUARDANDO_GPT\s*$') "fluxo grava AGUARDANDO_GPT"
 Assert-True ($paraTxt -match '(?m)^ID:\s*HANDOFF-SYN-015\s*$') "para-gpt usa HANDOFF-SYN-015"
+Assert-True ($paraTxt -match '(?m)^modo:\s*CONTINUIDADE_ADMIN\s*$') "para-gpt marca CONTINUIDADE_ADMIN"
+Assert-True ($paraTxt -match 'Rascunho sintético elegível') "para-gpt embute rascunho"
+Assert-True ($paraTxt -match 'não abrir outro HANDOFF') "pedido exige mesmo ID"
 Assert-True ($estTxt -match '(?im)^\s*id\s*:\s*(HANDOFF-[A-Z0-9-]+)\s*$') "estado parseável pelo invoke"
+Assert-True (Test-IsContinuityAdminPara -ParaText $paraTxt) "detector reconhece para-gpt gerado"
 Start-Sleep -Milliseconds 800
 $markerPath = Join-Path $tmpRoot "docs\handoff\historico\invoke-stub.marker"
 Assert-True (Test-Path -LiteralPath $markerPath) "stub invoke disparado (emissão→processamento)"
 Remove-Item -LiteralPath $tmpRoot -Recurse -Force -ErrorAction SilentlyContinue
+
+# Caminho bloqueado: nao encaminhar → SKIP (sem novo ID)
+$tmpBlock = Join-Path ([System.IO.Path]::GetTempPath()) ("sprint010-a1-block-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Force -Path (Join-Path $tmpBlock "docs\handoff\historico") | Out-Null
+New-Item -ItemType Directory -Force -Path (Join-Path $tmpBlock "docs\handoff\wake") | Out-Null
+New-Item -ItemType Directory -Force -Path (Join-Path $tmpBlock "scripts") | Out-Null
+@"
+# Estado do handoff
+id: HANDOFF-SYN-020
+status: OK
+ultimo_autor: CURSOR
+proximo_responsavel: NENHUM
+atualizado_em: 2026-12-05 23:40:00 (America/Sao_Paulo)
+nota: sintético bloqueio
+"@ | Set-Content -LiteralPath (Join-Path $tmpBlock "docs\handoff\estado.md") -Encoding UTF8
+"# Rascunho`nnao encaminhar até autorização." | Set-Content -LiteralPath (Join-Path $tmpBlock "docs\proxima-sprint-feature.md") -Encoding UTF8
+$blockOut = & powershell -NoProfile -ExecutionPolicy Bypass -File $contScript -ProjectRoot $tmpBlock -ClosedId "HANDOFF-SYN-020" 2>&1 | Out-String
+Assert-True ($LASTEXITCODE -eq 0) "fluxo bloqueado exit 0"
+Assert-True ($blockOut -match "Skip: rascunho marca espera") "fluxo bloqueado faz skip"
+$estBlock = Get-Content -LiteralPath (Join-Path $tmpBlock "docs\handoff\estado.md") -Raw -Encoding UTF8
+Assert-True ($estBlock -match '(?m)^status:\s*OK\s*$') "bloqueio nao altera estado OK"
+$lcBlock = Get-Content -LiteralPath (Join-Path $tmpBlock "docs\handoff\wake\last-continuity.json") -Raw -Encoding UTF8
+Assert-True ($lcBlock -match 'SKIP_RASCUNHO_BLOQUEADO') "last-continuity registra skip bloqueio"
+Remove-Item -LiteralPath $tmpBlock -Recurse -Force -ErrorAction SilentlyContinue
 
 if ($failed -gt 0) {
     Write-Host "FAILED $failed"

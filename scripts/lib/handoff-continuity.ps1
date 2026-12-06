@@ -33,3 +33,105 @@ function Test-HandoffIdFormat {
     param([string]$Id)
     return [bool]($Id -match '^HANDOFF-[A-Z0-9-]+$')
 }
+
+function Test-IsContinuityAdminPara {
+    <#
+    .SYNOPSIS
+      Detecta pedido de continuidade administrativa (contrato A1 distinto do handoff genérico).
+    #>
+    param([string]$ParaText)
+    if ([string]::IsNullOrWhiteSpace($ParaText)) { return $false }
+    return [bool]($ParaText -match '(?im)modo:\s*CONTINUIDADE_ADMIN|Continuidade pós-aceite \(A1\)')
+}
+
+function Get-ContinuityAdminContext {
+    <#
+    .SYNOPSIS
+      Contexto mínimo verificável para continuidade: rascunho, dívida, bloqueio, evidência recente.
+      Não amplia permissões do agente: o orquestrador embute o texto no prompt.
+    #>
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$ProjectRoot,
+        [int]$DraftMaxChars = 1800,
+        [int]$EvidenceMaxChars = 900
+    )
+
+    $draftPath = Join-Path $ProjectRoot "docs\proxima-sprint-feature.md"
+    $debtPath = Join-Path $ProjectRoot "docs\divida-tecnica-aberta.md"
+    $blockPath = Join-Path $ProjectRoot "docs\handoff\BLOQUEIO"
+    $docsDir = Join-Path $ProjectRoot "docs"
+
+    $draftSnippet = "(ausente)"
+    $draftBlocked = $false
+    if (Test-Path -LiteralPath $draftPath) {
+        $raw = Get-Content -LiteralPath $draftPath -Raw -Encoding UTF8
+        $draftBlocked = [bool]($raw -match "(?i)aguardar\s+saneamento|dívida\s+aberta\s+bloqueia|nao\s+encaminhar")
+        if ($raw.Length -gt $DraftMaxChars) {
+            $draftSnippet = $raw.Substring(0, $DraftMaxChars) + "`n...[truncado]"
+        }
+        else {
+            $draftSnippet = $raw
+        }
+    }
+
+    $debtStatus = "AUSENTE"
+    $debtSnippet = ""
+    if (Test-Path -LiteralPath $debtPath) {
+        $debtRaw = Get-Content -LiteralPath $debtPath -Raw -Encoding UTF8
+        if ($debtRaw -match "(?i)aberta|pendente|bloqueia\s+feature") {
+            $debtStatus = "BLOQUEANTE"
+        }
+        else {
+            $debtStatus = "PRESENTE_NAO_BLOQUEANTE"
+        }
+        if ($debtRaw.Length -gt 600) {
+            $debtSnippet = $debtRaw.Substring(0, 600) + "`n...[truncado]"
+        }
+        else {
+            $debtSnippet = $debtRaw
+        }
+    }
+
+    $blockStatus = if (Test-Path -LiteralPath $blockPath) { "PRESENTE" } else { "AUSENTE" }
+
+    $evidenceHint = "(nenhuma evidência 3x encontrada)"
+    $evidenceSnippet = ""
+    if (Test-Path -LiteralPath $docsDir) {
+        $ev = Get-ChildItem -LiteralPath $docsDir -Filter "3*-evidencia*.md" -File -ErrorAction SilentlyContinue |
+            Sort-Object Name -Descending |
+            Select-Object -First 1
+        if ($null -ne $ev) {
+            $evidenceHint = $ev.Name
+            $evRaw = Get-Content -LiteralPath $ev.FullName -Raw -Encoding UTF8
+            if ($evRaw.Length -gt $EvidenceMaxChars) {
+                $evidenceSnippet = $evRaw.Substring(0, $EvidenceMaxChars) + "`n...[truncado]"
+            }
+            else {
+                $evidenceSnippet = $evRaw
+            }
+        }
+    }
+
+    $nextSprintHint = 32
+    if (Test-Path -LiteralPath $docsDir) {
+        $nums = @()
+        Get-ChildItem -LiteralPath $docsDir -Filter "*-sprint-*.md" -File -ErrorAction SilentlyContinue | ForEach-Object {
+            if ($_.Name -match '^(\d+)-sprint-') { $nums += [int]$Matches[1] }
+        }
+        if ($nums.Count -gt 0) {
+            $nextSprintHint = ([int]($nums | Measure-Object -Maximum).Maximum) + 1
+        }
+    }
+
+    return [pscustomobject]@{
+        DraftSnippet    = $draftSnippet
+        DraftBlocked    = $draftBlocked
+        DebtStatus      = $debtStatus
+        DebtSnippet     = $debtSnippet
+        BlockStatus     = $blockStatus
+        EvidenceHint    = $evidenceHint
+        EvidenceSnippet = $evidenceSnippet
+        NextSprintHint  = $nextSprintHint
+    }
+}

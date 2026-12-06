@@ -144,9 +144,19 @@ if (-not (Test-HandoffIdFormat -Id $nextId)) {
     exit 4
 }
 
+$ctx = Get-ContinuityAdminContext -ProjectRoot $ProjectRoot
 $now = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+$debtBlock = ""
+if (-not [string]::IsNullOrWhiteSpace($ctx.DebtSnippet)) {
+    $debtBlock = @"
+
+### Dívida (trecho)
+$($ctx.DebtSnippet)
+"@
+}
 $para = @"
 # Continuidade pós-aceite (A1) — automático
+modo: CONTINUIDADE_ADMIN
 ID: $nextId
 Referência: $id encerrado OK
 Data: $now (America/Sao_Paulo)
@@ -155,16 +165,30 @@ ultimo_autor: ORCHESTRATOR
 proximo_responsavel: GPT
 
 ## Pedido
-Sprint anterior ``$id`` encerrou com OK. Sem Renato no chat. Este ciclo usa o novo ID ``$nextId`` (padrão HANDOFF-*).
+Sprint anterior ``$id`` encerrou com OK. Sem Renato no chat. Ciclo de continuidade = este ID ``$nextId`` (não abrir outro HANDOFF).
 
-1. Revisar ``docs/proxima-sprint-feature.md`` à luz das evidências da sprint encerrada.
-2. Se válido e sem dívida: atribuir número, materializar ``docs/NN-sprint-….md``, abrir **novo** handoff (novo ID) com proposta em ``do-gpt.md`` e ``estado.md`` = AGUARDANDO_CURSOR para revisão técnica.
-3. Se inválido/bloqueado: registrar motivo em ``do-gpt.md`` e ``estado.md`` = OK (ou ERRO com relatório), sem abrir feature.
-4. Rascunho ≠ GO de execução. Sem CreateAgent, sem gasto, wake 60 min intacto.
+Contrato administrativo (A1):
+1. Avaliar o contexto mínimo embutido abaixo (rascunho, dívida/bloqueio, evidência).
+2. Se elegível: atribuir número de sprint (sugestão livre ≥ $($ctx.NextSprintHint)), materializar **apenas** ``docs/NN-sprint-….md`` (proposta), responder neste mesmo ID com ``do-gpt.md`` = proposta de revisão e ``estado.md`` = AGUARDANDO_CURSOR.
+3. Se inválido/bloqueado: justificar em ``do-gpt.md`` e ``estado.md`` = OK (ou ERRO), sem materializar sprint.
+4. Rascunho ≠ GO de execução. Sem CreateAgent, sem editar código de produto, sem gasto, wake 60 min intacto.
+
+## Contexto mínimo verificável
+- BLOQUEIO handoff: $($ctx.BlockStatus)
+- Dívida técnica: $($ctx.DebtStatus)
+- Evidência recente: $($ctx.EvidenceHint)
+- Rascunho bloqueado pelo marcador: $($ctx.DraftBlocked)
+
+### Rascunho (docs/proxima-sprint-feature.md)
+$($ctx.DraftSnippet)
+
+### Evidência (trecho de $($ctx.EvidenceHint))
+$($ctx.EvidenceSnippet)
+$debtBlock
 
 ## Próxima ação
 Responsável: GPT
-Ação: Promover ou justificar parada conforme ``docs/handoff/continuidade-pos-aceite.md``.
+Ação: Promover proposta de revisão neste ID ou justificar parada (``docs/handoff/continuidade-pos-aceite.md``).
 "@
 
 $estado = @"
@@ -174,7 +198,7 @@ status: AGUARDANDO_GPT
 ultimo_autor: ORCHESTRATOR
 proximo_responsavel: GPT
 atualizado_em: $now (America/Sao_Paulo)
-nota: Continuidade A1 após OK de $id. Aguardando GPT promover rascunho ou justificar.
+nota: Continuidade A1 (CONTINUIDADE_ADMIN) após OK de $id. Aguardando proposta de revisão ou justificativa.
 "@
 
 if ($DryRun) {
