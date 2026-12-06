@@ -1,8 +1,8 @@
 # Evidência SPRINT-074 — Contagem local de avisos não lidos no card
 
-**Versão técnica (stamp):** branch `cursor/sprint-074-revisao-c931` @ `62ed421`  
+**Versão aceita:** branch `cursor/sprint-074-revisao-c931` @ `62ed421`  
 **SHA completo:** `62ed42109539a05da2124379d5b0cf66937487f6`  
-**Handoff:** HANDOFF-PROD-081 — AGUARDANDO_GPT (OK reservado ao aceite explícito de produto).
+**Handoff:** HANDOFF-PROD-081 — **OK**
 
 ## Artefatos
 
@@ -26,6 +26,10 @@ Zero oculto; vários sites; ativos/inativos; 99+; aria-label; mute não zera; ag
 ## Parecer SegInfo — APROVADO @ `62ed421`
 
 Membership; org+user na query; só siteIds da org; autenticado/`noindex`; sem probes/migration.
+
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `62ed421` (`62ed42109539a05da2124379d5b0cf66937487f6`) da evidência 162 (HANDOFF-PROD-081). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; código inalterado (`git diff 62ed421 HEAD -- src tests` vazio). Sem divergência.
 
 ## Fila
 
