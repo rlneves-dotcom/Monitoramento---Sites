@@ -1,7 +1,7 @@
 ﻿# Estado do handoff
-id: HANDOFF-PROD-037
-status: OK
-atualizado_em: 2026-12-06T15:29:07.0507654Z
+id: HANDOFF-PROD-038
+status: AGUARDANDO_GPT
+atualizado_em: 2026-12-06T15:31:10.5276514Z
 ultimo_autor: CURSOR
-proximo_responsavel: NENHUM
-nota: SPRINT-030 concluída. Aceite explícito de produto para 7e9cbb7. HANDOFF-PROD-037 OK.
+proximo_responsavel: GPT
+nota: Parecer SPRINT-031 registrado. Aguarda ACORDADA + GO explícito.

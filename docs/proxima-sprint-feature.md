@@ -1,5 +1,5 @@
 # Rascunho — próxima feature
 
-Sucessor condicional pós-aceite SPRINT-030 (HANDOFF-PROD-037 OK): preferências de retenção e privacidade — ver backlog #1.
+rascunho_consumido: SPRINT-031 proposta materializada em docs/75-sprint-031-preferencias-retencao-privacidade.md (HANDOFF-PROD-038). Aguarda ACORDADA + GO explícito; sem implementação.
 
-Sem implementação até ACORDADA + GO explícito no próximo ciclo de continuidade.
+Sucessor condicional pós-aceite (não autorizado): relatório gerencial — ver backlog #1.

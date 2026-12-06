@@ -21,11 +21,11 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Recomendações de manutenção | **Concluída** SPRINT-028 (HANDOFF-PROD-035 OK). |
 | — | Histórico de recuperação | **Concluída** SPRINT-029 (HANDOFF-PROD-036 OK). |
 | — | Consumo e franquias | **Concluída** SPRINT-030 (HANDOFF-PROD-037 OK). |
-| 1 | Preferências de retenção e privacidade | Visualizar e administrar retenção de evidências e observações; política proposta e testes de isolamento. |
-| 2 | Relatório gerencial | Resumir saúde, disponibilidade, integridade e tarefas com dados existentes, sem estimar perdas ou SLA não comprovados. |
-| 3 | Experiência de onboarding | Orientação guiada para cadastro, autorização e configuração, inclusive estados de recursos ainda não disponíveis. |
-| 4 | Administração comercial local | Estado de plano e histórico de consumo para suporte, sem transação real, cobrança ou alteração de preços. |
-| 5 | Validação de piloto | Checklist local de prontidão, qualidade, capacidade e custo; nenhuma publicação ou provisionamento sem aprovação. |
+| — | Preferências de retenção e privacidade | **Promovida** a SPRINT-031 (HANDOFF-PROD-038, doc 75); EM_REVISÃO. |
+| 1 | Relatório gerencial | Resumir saúde, disponibilidade, integridade e tarefas com dados existentes, sem estimar perdas ou SLA não comprovados. |
+| 2 | Experiência de onboarding | Orientação guiada para cadastro, autorização e configuração, inclusive estados de recursos ainda não disponíveis. |
+| 3 | Administração comercial local | Estado de plano e histórico de consumo para suporte, sem transação real, cobrança ou alteração de preços. |
+| 4 | Validação de piloto | Checklist local de prontidão, qualidade, capacidade e custo; nenhuma publicação ou provisionamento sem aprovação. |
 
 ## Reposição antecipada
 
