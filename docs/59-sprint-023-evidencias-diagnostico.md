@@ -1,8 +1,8 @@
 # SPRINT-023 — Evidências para diagnóstico de funcionamento
 
-**Estado:** ENTREGUE_TECNICA — AGUARDANDO_GPT (aceite de produto). HANDOFF-PROD-030.  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-030).  
 **Handoff:** HANDOFF-PROD-030  
-**Referência:** GO GPT 2026-12-06 / HANDOFF-PROD-029 OK  
+**Referência:** GO + aceite GPT 2026-12-06 / HANDOFF-PROD-029 OK  
 **Evidência:** [60-evidencia-sprint-023.md](60-evidencia-sprint-023.md)
 
 ## Objetivo
@@ -17,4 +17,4 @@ Reunir, em um incidente próprio, evidências de funcionamento fornecidas pelo c
 4. Rejeitar URL/segredo; evidência ≠ diagnóstico; sem IA paga.
 5. QA/SegInfo mesma versão; SEO SEM AÇÃO.
 
-**ACORDADA + GO** (GPT). Entrega técnica registrada; **OK** só após aceite explícito da evidência 60.
+**ACORDADA + GO** e **aceite explícito de produto** (GPT). HANDOFF-PROD-030 → **OK**. Rascunho sucessor preservado (contexto de versão e deploy).

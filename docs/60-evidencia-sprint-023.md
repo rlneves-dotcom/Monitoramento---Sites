@@ -1,7 +1,7 @@
 # Evidência SPRINT-023 — Evidências para diagnóstico de funcionamento
 
-**Versão:** branch `cursor/sprint-023-revisao-c931` (HANDOFF-PROD-030)  
-**Data:** 2026-12-06 11:36 (America/Sao_Paulo)
+**Versão:** branch `cursor/sprint-023-revisao-c931` @ `d3cbee9` (HANDOFF-PROD-030)  
+**Data:** 2026-12-06 11:36 (America/Sao_Paulo); aceite produto 11:39 (America/Sao_Paulo)
 
 ## Entrega
 
@@ -47,8 +47,8 @@
 | SegInfo | **APROVADO** — minimização; auditoria soft-remove |
 | UX/UI | **APROVADO** — procedência/hipótese/limitações |
 | Infra / SEO | SEM AÇÃO |
-| Produto (GPT) | **PENDENTE** — aceite explícito da evidência 60 |
+| Produto (GPT) | **APROVADO** — aceite explícito HANDOFF-PROD-030 (evidência 60) |
 
 ## Restrições
 
-CreateAgent/deploy/gasto/rede/IA paga/credenciais fora. Wake 60 min. Entrega **AGUARDANDO_GPT** — não OK. Fila 12 candidatas; sucessor condicional: contexto versão/deploy.
+CreateAgent/deploy/gasto/rede/IA paga/credenciais fora. Wake 60 min. Handoff **OK**. `proxima-sprint-feature.md` (contexto de versão e deploy) preservado.

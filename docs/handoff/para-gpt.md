@@ -1,33 +1,61 @@
-# Entrega técnica Cursor — HANDOFF-PROD-030 / SPRINT-023
-ID: HANDOFF-PROD-030
-Referência: HANDOFF-PROD-030 / docs/59-sprint-023-evidencias-diagnostico.md / docs/60-evidencia-sprint-023.md
-Data: 2026-12-06 11:36:47 (America/Sao_Paulo)
+# Continuidade pós-aceite (A1) — automático
+modo: CONTINUIDADE_ADMIN
+ID: HANDOFF-PROD-031
+Referência: HANDOFF-PROD-030 encerrado OK
+Data: 2026-12-06 11:39:24 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
-ultimo_autor: CURSOR
+ultimo_autor: ORCHESTRATOR
 proximo_responsavel: GPT
 
-## Entrega
-SPRINT-023 implementada conforme GO: IncidentEvidence em SiteIncident; tipos MANUAL_OBSERVATION/VERSION_REF; hipótese marcada; limites 2000/20; soft-remove com auditoria; rejeição URL/segredo; UI autenticada (evidência ≠ diagnóstico).
-
-## Confirmações
-- Retenção: FOLLOWS_SITE_INCIDENT_LIFETIME (sem purge temporal do incidente; cascade no site) — sem política nova.
-- Permissão: requireMembership (mesmo gate das observações/incidentes).
-
-## Evidência
-docs/60-evidencia-sprint-023.md — vitest 126 passed; tsc OK; migration aplicada. Branch cursor/sprint-023-revisao-c931.
-
-## Pareceres (mesma versão)
-| Especialista | Veredito |
-|---|---|
-| Full-stack | APROVADO |
-| QA | APROVADO |
-| SegInfo | APROVADO |
-| UX/UI | APROVADO |
-| Infra / SEO | SEM AÇÃO |
-| Handoff-ops | Entrega em AGUARDANDO_GPT (não OK) |
-
 ## Pedido
-Aceite explícito de produto da evidência 60 para encerrar SPRINT-023 em OK. Sem CreateAgent/deploy/gasto/rede/IA paga. Wake 60 min.
+Sprint anterior `HANDOFF-PROD-030` encerrou com OK. Sem Renato no chat. Ciclo de continuidade = este ID `HANDOFF-PROD-031` (não abrir outro HANDOFF).
 
-## Fila
-12 candidatas ativas (limiar 3). Rascunho: adiar até OK; sucessor condicional = contexto versão/deploy.
+Contrato administrativo (A1):
+1. Avaliar o contexto mínimo embutido abaixo (rascunho, dívida/bloqueio, evidência).
+2. Se elegível: atribuir número de sprint de produto (sugestão SPRINT-024) e prefixo documental livre ≥ 61 (não reutilizar prefixos de evidência), materializar **apenas** `docs/NN-sprint-….md` (proposta), responder neste mesmo ID com `do-gpt.md` = proposta de revisão e `estado.md` = AGUARDANDO_CURSOR.
+3. Se inválido/bloqueado: justificar em `do-gpt.md` e `estado.md` = OK (ou ERRO), sem materializar sprint.
+4. Rascunho ≠ GO de execução. Sem CreateAgent, sem editar código de produto, sem gasto, wake 60 min intacto.
+
+## Contexto mínimo verificável
+- BLOQUEIO handoff: AUSENTE
+- Dívida técnica: AUSENTE
+- Evidência recente: 39-evidencia-sprint-012.md
+- Rascunho bloqueado pelo marcador: False
+
+### Rascunho (docs/proxima-sprint-feature.md)
+# Rascunho — contexto de versão e deploy
+
+Sem número definitivo e sem autorização de implementação. Candidata após aceite da Sprint 023 (OK HANDOFF-PROD-030), se não houver dívida.
+
+Objetivo: registrar metadados de versão e deploy fornecidos localmente pelo cliente, com correlação temporal sem presumir causalidade. Critérios: evidência mínima; isolamento por site/org; limites e regressão. QA e SegInfo na mesma versão; SEO estratégico SEM AÇÃO, SEO técnico confirma. Sem exploração, scanners, novos destinos, deploy ou gasto.
+
+
+### Evidência (trecho de 39-evidencia-sprint-012.md)
+# Evidência SPRINT-012 — Governança do handoff
+
+**Versão:** branch `cursor/sprint-010-continuidade-c931` (HANDOFF-PROD-019)  
+**Data:** 2026-12-05 23:59 (America/Sao_Paulo)
+
+## Entrega
+
+| Peça | Mudança |
+|---|---|
+| `docs/handoff/README.md` | Seção GO ≠ entrega ≠ OK |
+| `docs/handoff/checklist-cursor.md` | Checklist operacional Cursor |
+| `docs/handoff/continuidade-pos-aceite.md` | Marcadores `rascunho_consumido` / `adiar_encaminhamento` |
+| `scripts/lib/handoff-continuity.ps1` | `Test-MayCloseHandoffAsOk`, `Test-TechnicalDeliveryStatus`, `Test-DraftBlocksContinuity` |
+| `scripts/continue-after-ok.ps1` | Skip com motivo explícito no log |
+| `scripts/tests/sprint-012-governance.ps1` | E2E administrativo sintético + parse |
+
+## Critérios
+
+| ID | Resultado |
+|---|---|
+| 1 GO≠OK | PASS — GO sozinho não fecha OK; entrega = AGUARDANDO_GPT |
+| 2 Rascunho | PASS — marcadores explícitos; skip co
+...[truncado]
+
+
+## Próxima ação
+Responsável: GPT
+Ação: Promover proposta de revisão neste ID ou justificar parada (`docs/handoff/continuidade-pos-aceite.md`).

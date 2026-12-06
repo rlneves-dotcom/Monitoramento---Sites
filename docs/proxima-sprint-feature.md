@@ -1,7 +1,5 @@
-# Rascunho — próxima feature
+# Rascunho — contexto de versão e deploy
 
-adiar_encaminhamento: SPRINT-023 entregue tecnicamente (evidência 60 / HANDOFF-PROD-030) aguarda aceite explícito de produto.
+Sem número definitivo e sem autorização de implementação. Candidata após aceite da Sprint 023 (OK HANDOFF-PROD-030), se não houver dívida.
 
-Candidata pós-aceite (não autorizada): contexto de versão e deploy fornecido pelo cliente (backlog #1).
-
-Sem número e sem autorização de implementação.
+Objetivo: registrar metadados de versão e deploy fornecidos localmente pelo cliente, com correlação temporal sem presumir causalidade. Critérios: evidência mínima; isolamento por site/org; limites e regressão. QA e SegInfo na mesma versão; SEO estratégico SEM AÇÃO, SEO técnico confirma. Sem exploração, scanners, novos destinos, deploy ou gasto.
