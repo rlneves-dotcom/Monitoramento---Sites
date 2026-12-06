@@ -1,6 +1,6 @@
 # SPRINT-013 — Janelas de manutenção planejada
 
-**Estado:** EM_VALIDAÇÃO (entrega técnica; HANDOFF-PROD-020). Produto: GPT. Técnica: Cursor.  
+**Estado:** CONCLUÍDA (aceite explícito GPT, HANDOFF-PROD-020). Produto: GPT. Técnica: Cursor.  
 **Evidência:** `docs/41-evidencia-sprint-013.md`
 
 ## Objetivo

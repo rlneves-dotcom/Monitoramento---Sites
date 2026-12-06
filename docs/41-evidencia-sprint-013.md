@@ -40,7 +40,7 @@
 | SegInfo | **APROVADO** |
 | UX/UI | **APROVADO** |
 | Infra / SEO | SEM AÇÃO |
-| Produto | Aguardando (AGUARDANDO_GPT) |
+| Produto (GPT) | **APROVADO** — aceite explícito HANDOFF-PROD-020 (evidência 41) |
 
 ## Restrições
 
