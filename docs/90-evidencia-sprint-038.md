@@ -1,6 +1,6 @@
 # Evidência SPRINT-038 — Resumo de saúde na home autenticada
 
-**Versão:** branch `cursor/sprint-038-revisao-c931` (SHA no `para-gpt.md`)  
+**Versão:** branch `cursor/sprint-038-revisao-c931` @ `dc4c0cb` (tip docs `127e8b0`)  
 **Handoff:** HANDOFF-PROD-045  
 
 ## Artefatos
