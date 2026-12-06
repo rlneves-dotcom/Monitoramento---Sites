@@ -36,4 +36,4 @@ Reposta neste GO: candidata **Marcação local de falso positivo em alerta**. Co
 
 ## Stamp SHA
 
-`SHA_PENDENTE` — preenchido no commit de entrega.
+`27e5c8a` — preenchido no commit de entrega.
