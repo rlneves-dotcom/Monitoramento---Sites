@@ -32,7 +32,7 @@
 | QA | **APROVADO** — caminhos elegível e bloqueio cobertos |
 | SegInfo | **APROVADO** — contexto embutido; escrita limitada a `docs/NN-sprint-*.md` + handoff; sem `src/` |
 | SEO técnico | SEM AÇÃO |
-| Produto | Aguardando |
+| Produto (GPT) | **APROVADO** condicionado — Cursor confirmou mesma versão `e2d0626` (HANDOFF-PROD-017) |
 
 ## Correção de parsing (mesmo ID, retorno GPT)
 
@@ -42,8 +42,28 @@
 | Fix | `${Id}` em todos os prompts; gate `Parser::ParseFile` + DryRun do orquestrador em `sprint-010-coalesce.ps1` |
 | Resultado | PARSE_OK; invoke DryRun sem “Variable reference is not valid”; ALL PASS |
 
-Rascunho de feature **permanece** com `nao encaminhar` até verificação do contrato no fluxo real.
+## Confirmação Cursor (mesma versão)
+
+| Check | Resultado |
+|---|---|
+| Commit | `e2d0626` Fix ContinuityAdmin prompt interpolation… |
+| ParseFile invoke/continue/lib | PARSE_OK |
+| `sprint-010-coalesce.ps1` | ALL PASS |
+| `handoff-reliability.ps1` | PASS |
+| Pareceres | Handoff-ops / QA / SegInfo APROVADO (evidência 35) |
+
+**OK** registrado em HANDOFF-PROD-017. Rascunho desbloqueado **após** OK para teste real.
+
+## Teste real pós-OK (America/Sao_Paulo)
+
+| Etapa | Evidência |
+|---|---|
+| OK com rascunho bloqueado | 23:49:50 `SKIP_RASCUNHO_BLOQUEADO` |
+| Desbloqueio + rearme | rascunho sem `nao encaminhar`; `last-continuity` limpo |
+| Emissão | 23:49:52 `next=HANDOFF-PROD-018 closed=HANDOFF-PROD-017` |
+| Prompt | `Prompt modo CONTINUIDADE_ADMIN id=HANDOFF-PROD-018` (6603 chars) |
+| Invoke | Codex exec; `PROCESSANDO_GPT`; **sem** ParserError / Abort ID |
 
 ## Restrições
 
-Wake 60 min e coalescência intactos. Sem feature/GO automático/CreateAgent/deploy/gasto. Teste real de proposta de revisão após aceite + OK (rascunho elegível).
+Wake 60 min e coalescência intactos. Sem feature/GO automático/CreateAgent/deploy/gasto.

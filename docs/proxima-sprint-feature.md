@@ -1,6 +1,6 @@
 # Rascunho — evolução de métricas de disponibilidade
 
-Sem número e sem autorização de implementação. HANDOFF-PROD-016: promoção adiada; nao encaminhar até autorização específica.
+Sem número e sem autorização de implementação. Elegível para proposta de revisão administrativa (teste real A1 pós HANDOFF-PROD-017). Sem GO de execução.
 
 Objetivo: indicadores de disponibilidade e tempo de resposta a partir das observações locais registradas, distinguindo dados sintéticos e reais locais. Sem rede externa ou ampliação da coleta.
 

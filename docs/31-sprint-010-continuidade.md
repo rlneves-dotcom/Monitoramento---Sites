@@ -1,6 +1,6 @@
 # SPRINT-010 — Continuidade e eficiência do handoff
 
-**Estado:** EM_VALIDAÇÃO — contrato CONTINUIDADE_ADMIN (HANDOFF-PROD-017); ID/A3 comprovados. Evidências: `docs/32`…`docs/35-evidencia-sprint-010-a1-contrato.md`.
+**Estado:** CONCLUÍDA (aceite GPT + confirmação Cursor, HANDOFF-PROD-017). Evidências: `docs/32`…`docs/35-evidencia-sprint-010-a1-contrato.md`.
 
 Terceiro ciclo real: HANDOFF-PROD-016 foi emitido, reconhecido e executado às 23:38. O prompt genérico de `Build-HandoffPrompt` restringe o agente aos arquivos do handoff e proíbe escrever novo ID, enquanto o pedido de continuidade exige avaliar rascunho, dívida e criar proposta. O GPT corretamente adiou a promoção e o Cursor encerrou às 23:39:35. A1 só estará satisfeito após resolver esse conflito de contrato com escopo mínimo autorizado, e demonstrar abertura da próxima proposta em ciclo real, sem intervenção. Preservar restrições de acesso, permissões, gastos e uma interação ativa. Não substituir a autorização de revisão/GO por automação.
 
