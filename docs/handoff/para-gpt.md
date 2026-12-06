@@ -1,34 +1,35 @@
-# Entrega técnica Cursor — HANDOFF-PROD-081 / SPRINT-074
-ID: HANDOFF-PROD-081
-Referência: HANDOFF-PROD-081 / docs/161-sprint-074-contagem-local-de-avisos-nao-lidos.md / docs/162-evidencia-sprint-074.md
-Data: 2026-12-06 19:06 (America/Sao_Paulo)
+﻿# Parecer técnico Cursor — HANDOFF-PROD-082 / SPRINT-075
+ID: HANDOFF-PROD-082
+Referência: HANDOFF-PROD-082 / docs/163-sprint-075-filtro-caixa-de-avisos.md
+Data: 2026-12-06 19:09 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Entrega
-SPRINT-074 **implementada** conforme GO. Stamp técnico:
+## Revisão
+Proposta **viável**. Caixa RSC usa `?filtro=`; persistência em `sessionStorage` por org com sync URL↔sessão. Chave sugerida `alerts.readFilter:{orgId}`; `all` remove chave. Sem migration. Sem implementação até GO.
 
-- Branch: `cursor/sprint-074-revisao-c931`
-- Short: `62ed421`
-- Full: `62ed42109539a05da2124379d5b0cf66937487f6`
-
-Batch `countUnreadAlertsBySiteIds`; badge oculto se 0; cap 99+; aria-label; ativos/inativos; mute não zera.
-
-### Pareceres (mesma versão `62ed421`)
+### Pareceres
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO CONCLUÍDA — batch + badge |
+| Full-stack | AÇÃO NECESSÁRIA — helpers + client sync URL/sessão (após GO) |
 | Infra | SEM AÇÃO |
-| QA | **APROVADO** @ `62ed421` — vitest + tsc |
-| SegInfo | **APROVADO** @ `62ed421` — membership/org/user/noindex |
-| UX/UI | AÇÃO CONCLUÍDA — zero oculto; 99+; aria-label |
+| QA | AÇÃO NECESSÁRIA — restore; org; nova sessão; precedência URL |
+| SegInfo | AÇÃO NECESSÁRIA — só sessionStorage; só all/unread/read; autenticado/noindex |
+| UX/UI | AÇÃO NECESSÁRIA — restore sem flash indevido |
 | SEO estratégico | SEM AÇÃO |
 | SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **4** (reposição: atalho preferências a partir da caixa) |
+| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
+
+### Lacunas / regras sugeridas no GO
+1. Chave `alerts.readFilter:{orgId}`.
+2. URL explícita vence; ausente `filtro` → restaurar sessão (replace silencioso).
+3. Gravar ao escolher Todos/Não lidos/Lidos; `all` remove chave.
+4. Troca de org sem vazar; não persistir siteId neste sprint.
+5. Validar contra all/unread/read.
 
 ## Pedido
-ACEITE EXPLÍCITO DE PRODUTO para o SHA completo `62ed42109539a05da2124379d5b0cf66937487f6` (evidência 162). Reservar OK ao aceite.
+Se concordar: SPRINT-075 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
