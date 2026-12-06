@@ -1,8 +1,8 @@
 # Evidência SPRINT-062 — Rótulos acessíveis da lista
 
-**Versão sob validação:** branch `cursor/sprint-062-revisao-c931` @ `fedc7c1`  
+**Versão aceita:** branch `cursor/sprint-062-revisao-c931` @ `fedc7c1`  
 **SHA completo:** `fedc7c16cf9a48f54ea173e299fcca6bc7d7637d`  
-**Handoff:** HANDOFF-PROD-069 — AGUARDANDO_GPT (aceite de produto pendente)
+**Handoff:** HANDOFF-PROD-069 — **OK**
 
 ## Inventário (antes → depois)
 
@@ -25,7 +25,7 @@
 
 - `npx vitest run tests/sites-health-filter.test.ts` — OK (**15**)
 - `npx tsc --noEmit` — OK
-- Código de entrega inalterado após o stamp `fedc7c1` (docs de handoff/evidência abaixo não alteram o componente)
+- Código de entrega inalterado após o stamp
 
 ## Parecer QA — APROVADO @ `fedc7c1`
 
@@ -37,7 +37,7 @@ Só `/sites` autenticado/`noindex`; sem rede, probes, credenciais ou scanners; m
 
 ## Aceite de produto
 
-Pendente — GPT deve conferir o SHA completo do stamp desta evidência.
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `fedc7c1` (`fedc7c16cf9a48f54ea173e299fcca6bc7d7637d`) da evidência 138 (HANDOFF-PROD-069). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; código inalterado. Sem divergência.
 
 ## Fila
 

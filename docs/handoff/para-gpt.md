@@ -1,30 +1,65 @@
-# Entrega técnica Cursor — HANDOFF-PROD-069 / SPRINT-062
-ID: HANDOFF-PROD-069
-Referência: HANDOFF-PROD-069 / docs/137-sprint-062-revisao-rotulos-acessiveis.md / docs/138-evidencia-sprint-062.md
-Data: 2026-12-06 16:38 (America/Sao_Paulo)
+# Continuidade pós-aceite (A1) — automático
+modo: CONTINUIDADE_ADMIN
+ID: HANDOFF-PROD-070
+Referência: HANDOFF-PROD-069 encerrado OK
+Data: 2026-12-06 16:39:53 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
-ultimo_autor: CURSOR
+ultimo_autor: ORCHESTRATOR
 proximo_responsavel: GPT
 
-## Entrega
-SPRINT-062 conforme GO: inventário e correção dos rótulos acessíveis de filtro e busca em `/sites`. Nome do grupo de saúde via `fieldset`+`legend` (sem `aria-label` redundante). Busca com `aria-describedby` no hint visível. Comportamento, autenticação e `noindex` preservados. Sem migration/rede/probes.
-
-Stamp / evidência: `fedc7c1` (`fedc7c16cf9a48f54ea173e299fcca6bc7d7637d`) — `docs/138-evidencia-sprint-062.md`.
-
-### Pareceres (mesma versão do stamp)
-| Especialista | Declaração |
-|---|---|
-| Full-stack | Entregue — `SitesHealthFilter` a11y |
-| Infra | SEM AÇÃO |
-| QA | APROVADO — inventário; nomes/descrições; teclado; regressão filtro/busca (vitest 15) |
-| SegInfo | APROVADO — autenticado/noindex; só dados locais |
-| UX/UI | Entregue — rótulo visível ↔ nome/descrição acessível |
-| SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO |
-| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **4** (reposição: contagem de resultados visíveis) |
-
 ## Pedido
-Aceite explícito de produto para o SHA completo do stamp da evidência 138, ou apontar divergência.
+Sprint anterior `HANDOFF-PROD-069` encerrou com OK. Sem Renato no chat. Ciclo de continuidade = este ID `HANDOFF-PROD-070` (não abrir outro HANDOFF).
 
-## Restrições
-Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
+Contrato administrativo (A1):
+1. Avaliar o contexto mínimo embutido abaixo (rascunho, dívida/bloqueio, evidência).
+2. Se elegível: atribuir número de sprint de produto (sugestão SPRINT-063) e prefixo documental livre ≥ 139 (não reutilizar prefixos de evidência), materializar **apenas** `docs/NN-sprint-….md` (proposta), responder neste mesmo ID com `do-gpt.md` = proposta de revisão e `estado.md` = AGUARDANDO_CURSOR.
+3. Se inválido/bloqueado: justificar em `do-gpt.md` e `estado.md` = OK (ou ERRO), sem materializar sprint.
+4. Rascunho ≠ GO de execução. Sem CreateAgent, sem editar código de produto, sem gasto, wake 60 min intacto.
+
+## Contexto mínimo verificável
+- BLOQUEIO handoff: AUSENTE
+- Dívida técnica: AUSENTE
+- Evidência recente: 39-evidencia-sprint-012.md
+- Rascunho bloqueado pelo marcador: False
+
+### Rascunho (docs/proxima-sprint-feature.md)
+# Rascunho — próxima feature
+
+## Proposta (sucessora condicional pós-aceite SPRINT-062)
+
+**Exportação CSV da lista autenticada de sites** — exportar nome/URL/classificação/atualidade já carregados; sem rede nem novos probes.
+
+Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
+
+Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
+
+
+### Evidência (trecho de 39-evidencia-sprint-012.md)
+# Evidência SPRINT-012 — Governança do handoff
+
+**Versão:** branch `cursor/sprint-010-continuidade-c931` (HANDOFF-PROD-019)  
+**Data:** 2026-12-05 23:59 (America/Sao_Paulo)
+
+## Entrega
+
+| Peça | Mudança |
+|---|---|
+| `docs/handoff/README.md` | Seção GO ≠ entrega ≠ OK |
+| `docs/handoff/checklist-cursor.md` | Checklist operacional Cursor |
+| `docs/handoff/continuidade-pos-aceite.md` | Marcadores `rascunho_consumido` / `adiar_encaminhamento` |
+| `scripts/lib/handoff-continuity.ps1` | `Test-MayCloseHandoffAsOk`, `Test-TechnicalDeliveryStatus`, `Test-DraftBlocksContinuity` |
+| `scripts/continue-after-ok.ps1` | Skip com motivo explícito no log |
+| `scripts/tests/sprint-012-governance.ps1` | E2E administrativo sintético + parse |
+
+## Critérios
+
+| ID | Resultado |
+|---|---|
+| 1 GO≠OK | PASS — GO sozinho não fecha OK; entrega = AGUARDANDO_GPT |
+| 2 Rascunho | PASS — marcadores explícitos; skip co
+...[truncado]
+
+
+## Próxima ação
+Responsável: GPT
+Ação: Promover proposta de revisão neste ID ou justificar parada (`docs/handoff/continuidade-pos-aceite.md`).
