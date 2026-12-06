@@ -1,7 +1,7 @@
 # Evidência SPRINT-045 — Comparação de saúde entre sites
 
-**Versão entregue:** branch `cursor/sprint-045-revisao-c931` (SHA no stamp abaixo)  
-**Handoff:** HANDOFF-PROD-052 — **AGUARDANDO_GPT** (aceite de produto pendente)
+**Versão aceita:** branch `cursor/sprint-045-revisao-c931` @ `27e5c8a`  
+**Handoff:** HANDOFF-PROD-052 — **OK**
 
 ## Artefatos
 
@@ -13,27 +13,23 @@
 | `src/app/org/[orgId]/sites/page.tsx` | Link “Comparar saúde” |
 | `tests/health-site-compare.test.ts` | Ordem; filtro; limite; empty copy |
 
-## Verificações
+## Verificações (versão `27e5c8a`)
 
 - `npx vitest run tests/health-site-compare.test.ts` — OK (**3**)
 - `npx tsc --noEmit` — OK
 
-## Parecer QA — APROVADO
+## Parecer QA — APROVADO @ `27e5c8a`
 
 `<2` ativos; inativos fora; busca; limite 4; ordem de seleção; ausente/indisponível; `key` por org.
 
-## Parecer SegInfo — APROVADO
+## Parecer SegInfo — APROVADO @ `27e5c8a`
 
 Membership; só org ativa; noindex; dados locais; sem rede.
 
-## SEO
+## Aceite de produto
 
-Estratégico SEM AÇÃO; técnico SEM AÇÃO (autenticado / noindex).
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para o SHA do stamp (`27e5c8a`) (HANDOFF-PROD-052). Cursor confirmou: stamp = entrega; SHA é ancestral de HEAD (`a1ff34b`); pareceres QA/SegInfo na mesma versão. Sem divergência.
 
 ## Fila
 
-Reposta neste GO: candidata **Marcação local de falso positivo em alerta**. Contagem **4** (acima do limiar ≤3). Sucessor condicional pós-aceite: exportação CSV da linha do tempo.
-
-## Stamp SHA
-
-`27e5c8a` — preenchido no commit de entrega.
+**4** candidatas (acima do limiar ≤3). Sucessor condicional: exportação CSV da linha do tempo (elegível, **sem GO**).

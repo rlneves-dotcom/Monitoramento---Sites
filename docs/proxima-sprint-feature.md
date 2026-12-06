@@ -1,5 +1,9 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: SPRINT-045 proposta materializada em docs/103-sprint-045-comparacao-saude-sites.md (HANDOFF-PROD-052). Em entrega / AGUARDANDO_GPT.
+## Proposta (sucessora condicional pós-aceite SPRINT-045)
 
-Sucessor condicional pós-aceite (não autorizado): exportação CSV da linha do tempo do incidente — ver backlog #1.
+**Exportação CSV da linha do tempo do incidente** — exportar a sequência unificada já local do incidente; sem rede.
+
+Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
+
+Fila atual: 4 candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
