@@ -19,6 +19,7 @@ import { ScheduleTaskHistoryPanel } from "@/components/ScheduleTaskHistoryPanel"
 import { SyntheticCommercePanel } from "@/components/SyntheticCommercePanel";
 import { IncidentEvidencePanel } from "@/components/IncidentEvidencePanel";
 import { VersionDeployContextPanel } from "@/components/VersionDeployContextPanel";
+import { AppLogImportPanel } from "@/components/AppLogImportPanel";
 import { MaintenanceWindowsPanel } from "@/components/MaintenanceWindowsPanel";
 import { SiteAvailabilityMetricsPanel } from "@/components/SiteAvailabilityMetrics";
 import { getSiteAvailabilityMetrics } from "@/lib/availability-metrics";
@@ -44,6 +45,7 @@ import {
 } from "@/lib/synthetic-commerce";
 import { listActiveEvidenceForSite } from "@/lib/incident-evidence";
 import { listActiveVersionDeploysForSite } from "@/lib/version-deploy-context";
+import { listActiveAppLogBatchesForSite } from "@/lib/app-log-import";
 import {
   listMaintenanceWindowsForSite,
   MICROCOPY_MAINTENANCE,
@@ -120,6 +122,7 @@ export default async function SiteDetailPage({
     commerceResults,
     incidentEvidences,
     versionDeploys,
+    appLogBatches,
     scheduleHistory,
   ] = await Promise.all([
     getSiteHealthSummary(user.id, orgId, site),
@@ -135,6 +138,7 @@ export default async function SiteDetailPage({
     listStepResultsForSite(user.id, orgId, siteId).catch(() => []),
     listActiveEvidenceForSite(user.id, orgId, siteId).catch(() => []),
     listActiveVersionDeploysForSite(user.id, orgId, siteId).catch(() => []),
+    listActiveAppLogBatchesForSite(user.id, orgId, siteId).catch(() => []),
     localProbe
       ? getLatestScheduleHistoryView(user.id, orgId, siteId)
       : Promise.resolve({ schedule: null, live: null, signals: [] }),
@@ -266,6 +270,11 @@ export default async function SiteDetailPage({
             siteId={site.id}
             records={versionDeploys}
             incidents={incidents}
+          />
+          <AppLogImportPanel
+            organizationId={orgId}
+            siteId={site.id}
+            batches={appLogBatches}
           />
           {!health.eligible ? (
             <div className="alert alert-warning" role="status">

@@ -26,6 +26,8 @@
 Decisão de Renato (05/12/2026, São Paulo): ao enviar o GO de implementação, GPT prepara o próximo incremento de feature como rascunho, sem abrir outro handoff ou autorizar execução concorrente. Aproveitar a mesma invocação de IA do GO quando possível.
 
 - Enquanto Cursor implementa, GPT prepara `docs/proxima-sprint-feature.md` com objetivo, escopo, critérios, dependências e manifestação SEO estratégica, sem número definitivo.
+- **Gate de planejamento no GO:** além da autorização da sprint corrente, o GPT deve registrar a especificação completa da feature sucessora no rascunho (ou no próprio `do-gpt.md`, se a execução automatizada só puder gravar handoff). O Cursor, no segundo caso, materializa exatamente a proposta de produto no arquivo de rascunho antes da implementação. Uma referência ao backlog ou um título isolado não satisfaz o gate. Não marcar como consumido o rascunho que pertence à sprint posterior; conservar em caso de saneamento. Só admitir ausência com motivo real, explícito (escopo concluído, dívida/bloqueio impeditivo ou decisão do patrocinador).
+- O GPT verifica também a fila `docs/backlog-candidatas-feature.md` a cada GO/aceite; limiar de três candidatas para repor planejamento dentro do roadmap aprovado. O Cursor reporta quantidade e existência de rascunho válido. Não alterar permissões ou criar sprints administrativas repetitivas para suprir a fila.
 - Após QA, SegInfo e aceite de produto, se não houver dívida, revisar o rascunho à luz das evidências, atribuir o próximo número e encaminhar para revisão técnica no novo handoff.
 - Havendo dívida, preservar o rascunho sem encaminhá-lo e priorizar sprint exclusivamente de saneamento. Retomar a feature após liquidar as dívidas. Critérios de aceite não cumpridos permanecem na sprint corrente.
 - Uma única implementação e um único handoff ativo; rascunho não constitui autorização. Todos os gates e wake de 60 minutos permanecem.
@@ -72,4 +74,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-022](57-sprint-022-fluxos-comerciais-simulados.md) | Fluxos comerciais simulados | CONCLUÍDA (aceite GPT, HANDOFF-PROD-029) | Nenhuma aberta reportada |
 | [SPRINT-023](59-sprint-023-evidencias-diagnostico.md) | Evidências para diagnóstico de funcionamento | CONCLUÍDA (aceite GPT, HANDOFF-PROD-030) | Nenhuma aberta reportada |
 | [SPRINT-024](61-sprint-024-contexto-versao-deploy.md) | Contexto de versão e deploy | CONCLUÍDA (aceite GPT, HANDOFF-PROD-031) | Nenhuma aberta reportada |
-| [SPRINT-025](63-sprint-025-importacao-registros-aplicacao.md) | Importação de registros de aplicação | EM_REVISÃO (HANDOFF-PROD-032) | — |
+| [SPRINT-025](63-sprint-025-importacao-registros-aplicacao.md) | Importação de registros de aplicação | ENTREGUE_TECNICA — AGUARDANDO_GPT (HANDOFF-PROD-032; evidência 64) | — |

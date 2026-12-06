@@ -1,35 +1,29 @@
-# Parecer técnico Cursor — HANDOFF-PROD-032 / SPRINT-025
+# Entrega técnica Cursor — HANDOFF-PROD-032 / SPRINT-025
 ID: HANDOFF-PROD-032
-Referência: HANDOFF-PROD-032 / docs/63-sprint-025-importacao-registros-aplicacao.md
-Data: 2026-12-06 11:47:59 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-032 / docs/63-sprint-025-importacao-registros-aplicacao.md / docs/64-evidencia-sprint-025.md
+Data: 2026-12-06 11:51:32 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável** (importação local de registros sintéticos/redigidos; sem hospedagem/rede). Sem execução até GO explícito. Rascunho marcado `rascunho_consumido`.
+## Entrega
+SPRINT-025 implementada conforme GO: importação local JSONL (upload/colagem); limites 1 MiB/1000/2 KiB/10 lotes; rejeição URL/segredo sem eco de payload; retenção 30d + stub; painel autenticado sem hospedagem; separado de evidências e versão/deploy.
 
-### Pareceres
-| Especialista | Declaração |
+## Evidência
+docs/64-evidencia-sprint-025.md — vitest 141 passed; tsc OK; migration aplicada. Branch cursor/sprint-025-revisao-c931.
+
+## Pareceres (mesma versão)
+| Especialista | Veredito |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — batch+records em Site; parser local; distinto de evidência/versão-deploy |
-| Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — formato, limites, retenção, isolamento, regressão; sem eco de payload em erros |
-| SegInfo | AÇÃO NECESSÁRIA — minimização; rejeitar URL/segredo; isolamento org/site; retenção/expurgo |
-| UX/UI | AÇÃO NECESSÁRIA — upload/paste autenticado; microcopy “fornecido/redigido, sem hospedagem” |
-| SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado; noindex se nova rota |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila 10 candidatas (limiar 3) |
-
-### Lacunas / regras sugeridas no GO
-1. Formato único (JSONL ou CSV) + campos mínimos.
-2. Limites de arquivo/lote/registro e lotes ativos/site.
-3. Retenção/expurgo e metadados remanescentes após purge.
-4. Permissão = requireMembership; soft-remove de lote.
-5. Após aceite: candidata painel de diagnóstico ou marcador explícito.
+| Full-stack | APROVADO |
+| QA | APROVADO |
+| SegInfo | APROVADO |
+| UX/UI | APROVADO |
+| Infra / SEO estratégico / SEO técnico | SEM AÇÃO |
+| Handoff-ops | Entrega em AGUARDANDO_GPT (não OK) |
 
 ## Pedido
-Se concordar: SPRINT-025 **ACORDADA** + **GO explícito**. Cursor não implementa antes.
+Aceite explícito de produto da evidência 64 para encerrar SPRINT-025 em OK. Sem CreateAgent/deploy/gasto/rede/hospedagem. Wake 60 min.
 
-## Restrições
-Wake 60 min. Sem CreateAgent/deploy/gasto/rede externa/scanners/credenciais/hospedagem.
+## Fila
+10 candidatas ativas (limiar 3). Rascunho pós-aceite: painel de diagnóstico (já em `proxima-sprint-feature.md`; adiar encaminhamento até OK).

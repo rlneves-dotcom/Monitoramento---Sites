@@ -208,6 +208,8 @@ model Site {
   syntheticStepResults SyntheticCommerceStepResult[]
   incidentEvidences    IncidentEvidence[]
   versionDeployContexts SiteVersionDeployContext[]
+  appLogImportBatches  AppLogImportBatch[]
+  appLogImportRecords AppLogImportRecord[]
 
   @@unique([organizationId, hostnameNormalized])
   @@index([organizationId, active])
@@ -241,6 +243,51 @@ model SiteVersionDeployContext {
 
   @@index([organizationId, siteId, removedAt, deployedAt])
   @@index([siteId, deployedAt])
+}
+
+/// Lote de importação local de registros de aplicação (SPRINT-025) — sem hospedagem/rede
+model AppLogImportBatch {
+  id              String    @id @default(cuid())
+  organizationId  String
+  siteId          String
+  recordCount     Int
+  importedAt      DateTime  @default(now())
+  createdByUserId String?
+  removedAt       DateTime?
+  removedByUserId String?
+  /// Conteúdo (registros) removido; stub de auditoria permanece até metadataExpiresAt
+  contentPurgedAt DateTime?
+  /// Após purge: eliminar stub ao atingir esta data (importedAt/remoção + 30d + 30d pós-purge)
+  metadataExpiresAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  site    Site                @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  records AppLogImportRecord[]
+
+  @@index([organizationId, siteId, removedAt, importedAt])
+  @@index([siteId, importedAt])
+  @@index([contentPurgedAt, metadataExpiresAt])
+}
+
+model AppLogImportRecord {
+  id             String   @id @default(cuid())
+  batchId        String
+  organizationId String
+  siteId         String
+  lineNumber     Int
+  occurredAt     DateTime
+  /// DEBUG | INFO | WARN | ERROR
+  level          String
+  /// 1–500 chars
+  message        String
+  createdAt      DateTime @default(now())
+
+  batch AppLogImportBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  site  Site              @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([batchId, lineNumber])
+  @@index([organizationId, siteId, occurredAt])
 }
 
 /// Jornada comercial sintética por site (SPRINT-022) — sem rede/credenciais

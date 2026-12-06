@@ -1,5 +1,7 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: SPRINT-025 proposta materializada em docs/63-sprint-025-importacao-registros-aplicacao.md (HANDOFF-PROD-032). Aguarda ACORDADA + GO explícito; sem implementação.
+adiar_encaminhamento: SPRINT-025 entregue tecnicamente (evidência 64 / HANDOFF-PROD-032) aguarda aceite explícito de produto.
 
-Sucessor condicional pós-aceite (não autorizado): painel de diagnóstico — ver backlog #1.
+Candidata pós-aceite (não autorizada): painel de diagnóstico de funcionamento — reunir observações, evidências e referências de versão/deploy sem causa raiz automática (ver backlog #1).
+
+Sem número e sem autorização de implementação.
