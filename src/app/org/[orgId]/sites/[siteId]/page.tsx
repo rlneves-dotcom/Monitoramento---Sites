@@ -23,6 +23,7 @@ import { AppLogImportPanel } from "@/components/AppLogImportPanel";
 import { DiagnosticPanel } from "@/components/DiagnosticPanel";
 import { MaintenanceRecommendationPanel } from "@/components/MaintenanceRecommendationPanel";
 import { MaintenanceWindowsPanel } from "@/components/MaintenanceWindowsPanel";
+import { RecoveryHistoryPanel } from "@/components/RecoveryHistoryPanel";
 import { SiteAvailabilityMetricsPanel } from "@/components/SiteAvailabilityMetrics";
 import { getSiteAvailabilityMetrics } from "@/lib/availability-metrics";
 import { getExperiencePerformanceView } from "@/lib/experience-performance";
@@ -54,6 +55,10 @@ import {
 } from "@/lib/maintenance";
 import { listRecommendationsForSite } from "@/lib/maintenance-recommendation";
 import {
+  listRecoveryHistoryForSite,
+  parseRecoveryLimit,
+} from "@/lib/recovery-history";
+import {
   getOrCreateLocalProbeSchedule,
   tickLocalProbeSchedule,
 } from "@/lib/local-probe-schedule";
@@ -68,10 +73,16 @@ export default async function SiteDetailPage({
   searchParams,
 }: {
   params: Promise<{ orgId: string; siteId: string }>;
-  searchParams: Promise<{ ok?: string; err?: string; diagIncident?: string }>;
+  searchParams: Promise<{
+    ok?: string;
+    err?: string;
+    diagIncident?: string;
+    recoveryLimit?: string;
+  }>;
 }) {
   const { orgId, siteId } = await params;
   const sp = await searchParams;
+  const recoveryLimit = parseRecoveryLimit(sp.recoveryLimit);
   const user = await getCurrentUser();
   if (!user) redirect("/login");
 
@@ -128,6 +139,7 @@ export default async function SiteDetailPage({
     appLogBatches,
     scheduleHistory,
     maintenanceRecommendations,
+    recoveryHistory,
   ] = await Promise.all([
     getSiteHealthSummary(user.id, orgId, site),
     listObservationsForSite(user.id, orgId, siteId),
@@ -147,6 +159,14 @@ export default async function SiteDetailPage({
       ? getLatestScheduleHistoryView(user.id, orgId, siteId)
       : Promise.resolve({ schedule: null, live: null, signals: [] }),
     listRecommendationsForSite(user.id, orgId, siteId).catch(() => []),
+    listRecoveryHistoryForSite(user.id, orgId, siteId, {
+      limit: recoveryLimit,
+    }).catch(() => ({
+      items: [],
+      total: 0,
+      limit: recoveryLimit,
+      hasMore: false,
+    })),
   ]);
 
   const expired = isPendingExpired(site);
@@ -280,6 +300,11 @@ export default async function SiteDetailPage({
             incidents={incidents}
             recommendations={maintenanceRecommendations}
             canReview={isReviewerRole(membership.role)}
+          />
+          <RecoveryHistoryPanel
+            organizationId={orgId}
+            siteId={site.id}
+            page={recoveryHistory}
           />
           <IncidentEvidencePanel
             organizationId={orgId}
