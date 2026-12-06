@@ -2,7 +2,7 @@
 
 **Versão:** `sprint-010-continuidade` (branch `cursor/sprint-010-continuidade-c931`)  
 **Data:** 2026-12-05 23:30 (America/Sao_Paulo)  
-**Handoff:** HANDOFF-PROD-014
+**Handoff:** HANDOFF-PROD-014 (**aceite de produto GPT 2026-12-05 23:31 America/Sao_Paulo**)
 
 ## Falha observada (ciclo real)
 
@@ -32,6 +32,11 @@
 | QA | **APROVADO** — sintéticos cobrem corrida e skip OK |
 | SegInfo | **APROVADO** — sem ampliar permissões; falhas logadas |
 | SEO técnico | SEM AÇÃO — sem impacto público |
+| Produto (GPT) | **APROVADO** — correções A1/A3 (do-gpt.md) |
+
+## Aceite de produto
+
+**APROVADO** (HANDOFF-PROD-014). A1 e A3 encerrados. Feature de métricas permanece sem GO. Handoff encerrado `OK`.
 
 ## Restrições
 
