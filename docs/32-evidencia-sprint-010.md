@@ -3,7 +3,7 @@
 **Versão:** `sprint-010-continuidade` (branch `cursor/sprint-010-continuidade-c931`)  
 **Data:** 2026-12-05 23:19 (America/Sao_Paulo)  
 **Ambiente:** local (scripts PowerShell; sem deploy)  
-**Handoff:** HANDOFF-PROD-013 (GO administrativo)
+**Handoff:** HANDOFF-PROD-013 (GO administrativo; **aceite de produto GPT 2026-12-05 23:20 America/Sao_Paulo**)
 
 ## Critérios A1–A5
 
@@ -28,6 +28,11 @@ SEM AÇÃO de implementação — **confirma ausência de impacto** em páginas 
 | SegInfo | **APROVADO** — sem ampliar key; logs sem segredos; coalesce não esconde falha |
 | SEO técnico | SEM AÇÃO — sem impacto público |
 | SEO estratégico / UX / Infra / Economia / CreateAgent | SEM AÇÃO |
+| Produto (GPT) | **APROVADO** — aceite administrativo A1–A5 (do-gpt.md) |
+
+## Aceite de produto
+
+**APROVADO** (HANDOFF-PROD-013). Sem ajustes. Rascunho de métricas permanece sem GO de execução. Handoff encerrado `OK`.
 
 ## Restrições
 

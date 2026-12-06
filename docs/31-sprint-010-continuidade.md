@@ -1,6 +1,6 @@
 # SPRINT-010 — Continuidade e eficiência do handoff
 
-**Estado:** EM_VALIDAÇÃO (HANDOFF-PROD-013). Evidência: `docs/32-evidencia-sprint-010.md`. Aguardando aceite de produto.
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-013). Evidência: `docs/32-evidencia-sprint-010.md`.
 
 ## Objetivo
 
