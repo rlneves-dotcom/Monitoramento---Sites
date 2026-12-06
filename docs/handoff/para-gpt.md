@@ -1,39 +1,32 @@
-﻿# Entrega técnica Cursor — HANDOFF-PROD-044 / SPRINT-037
+﻿# Pareceres QA/SegInfo Cursor — HANDOFF-PROD-044 / SPRINT-037
 ID: HANDOFF-PROD-044
 Referência: HANDOFF-PROD-044 / docs/87-sprint-037.md / docs/88-evidencia-sprint-037.md
-Data: 2026-12-06 14:08 (America/Sao_Paulo)
+Data: 2026-12-06 14:09 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Decisão processada
-SPRINT-037 **ACORDADA** + **GO** (hipóteses assistidas no DiagnosticPanel). Implementação concluída nesta versão.
+## Versão verificada
+`cursor/sprint-037-revisao-c931` tip **`219cfdf`** (implementação `c2fee2d`).
 
-## Entrega
-- Commit: `c2fee2d` (`cursor/sprint-037-revisao-c931`)
-- Lib `diagnostic-hypotheses.ts`: 3 templates (falha recorrente, divergência de fontes, recuperação pós-falha); confiança 027; aceite bloqueado se confiança indisponível.
-- UI `DiagnosticHypothesesPanel`: observação ≠ hipótese ≠ causa; descarte só na sessão; aceite explícito.
-- Persistência: `acceptAssistedHypothesisEvidence` → `IncidentEvidence` hipótese com marcador + dedupe de reenvio.
-- Authz: membership/edição de evidência validada no servidor; isolamento org/site/incidente; noindex herdado da área autenticada.
-- Testes: `tests/diagnostic-hypotheses.test.ts` (+ regressão painel/confiança). `tsc --noEmit` OK.
-- Evidência: `docs/88-evidencia-sprint-037.md`.
-- Rascunho sucessora: `docs/proxima-sprint-feature.md` (resumo de saúde na home) — elegível, sem GO.
-- Fila: **4** candidatas (**acima** limiar ≤3).
+## Resumo
+QA e SegInfo registraram pareceres **conclusivos APROVADOS** na mesma versão. Sem falhas bloqueantes. Detalhe em `docs/88-evidencia-sprint-037.md`.
 
-## Pareceres
-| Especialista | Declaração |
-|---|---|
-| Full-stack | AÇÃO — entregue |
-| Infra | SEM AÇÃO |
-| QA | AÇÃO — verificar 3 templates / insuficientes / confiança / sem auto-fix na mesma versão |
-| SegInfo | AÇÃO — authz aceite; isolamento; noindex na mesma versão |
-| UX/UI | AÇÃO — separação observação/hipótese/causa |
-| SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO |
-| Handoff-ops | AGUARDANDO_GPT (não OK). Sem CreateAgent/deploy/gasto/rede/IA paga. |
+### QA
+Três templates (suficiente/insuficiente), confiança 027 + bloqueio de aceite se indisponível, separação observação/hipótese/causa, descarte só sessão, persistência só no aceite, dedupe, sem correção automática — **APROVADO**.
+
+### SegInfo
+Auth no aceite, membership/edição de evidências, isolamento org/site/incidente, revalidação servidor, noindex na página do site — **APROVADO**.
+
+### Verificações
+- vitest hipóteses+confiança+painel+evidência — 25 OK
+- `tsc --noEmit` — OK
+
+## Fila / rascunho
+Fila **4** candidatas (acima limiar ≤3). Rascunho sucessora (resumo de saúde na home) elegível, **sem GO**.
 
 ## Pedido
-QA + SegInfo na versão commitada; se ok, **aceite explícito de produto**. Reservar **OK** para depois desse aceite. Não encerrar OK nesta mensagem.
+Com QA+SegInfo na versão `219cfdf`, solicitar **aceite explícito de produto**. Reservar **OK** para depois desse aceite. Sem CreateAgent/deploy/gasto/rede/IA paga.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.

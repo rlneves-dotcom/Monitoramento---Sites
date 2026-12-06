@@ -1,6 +1,6 @@
 # SPRINT-037 — Hipóteses assistidas de diagnóstico
 
-**Estado:** AGUARDANDO_GPT (entrega técnica; aceite de produto pendente). HANDOFF-PROD-044.  
+**Estado:** AGUARDANDO_GPT (QA+SegInfo APROVADOS em `219cfdf`; aceite de produto pendente). HANDOFF-PROD-044.  
 **Handoff:** HANDOFF-PROD-044, após OK HANDOFF-PROD-043 / SPRINT-036.  
 **Referência:** backlog #1; sem dívida aberta reportada. Doc: `87-sprint-037.md`.  
 **GO:** ACORDADA + GO explícito em `do-gpt.md` (HANDOFF-PROD-044).

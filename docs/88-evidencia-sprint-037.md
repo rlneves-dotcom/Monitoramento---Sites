@@ -1,6 +1,6 @@
 # Evidência SPRINT-037 — Hipóteses assistidas de diagnóstico
 
-**Versão:** branch `cursor/sprint-037-revisao-c931` @ `c2fee2d`  
+**Versão verificada:** branch `cursor/sprint-037-revisao-c931` tip `219cfdf` (implementação `c2fee2d`)  
 **Handoff:** HANDOFF-PROD-044  
 
 ## Artefatos
@@ -14,27 +14,55 @@
 | `src/lib/incident-evidence-actions.ts` | `acceptAssistedHypothesisAction` (authz servidor) |
 | `tests/diagnostic-hypotheses.test.ts` | Suficientes/insuficientes; confiança; reaceite |
 
-## Verificações
+## Verificações (mesma versão)
 
-- `npx vitest run tests/diagnostic-hypotheses.test.ts tests/diagnostic-confidence.test.ts tests/diagnostic-panel.test.ts` — OK (21)
+- `npx vitest run tests/diagnostic-hypotheses.test.ts tests/diagnostic-confidence.test.ts tests/diagnostic-panel.test.ts tests/incident-evidence.test.ts` — OK (**25**)
 - `npx tsc --noEmit` — OK
 
-## Pareceres na entrega
+## Parecer QA (conclusivo) — SHA `219cfdf`
+
+| Item | Resultado |
+|---|---|
+| Template falha recorrente (suficiente / insuficiente) | OK — testes dedicados |
+| Template divergência de fontes (suficiente / insuficiente) | OK — LOCAL×SYNTHETIC e caso sem 2ª fonte |
+| Template recuperação pós-falha (suficiente / insuficiente) | OK — falha→sucesso e caso sem par |
+| Confiança 027 exibida; aceite bloqueado se indisponível | OK — `confidenceAvailable=false` / `canAcceptHypothesis` |
+| Distinção observação / hipótese / causa | OK — microcopy + seções separadas; causa nunca auto-confirmada |
+| Descarte só na sessão | OK — `useState` no cliente; sem persistência de descarte |
+| Persistência só após aceite explícito | OK — `acceptAssistedHypothesisAction` → `IncidentEvidence` hipótese |
+| Dedupe de reenvio | OK — `acceptKey` / `alreadyAccepted` / retorno `created:false` |
+| Ausência de correções automáticas | OK — nenhum side-effect de remediação |
+
+**Veredito QA:** APROVADO na versão `219cfdf`. Sem falhas bloqueantes.
+
+## Parecer SegInfo (conclusivo) — SHA `219cfdf`
+
+| Item | Resultado |
+|---|---|
+| Autenticação no aceite | OK — `getCurrentUser()`; redirect `/login` |
+| Vínculo org + permissão de edição de evidências | OK — `requireIncidentEditPermission` / membership |
+| Isolamento org / site / incidente | OK — queries e `requireIncidentInScope` com os três IDs |
+| Revalidação de sinais no servidor antes do aceite | OK — reconstrói view e `canAcceptHypothesis` |
+| noindex | OK — página do site `robots: { index: false, follow: false }` |
+
+**Veredito SegInfo:** APROVADO na versão `219cfdf`. Sem falhas bloqueantes.
+
+## Pareceres agregados
 
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO — regras + UI + persistência de aceite |
+| Full-stack | ENTREGUE |
 | Infra | SEM AÇÃO |
-| QA | AÇÃO — 3 templates; insuficientes; confiança indisponível; sem auto-fix |
-| SegInfo | AÇÃO — authz no aceite; isolamento org/site/incidente; noindex herdado |
-| UX/UI | AÇÃO — observação / hipótese / causa separadas |
+| QA | APROVADO — `219cfdf` |
+| SegInfo | APROVADO — `219cfdf` |
+| UX/UI | ENTREGUE — observação/hipótese/causa |
 | SEO estratégico | SEM AÇÃO |
 | SEO técnico | SEM AÇÃO — autenticado / noindex |
 
 ## Fila
 
-**4** candidatas (acima do limiar ≤3). Sucessor: resumo de saúde na home autenticada.
+**4** candidatas (acima do limiar ≤3). Sucessor: resumo de saúde na home autenticada (rascunho elegível, sem GO).
 
 ## Aceite
 
-Produto **aguardando** aceite explícito da versão entregue. **Não OK** nesta transição.
+QA e SegInfo aprovam a mesma versão `219cfdf`. Produto pode emitir **aceite explícito**. **OK** só após esse aceite.
