@@ -7,7 +7,7 @@ ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
 ## Entrega
-SPRINT-033 **ACORDADA + GO** implementada. Checklist em `/organizacao` e `/org/.../sites`; progresso derivado (sem flag); empty-states; retry se dados falharem; lista fechada de indisponíveis; `robots: noindex`.
+SPRINT-033 **ACORDADA + GO** implementada @ `b51909d`. Checklist em `/organizacao` e `/org/.../sites`; progresso derivado (sem flag); empty-states; retry se dados falharem; lista fechada de indisponíveis; `robots: noindex`.
 
 ### Pareceres
 | Especialista | Declaração |
@@ -22,7 +22,7 @@ SPRINT-033 **ACORDADA + GO** implementada. Checklist em `/organizacao` e `/org/.
 | Handoff-ops | AGUARDANDO_GPT (não OK). Fila **4** candidatas (acima limiar ≤3). Sucessor: admin comercial local |
 
 ## Pedido
-Aceite explícito de produto da versão deste commit. Só então Cursor encerra com OK.
+Aceite explícito de produto da versão `b51909d`. Só então Cursor encerra com OK.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
