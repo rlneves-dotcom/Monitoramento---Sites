@@ -210,6 +210,7 @@ model Site {
   versionDeployContexts SiteVersionDeployContext[]
   appLogImportBatches  AppLogImportBatch[]
   appLogImportRecords AppLogImportRecord[]
+  maintenanceRecommendations MaintenanceRecommendation[]
 
   @@unique([organizationId, hostnameNormalized])
   @@index([organizationId, active])
@@ -507,11 +508,63 @@ model SiteIncident {
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
 
-  site      Site               @relation(fields: [siteId], references: [id], onDelete: Cascade)
-  evidences IncidentEvidence[]
+  site             Site                        @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  evidences        IncidentEvidence[]
+  recommendations  MaintenanceRecommendation[]
 
   @@index([siteId, status])
   @@index([organizationId, startedAt])
+}
+
+/// Recomendação manual de manutenção (SPRINT-028) — sem execução automática
+model MaintenanceRecommendation {
+  id             String    @id @default(cuid())
+  organizationId String
+  siteId         String
+  incidentId     String
+  /// ≤ 120 chars
+  title          String
+  /// Ação proposta (≤ 2000)
+  proposedAction String
+  /// Fonte do sinal verificável (≤ 200)
+  signalSource   String
+  /// Referência do sinal (≤ 500)
+  signalReference String
+  signalObservedAt DateTime
+  /// Justificativa sinal → ação (≤ 2000)
+  signalJustification String
+  /// BAIXA | MEDIA | ALTA
+  confidence     String
+  /// ≤ 2000
+  confidenceJustification String
+  /// BAIXO | MODERADO | ALTO | INDETERMINADO
+  impact         String
+  /// Alcance em linguagem direta (≤ 500)
+  impactScope    String
+  /// ≤ 2000
+  impactJustification String
+  /// RASCUNHO | EVIDENCIA_INSUFICIENTE | EM_REVISAO | APROVADA | REJEITADA | EM_ACOMPANHAMENTO | ENCERRADA
+  status         String    @default("RASCUNHO")
+  reviewNote     String?
+  reviewedByUserId String?
+  reviewedAt     DateTime?
+  /// JSON array de {at,byUserId,note} — acompanhamento manual
+  followUpLog    String    @default("[]")
+  /// Resultado observado ao encerrar (≤ 2000)
+  outcomeNote    String?
+  createdByUserId String
+  updatedByUserId String?
+  removedAt      DateTime?
+  removedByUserId String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  site     Site         @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  incident SiteIncident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@index([siteId, removedAt, createdAt])
+  @@index([organizationId, siteId, status])
+  @@index([incidentId, removedAt])
 }
 
 /// Evidência local fornecida para diagnóstico (SPRINT-023) — sem rede/IA/anexo

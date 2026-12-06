@@ -21,6 +21,7 @@ import { IncidentEvidencePanel } from "@/components/IncidentEvidencePanel";
 import { VersionDeployContextPanel } from "@/components/VersionDeployContextPanel";
 import { AppLogImportPanel } from "@/components/AppLogImportPanel";
 import { DiagnosticPanel } from "@/components/DiagnosticPanel";
+import { MaintenanceRecommendationPanel } from "@/components/MaintenanceRecommendationPanel";
 import { MaintenanceWindowsPanel } from "@/components/MaintenanceWindowsPanel";
 import { SiteAvailabilityMetricsPanel } from "@/components/SiteAvailabilityMetrics";
 import { getSiteAvailabilityMetrics } from "@/lib/availability-metrics";
@@ -51,6 +52,7 @@ import {
   listMaintenanceWindowsForSite,
   MICROCOPY_MAINTENANCE,
 } from "@/lib/maintenance";
+import { listRecommendationsForSite } from "@/lib/maintenance-recommendation";
 import {
   getOrCreateLocalProbeSchedule,
   tickLocalProbeSchedule,
@@ -125,6 +127,7 @@ export default async function SiteDetailPage({
     versionDeploys,
     appLogBatches,
     scheduleHistory,
+    maintenanceRecommendations,
   ] = await Promise.all([
     getSiteHealthSummary(user.id, orgId, site),
     listObservationsForSite(user.id, orgId, siteId),
@@ -143,6 +146,7 @@ export default async function SiteDetailPage({
     localProbe
       ? getLatestScheduleHistoryView(user.id, orgId, siteId)
       : Promise.resolve({ schedule: null, live: null, signals: [] }),
+    listRecommendationsForSite(user.id, orgId, siteId).catch(() => []),
   ]);
 
   const expired = isPendingExpired(site);
@@ -269,6 +273,13 @@ export default async function SiteDetailPage({
             evidences={incidentEvidences}
             deploys={versionDeploys}
             selectedIncidentId={sp.diagIncident}
+          />
+          <MaintenanceRecommendationPanel
+            organizationId={orgId}
+            siteId={site.id}
+            incidents={incidents}
+            recommendations={maintenanceRecommendations}
+            canReview={isReviewerRole(membership.role)}
           />
           <IncidentEvidencePanel
             organizationId={orgId}
