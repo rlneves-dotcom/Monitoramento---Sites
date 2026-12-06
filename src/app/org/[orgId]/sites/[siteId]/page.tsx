@@ -26,6 +26,7 @@ import { getLocalConnectorInventoryForSite } from "@/lib/local-connector-invento
 import { VersionDeployContextPanel } from "@/components/VersionDeployContextPanel";
 import { AppLogImportPanel } from "@/components/AppLogImportPanel";
 import { DiagnosticPanel } from "@/components/DiagnosticPanel";
+import { incidentNoteFlash } from "@/lib/incident-manual-notes-actions";
 import { MaintenanceRecommendationPanel } from "@/components/MaintenanceRecommendationPanel";
 import { MaintenanceWindowsPanel } from "@/components/MaintenanceWindowsPanel";
 import { RecoveryHistoryPanel } from "@/components/RecoveryHistoryPanel";
@@ -108,7 +109,8 @@ export default async function SiteDetailPage({
 
   await setActiveOrganization(orgId);
   const localProbe = isLocalProbeSite(site);
-  const flashOk = localObservationFlash(sp.ok);
+  const flashOk =
+    localObservationFlash(sp.ok) ?? incidentNoteFlash(sp.ok);
 
   const orgName =
     (

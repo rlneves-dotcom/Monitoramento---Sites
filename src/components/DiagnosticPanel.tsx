@@ -19,7 +19,9 @@ import { computeAssistedHypotheses } from "@/lib/diagnostic-hypotheses";
 import { evidenceKindLabel } from "@/lib/incident-evidence";
 import { classificationLabel } from "@/lib/health";
 import { DiagnosticHypothesesPanel } from "@/components/DiagnosticHypothesesPanel";
+import { IncidentManualNotesPanel } from "@/components/IncidentManualNotesPanel";
 import { IncidentTimelinePanel } from "@/components/IncidentTimelinePanel";
+import { listIncidentManualNotes } from "@/lib/incident-manual-notes";
 import { getIncidentUnifiedTimeline } from "@/lib/incident-timeline";
 
 function ObservationList({ view }: { view: IncidentDiagnosticView }) {
@@ -180,6 +182,12 @@ async function IncidentDiagnosticBlock({
     siteId,
     inc.id,
   ).catch(() => ({ incidentId: inc.id, items: [] }));
+  const notes = await listIncidentManualNotes(
+    userId,
+    organizationId,
+    siteId,
+    inc.id,
+  ).catch(() => ({ items: [], hasMore: false, limit: 50 }));
   return (
     <div style={{ marginTop: "1rem" }}>
       <h3 style={{ fontSize: "1rem", marginBottom: "0.35rem" }}>
@@ -200,6 +208,12 @@ async function IncidentDiagnosticBlock({
         siteId={siteId}
       />
 
+      <IncidentManualNotesPanel
+        organizationId={organizationId}
+        siteId={siteId}
+        incidentId={inc.id}
+        notes={notes}
+      />
 
       <ConfidenceSection view={view} />
 

@@ -212,6 +212,7 @@ model Site {
   appLogImportRecords AppLogImportRecord[]
   maintenanceRecommendations MaintenanceRecommendation[]
   pilotHumanVerdicts         PilotHumanVerdict[]
+  incidentManualNotes        IncidentManualNote[]
 
   @@unique([organizationId, hostnameNormalized])
   @@index([organizationId, active])
@@ -529,9 +530,28 @@ model SiteIncident {
   site             Site                        @relation(fields: [siteId], references: [id], onDelete: Cascade)
   evidences        IncidentEvidence[]
   recommendations  MaintenanceRecommendation[]
+  manualNotes      IncidentManualNote[]
 
   @@index([siteId, status])
   @@index([organizationId, startedAt])
+}
+
+/// Anotação manual append-only no incidente (SPRINT-047) — sem causa/rede
+model IncidentManualNote {
+  id              String   @id @default(cuid())
+  organizationId  String
+  siteId          String
+  incidentId      String
+  createdByUserId String
+  /// Texto obrigatório ≤ 500 chars (aplicação)
+  body            String
+  createdAt       DateTime @default(now())
+
+  site     Site         @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  incident SiteIncident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, siteId, incidentId, createdAt])
+  @@index([incidentId, createdAt])
 }
 
 /// Recomendação manual de manutenção (SPRINT-028) — sem execução automática
