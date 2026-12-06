@@ -4,10 +4,15 @@ import { CLASSIFICATION } from "@/lib/health";
 import type { SiteHealthSummary } from "@/lib/health";
 import {
   MICROCOPY_PILOT,
+  PILOT_VERDICT,
+  PILOT_VERDICT_NOTE_MAX,
+  buildPilotValidationView,
   evaluateHealthCheck,
   evaluateOnboardingCheck,
   evaluatePlanUsageCheck,
   evaluateRetentionCheck,
+  normalizePilotVerdictNote,
+  parsePilotVerdict,
   resolvePilotCheckState,
 } from "@/lib/pilot-validation";
 
@@ -123,5 +128,44 @@ describe("pilot-validation states", () => {
     expect(evaluateRetentionCheck(false, true)).toBe("INDISPONIVEL");
     expect(MICROCOPY_PILOT.support).toMatch(/publicação ou provisionamento/i);
     expect(MICROCOPY_PILOT.title).toBe("Validação de piloto");
+    expect(MICROCOPY_PILOT.noteHint).toMatch(/Não dispara/i);
+  });
+});
+
+describe("pilot human verdicts (SPRINT-041)", () => {
+  it("enum fechado CONTINUE | ADJUST | STOP", () => {
+    expect(parsePilotVerdict("CONTINUE")).toBe(PILOT_VERDICT.CONTINUE);
+    expect(parsePilotVerdict("adjust")).toBe(PILOT_VERDICT.ADJUST);
+    expect(parsePilotVerdict("Stop")).toBe(PILOT_VERDICT.STOP);
+    expect(() => parsePilotVerdict("GO_LIVE")).toThrow("VERDICT_INVALID");
+    expect(() => parsePilotVerdict("")).toThrow("VERDICT_INVALID");
+  });
+
+  it("nota: vazia após trim vira ausente; limite 500", () => {
+    expect(normalizePilotVerdictNote("   ")).toBeNull();
+    expect(normalizePilotVerdictNote("ok")).toBe("ok");
+    expect(normalizePilotVerdictNote("  nota  ")).toBe("nota");
+    expect(() =>
+      normalizePilotVerdictNote("x".repeat(PILOT_VERDICT_NOTE_MAX + 1)),
+    ).toThrow("NOTE_TOO_LONG");
+    expect(
+      normalizePilotVerdictNote("x".repeat(PILOT_VERDICT_NOTE_MAX)),
+    ).toHaveLength(PILOT_VERDICT_NOTE_MAX);
+  });
+
+  it("view inclui histórico vazio e canRecord", () => {
+    const view = buildPilotValidationView({
+      organizationId: "o1",
+      siteId: "s1",
+      onboarding: "OK",
+      health: "OK",
+      planUsage: "OK",
+      retention: "OK",
+      canRecord: true,
+    });
+    expect(view.canRecord).toBe(true);
+    expect(view.verdicts.items).toEqual([]);
+    expect(view.verdicts.limit).toBe(50);
+    expect(view.verdicts.hasMore).toBe(false);
   });
 });

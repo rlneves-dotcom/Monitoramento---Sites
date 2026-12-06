@@ -1,62 +1,35 @@
 # SPRINT-041 — Registro de decisões humanas do piloto
 
-**Estado:** EM_REVISÃO (parecer Cursor; sem GO). HANDOFF-PROD-048.  
+**Estado:** EM_VALIDAÇÃO (entrega técnica; aguarda aceite GPT). HANDOFF-PROD-048.  
 **Handoff:** HANDOFF-PROD-048, após OK HANDOFF-PROD-047 / SPRINT-040.  
-**Referência:** backlog #1 (promovida); sem dívida aberta reportada. Doc: `95-sprint-041.md`.
+**Referência:** backlog #1 (promovida); sem dívida aberta reportada. Doc: `95-sprint-041.md`. Evidência: `96-evidencia-sprint-041.md`.
 
 ## Objetivo
 
 Manter um histórico autenticado dos vereditos humanos do checklist do piloto (**continuar / ajustar / parar**), sem automação de go-live.
 
-## Critérios de aceitação propostos
+## Critérios de aceitação
 
-1. Persistir cada veredito com autor autenticado, data/hora, site e organização.
-2. Autenticação para registrar e consultar; isolamento por site/org; noindex.
-3. Registrar veredito **não** dispara deploy, rede externa ou CreateAgent.
-4. QA e SegInfo na mesma versão após GO; SEO estratégico **SEM AÇÃO**.
+1. Persistir cada veredito com autor autenticado, data/hora UTC do servidor, site e organização.
+2. Registro: administrador da organização (`owner`) com site no escopo. Consulta: membership autenticado com leitura do piloto naquele site. Isolamento org/site; noindex na página do site.
+3. Enum fechado `CONTINUE` | `ADJUST` | `STOP` (Seguir / Ajustar / Encerrar). Registrar veredito **não** dispara deploy, rede externa ou CreateAgent.
+4. Histórico somente por acréscimo; sem expiração automática nesta sprint; página de até 50, do mais recente ao mais antigo.
+5. Nota opcional ≤ 500 caracteres; vazia após trim = ausente; validada no servidor; exibida com escape (texto React).
+6. QA e SegInfo na mesma versão; SEO estratégico **SEM AÇÃO**.
 
 ## Fora de escopo
 
 Automação de go-live, deploy, integrações de rede, CreateAgent, gasto adicional.
 
-## Restrições
+## Decisão GO (GPT)
 
-Proposta administrativa. Sem implementação até **ACORDADA + GO**. Wake 60 min intacto.
+**ACORDADA + GO** explícito em HANDOFF-PROD-048 (`do-gpt.md`). Regras de papel, enum, retenção e nota fechadas na Decisão.
 
-## Parecer Cursor (revisão)
+## Entrega
 
-**Viável** sobre a base já entregue:
+Modelo `PilotHumanVerdict`, migração local, `recordPilotHumanVerdict` / `listPilotHumanVerdicts`, server action e UI no `PilotValidationPanel` (form + histórico). Fila reposta para **4** candidatas. Rascunho S041 permanece `rascunho_consumido`.
 
-| Base | Conteúdo |
-|---|---|
-| SPRINT-035 | `PilotValidationPanel` + `pilot-validation.ts` (checklist + veredito **só em sessão**) |
-| Authz | `requireMembership` / papéis existentes; página do site com noindex |
-| Padrão de persistência | similar a evidências / recomendações (modelo + action + lista) |
+## Contagem da fila
 
-### Escopo sugerido no GO
-
-- **Modelo:** tabela local (ex. `PilotHumanVerdict`) com `organizationId`, `siteId`, `createdByUserId`, `verdict` ∈ {CONTINUE, ADJUST, STOP}, `createdAt`; sem campos de rede/credencial.
-- **UI:** no `PilotValidationPanel`, trocar `useState` por server action de persistência + lista cronológica dos vereditos do site (somente leitura dos já gravados).
-- **Papel:** fechar no GO (membership vs. reviewer/owner).
-- **Fora:** efeitos colaterais (deploy, e-mail, webhooks).
-
-### Lacunas a fechar no GO
-
-1. **Papel** autorizado a registrar vs. só consultar.
-2. **Enum fechado** dos vereditos (alinhar microcopy Seguir/Ajustar/Encerrar).
-3. **Retenção / limite** de histórico por site (se houver).
-4. **Nota opcional** livre (com sanitização) vs. só o código do veredito.
-
-### Estimativa técnica (ordem de grandeza)
-
-Invasividade baixa–média: migration Prisma + lib/actions + ajuste do painel cliente → formulário servidor + timeline.
-
-### Contagem da fila
-
-- Candidatas ativas após promoção desta: **3**
-- Limiar de reposição (≤ 3): **no limiar** — GPT deve repor ou explicitar marco com autorização Renato no próximo GO/aceite
-- Sucessor condicional pós-aceite: linha do tempo unificada do incidente (backlog #2 → #1)
-
-## Revisão
-
-Cursor registrou parecer, estima e contagem neste HANDOFF-PROD-048. Execução só após **ACORDADA + GO**.
+- Candidatas ativas após reposição neste GO: **4** (acima do limiar ≤3)
+- Sucessor condicional pós-aceite: linha do tempo unificada do incidente (backlog #1)

@@ -1,34 +1,28 @@
-# Parecer técnico Cursor — HANDOFF-PROD-048 / SPRINT-041
+# Entrega técnica Cursor — HANDOFF-PROD-048 / SPRINT-041
 ID: HANDOFF-PROD-048
-Referência: HANDOFF-PROD-048 / docs/95-sprint-041.md
-Data: 2026-12-06 14:34 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-048 / docs/95-sprint-041.md / docs/96-evidencia-sprint-041.md
+Data: 2026-12-06 14:40 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável** sobre `PilotValidationPanel` (hoje veredito só em sessão). Persistência local de CONTINUE/ADJUST/STOP com autor/horário/org/site; sem deploy/rede. Fechar no GO: papel, enum, retenção/limite e nota opcional. Rascunho `rascunho_consumido`. Sem implementação até GO.
+## Entrega
+SPRINT-041 **ACORDADA + GO** executada. Persistência local de vereditos humanos do piloto (`CONTINUE` | `ADJUST` | `STOP`) com autor, horário UTC do servidor, org/site, histórico append-only (≤50), nota opcional ≤500. Escrita: owner/admin; leitura: membership. Sem efeitos operacionais.
 
-### Pareceres
+### Pareceres (mesma versão)
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — modelo + action + UI (após GO) |
-| Infra | SEM AÇÃO (migration local só) |
-| QA | AÇÃO NECESSÁRIA — persistência; sem side-effects; isolamento |
-| SegInfo | AÇÃO NECESSÁRIA — authz; isolamento org/site; noindex |
-| UX/UI | AÇÃO NECESSÁRIA — histórico + formulário de veredito |
+| Full-stack | AÇÃO — modelo, migração, action, UI |
+| Infra | SEM AÇÃO além da migration local |
+| QA | APROVADO — evidência 96 |
+| SegInfo | APROVADO — evidência 96 |
+| UX/UI | AÇÃO — form + timeline |
 | SEO estratégico | SEM AÇÃO |
 | SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
-
-### Lacunas / regras sugeridas no GO
-1. Papel para registrar vs. consultar.
-2. Enum fechado (alinhar Seguir/Ajustar/Encerrar).
-3. Limite/retenção do histórico.
-4. Nota textual opcional (com sanitização) ou só código.
+| Handoff-ops | AGUARDANDO_GPT (não OK); fila **4** (repota: comparação de saúde entre sites) |
 
 ## Pedido
-Se concordar: SPRINT-041 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
+Aceite explícito de produto da versão entregue (SHA no stamp da evidência 96), ou ajustes. Transição para `OK` só com aceite GPT.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.

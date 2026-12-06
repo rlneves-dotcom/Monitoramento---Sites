@@ -3,20 +3,47 @@ import { AUTH_STATUS } from "@/lib/authorization";
 import { CLASSIFICATION } from "@/lib/health";
 import type { SiteHealthSummary } from "@/lib/health";
 import { getSiteForUser } from "@/lib/authorization";
+import { prisma } from "@/lib/db";
 import { getSiteHealthSummary } from "@/lib/health";
+import {
+  isOrgAdministrator,
+  requireOrgAdministrator,
+} from "@/lib/managerial-report";
+import { requireMembership } from "@/lib/org";
 import { getOrgPlanView, type OrgPlanView } from "@/lib/plans";
 import { getEffectiveRetentionPolicy } from "@/lib/retention-policy";
 import { getOrgUsageView, type OrgUsageView } from "@/lib/usage";
+
+export const PILOT_VERDICT = {
+  CONTINUE: "CONTINUE",
+  ADJUST: "ADJUST",
+  STOP: "STOP",
+} as const;
+
+export type PilotHumanVerdictCode =
+  (typeof PILOT_VERDICT)[keyof typeof PILOT_VERDICT];
+
+export const PILOT_VERDICT_PAGE_SIZE = 50;
+export const PILOT_VERDICT_NOTE_MAX = 500;
+export const PILOT_VERDICT_TZ = "America/Sao_Paulo" as const;
 
 export const MICROCOPY_PILOT = {
   title: "Validação de piloto",
   support:
     "Este checklist apoia a decisão humana sobre o piloto. Nenhuma ação de publicação ou provisionamento é executada por aqui.",
-  verdictLabel: "Veredito humano (somente nesta sessão)",
-  verdictNone: "Sem veredito nesta sessão",
+  verdictLabel: "Veredito humano",
+  verdictNone: "Nenhum veredito registrado ainda",
   verdictContinue: "Seguir",
   verdictAdjust: "Ajustar",
   verdictStop: "Encerrar",
+  noteLabel: "Nota (opcional, até 500 caracteres)",
+  noteHint: "Texto simples. Não dispara publicação nem mudanças operacionais.",
+  historyTitle: "Histórico de vereditos",
+  historyEmpty: "Sem registros persistidos neste site.",
+  historyMore: "Exibindo os 50 mais recentes.",
+  submit: "Registrar veredito",
+  adminOnly: "Somente administradores da organização podem registrar.",
+  recordedOk: "Veredito humano registrado.",
   itemOnboarding: "Onboarding",
   itemHealth: "Saúde",
   itemPlanUsage: "Plano e consumo",
@@ -25,6 +52,7 @@ export const MICROCOPY_PILOT = {
   stateUnavailable: "Indisponível",
   statePending: "Pendente",
   stateOk: "Ok",
+  tzLabel: "America/Sao_Paulo",
 } as const;
 
 export type PilotCheckId =
@@ -45,11 +73,66 @@ export type PilotCheckItem = {
   state: PilotCheckState;
 };
 
+export type PilotHumanVerdictView = {
+  id: string;
+  organizationId: string;
+  siteId: string;
+  createdByUserId: string;
+  authorEmail: string | null;
+  verdict: PilotHumanVerdictCode;
+  note: string | null;
+  createdAt: Date;
+};
+
+export type PilotHumanVerdictList = {
+  items: PilotHumanVerdictView[];
+  hasMore: boolean;
+  limit: number;
+};
+
 export type PilotValidationView = {
   organizationId: string;
   siteId: string;
   items: PilotCheckItem[];
+  verdicts: PilotHumanVerdictList;
+  canRecord: boolean;
 };
+
+export function parsePilotVerdict(raw: string): PilotHumanVerdictCode {
+  const v = raw.trim().toUpperCase();
+  if (v === PILOT_VERDICT.CONTINUE) return PILOT_VERDICT.CONTINUE;
+  if (v === PILOT_VERDICT.ADJUST) return PILOT_VERDICT.ADJUST;
+  if (v === PILOT_VERDICT.STOP) return PILOT_VERDICT.STOP;
+  throw new Error("VERDICT_INVALID");
+}
+
+export function normalizePilotVerdictNote(raw: string): string | null {
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  if (trimmed.length > PILOT_VERDICT_NOTE_MAX) {
+    throw new Error("NOTE_TOO_LONG");
+  }
+  return trimmed;
+}
+
+export function formatPilotVerdictAt(at: Date): string {
+  return `${at.toLocaleString("pt-BR", {
+    timeZone: PILOT_VERDICT_TZ,
+    dateStyle: "short",
+    timeStyle: "medium",
+  })} (${MICROCOPY_PILOT.tzLabel})`;
+}
+
+export function labelPilotVerdict(code: PilotHumanVerdictCode): string {
+  switch (code) {
+    case PILOT_VERDICT.CONTINUE:
+      return MICROCOPY_PILOT.verdictContinue;
+    case PILOT_VERDICT.ADJUST:
+      return MICROCOPY_PILOT.verdictAdjust;
+    case PILOT_VERDICT.STOP:
+      return MICROCOPY_PILOT.verdictStop;
+  }
+}
 
 /**
  * Prioridade: Bloqueado → Indisponível → Pendente → Ok.
@@ -153,6 +236,8 @@ export function buildPilotValidationView(input: {
   health: PilotCheckState;
   planUsage: PilotCheckState;
   retention: PilotCheckState;
+  verdicts?: PilotHumanVerdictList;
+  canRecord?: boolean;
 }): PilotValidationView {
   return {
     organizationId: input.organizationId,
@@ -179,7 +264,94 @@ export function buildPilotValidationView(input: {
         state: input.retention,
       },
     ],
+    verdicts: input.verdicts ?? {
+      items: [],
+      hasMore: false,
+      limit: PILOT_VERDICT_PAGE_SIZE,
+    },
+    canRecord: input.canRecord ?? false,
   };
+}
+
+/**
+ * Lista append-only (mais recentes primeiro), máx. 50, sem expiração.
+ * Leitura: membership autenticado com site no escopo da org.
+ */
+export async function listPilotHumanVerdicts(
+  userId: string,
+  organizationId: string,
+  siteId: string,
+): Promise<PilotHumanVerdictList> {
+  await requireMembership(userId, organizationId);
+  const site = await prisma.site.findFirst({
+    where: { id: siteId, organizationId },
+    select: { id: true },
+  });
+  if (!site) throw new Error("SITE_NOT_FOUND");
+
+  const rows = await prisma.pilotHumanVerdict.findMany({
+    where: { organizationId, siteId },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    take: PILOT_VERDICT_PAGE_SIZE + 1,
+  });
+  const hasMore = rows.length > PILOT_VERDICT_PAGE_SIZE;
+  const page = hasMore ? rows.slice(0, PILOT_VERDICT_PAGE_SIZE) : rows;
+  const authorIds = [...new Set(page.map((r) => r.createdByUserId))];
+  const authors =
+    authorIds.length === 0
+      ? []
+      : await prisma.user.findMany({
+          where: { id: { in: authorIds } },
+          select: { id: true, email: true },
+        });
+  const emailById = new Map(authors.map((a) => [a.id, a.email]));
+
+  return {
+    items: page.map((r) => ({
+      id: r.id,
+      organizationId: r.organizationId,
+      siteId: r.siteId,
+      createdByUserId: r.createdByUserId,
+      authorEmail: emailById.get(r.createdByUserId) ?? null,
+      verdict: parsePilotVerdict(r.verdict),
+      note: r.note,
+      createdAt: r.createdAt,
+    })),
+    hasMore,
+    limit: PILOT_VERDICT_PAGE_SIZE,
+  };
+}
+
+/**
+ * Registro append-only. Admin (owner) + site no escopo.
+ * Sem efeitos operacionais (deploy, rede, CreateAgent, etc.).
+ */
+export async function recordPilotHumanVerdict(
+  userId: string,
+  organizationId: string,
+  siteId: string,
+  verdictRaw: string,
+  noteRaw: string,
+) {
+  await requireOrgAdministrator(userId, organizationId);
+  const site = await prisma.site.findFirst({
+    where: { id: siteId, organizationId },
+    select: { id: true },
+  });
+  if (!site) throw new Error("SITE_NOT_FOUND");
+
+  const verdict = parsePilotVerdict(verdictRaw);
+  const note = normalizePilotVerdictNote(noteRaw);
+
+  return prisma.pilotHumanVerdict.create({
+    data: {
+      organizationId,
+      siteId,
+      createdByUserId: userId,
+      verdict,
+      note,
+    },
+  });
 }
 
 /**
@@ -236,6 +408,20 @@ export async function getPilotValidationView(
     retentionFailed = true;
   }
 
+  let verdicts: PilotHumanVerdictList = {
+    items: [],
+    hasMore: false,
+    limit: PILOT_VERDICT_PAGE_SIZE,
+  };
+  let canRecord = false;
+  try {
+    const membership = await requireMembership(userId, organizationId);
+    canRecord = isOrgAdministrator(membership.role);
+    verdicts = await listPilotHumanVerdicts(userId, organizationId, siteId);
+  } catch {
+    // leitura de histórico falhou — checklist segue; sem vereditos
+  }
+
   return buildPilotValidationView({
     organizationId,
     siteId,
@@ -243,5 +429,7 @@ export async function getPilotValidationView(
     health: evaluateHealthCheck(health, healthFailed),
     planUsage: evaluatePlanUsageCheck(plan, usage, planFailed, usageFailed),
     retention: evaluateRetentionCheck(retentionOk, retentionFailed),
+    verdicts,
+    canRecord,
   });
 }

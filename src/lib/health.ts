@@ -704,5 +704,6 @@ export function localObservationFlash(ok: string | undefined): string | null {
   if (ok === "keyword_saved") return "Texto esperado salvo.";
   if (ok === "fixture_saved") return "Fixture local registrada.";
   if (ok === "keyword_evaluated") return "Avaliação de integridade concluída.";
+  if (ok === "pilot_verdict_recorded") return "Veredito humano registrado.";
   return null;
 }

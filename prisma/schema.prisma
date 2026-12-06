@@ -211,10 +211,28 @@ model Site {
   appLogImportBatches  AppLogImportBatch[]
   appLogImportRecords AppLogImportRecord[]
   maintenanceRecommendations MaintenanceRecommendation[]
+  pilotHumanVerdicts         PilotHumanVerdict[]
 
   @@unique([organizationId, hostnameNormalized])
   @@index([organizationId, active])
   @@index([organizationId, authorizationStatus])
+}
+
+/// Veredito humano do piloto (SPRINT-041) — append-only; sem efeitos operacionais
+model PilotHumanVerdict {
+  id              String   @id @default(cuid())
+  organizationId  String
+  siteId          String
+  createdByUserId String
+  /// CONTINUE | ADJUST | STOP
+  verdict         String
+  /// Opcional; ≤ 500 chars (aplicação)
+  note            String?
+  createdAt       DateTime @default(now())
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, siteId, createdAt])
 }
 
 /// Metadados locais de versão/deploy do site (SPRINT-024) — sem rede/causalidade
