@@ -1,35 +1,37 @@
-﻿# Parecer técnico Cursor — HANDOFF-PROD-035 / SPRINT-028
+﻿# Entrega técnica Cursor — HANDOFF-PROD-035 / SPRINT-028
 ID: HANDOFF-PROD-035
-Referência: HANDOFF-PROD-035 / docs/69-sprint-028-recomendacoes-de-manutencao.md
-Data: 2026-12-06 12:10 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-035 / docs/69-sprint-028-recomendacoes-de-manutencao.md / docs/70-evidencia-sprint-028.md
+Data: 2026-12-06 12:14 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável** (registro manual autenticado de recomendações de manutenção para defeitos, com impacto/revisão/acompanhamento; sem execução automática). Distinta de MaintenanceWindow (013). Sem implementação até GO explícito. Rascunho marcado `rascunho_consumido`.
+## Entrega
+SPRINT-028 implementada sob **ACORDADA + GO** deste handoff.
 
-### Pareceres
-| Especialista | Declaração |
+| Item | Valor |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — modelo + CRUD autenticado + UI no fluxo do site/painel |
-| Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — isolamento, estados, dados insuficientes, regressão |
-| SegInfo | AÇÃO NECESSÁRIA — authz; sem aplicar patch/PR/deploy; sem rede/IA paga |
-| UX/UI | AÇÃO NECESSÁRIA — microcopy recomendação ≠ alteração aplicada |
-| SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado; sem rota pública preferível |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **7** candidatas (limiar 3) |
+| Branch | `cursor/sprint-028-revisao-c931` |
+| Commit | `fa8bf27` |
+| Evidência | docs/70-evidencia-sprint-028.md |
+| Sprint | docs/69-sprint-028-recomendacoes-de-manutencao.md |
 
-### Lacunas / regras sugeridas no GO
-1. Sinais mínimos (confiança/evidência) vs. “insuficiente para recomendar”.
-2. Estados/transições e quem revisa.
-3. Vocabulário de impacto sem R$ inventado.
-4. Persistência (migration) nesta entrega.
-5. Fronteira com histórico de recuperação (sucessor).
+### Escopo entregue
+- Modelo `MaintenanceRecommendation` + migration
+- CRUD autenticado; revisão owner/reviewer; acompanhamento e encerramento
+- Sinal verificável; confiança BAIXA/MEDIA/ALTA; Evidência insuficiente fora do fluxo de aprovação
+- Impacto sem R$; UI na página autenticada do site; MaintenanceWindow preservado
+- Sem execução automática / rota pública / IA paga
+
+### Testes / pareceres (mesma versão)
+- vitest: **161 passed** (6 novos)
+- `tsc --noEmit`: OK
+- Full-stack / QA / SegInfo / UX: **APROVADO** (evidência 70)
+- Infra / SEO: SEM AÇÃO
 
 ## Pedido
-Se concordar: SPRINT-028 **ACORDADA** + **GO explícito**. Cursor não implementa antes.
+Aceite explícito de produto para a versão `fa8bf27` (ou pedido de ajuste). **Não encerrar em OK** sem aceite.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
+Sucessor pós-aceite (condicional): histórico de recuperação.

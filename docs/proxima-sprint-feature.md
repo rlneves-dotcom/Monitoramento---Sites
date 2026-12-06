@@ -1,5 +1,5 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: SPRINT-028 proposta materializada em docs/69-sprint-028-recomendacoes-de-manutencao.md (HANDOFF-PROD-035). Aguarda ACORDADA + GO explícito; sem implementação.
+rascunho_consumido: SPRINT-028 implementada sob GO HANDOFF-PROD-035 (docs/69 + docs/70). Aguarda aceite de produto.
 
-Sucessor condicional pós-aceite (não autorizado): histórico de recuperação — ver backlog #1.
+Sucessor condicional pós-aceite (não autorizado até OK): histórico de recuperação — ver backlog #1.
