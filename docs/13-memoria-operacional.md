@@ -1,6 +1,6 @@
 # Memória operacional — Monitoramento - Sites
 
-Atualizada em 05/12/2026. Resumo de entrada; documentos vinculados são a fonte de verdade.
+Atualizada em 06/12/2026. Resumo de entrada; documentos vinculados são a fonte de verdade.
 
 - Sprint 001 concluída: fundação local, entrega `bd223ae`, QA/SegInfo e aceite GPT aprovados. Evidência: `11-evidencia-sprint-001.md`.
 - Sprint 002 concluída (aceite GPT 05/12/2026; A3 reaberto/aceito em HANDOFF-PROD-004): `16-evidencia-sprint-002.md` (A1–A6), branch `cursor/sprint-002-saneamento-c931`. Prisma 6.x. HANDOFF-PROD-003/004 = OK. Sem features novas; sem gasto/deploy.
@@ -13,6 +13,8 @@ Atualizada em 05/12/2026. Resumo de entrada; documentos vinculados são a fonte 
 - Sprint 005 concluída (aceite GPT 05/12/2026, HANDOFF-PROD-007 OK): `22-evidencia-sprint-005.md`, branch `cursor/sprint-005-planos-c931`. Vitest 44/44; build OK. Sem rede/deploy/gasto.
 - Sprint 006 concluída (aceite GPT 05/12/2026, HANDOFF-PROD-008 OK): `24-evidencia-sprint-006.md`, branch `cursor/sprint-006-saude-c931`. Vitest 48/48; build OK. Sem rede/deploy/gasto.
 - Sprint 007 concluída (aceite GPT 05/12/2026, HANDOFF-PROD-009 OK): `26-evidencia-sprint-007.md`, branch `cursor/sprint-007-alertas-c931`. Vitest 51/51; build OK. Sem rede/deploy/gasto. Sem impacto público (SEO técnico).
-- Sprint 008 em revisão (HANDOFF-PROD-010): parecer Cursor + SEO técnico 05/12/2026 22:50 America/Sao_Paulo; aguarda GO. Sem publicação até GO.
-- Próxima: `27-sprint-008-seo.md`, fundação de descoberta e presença pública local; HANDOFF-PROD-010.
+- Sprint 008 concluída (HANDOFF-PROD-010 OK): `28-evidencia-sprint-008.md`, 58/58 testes, SEO estratégico/técnico, QA e SegInfo aprovados. Sem publicação.
+- Sprint 009 concluída (HANDOFF-PROD-011 OK): `30-evidencia-sprint-009.md`; 74/74 testes.
+- Sprint 010–012 concluídas (PROD-017…019). Sprint 013 concluída (PROD-020, evidência 41). Sprint 014 **entrega técnica** (PROD-021, evidência 43): relatório autenticado + CSV por site; status **AGUARDANDO_GPT** (não OK até aceite). Rascunho seguinte adiado até OK da 014.
+- Preparação antecipada: a cada GO, GPT prepara `proxima-sprint-feature.md`; se houver dívida, o rascunho aguarda saneamento. Uma única sprint em execução; ver `08-processo-sprints.md`.
 - Diretriz permanente: SEO/descoberta em Google, buscadores e IA desde a concepção. GPT estratégico `agents/gpt-seo.md`, Cursor técnico `agents/seo-tecnico.md`; manifestação por sprint e aceite quando aplicável. Comunicar ao Cursor no próximo handoff disponível; sem alterar wake 60 min.

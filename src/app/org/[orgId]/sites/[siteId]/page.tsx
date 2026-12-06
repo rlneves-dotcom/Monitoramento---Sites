@@ -106,6 +106,12 @@ export default async function SiteDetailPage({
           <div className="actions">
             <Link
               className="btn btn-secondary"
+              href={`/org/${orgId}/sites/${site.id}/relatorio`}
+            >
+              Relatório
+            </Link>
+            <Link
+              className="btn btn-secondary"
               href={`/org/${orgId}/sites/${site.id}/editar`}
             >
               Editar

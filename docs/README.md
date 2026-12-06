@@ -28,6 +28,12 @@ Esta pasta é a fonte de verdade do projeto. Antes de propor mudanças ou implem
 | [21-sprint-005-planos.md](21-sprint-005-planos.md) | Catálogo e limites de planos locais |
 | [23-sprint-006-estado-saude.md](23-sprint-006-estado-saude.md) | Estado de saúde e histórico sintético de disponibilidade |
 | [25-sprint-007-alertas.md](25-sprint-007-alertas.md) | Alertas internos e preferências |
+| [27-sprint-008-seo.md](27-sprint-008-seo.md) | Fundação de descoberta e presença pública |
+| [29-sprint-009-coleta-local.md](29-sprint-009-coleta-local.md) | Coleta de disponibilidade local controlada |
+| [40-sprint-013-manutencao.md](40-sprint-013-manutencao.md) | Janelas de manutenção planejada |
+| [41-evidencia-sprint-013.md](41-evidencia-sprint-013.md) | Evidência SPRINT-013 |
+| [42-sprint-014-relatorio-saude.md](42-sprint-014-relatorio-saude.md) | Relatório de saúde e histórico exportável |
+| [43-evidencia-sprint-014.md](43-evidencia-sprint-014.md) | Evidência SPRINT-014 (entrega técnica) |
 | [26-evidencia-sprint-007.md](26-evidencia-sprint-007.md) | Evidência local SPRINT-007 |
 | [24-evidencia-sprint-006.md](24-evidencia-sprint-006.md) | Evidência local SPRINT-006 |
 | [22-evidencia-sprint-005.md](22-evidencia-sprint-005.md) | Evidência local SPRINT-005 |

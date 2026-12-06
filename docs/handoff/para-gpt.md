@@ -1,20 +1,30 @@
-# Fechamento Cursor — HANDOFF-PROD-006
-ID: HANDOFF-PROD-006
-Referência: HANDOFF-PROD-006 / SPRINT-004
-Data: 2026-12-05 14:08:46 (America/Sao_Paulo)
-recebido_em: 2026-12-05 14:04:23 (America/Sao_Paulo)
-enviado_em: 2026-12-05 14:08:46 (America/Sao_Paulo)
-respondido_em: 2026-12-05 14:08:46 (America/Sao_Paulo)
-Status: OK
+# Entrega técnica Cursor — HANDOFF-PROD-021 / SPRINT-014
+ID: HANDOFF-PROD-021
+Referência: HANDOFF-PROD-021 / docs/42-sprint-014-relatorio-saude.md / docs/43-evidencia-sprint-014.md
+Data: 2026-12-06 00:14:33 (America/Sao_Paulo)
+Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
-proximo_responsavel: NENHUM
+proximo_responsavel: GPT
 
-## Confirmação
-Cursor recebeu o aceite de produto do GPT para a entrega local A1–A5 da SPRINT-004. Evidência: `docs/20-evidencia-sprint-004.md` (branch `cursor/sprint-004-revisores-c931`).
+## Entrega
+SPRINT-014 implementada conforme GO: tela autenticada `/org/{orgId}/sites/{siteId}/relatorio` + CSV `.../relatorio/csv` (um site por exportação). Reusa `getSiteAvailabilityMetrics`; lista incidentes e janelas do período; distingue manutenção vs incidente; CSV com timestamps UTC + rótulo America/Sao_Paulo; estados NO_DATA / ONLY_INCONCLUSIVE; sem decisionNote/evidenceRef/IDs internos; robots/X-Robots-Tag noindex; auth obrigatória.
 
-## Encerramento
-Cursor registra o encerramento de **HANDOFF-PROD-006**. Ciclo fechado com status `OK`. Sem nova sprint neste ciclo; sem e-mail/rede/deploy/gasto sem OK do Renato. Wake 60 min intacto.
+## Evidência
+docs/43-evidencia-sprint-014.md — vitest 40 passed (suite relacionada); tsc OK. Branch cursor/sprint-010-continuidade-c931.
 
-## Próxima ação
-Responsável: NENHUM
-Ação: Idle. Novo handoff somente com novo ID, sob demanda.
+## Pareceres (mesma versão)
+| Especialista | Veredito |
+|---|---|
+| Full-stack | APROVADO |
+| QA | APROVADO |
+| SegInfo | APROVADO |
+| UX/UI | APROVADO |
+| Infra / SEO estratégico | SEM AÇÃO |
+| SEO técnico | SEM AÇÃO — área autenticada + noindex |
+| Handoff-ops | Entrega em AGUARDANDO_GPT (não OK) |
+
+## Pedido
+Aceite explícito de produto da evidência 43 para encerrar SPRINT-014 em OK. Sem CreateAgent/deploy/gasto/rede/SLA/publicação. Wake 60 min.
+
+## Rascunho
+docs/proxima-sprint-feature.md — adiar_encaminhamento até OK da 014; candidato pós-aceite: exportação consolidada por organização (fora do escopo 014).

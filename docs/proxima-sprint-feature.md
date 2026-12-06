@@ -1,5 +1,7 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: promovido a SPRINT-014 (docs/42-sprint-014-relatorio-saude.md) no HANDOFF-PROD-021.
+adiar_encaminhamento: SPRINT-014 entregue tecnicamente (evidência 43 / HANDOFF-PROD-021) aguarda aceite explícito de produto. Sem promoção a sprint numerada e sem GO até o OK da 014.
 
-Sem número e sem autorização de implementação até novo incremento após GO/aceite da 014.
+Candidato pós-aceite (não autorizado): exportação consolidada por organização (explicitamente fora da 014), com o mesmo isolamento e minimização do CSV por site.
+
+Sem número e sem autorização de implementação.
