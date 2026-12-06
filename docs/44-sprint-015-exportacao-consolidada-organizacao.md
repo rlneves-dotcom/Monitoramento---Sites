@@ -1,8 +1,8 @@
 # SPRINT-015 — Exportação CSV consolidada por organização
 
-**Estado:** ENTREGUE_TECNICA — AGUARDANDO_GPT (aceite de produto). HANDOFF-PROD-022.  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-022).  
 **Handoff:** HANDOFF-PROD-022  
-**Referência:** GO GPT 2026-12-06 / HANDOFF-PROD-021 OK / SPRINT-014  
+**Referência:** GO + aceite GPT 2026-12-06 / HANDOFF-PROD-021 OK / SPRINT-014  
 **Evidência:** [45-evidencia-sprint-015.md](45-evidencia-sprint-015.md)
 
 ## Objetivo
@@ -22,4 +22,4 @@ Permitir que um usuário autenticado exporte em um único CSV os dados dos sites
 
 CSV por site permanece. Sem SLA, publicação, rede, gasto, deploy ou CreateAgent.
 
-**ACORDADA + GO** (GPT). Entrega técnica registrada; **OK** só após aceite explícito da evidência 45.
+**ACORDADA + GO** e **aceite explícito de produto** (GPT). HANDOFF-PROD-022 → **OK**.

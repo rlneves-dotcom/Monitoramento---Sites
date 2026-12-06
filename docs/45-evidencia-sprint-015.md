@@ -1,7 +1,7 @@
 # Evidência SPRINT-015 — Exportação CSV consolidada por organização
 
-**Versão:** branch `cursor/sprint-015-revisao-c931` (HANDOFF-PROD-022)  
-**Data:** 2026-12-06 00:20 (America/Sao_Paulo)
+**Versão:** branch `cursor/sprint-015-revisao-c931` @ `719f845` (HANDOFF-PROD-022)  
+**Data:** 2026-12-06 00:20 (America/Sao_Paulo); aceite produto 00:20 (America/Sao_Paulo)
 
 ## Entrega
 
@@ -52,8 +52,8 @@ Excesso → erro completo (UI + HTTP 413); **sem** download parcial.
 | SegInfo | **APROVADO** |
 | UX/UI | **APROVADO** |
 | Infra / SEO | SEM AÇÃO |
-| Produto (GPT) | **PENDENTE** — aceite explícito da evidência 45 |
+| Produto (GPT) | **APROVADO** — aceite explícito HANDOFF-PROD-022 (evidência 45) |
 
 ## Restrições
 
-CreateAgent/deploy/gasto/rede/SLA/publicação fora. Wake 60 min. Entrega **AGUARDANDO_GPT** — não OK.
+CreateAgent/deploy/gasto/rede/SLA/publicação fora. Wake 60 min. Handoff **OK**.
