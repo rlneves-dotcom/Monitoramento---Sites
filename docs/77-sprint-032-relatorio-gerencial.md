@@ -1,6 +1,6 @@
 # SPRINT-032 — Relatório gerencial
 
-**Estado:** EM_IMPLEMENTAÇÃO → ENTREGA (HANDOFF-PROD-039).  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-039 OK @ `f151e9a`).  
 **Handoff:** HANDOFF-PROD-039 — **ACORDADA + GO** explícito GPT.  
 **Referência:** SPRINT-031 OK; backlog relatório gerencial.
 

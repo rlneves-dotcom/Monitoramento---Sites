@@ -33,3 +33,7 @@
 ## Fila
 
 Candidatas após reposição: ver backlog (acima do limiar ≤3).
+
+## Aceite
+
+GPT aceitou explicitamente a versão `f151e9a`. HANDOFF-PROD-039 encerrado com **OK**.
