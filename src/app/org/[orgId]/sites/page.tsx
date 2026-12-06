@@ -28,8 +28,14 @@ import {
   buildSiteHealthHomeRow,
   MICROCOPY_HEALTH_HOME,
 } from "@/lib/health-home-summary";
+import { OpenIncidentNotesSummaryBlock } from "@/components/OpenIncidentNotesSummary";
 import { SiteHealthHomeSummary } from "@/components/SiteHealthHomeSummary";
 import { ensureLocalProbeSiteAction } from "@/lib/health-actions";
+import {
+  getOpenIncidentNotesSummaries,
+  type OpenIncidentNotesSummary,
+  type OpenIncidentRef,
+} from "@/lib/incident-manual-notes";
 import { MICROCOPY_PLAN } from "@/lib/plans";
 import { getOrgSiteStats, listSitesForOrg, MICROCOPY } from "@/lib/sites";
 
@@ -85,6 +91,35 @@ export default async function SitesPage({
   }
 
   const hasLocalProbe = sites.some((s) => isLocalProbeSite(s));
+
+  const openIncidentRefs: OpenIncidentRef[] = [];
+  if (!sitesLoadFailed) {
+    for (const site of sites) {
+      const health = healthMap.get(site.id);
+      const open = health ? buildSiteHealthHomeRow(health).openIncident : null;
+      if (open) {
+        openIncidentRefs.push({ siteId: site.id, incidentId: open.id });
+      }
+    }
+  }
+
+  let notesByIncident = new Map<string, OpenIncidentNotesSummary>();
+  if (openIncidentRefs.length > 0) {
+    try {
+      notesByIncident = await getOpenIncidentNotesSummaries(
+        user.id,
+        orgId,
+        openIncidentRefs,
+      );
+    } catch {
+      notesByIncident = new Map(
+        openIncidentRefs.map((r) => [
+          r.incidentId,
+          { status: "UNAVAILABLE" as const },
+        ]),
+      );
+    }
+  }
 
   const successMessage =
     query.ok === "created"
@@ -239,6 +274,11 @@ export default async function SitesPage({
                     ) : (
                       <p className="hint">{MICROCOPY_HEALTH.empty}</p>
                     )}
+                    {homeRow?.openIncident ? (
+                      <OpenIncidentNotesSummaryBlock
+                        summary={notesByIncident.get(homeRow.openIncident.id)}
+                      />
+                    ) : null}
                     {site.active ? (
                       <p className="hint">{MICROCOPY.statusComplement}</p>
                     ) : null}
