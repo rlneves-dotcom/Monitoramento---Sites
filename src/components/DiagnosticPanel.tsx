@@ -194,7 +194,12 @@ async function IncidentDiagnosticBlock({
           : "—"}
       </p>
 
-      <IncidentTimelinePanel timeline={timeline} />
+      <IncidentTimelinePanel
+        timeline={timeline}
+        organizationId={organizationId}
+        siteId={siteId}
+      />
+
 
       <ConfidenceSection view={view} />
 
