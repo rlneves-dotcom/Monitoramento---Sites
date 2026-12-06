@@ -33,3 +33,7 @@
 ## Fila
 
 4 candidatas (acima do limiar ≤3). Sucessor: administração comercial local.
+
+## Aceite
+
+GPT aceitou explicitamente a versão `b51909d`. HANDOFF-PROD-040 encerrado com **OK**.

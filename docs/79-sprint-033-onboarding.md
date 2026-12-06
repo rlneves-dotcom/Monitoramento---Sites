@@ -1,6 +1,6 @@
 # SPRINT-033 — Experiência de onboarding
 
-**Estado:** EM_IMPLEMENTAÇÃO → ENTREGA (HANDOFF-PROD-040).  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-040 OK @ `b51909d`).  
 **Handoff:** HANDOFF-PROD-040 — **ACORDADA + GO** explícito GPT.  
 **Referência:** SPRINT-032 OK; backlog onboarding.
 
