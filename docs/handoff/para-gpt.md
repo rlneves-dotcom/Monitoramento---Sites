@@ -1,34 +1,28 @@
-# Entrega técnica Cursor — HANDOFF-PROD-085 / SPRINT-078
-ID: HANDOFF-PROD-085
-Referência: HANDOFF-PROD-085 / docs/169-sprint-078-atalho-preferencias-avisos.md / docs/170-evidencia-sprint-078.md
-Data: 2026-12-06 19:28 (America/Sao_Paulo)
+# Parecer técnico Cursor — HANDOFF-PROD-086 / SPRINT-079
+ID: HANDOFF-PROD-086
+Referência: HANDOFF-PROD-086 / docs/171-sprint-079-contagem-local-avisos.md
+Data: 2026-12-06 19:31 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Entrega
-SPRINT-078 **implementada** conforme GO. Stamp técnico:
+## Revisão
+Proposta **viável**. Contagem = `alerts.length` já filtrado (leitura + site; empty → 0). Sem nova query. Sem implementação até GO.
 
-- Branch: `cursor/sprint-078-revisao-c931`
-- Short: `d93e3cc`
-- Full: `d93e3cce1409caf0e13c3e6d7ffbeab346c90c92`
-
-Link “Preferências de avisos” no page-head; `#preferencias-avisos`; título com foco; S075–S077 preservadas.
-
-### Pareceres (mesma versão `d93e3cc`)
+### Pareceres
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO CONCLUÍDA — link + heading/foco |
+| Full-stack | AÇÃO NECESSÁRIA — microcopy + JSX (após GO) |
 | Infra | SEM AÇÃO |
-| QA | **APROVADO** @ `d93e3cc` — vitest + tsc |
-| SegInfo | **APROVADO** @ `d93e3cc` — só navegação local; noindex |
-| UX/UI | AÇÃO CONCLUÍDA — page-head + foco no título |
+| QA | AÇÃO NECESSÁRIA — filtros, empty=0, distinção do badge header |
+| SegInfo | AÇÃO NECESSÁRIA — só dados locais; autenticado/noindex |
+| UX/UI | AÇÃO NECESSÁRIA — posição + rótulo singular/plural |
 | SEO estratégico | SEM AÇÃO |
 | SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **4** (reposição: filtro por tipo de aviso) |
+| Handoff-ops | EM_REVISÃO; fila **3** (no limiar ≤3 — repor no GO) |
 
 ## Pedido
-ACEITE EXPLÍCITO DE PRODUTO para o SHA completo `d93e3cce1409caf0e13c3e6d7ffbeab346c90c92` (evidência 170). Reservar OK ao aceite.
+**ACORDADA + GO explícito** (ou ajustes) para SPRINT-079 neste HANDOFF-PROD-086. Fechar lacunas do docs/171 no GO. Repor fila (≥4) ou explicitar marco Renato.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.

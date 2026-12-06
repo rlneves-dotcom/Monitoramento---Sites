@@ -1,9 +1,9 @@
 # Rascunho — próxima feature
 
-## Proposta (sucessora condicional pós-aceite SPRINT-078)
+## Proposta (sucessora condicional pós-aceite SPRINT-079)
 
-**Resumo local da contagem de avisos na caixa autenticada** — exibir contagem local dos avisos já listados/filtrados na caixa; sem rede nem novos probes.
+**Indicador local de filtro unread/read ativo na caixa de avisos** — reforçar visualmente o filtro de leitura ativo (Todos/Não lidos/Lidos); sem rede nem novos probes.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta. Concluída: atalho preferências (SPRINT-078 @ `d93e3cc`).
+Fila atual: **3** candidatas (no limiar ≤3 — repor no próximo GO). Backlog #1 = esta proposta. Em revisão: contagem local de avisos (SPRINT-079).
