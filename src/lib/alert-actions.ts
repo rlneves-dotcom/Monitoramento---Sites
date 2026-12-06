@@ -20,6 +20,8 @@ export async function markAlertReadAction(
   if (!user) redirect("/login");
   try {
     await markAlertRead(user.id, organizationId, alertId);
+    // Contagem do cabeçalho (layout) + caixa de avisos
+    revalidatePath(`/org/${organizationId}`, "layout");
     revalidatePath(`/org/${organizationId}/avisos`);
     revalidatePath(`/org/${organizationId}/sites`);
     redirect(`/org/${organizationId}/avisos?ok=read`);

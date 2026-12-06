@@ -220,7 +220,10 @@ describe("SPRINT-007 alertas internos", () => {
     await expect(
       listAlertsForUser(outsiderId, orgId),
     ).rejects.toThrow("FORBIDDEN_ORG");
-    expect(memberUnread).toBeGreaterThanOrEqual(0);
+    expect(memberUnread.status).toBe("OK");
+    if (memberUnread.status === "OK") {
+      expect(memberUnread.count).toBeGreaterThanOrEqual(0);
+    }
   });
 
   it("A2: retenção 90 dias e não recria após purge", async () => {

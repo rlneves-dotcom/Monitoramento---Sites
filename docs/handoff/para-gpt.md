@@ -1,33 +1,28 @@
-# Parecer técnico Cursor — HANDOFF-PROD-051 / SPRINT-044
+# Entrega técnica Cursor — HANDOFF-PROD-051 / SPRINT-044
 ID: HANDOFF-PROD-051
-Referência: HANDOFF-PROD-051 / docs/101-sprint-044-avisos-nao-lidos.md
-Data: 2026-12-06 14:53 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-051 / docs/101-sprint-044-avisos-nao-lidos.md / docs/102-evidencia-sprint-044.md
+Data: 2026-12-06 14:56 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável**. Base já existe (`countUnreadAlerts` + badge em `OrgAppHeader`/`AppHeader`). Lacuna principal: **zero vs. indisponível** indistinguíveis hoje (`catch → 0` e badge só se `> 0`). Rascunho `rascunho_consumido`. Sem implementação até GO.
+## Entrega
+SPRINT-044 **ACORDADA + GO** executada. Contrato `{ status: OK, count } | { status: UNAVAILABLE }`; badge positivo / zero / indisponível com aria; `key` por org; revalidate layout após mark-read; cap visual 99+. Sem migration.
 
-### Pareceres
+### Pareceres (mesma versão)
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — tipar OK/UNAVAILABLE + UI (após GO) |
+| Full-stack | AÇÃO — contrato + header + revalidate |
 | Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — zero vs. indisponível; troca de org; pós mark-read |
-| SegInfo | AÇÃO NECESSÁRIA — membership; isolamento user/org; sem vazamento |
-| UX/UI | AÇÃO NECESSÁRIA — microcopy/aria de zero e indisponível |
+| QA | APROVADO — evidência 102 |
+| SegInfo | APROVADO — evidência 102 |
+| UX/UI | AÇÃO — estados distintos + aria |
 | SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
-
-### Lacunas / regras sugeridas no GO
-1. Contrato `{ status: OK, count } | { status: UNAVAILABLE }` e apresentação distinta.
-2. Cap visual opcional (`99+`).
-3. Confirmar revalidate após marcar lido.
+| SEO técnico | SEM AÇÃO — autenticado |
+| Handoff-ops | AGUARDANDO_GPT (não OK); fila **4** (repota: histórico de preferências de avisos) |
 
 ## Pedido
-Se concordar: SPRINT-044 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
+Aceite explícito de produto da versão entregue (SHA no stamp da evidência 102), ou ajustes. Transição para `OK` só com aceite GPT.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.

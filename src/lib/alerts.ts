@@ -29,7 +29,25 @@ export const MICROCOPY_ALERTS = {
   siteFilterAll: "Todos os sites",
   siteFilterApply: "Aplicar",
   siteFilterClear: "Limpar filtro de site",
+  unreadZero: "Nenhum aviso não lido",
+  unreadUnavailable: "Contagem de avisos indisponível",
 } as const;
+
+export function unreadBadgeAriaLabel(count: number): string {
+  return count === 1 ? "1 aviso não lido" : `${count} avisos não lidos`;
+}
+
+export type UnreadAlertsView =
+  | { status: "OK"; count: number }
+  | { status: "UNAVAILABLE" };
+
+export const UNREAD_BADGE_CAP = 99;
+
+/** Formata contagem para badge; 99+ opcional além do limite. */
+export function formatUnreadBadgeCount(count: number): string {
+  if (count > UNREAD_BADGE_CAP) return `${UNREAD_BADGE_CAP}+`;
+  return String(count);
+}
 
 export type AlertReadFilter = "all" | "unread" | "read";
 
@@ -242,15 +260,24 @@ export async function purgeExpiredReadAlerts(
   return res.count;
 }
 
+/**
+ * Contagem de não lidos do usuário na org ativa.
+ * OK + count, ou UNAVAILABLE se membership/consulta falhar.
+ */
 export async function countUnreadAlerts(
   userId: string,
   organizationId: string,
-): Promise<number> {
-  await requireMembership(userId, organizationId);
-  await purgeExpiredReadAlerts(organizationId, userId);
-  return prisma.internalAlert.count({
-    where: { organizationId, userId, readAt: null },
-  });
+): Promise<UnreadAlertsView> {
+  try {
+    await requireMembership(userId, organizationId);
+    await purgeExpiredReadAlerts(organizationId, userId);
+    const count = await prisma.internalAlert.count({
+      where: { organizationId, userId, readAt: null },
+    });
+    return { status: "OK", count };
+  } catch {
+    return { status: "UNAVAILABLE" };
+  }
 }
 
 export async function listAlertsForUser(

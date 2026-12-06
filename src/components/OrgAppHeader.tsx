@@ -1,7 +1,10 @@
 import { AppHeader } from "@/components/AppHeader";
-import { countUnreadAlerts } from "@/lib/alerts";
+import {
+  countUnreadAlerts,
+  type UnreadAlertsView,
+} from "@/lib/alerts";
 
-/** Header da org com contagem de avisos não lidos. */
+/** Header da org com contagem de avisos não lidos (OK | UNAVAILABLE). */
 export async function OrgAppHeader({
   email,
   userId,
@@ -13,14 +16,13 @@ export async function OrgAppHeader({
   organizationName: string;
   organizationId: string;
 }) {
-  let unread = 0;
-  try {
-    unread = await countUnreadAlerts(userId, organizationId);
-  } catch {
-    unread = 0;
-  }
+  const unread: UnreadAlertsView = await countUnreadAlerts(
+    userId,
+    organizationId,
+  );
   return (
     <AppHeader
+      key={organizationId}
       email={email}
       organizationName={organizationName}
       organizationId={organizationId}

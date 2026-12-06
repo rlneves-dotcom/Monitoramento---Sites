@@ -34,10 +34,11 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Registro de decisões humanas do piloto | **Concluída** SPRINT-041 (HANDOFF-PROD-048 OK @ `d903a06`). |
 | — | Linha do tempo unificada do incidente | **Concluída** SPRINT-042 (HANDOFF-PROD-049 OK @ `0a74a8f`). |
 | — | Filtro de avisos por site na caixa autenticada | **Concluída** SPRINT-043 (HANDOFF-PROD-050 OK @ `15d2fb8`). |
-| — | Resumo de avisos não lidos no cabeçalho autenticado | **Promovida** a SPRINT-044 (HANDOFF-PROD-051, doc 101); EM_REVISÃO. |
+| — | Resumo de avisos não lidos no cabeçalho autenticado | **Promovida** a SPRINT-044 (HANDOFF-PROD-051, docs 101/102); entrega sob GO. |
 | 1 | Comparação de saúde entre sites da organização | Painel local comparando resumos de saúde já existentes entre sites da mesma org; sem rede. |
 | 2 | Exportação CSV da linha do tempo do incidente | Exportar a sequência unificada já local do incidente; sem rede. |
 | 3 | Anotações manuais no incidente | Notas autenticadas no contexto do incidente; texto local; sem rede nem causa automática. |
+| 4 | Histórico de preferências de avisos | Registro local de mudanças nas preferências de avisos do usuário; sem canal externo. |
 
 ## Reposição antecipada
 

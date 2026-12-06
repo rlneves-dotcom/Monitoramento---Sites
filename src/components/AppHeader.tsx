@@ -1,16 +1,22 @@
 import Link from "next/link";
 import { logoutAction } from "@/lib/auth-actions";
+import {
+  MICROCOPY_ALERTS,
+  formatUnreadBadgeCount,
+  unreadBadgeAriaLabel,
+  type UnreadAlertsView,
+} from "@/lib/alerts";
 
 export function AppHeader({
   email,
   organizationName,
   organizationId,
-  unreadAlerts = 0,
+  unreadAlerts = { status: "OK", count: 0 },
 }: {
   email: string;
   organizationName?: string;
   organizationId?: string;
-  unreadAlerts?: number;
+  unreadAlerts?: UnreadAlertsView;
 }) {
   return (
     <header className="app-header">
@@ -27,11 +33,11 @@ export function AppHeader({
               <Link href={`/org/${organizationId}/equipe`}>Equipe</Link>
               <Link href={`/org/${organizationId}/avisos`}>
                 Avisos
-                {unreadAlerts > 0 ? (
-                  <span className="unread-badge" aria-label={`${unreadAlerts} não lidos`}>
-                    {unreadAlerts}
-                  </span>
-                ) : null}
+                <UnreadAlertsBadge
+                  key={organizationId}
+                  organizationId={organizationId}
+                  view={unreadAlerts}
+                />
               </Link>
             </nav>
           ) : null}
@@ -51,5 +57,53 @@ export function AppHeader({
         </div>
       </div>
     </header>
+  );
+}
+
+function UnreadAlertsBadge({
+  organizationId,
+  view,
+}: {
+  organizationId: string;
+  view: UnreadAlertsView;
+}) {
+  if (view.status === "UNAVAILABLE") {
+    return (
+      <span
+        className="unread-badge unread-badge-unavailable"
+        data-org={organizationId}
+        data-unread-status="unavailable"
+        aria-label={MICROCOPY_ALERTS.unreadUnavailable}
+        title={MICROCOPY_ALERTS.unreadUnavailable}
+      >
+        —
+      </span>
+    );
+  }
+
+  if (view.count === 0) {
+    return (
+      <span
+        className="unread-badge unread-badge-zero"
+        data-org={organizationId}
+        data-unread-status="zero"
+        aria-label={MICROCOPY_ALERTS.unreadZero}
+        title={MICROCOPY_ALERTS.unreadZero}
+      >
+        0
+      </span>
+    );
+  }
+
+  const label = formatUnreadBadgeCount(view.count);
+  return (
+    <span
+      className="unread-badge"
+      data-org={organizationId}
+      data-unread-status="ok"
+      aria-label={unreadBadgeAriaLabel(view.count)}
+    >
+      {label}
+    </span>
   );
 }

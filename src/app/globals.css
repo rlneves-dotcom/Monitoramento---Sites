@@ -346,6 +346,17 @@ button:disabled {
   text-decoration: none;
 }
 
+.unread-badge-zero {
+  background: #e4e7ec;
+  color: #475467;
+}
+
+.unread-badge-unavailable {
+  background: #f2f4f7;
+  color: #667085;
+  border: 1px solid #d0d5dd;
+}
+
 .timeline {
   list-style: none;
   margin: 0.75rem 0 0;
