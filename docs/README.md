@@ -55,6 +55,7 @@ Esta pasta é a fonte de verdade do projeto. Antes de propor mudanças ou implem
 | [62-evidencia-sprint-024.md](62-evidencia-sprint-024.md) | Evidência SPRINT-024 (entrega técnica) |
 | [63-sprint-025-importacao-registros-aplicacao.md](63-sprint-025-importacao-registros-aplicacao.md) | Importação de registros de aplicação |
 | [64-evidencia-sprint-025.md](64-evidencia-sprint-025.md) | Evidência SPRINT-025 (entrega técnica) |
+| [65-sprint-026.md](65-sprint-026.md) | Painel de diagnóstico de funcionamento (proposta) |
 | [26-evidencia-sprint-007.md](26-evidencia-sprint-007.md) | Evidência local SPRINT-007 |
 | [24-evidencia-sprint-006.md](24-evidencia-sprint-006.md) | Evidência local SPRINT-006 |
 | [22-evidencia-sprint-005.md](22-evidencia-sprint-005.md) | Evidência local SPRINT-005 |
