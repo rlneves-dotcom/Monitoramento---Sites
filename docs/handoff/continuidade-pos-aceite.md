@@ -1,6 +1,6 @@
 # Continuidade pós-aceite (SPRINT-010 / A1–A2)
 
-Disparo automático: quando o watcher vê `status=OK`, o hook chama `scripts/continue-after-ok.ps1` (não faz wake Cursor). O script avalia elegibilidade e, se ok, grava `para-gpt.md` + `AGUARDANDO_GPT` e inicia o orquestrador Codex. O **GPT** promove o rascunho ou justifica a parada.
+Disparo automático: quando o watcher vê `status=OK`, o hook chama `scripts/continue-after-ok.ps1` (não faz wake Cursor). O script avalia elegibilidade e, se ok, grava `para-gpt.md` + `AGUARDANDO_GPT` com **novo ID** no padrão `HANDOFF-[A-Z0-9-]+` (incremento do sufixo; nunca `CONTINUIDADE-*`) e inicia o orquestrador Codex. O **GPT** promove o rascunho ou justifica a parada.
 
 ## Checklist de elegibilidade (script)
 

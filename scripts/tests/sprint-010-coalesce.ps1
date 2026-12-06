@@ -105,14 +105,62 @@ Assert-True (
         -IncomingSourceFile "do-gpt.md" -IncomingUtc ([datetime]::UtcNow) -WindowSeconds 3
 ) "apos lock+POST_OK o par coalesece (sem segundo POST)"
 
-# --- A1 continuidade: DryRun elegível / skip sem rascunho ---
+# --- A1 continuidade: ID HANDOFF-* + DryRun + fluxo temp ---
+$contLib = Join-Path $Root "scripts\lib\handoff-continuity.ps1"
+. $contLib
+Assert-True ((Get-NextHandoffId -ClosedId "HANDOFF-PROD-014") -eq "HANDOFF-PROD-015") "next ID incrementa sufixo"
+Assert-True ((Get-NextHandoffId -ClosedId "HANDOFF-PROD-015") -eq "HANDOFF-PROD-016") "next ID 015→016"
+Assert-True (Test-HandoffIdFormat -Id "HANDOFF-PROD-016") "formato HANDOFF-PROD-016 ok"
+Assert-True (-not (Test-HandoffIdFormat -Id "CONTINUIDADE-HANDOFF-PROD-014")) "CONTINUIDADE-* rejeitado (regressão)"
+
+# Parser de invoke/watch (mesmo regex)
+$parseOk = "id: HANDOFF-PROD-016" -match '(?im)^\s*id\s*:\s*(HANDOFF-[A-Z0-9-]+)\s*$'
+$parseBad = "id: CONTINUIDADE-HANDOFF-PROD-014" -match '(?im)^\s*id\s*:\s*(HANDOFF-[A-Z0-9-]+)\s*$'
+Assert-True $parseOk "parser aceita HANDOFF-PROD-016"
+Assert-True (-not $parseBad) "parser rejeita CONTINUIDADE-* (Abort ID ausente)"
+
 $contScript = Join-Path $Root "scripts\continue-after-ok.ps1"
 Assert-True (Test-Path -LiteralPath $contScript) "continue-after-ok.ps1 existe"
 
-# DryRun com estado OK sintético em temp — usa ProjectRoot real só para draft presente
+# DryRun com draft do ProjectRoot real
 $dryOut = & powershell -NoProfile -ExecutionPolicy Bypass -File $contScript -ProjectRoot $Root -ClosedId "HANDOFF-SYN-OK" -DryRun 2>&1 | Out-String
 Assert-True ($LASTEXITCODE -eq 0) "continue-after-ok DryRun exit 0"
 Assert-True ($dryOut -match "DryRun: elegível|Skip:") "continue-after-ok DryRun produz log observavel"
+Assert-True ($dryOut -match "next=HANDOFF-SYN-\d+|next=HANDOFF-SYN-OK-CONT|Skip:") "DryRun reporta next HANDOFF-* ou skip"
+
+# Fluxo integral em temp: grava estado+para, dispara stub invoke (sem Codex/gasto)
+$tmpRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("sprint010-a1-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Force -Path (Join-Path $tmpRoot "docs\handoff\historico") | Out-Null
+New-Item -ItemType Directory -Force -Path (Join-Path $tmpRoot "docs\handoff\wake") | Out-Null
+New-Item -ItemType Directory -Force -Path (Join-Path $tmpRoot "scripts") | Out-Null
+@"
+# Estado do handoff
+id: HANDOFF-SYN-014
+status: OK
+ultimo_autor: CURSOR
+proximo_responsavel: NENHUM
+atualizado_em: 2026-12-05 23:35:00 (America/Sao_Paulo)
+nota: sintético
+"@ | Set-Content -LiteralPath (Join-Path $tmpRoot "docs\handoff\estado.md") -Encoding UTF8
+"# Rascunho sintético`nSem dívida." | Set-Content -LiteralPath (Join-Path $tmpRoot "docs\proxima-sprint-feature.md") -Encoding UTF8
+@'
+param([string]$ProjectRoot = "")
+$marker = Join-Path $ProjectRoot "docs\handoff\historico\invoke-stub.marker"
+Set-Content -LiteralPath $marker -Value "invoked" -Encoding UTF8
+'@ | Set-Content -LiteralPath (Join-Path $tmpRoot "scripts\invoke-gpt-handoff.ps1") -Encoding UTF8
+
+$flowOut = & powershell -NoProfile -ExecutionPolicy Bypass -File $contScript -ProjectRoot $tmpRoot -ClosedId "HANDOFF-SYN-014" 2>&1 | Out-String
+Assert-True ($LASTEXITCODE -eq 0) "fluxo temp continue-after-ok exit 0"
+$estTxt = Get-Content -LiteralPath (Join-Path $tmpRoot "docs\handoff\estado.md") -Raw -Encoding UTF8
+$paraTxt = Get-Content -LiteralPath (Join-Path $tmpRoot "docs\handoff\para-gpt.md") -Raw -Encoding UTF8
+Assert-True ($estTxt -match '(?m)^id:\s*HANDOFF-SYN-015\s*$') "fluxo grava id HANDOFF-SYN-015"
+Assert-True ($estTxt -match '(?m)^status:\s*AGUARDANDO_GPT\s*$') "fluxo grava AGUARDANDO_GPT"
+Assert-True ($paraTxt -match '(?m)^ID:\s*HANDOFF-SYN-015\s*$') "para-gpt usa HANDOFF-SYN-015"
+Assert-True ($estTxt -match '(?im)^\s*id\s*:\s*(HANDOFF-[A-Z0-9-]+)\s*$') "estado parseável pelo invoke"
+Start-Sleep -Milliseconds 800
+$markerPath = Join-Path $tmpRoot "docs\handoff\historico\invoke-stub.marker"
+Assert-True (Test-Path -LiteralPath $markerPath) "stub invoke disparado (emissão→processamento)"
+Remove-Item -LiteralPath $tmpRoot -Recurse -Force -ErrorAction SilentlyContinue
 
 if ($failed -gt 0) {
     Write-Host "FAILED $failed"

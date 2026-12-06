@@ -23,6 +23,9 @@ if ([string]::IsNullOrWhiteSpace($ProjectRoot)) {
     $ProjectRoot = Split-Path -Parent $PSScriptRoot
 }
 
+$LibCont = Join-Path $PSScriptRoot "lib\handoff-continuity.ps1"
+. $LibCont
+
 $HandoffDir = Join-Path $ProjectRoot "docs\handoff"
 $HistoricoDir = Join-Path $HandoffDir "historico"
 $EstadoPath = Join-Path $HandoffDir "estado.md"
@@ -133,10 +136,18 @@ if ($draft -match "(?i)aguardar\s+saneamento|dívida\s+aberta\s+bloqueia|nao\s+e
     exit 0
 }
 
+# Novo ciclo = novo ID HANDOFF-* (parsers de invoke/watch rejeitam CONTINUIDADE-*)
+$nextId = Get-NextHandoffId -ClosedId $id
+if (-not (Test-HandoffIdFormat -Id $nextId)) {
+    Write-ContLog "ID de continuidade inválido: $nextId" "ERROR"
+    Save-ContResult -Result "ERROR_BAD_ID" -Detail $nextId
+    exit 4
+}
+
 $now = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 $para = @"
 # Continuidade pós-aceite (A1) — automático
-ID: CONTINUIDADE-$id
+ID: $nextId
 Referência: $id encerrado OK
 Data: $now (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
@@ -144,7 +155,7 @@ ultimo_autor: ORCHESTRATOR
 proximo_responsavel: GPT
 
 ## Pedido
-Sprint anterior ``$id`` encerrou com OK. Sem Renato no chat.
+Sprint anterior ``$id`` encerrou com OK. Sem Renato no chat. Este ciclo usa o novo ID ``$nextId`` (padrão HANDOFF-*).
 
 1. Revisar ``docs/proxima-sprint-feature.md`` à luz das evidências da sprint encerrada.
 2. Se válido e sem dívida: atribuir número, materializar ``docs/NN-sprint-….md``, abrir **novo** handoff (novo ID) com proposta em ``do-gpt.md`` e ``estado.md`` = AGUARDANDO_CURSOR para revisão técnica.
@@ -158,7 +169,7 @@ Ação: Promover ou justificar parada conforme ``docs/handoff/continuidade-pos-a
 
 $estado = @"
 # Estado do handoff
-id: CONTINUIDADE-$id
+id: $nextId
 status: AGUARDANDO_GPT
 ultimo_autor: ORCHESTRATOR
 proximo_responsavel: GPT
@@ -167,14 +178,14 @@ nota: Continuidade A1 após OK de $id. Aguardando GPT promover rascunho ou justi
 "@
 
 if ($DryRun) {
-    Write-ContLog "DryRun: elegível para continuidade id=$id (não grava/invoca)"
-    Save-ContResult -Result "DRYRUN_ELIGIBLE" -Detail "would invoke GPT"
+    Write-ContLog "DryRun: elegível para continuidade closed=$id next=$nextId (não grava/invoca)"
+    Save-ContResult -Result "DRYRUN_ELIGIBLE" -Detail "would invoke GPT as $nextId"
     exit 0
 }
 
 Write-AtomicText -Path $ParaPath -Content $para
 Write-AtomicText -Path $EstadoPath -Content $estado
-Write-ContLog "Escrito para-gpt + estado AGUARDANDO_GPT (CONTINUIDADE-$id)"
+Write-ContLog "Escrito para-gpt + estado AGUARDANDO_GPT (next=$nextId closed=$id)"
 
 if (-not (Test-Path -LiteralPath $InvokeScript)) {
     Write-ContLog "Invoke script ausente: $InvokeScript" "ERROR"
@@ -186,7 +197,7 @@ try {
     $argLine = "-NoProfile -ExecutionPolicy Bypass -File `"$InvokeScript`" -ProjectRoot `"$ProjectRoot`""
     Start-Process -FilePath "powershell.exe" -ArgumentList $argLine -WorkingDirectory $ProjectRoot -WindowStyle Hidden | Out-Null
     Write-ContLog "invoke-gpt-handoff disparado em background"
-    Save-ContResult -Result "INVOKED" -Detail "CONTINUIDADE-$id"
+    Save-ContResult -Result "INVOKED" -Detail $nextId
 }
 catch {
     Write-ContLog "Falha ao iniciar invoke: $($_.Exception.Message)" "ERROR"
