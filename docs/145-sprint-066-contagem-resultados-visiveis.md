@@ -1,8 +1,8 @@
 # SPRINT-066 — Contagem de resultados visíveis
 
-**Estado:** EM_VALIDAÇÃO (entrega técnica; aceite de produto pendente). HANDOFF-PROD-073.  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-073 OK @ `03d3a13`).  
 **Handoff:** HANDOFF-PROD-073, após OK HANDOFF-PROD-072 / SPRINT-065.  
-**Referência:** evidência `146-evidencia-sprint-066.md`; stamp `03d3a13`.
+**Referência:** evidência `146-evidencia-sprint-066.md`.
 
 ## Objetivo
 
@@ -15,7 +15,7 @@ Exibir quantos sites permanecem visíveis na lista após filtro de saúde, atual
 - Distinta do resumo S060; lista origem vazia permanece no empty-state da page (sem contagem).
 - Sem migration/rede/probes.
 
-## Fila ao entregar
+## Fila ao encerrar
 
-- Candidatas: **4** (acima do limiar ≤3; reposição: atalho para avisos do site)
+- Candidatas: **4** (acima do limiar ≤3)
 - Sucessor condicional: indicador de site silenciado (`proxima-sprint-feature.md` / backlog #1, sem GO)

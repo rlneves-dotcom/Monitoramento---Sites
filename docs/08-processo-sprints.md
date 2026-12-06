@@ -115,4 +115,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-063](139-sprint-063-exportacao-csv-sites.md) | Exportação CSV da lista autenticada de sites | CONCLUÍDA (aceite GPT, HANDOFF-PROD-070) | Nenhuma aberta reportada |
 | [SPRINT-064](141-sprint-064-atalho-comparacao-saude.md) | Atalho local para comparar saúde | CONCLUÍDA (aceite GPT, HANDOFF-PROD-071) | Nenhuma aberta reportada |
 | [SPRINT-065](143-sprint-065-filtro-atualidade.md) | Filtro da lista por atualidade | CONCLUÍDA (aceite GPT, HANDOFF-PROD-072) | Nenhuma aberta reportada |
-| [SPRINT-066](145-sprint-066-contagem-resultados-visiveis.md) | Contagem de resultados visíveis | EM_VALIDAÇÃO (HANDOFF-PROD-073; evidência 146 @ `03d3a13`) | — |
+| [SPRINT-066](145-sprint-066-contagem-resultados-visiveis.md) | Contagem de resultados visíveis | CONCLUÍDA (aceite GPT, HANDOFF-PROD-073) | Nenhuma aberta reportada |
