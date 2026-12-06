@@ -1,7 +1,7 @@
 # Evidência SPRINT-047 — Anotações manuais no incidente
 
-**Versão entregue:** branch `cursor/sprint-047-revisao-c931` (SHA no stamp abaixo)  
-**Handoff:** HANDOFF-PROD-054 — AGUARDANDO_GPT (não OK)
+**Versão aceita:** branch `cursor/sprint-047-revisao-c931` @ `9b20fce`  
+**Handoff:** HANDOFF-PROD-054 — **OK**
 
 ## Artefatos
 
@@ -14,24 +14,24 @@
 | `src/components/DiagnosticPanel.tsx` | Integração no incidente |
 | `tests/incident-manual-notes.test.ts` | vazio; limite 500; page size |
 
-## Verificações (versão do stamp)
+## Verificações (versão `9b20fce`)
 
-- `npx prisma migrate deploy` — OK (migration 047)
+- `npx prisma migrate deploy` — OK
 - `npx vitest run tests/incident-manual-notes.test.ts` — OK (**3**)
 - `npx tsc --noEmit` — OK
 
-## Parecer QA — APROVADO
+## Parecer QA — APROVADO @ `9b20fce`
 
-Vínculo ao incidente; persistência append-only; trim/500; empty reject; lista ≤50 recentes; condition preservada (create não atualiza incidente).
+Vínculo; append-only; trim/500; lista ≤50; condition preservada.
 
-## Parecer SegInfo — APROVADO
+## Parecer SegInfo — APROVADO @ `9b20fce`
 
-Membership na leitura e gravação; incidente no escopo org/site; rejeição cross-org/site (`INCIDENT_NOT_FOUND` / `FORBIDDEN_ORG`); página autenticada com noindex; sem rede.
+Membership R/W; escopo org/site; cross-org rejeitado; noindex; sem rede.
 
-## Stamp SHA
+## Aceite de produto
 
-`9b20fce` — preenchido no commit de entrega.
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `9b20fce` (HANDOFF-PROD-054). Cursor confirmou: stamp = entrega; SHA é ancestral de HEAD (`c6ad2fe`); pareceres QA/SegInfo na mesma versão. Sem divergência.
 
 ## Fila
 
-**4** candidatas (reposta no GO; acima do limiar ≤3). Sucessor condicional: histórico de preferências de avisos (elegível, **sem GO**).
+**4** candidatas (acima do limiar ≤3). Sucessor condicional: histórico de preferências de avisos (elegível, **sem GO**).
