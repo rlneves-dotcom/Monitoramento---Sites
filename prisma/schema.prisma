@@ -206,6 +206,7 @@ model Site {
   syntheticJourneys    SyntheticCommerceJourney[]
   syntheticSteps       SyntheticCommerceStep[]
   syntheticStepResults SyntheticCommerceStepResult[]
+  incidentEvidences    IncidentEvidence[]
 
   @@unique([organizationId, hostnameNormalized])
   @@index([organizationId, active])
@@ -429,10 +430,41 @@ model SiteIncident {
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
 
-  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  site      Site               @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  evidences IncidentEvidence[]
 
   @@index([siteId, status])
   @@index([organizationId, startedAt])
+}
+
+/// Evidência local fornecida para diagnóstico (SPRINT-023) — sem rede/IA/anexo
+model IncidentEvidence {
+  id             String    @id @default(cuid())
+  organizationId String
+  siteId         String
+  incidentId     String
+  /// MANUAL_OBSERVATION | VERSION_REF
+  evidenceKind   String
+  /// true = hipótese manual (não é diagnóstico)
+  isHypothesis   Boolean   @default(false)
+  /// CLIENT_PROVIDED | SYNTHETIC
+  source         String    @default("CLIENT_PROVIDED")
+  occurredAt     DateTime
+  /// ≤ 2000 chars (aplicação)
+  description    String
+  /// Só para VERSION_REF — identificador local
+  versionRef     String?
+  createdByUserId String?
+  removedAt      DateTime?
+  removedByUserId String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  incident SiteIncident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  site     Site         @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([incidentId, removedAt, occurredAt])
+  @@index([organizationId, siteId, createdAt])
 }
 
 model AuthorizationEvent {

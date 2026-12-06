@@ -1,5 +1,7 @@
 # Rascunho — próxima feature
 
-rascunho_consumido: SPRINT-023 proposta materializada em docs/59-sprint-023-evidencias-diagnostico.md (HANDOFF-PROD-030). Aguarda ACORDADA + GO explícito; sem implementação.
+adiar_encaminhamento: SPRINT-023 entregue tecnicamente (evidência 60 / HANDOFF-PROD-030) aguarda aceite explícito de produto.
 
-Sucessor condicional pós-aceite (não autorizado): contexto de versão e deploy fornecido pelo cliente — ver backlog #1.
+Candidata pós-aceite (não autorizada): contexto de versão e deploy fornecido pelo cliente (backlog #1).
+
+Sem número e sem autorização de implementação.

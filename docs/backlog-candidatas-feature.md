@@ -13,7 +13,7 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 
 | Ordem | Candidata | Objetivo e limites |
 |---|---|---|
-| 1 | Contexto de versão e deploy | Sucessor condicional pós-SPRINT-023; metadados fornecidos localmente, correlação temporal sem causalidade presumida. |
+| 1 | Contexto de versão e deploy | Sucessor condicional pós-aceite SPRINT-023; metadados fornecidos localmente, correlação temporal sem causalidade presumida. |
 | 2 | Importação de registros de aplicação | Registros sintéticos/redigidos fornecidos pelo cliente em formato limitado; minimização, retenção e isolamento; sem conexões a hospedagem. |
 | 3 | Painel de diagnóstico | Organizar evidências, sintomas e hipóteses de funcionamento, deixando explícito o que falta; sem afirmar causa raiz ou explorar vulnerabilidades. |
 | 4 | Confiança do diagnóstico | Modelo transparente de confiança para defeitos operacionais a partir de evidências autorizadas; testes sintéticos e revisão humana. |

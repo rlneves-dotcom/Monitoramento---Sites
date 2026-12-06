@@ -17,6 +17,7 @@ import { KeywordIntegrityPanel } from "@/components/KeywordIntegrityPanel";
 import { LocalProbeSchedulePanel } from "@/components/LocalProbeSchedulePanel";
 import { ScheduleTaskHistoryPanel } from "@/components/ScheduleTaskHistoryPanel";
 import { SyntheticCommercePanel } from "@/components/SyntheticCommercePanel";
+import { IncidentEvidencePanel } from "@/components/IncidentEvidencePanel";
 import { MaintenanceWindowsPanel } from "@/components/MaintenanceWindowsPanel";
 import { SiteAvailabilityMetricsPanel } from "@/components/SiteAvailabilityMetrics";
 import { getSiteAvailabilityMetrics } from "@/lib/availability-metrics";
@@ -40,6 +41,7 @@ import {
   listJourneysForSite,
   listStepResultsForSite,
 } from "@/lib/synthetic-commerce";
+import { listActiveEvidenceForSite } from "@/lib/incident-evidence";
 import {
   listMaintenanceWindowsForSite,
   MICROCOPY_MAINTENANCE,
@@ -114,6 +116,7 @@ export default async function SiteDetailPage({
     keywordResults,
     commerceJourneys,
     commerceResults,
+    incidentEvidences,
     scheduleHistory,
   ] = await Promise.all([
     getSiteHealthSummary(user.id, orgId, site),
@@ -127,6 +130,7 @@ export default async function SiteDetailPage({
     listKeywordResults(user.id, orgId, siteId),
     listJourneysForSite(user.id, orgId, siteId).catch(() => []),
     listStepResultsForSite(user.id, orgId, siteId).catch(() => []),
+    listActiveEvidenceForSite(user.id, orgId, siteId).catch(() => []),
     localProbe
       ? getLatestScheduleHistoryView(user.id, orgId, siteId)
       : Promise.resolve({ schedule: null, live: null, signals: [] }),
@@ -246,6 +250,12 @@ export default async function SiteDetailPage({
             siteId={site.id}
             journeys={commerceJourneys}
             results={commerceResults}
+          />
+          <IncidentEvidencePanel
+            organizationId={orgId}
+            siteId={site.id}
+            incidents={incidents}
+            evidences={incidentEvidences}
           />
           {!health.eligible ? (
             <div className="alert alert-warning" role="status">
