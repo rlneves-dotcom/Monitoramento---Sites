@@ -1,9 +1,9 @@
 # Rascunho — próxima feature
 
-## Proposta (sucessora condicional pós-aceite SPRINT-070)
+## Proposta (sucessora condicional pós-aceite SPRINT-071)
 
-**Persistência local do último filtro de atualidade na sessão** — lembrar o filtro de atualidade da lista na sessão do navegador; sem rede nem novos probes.
+**Persistência local da busca por nome na sessão** — lembrar o texto da busca por nome na sessão do navegador; sem rede nem novos probes.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
+Fila atual: **3** candidatas (**no limiar** ≤3). Backlog #1 = esta proposta. Promovida agora: persistência do filtro de atualidade (SPRINT-071).
