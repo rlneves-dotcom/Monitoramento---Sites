@@ -20,7 +20,9 @@ import { LocalProbeSchedulePanel } from "@/components/LocalProbeSchedulePanel";
 import { ScheduleTaskHistoryPanel } from "@/components/ScheduleTaskHistoryPanel";
 import { SyntheticCommercePanel } from "@/components/SyntheticCommercePanel";
 import { IncidentEvidencePanel } from "@/components/IncidentEvidencePanel";
+import { LocalConnectorInventoryPanel } from "@/components/LocalConnectorInventoryPanel";
 import { isOrgAdministrator } from "@/lib/managerial-report";
+import { getLocalConnectorInventoryForSite } from "@/lib/local-connector-inventory";
 import { VersionDeployContextPanel } from "@/components/VersionDeployContextPanel";
 import { AppLogImportPanel } from "@/components/AppLogImportPanel";
 import { DiagnosticPanel } from "@/components/DiagnosticPanel";
@@ -183,6 +185,13 @@ export default async function SiteDetailPage({
     siteId,
   ).catch(() => null);
 
+  const isAdmin = isOrgAdministrator(membership.role);
+  const connectorInventory = isAdmin
+    ? await getLocalConnectorInventoryForSite(user.id, orgId, siteId).catch(
+        () => null,
+      )
+    : null;
+
   const expired = isPendingExpired(site);
   const statusLabel = authorizationStatusLabel(site);
   const showEvidence = canViewEvidence(membership.role) && !!site.evidenceRef;
@@ -324,12 +333,15 @@ export default async function SiteDetailPage({
             siteId={site.id}
             page={recoveryHistory}
           />
+          {connectorInventory ? (
+            <LocalConnectorInventoryPanel items={connectorInventory} />
+          ) : null}
           <IncidentEvidencePanel
             organizationId={orgId}
             siteId={site.id}
             incidents={incidents}
             evidences={incidentEvidences}
-            canExport={isOrgAdministrator(membership.role)}
+            canExport={isAdmin}
           />
           <VersionDeployContextPanel
             organizationId={orgId}
