@@ -1,8 +1,8 @@
 # Evidência SPRINT-069 — Persistência do filtro de saúde na sessão
 
-**Versão entregue:** branch `cursor/sprint-069-revisao-c931` @ `4d169ae`  
+**Versão aceita:** branch `cursor/sprint-069-revisao-c931` @ `4d169ae`  
 **SHA completo:** `4d169ae25c2f2e9cd3dc7c92130aff781ed442d9`  
-**Handoff:** HANDOFF-PROD-076 — AGUARDANDO_GPT (aceite de produto pendente)
+**Handoff:** HANDOFF-PROD-076 — **OK**
 
 ## Artefatos
 
@@ -29,8 +29,8 @@ Só `sessionStorage`; chave = orgId + valor = opção do filtro; sem dados sens�
 
 ## Aceite de produto
 
-Pendente — exige aceite explícito de produto para o SHA completo acima nesta evidência 152 (HANDOFF-PROD-076). Cursor não fecha OK sem esse aceite.
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `4d169ae` (`4d169ae25c2f2e9cd3dc7c92130aff781ed442d9`) da evidência 152 (HANDOFF-PROD-076). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; código inalterado (`git diff 4d169ae HEAD -- src tests` vazio). Sem divergência.
 
 ## Fila
 
-**4** candidatas (acima do limiar ≤3). Reposição neste GO: **Persistência local do modo de ordenação (Saúde/Nome) na sessão**. Sucessor condicional: atalho para avisos do site (elegível, **sem GO**).
+**4** candidatas (acima do limiar ≤3). Sucessor condicional: atalho para avisos do site (elegível, **sem GO**).
