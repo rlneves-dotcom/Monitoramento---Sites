@@ -277,6 +277,7 @@ export default async function SitesPage({
               return {
                 siteId: site.id,
                 classificationCode: homeRow?.classificationCode ?? null,
+                name: site.name,
               };
             })}
           >

@@ -80,7 +80,40 @@ export function siteHealthFilterLabel(filter: SiteHealthFilter): string {
 export type SiteHealthFilterEntry = {
   siteId: string;
   classificationCode: string | null;
+  /** Nome do site (busca S058). */
+  name: string;
 };
+
+export const MICROCOPY_SITE_NAME_SEARCH = {
+  label: "Buscar por nome",
+  placeholder: "Digite parte do nome",
+  hint: "Busca local no nome já carregado — sem nova verificação.",
+  empty: "Nenhum site encontrado com esse nome.",
+  clear: "Limpar busca",
+} as const;
+
+/** NFD + remove diacríticos; lower-case. */
+export function normalizeSiteNameForSearch(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase();
+}
+
+/**
+ * Filtra por trecho no `name` (case/acento-insensitive; trim na consulta).
+ * Consulta vazia → lista intacta (preserva ordem).
+ */
+export function filterSitesByName<T extends { name: string }>(
+  entries: T[],
+  query: string,
+): T[] {
+  const needle = normalizeSiteNameForSearch(query.trim());
+  if (!needle) return entries;
+  return entries.filter((e) =>
+    normalizeSiteNameForSearch(e.name).includes(needle),
+  );
+}
 
 /** Preserva ordem relativa; Todos = lista completa. */
 export function filterSitesByHealth(

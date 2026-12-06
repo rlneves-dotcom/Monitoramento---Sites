@@ -3,6 +3,8 @@ import { CLASSIFICATION } from "@/lib/health";
 import {
   SITE_HEALTH_FILTER,
   filterSitesByHealth,
+  filterSitesByName,
+  normalizeSiteNameForSearch,
   siteHealthBucket,
   sortSitesByHealthFailureFirst,
 } from "@/lib/sites-health-filter";
@@ -35,12 +37,28 @@ describe("siteHealthBucket", () => {
 
 describe("filterSitesByHealth", () => {
   const entries = [
-    { siteId: "a", classificationCode: CLASSIFICATION.HEALTHY },
-    { siteId: "b", classificationCode: CLASSIFICATION.RECOVERED },
-    { siteId: "c", classificationCode: CLASSIFICATION.CONFIRMED_FAILURE },
-    { siteId: "d", classificationCode: CLASSIFICATION.INCONCLUSIVE },
-    { siteId: "e", classificationCode: CLASSIFICATION.SUSPECT_PENDING },
-    { siteId: "f", classificationCode: null },
+    { siteId: "a", name: "Alpha", classificationCode: CLASSIFICATION.HEALTHY },
+    {
+      siteId: "b",
+      name: "Beta",
+      classificationCode: CLASSIFICATION.RECOVERED,
+    },
+    {
+      siteId: "c",
+      name: "Charlie",
+      classificationCode: CLASSIFICATION.CONFIRMED_FAILURE,
+    },
+    {
+      siteId: "d",
+      name: "Delta",
+      classificationCode: CLASSIFICATION.INCONCLUSIVE,
+    },
+    {
+      siteId: "e",
+      name: "Echo",
+      classificationCode: CLASSIFICATION.SUSPECT_PENDING,
+    },
+    { siteId: "f", name: "Foxtrot", classificationCode: null },
   ];
 
   it("Todos preserva ordem e inclui sem classificação", () => {
@@ -110,17 +128,35 @@ describe("sortSitesByHealthFailureFirst", () => {
       { siteId: "y", classificationCode: CLASSIFICATION.SUSPECT_PENDING },
     ];
     expect(sortSitesByHealthFailureFirst(none)).toEqual(none);
-    const one = [{ siteId: "z", classificationCode: CLASSIFICATION.CONFIRMED_FAILURE }];
+    const one = [
+      { siteId: "z", classificationCode: CLASSIFICATION.CONFIRMED_FAILURE },
+    ];
     expect(sortSitesByHealthFailureFirst(one)).toEqual(one);
     expect(sortSitesByHealthFailureFirst([])).toEqual([]);
   });
 
   it("filtro S055 herda ordem da lista base já ordenada", () => {
     const sorted = sortSitesByHealthFailureFirst([
-      { siteId: "a", classificationCode: CLASSIFICATION.HEALTHY },
-      { siteId: "b", classificationCode: CLASSIFICATION.CONFIRMED_FAILURE },
-      { siteId: "c", classificationCode: CLASSIFICATION.SUSPECT_PENDING },
-      { siteId: "d", classificationCode: CLASSIFICATION.CONFIRMED_FAILURE },
+      {
+        siteId: "a",
+        name: "Alpha",
+        classificationCode: CLASSIFICATION.HEALTHY,
+      },
+      {
+        siteId: "b",
+        name: "Bravo",
+        classificationCode: CLASSIFICATION.CONFIRMED_FAILURE,
+      },
+      {
+        siteId: "c",
+        name: "Charlie",
+        classificationCode: CLASSIFICATION.SUSPECT_PENDING,
+      },
+      {
+        siteId: "d",
+        name: "Delta",
+        classificationCode: CLASSIFICATION.CONFIRMED_FAILURE,
+      },
     ]);
     expect(
       filterSitesByHealth(sorted, SITE_HEALTH_FILTER.ALL).map((e) => e.siteId),
@@ -135,5 +171,56 @@ describe("sortSitesByHealthFailureFirst", () => {
         (e) => e.siteId,
       ),
     ).toEqual(["c"]);
+  });
+});
+
+describe("filterSitesByName", () => {
+  const entries = [
+    {
+      siteId: "1",
+      name: "Café Loja",
+      classificationCode: CLASSIFICATION.HEALTHY,
+    },
+    {
+      siteId: "2",
+      name: "Loja Centro",
+      classificationCode: CLASSIFICATION.CONFIRMED_FAILURE,
+    },
+    {
+      siteId: "3",
+      name: "Portal",
+      classificationCode: CLASSIFICATION.SUSPECT_PENDING,
+    },
+  ];
+
+  it("normaliza caixa e acentos (NFD)", () => {
+    expect(normalizeSiteNameForSearch("Café")).toBe("cafe");
+    expect(normalizeSiteNameForSearch("CAFE")).toBe("cafe");
+    expect(filterSitesByName(entries, " cafe ").map((e) => e.siteId)).toEqual([
+      "1",
+    ]);
+    expect(filterSitesByName(entries, "LOJA").map((e) => e.siteId)).toEqual([
+      "1",
+      "2",
+    ]);
+  });
+
+  it("consulta vazia restaura lista; não busca URL", () => {
+    expect(filterSitesByName(entries, "   ")).toEqual(entries);
+    expect(filterSitesByName(entries, "https")).toEqual([]);
+  });
+
+  it("AND com S055 preserva ordem S056", () => {
+    const sorted = sortSitesByHealthFailureFirst(entries);
+    const byHealth = filterSitesByHealth(sorted, SITE_HEALTH_FILTER.ALL);
+    expect(filterSitesByName(byHealth, "loja").map((e) => e.siteId)).toEqual([
+      "2",
+      "1",
+    ]);
+    const failures = filterSitesByHealth(sorted, SITE_HEALTH_FILTER.FAILURE);
+    expect(filterSitesByName(failures, "loja").map((e) => e.siteId)).toEqual([
+      "2",
+    ]);
+    expect(filterSitesByName(failures, "portal")).toEqual([]);
   });
 });
