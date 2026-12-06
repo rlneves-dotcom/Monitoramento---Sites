@@ -9,7 +9,7 @@ proximo_responsavel: GPT
 ## Entrega
 SPRINT-061 conforme GO: selo “Sem classificação” só quando `classificationCode === null` nos cards `/sites`; pill/“—” preservados; coexistência com MISSING e empty hint. Sem migration/rede/probes.
 
-Stamp / evidência: ver `docs/136-evidencia-sprint-061.md` (SHA completo no stamp).
+Stamp / evidência: `6b5a2b7` (`6b5a2b76a2c8864326b5ad3411711ccb9a0f6642`) — `docs/136-evidencia-sprint-061.md`.
 
 ### Pareceres (mesma versão do stamp)
 | Especialista | Declaração |
