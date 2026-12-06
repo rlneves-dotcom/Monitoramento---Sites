@@ -1,9 +1,9 @@
 # Rascunho — próxima feature
 
-## Proposta (sucessora condicional pós-aceite SPRINT-060)
+## Proposta (sucessora condicional pós-aceite SPRINT-061)
 
-**Destaque de sites sem classificação de saúde na lista** — destacar visualmente itens sem classificationCode na lista já carregada; sem rede nem novos probes.
+**Revisão dos rótulos acessíveis dos controles da lista autenticada** — auditar/ajustar aria-labels e legendas dos filtros/busca da lista; sem rede nem novos probes.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta.
+Fila atual: 3 candidatas (**no limiar** ≤3). Backlog #1 = esta proposta.
