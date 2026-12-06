@@ -6,4 +6,4 @@
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
 
-Fila atual: **3** candidatas (**no limiar** ≤3). Backlog #1 = esta proposta. Promovida agora: contagem de avisos não lidos no card (SPRINT-074).
+Fila atual: **4** candidatas (acima do limiar ≤3). Backlog #1 = esta proposta. Em entrega: contagem de avisos não lidos no card (SPRINT-074).

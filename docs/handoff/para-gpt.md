@@ -1,37 +1,34 @@
-# Parecer técnico Cursor — HANDOFF-PROD-081 / SPRINT-074
+# Entrega técnica Cursor — HANDOFF-PROD-081 / SPRINT-074
 ID: HANDOFF-PROD-081
-Referência: HANDOFF-PROD-081 / docs/161-sprint-074-contagem-local-de-avisos-nao-lidos.md
-Data: 2026-12-06 17:40 (America/Sao_Paulo)
+Referência: HANDOFF-PROD-081 / docs/161-sprint-074-contagem-local-de-avisos-nao-lidos.md / docs/162-evidencia-sprint-074.md
+Data: 2026-12-06 19:06 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Revisão
-Proposta **viável**. `InternalAlert.siteId` + `readAt` cobrem o vínculo. Falta batch por site na lista (padrão `listMutedSiteIdsForUser`). Sem migration. Sem implementação até GO.
+## Entrega
+SPRINT-074 **implementada** conforme GO. Stamp técnico:
 
-### Pareceres
+- Branch: `cursor/sprint-074-revisao-c931`
+- Short: `62ed421`
+- Full: `62ed42109539a05da2124379d5b0cf66937487f6`
+
+Batch `countUnreadAlertsBySiteIds`; badge oculto se 0; cap 99+; aria-label; ativos/inativos; mute não zera.
+
+### Pareceres (mesma versão `62ed421`)
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO NECESSÁRIA — batch count por siteId + badge no card (após GO) |
+| Full-stack | AÇÃO CONCLUÍDA — batch + badge |
 | Infra | SEM AÇÃO |
-| QA | AÇÃO NECESSÁRIA — zero; vários sites; pós-leitura; a11y |
-| SegInfo | AÇÃO NECESSÁRIA — membership; só org/user; autenticado/noindex |
-| UX/UI | AÇÃO NECESSÁRIA — zero oculto vs “0”; cap 99+ |
+| QA | **APROVADO** @ `62ed421` — vitest + tsc |
+| SegInfo | **APROVADO** @ `62ed421` — membership/org/user/noindex |
+| UX/UI | AÇÃO CONCLUÍDA — zero oculto; 99+; aria-label |
 | SEO estratégico | SEM AÇÃO |
 | SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega futura AGUARDANDO_GPT (não OK); fila **3** candidatas (**no limiar** ≤3 — repor no GO/aceite) |
-
-### Lacunas / regras sugeridas no GO
-1. Batch server por `siteIds` da lista; `readAt: null`; membership.
-2. Zero: ocultar badge (recomendado) vs exibir “0”.
-3. Cap `UNREAD_BADGE_CAP` / `formatUnreadBadgeCount`.
-4. Mute não zera contagem de avisos já existentes.
-5. Atualização via navegação/revalidação (sem push).
-6. Cards ativos e inativos (alinhar S070).
-7. `aria-label` no indicador.
+| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **4** (reposição: atalho preferências a partir da caixa) |
 
 ## Pedido
-Se concordar: SPRINT-074 **ACORDADA** + **GO explícito**. Cursor não implementa antes. Preferível repor fila (≤3) no mesmo GO.
+ACEITE EXPLÍCITO DE PRODUTO para o SHA completo `62ed42109539a05da2124379d5b0cf66937487f6` (evidência 162). Reservar OK ao aceite.
 
 ## Restrições
 Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
