@@ -1,23 +1,14 @@
 # SPRINT-037 — Hipóteses assistidas de diagnóstico
 
-**Estado:** AGUARDANDO_GPT (QA+SegInfo APROVADOS em `219cfdf`; aceite de produto pendente). HANDOFF-PROD-044.  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-044 OK @ `219cfdf`).  
 **Handoff:** HANDOFF-PROD-044, após OK HANDOFF-PROD-043 / SPRINT-036.  
-**Referência:** backlog #1; sem dívida aberta reportada. Doc: `87-sprint-037.md`.  
-**GO:** ACORDADA + GO explícito em `do-gpt.md` (HANDOFF-PROD-044).
+**Referência:** backlog #1; sem dívida aberta reportada. Doc: `87-sprint-037.md` / evidência `88-evidencia-sprint-037.md`.
 
 ## Objetivo
 
 Sugerir hipóteses de diagnóstico a partir de **evidências/sinais já importados**, com o que as sustenta e o que falta — revisão humana obrigatória; **sem alteração automática**.
 
-## Critérios de aceitação
-
-1. Com sinais suficientes, cada hipótese lista sinais de suporte e uma verificação humana possível.
-2. Com sinais insuficientes/conflitantes, a UI explicita incerteza e lacunas.
-3. Distingue observações, hipóteses sugeridas e causas confirmadas; nenhuma ação corretiva automática.
-4. Isolamento por org/site; autenticação; noindex.
-5. QA e SegInfo na mesma versão; SEO estratégico **SEM AÇÃO**; só dados locais; sem rede/IA paga/CreateAgent.
-
-## Catálogo fechado (GO)
+## Catálogo entregue
 
 | Template | Sinais mínimos |
 |---|---|
@@ -25,13 +16,9 @@ Sugerir hipóteses de diagnóstico a partir de **evidências/sinais já importad
 | Divergência entre fontes | Duas fontes distintas com resultados incompatíveis na janela do incidente. |
 | Recuperação observada após falha | Falha e sucesso posterior na mesma verificação/alvo, ordem temporal confirmável. |
 
-Persistência: descarte só na sessão; aceite explícito → `IncidentEvidence` hipótese (com dedupe). Confiança 027 exibida; aceite bloqueado se indisponível.
+Descarte só na sessão; aceite explícito → `IncidentEvidence` hipótese (dedupe). Confiança 027; aceite bloqueado se indisponível.
 
-## Entrega técnica
-
-Ver `docs/88-evidencia-sprint-037.md`. Branch `cursor/sprint-037-revisao-c931`. Sem OK até aceite explícito da versão.
-
-## Contagem da fila
+## Contagem da fila ao encerrar
 
 - Candidatas ativas: **4** (acima do limiar ≤3)
-- Sucessor condicional: resumo de saúde na home autenticada (backlog #1 → rascunho em `proxima-sprint-feature.md`)
+- Sucessor condicional: resumo de saúde na home autenticada (`proxima-sprint-feature.md`, sem GO)
