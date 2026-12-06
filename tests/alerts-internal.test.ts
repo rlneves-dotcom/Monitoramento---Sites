@@ -5,6 +5,7 @@ import {
   ALERT_READ_RETENTION_DAYS,
   countUnreadAlerts,
   listAlertsForUser,
+  markAlertFalsePositive,
   markAlertRead,
   purgeExpiredReadAlerts,
   setAlertPreferences,
@@ -253,6 +254,43 @@ describe("SPRINT-007 alertas internos", () => {
     });
     expect(emission).toBeTruthy();
     expect(emission?.windowStartedAt).toBeTruthy();
+  });
+
+  it("S049: falso positivo idempotente; preserva readAt; isolamento", async () => {
+    const alerts = await listAlertsForUser(memberId, orgId);
+    const target = alerts.find((a) => !a.falsePositiveAt) ?? alerts[0];
+    expect(target).toBeTruthy();
+    const beforeRead = target.readAt;
+
+    const t0 = new Date("2026-12-06T18:00:00.000Z");
+    const first = await markAlertFalsePositive(
+      memberId,
+      orgId,
+      target.id,
+      t0,
+    );
+    expect(first.falsePositiveAt?.toISOString()).toBe(t0.toISOString());
+    expect(first.readAt?.getTime() ?? null).toBe(beforeRead?.getTime() ?? null);
+
+    const t1 = new Date("2026-12-06T19:00:00.000Z");
+    const second = await markAlertFalsePositive(
+      memberId,
+      orgId,
+      target.id,
+      t1,
+    );
+    expect(second.falsePositiveAt?.toISOString()).toBe(t0.toISOString());
+
+    await expect(
+      markAlertFalsePositive(outsiderId, orgId, target.id),
+    ).rejects.toThrow(/FORBIDDEN_ORG|ALERT_NOT_FOUND/);
+
+    await expect(
+      markAlertFalsePositive(ownerId, otherOrgId, target.id),
+    ).rejects.toThrow(/FORBIDDEN_ORG|ALERT_NOT_FOUND/);
+
+    const unreadBefore = await countUnreadAlerts(memberId, orgId);
+    expect(unreadBefore.status).toBe("OK");
   });
 });
 

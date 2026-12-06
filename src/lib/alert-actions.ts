@@ -6,6 +6,7 @@ import type { ActionResult } from "@/lib/auth-actions";
 import {
   MICROCOPY_ALERTS,
   alertErrorMessage,
+  markAlertFalsePositive,
   markAlertRead,
   setAlertPreferences,
 } from "@/lib/alerts";
@@ -25,6 +26,25 @@ export async function markAlertReadAction(
     revalidatePath(`/org/${organizationId}/avisos`);
     revalidatePath(`/org/${organizationId}/sites`);
     redirect(`/org/${organizationId}/avisos?ok=read`);
+  } catch (e) {
+    const code = e instanceof Error ? e.message : "UNKNOWN";
+    if (code === "NEXT_REDIRECT") throw e;
+    redirect(
+      `/org/${organizationId}/avisos?err=${encodeURIComponent(alertErrorMessage(code) || MICROCOPY.unexpected)}`,
+    );
+  }
+}
+
+export async function markAlertFalsePositiveAction(
+  organizationId: string,
+  alertId: string,
+): Promise<void> {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  try {
+    await markAlertFalsePositive(user.id, organizationId, alertId);
+    revalidatePath(`/org/${organizationId}/avisos`);
+    redirect(`/org/${organizationId}/avisos?ok=fp`);
   } catch (e) {
     const code = e instanceof Error ? e.message : "UNKNOWN";
     if (code === "NEXT_REDIRECT") throw e;

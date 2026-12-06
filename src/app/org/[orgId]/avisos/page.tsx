@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
+import { AlertMarkFalsePositiveButton } from "@/components/AlertMarkFalsePositiveButton";
 import { AlertMarkReadButton } from "@/components/AlertMarkReadButton";
 import { AlertPreferenceHistoryPanel } from "@/components/AlertPreferenceHistoryPanel";
 import { AlertPreferencesForm } from "@/components/AlertPreferencesForm";
@@ -69,7 +70,9 @@ export default async function AvisosPage({
       ? MICROCOPY_ALERTS.markedRead
       : query.ok === "prefs"
         ? MICROCOPY_ALERTS.prefsSaved
-        : null;
+        : query.ok === "fp"
+          ? MICROCOPY_ALERTS.markedFalsePositive
+          : null;
 
   return (
     <>
@@ -188,6 +191,9 @@ export default async function AvisosPage({
                     })}{" "}
                     (America/Sao_Paulo) · {a.source}
                     {a.readAt ? " · lido" : " · não lido"}
+                    {a.falsePositiveAt
+                      ? ` · ${MICROCOPY_ALERTS.falsePositiveLabel}`
+                      : ""}
                     {a.groupedCount > 1
                       ? ` · ${MICROCOPY_ALERTS.groupedTitle}: ${a.groupedCount}`
                       : ""}
@@ -209,6 +215,12 @@ export default async function AvisosPage({
                   </Link>
                   {!a.readAt ? (
                     <AlertMarkReadButton
+                      organizationId={orgId}
+                      alertId={a.id}
+                    />
+                  ) : null}
+                  {!a.falsePositiveAt ? (
+                    <AlertMarkFalsePositiveButton
                       organizationId={orgId}
                       alertId={a.id}
                     />

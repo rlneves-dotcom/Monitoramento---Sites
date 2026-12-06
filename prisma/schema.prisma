@@ -672,6 +672,8 @@ model InternalAlert {
   /// Ocorrências agrupadas na janela de 60 min (SPRINT-036)
   groupedCount   Int       @default(1)
   readAt         DateTime?
+  /// Marcação local de falso positivo (SPRINT-049) — idempotente
+  falsePositiveAt DateTime?
   createdAt      DateTime  @default(now())
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)

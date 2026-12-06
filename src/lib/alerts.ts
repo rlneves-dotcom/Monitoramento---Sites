@@ -38,6 +38,9 @@ export const MICROCOPY_ALERTS = {
   prefsHistoryMore: "Há alterações mais antigas além desta página.",
   prefsKeyConfirmed: "Avisar incidentes confirmados",
   prefsKeyRecovered: "Avisar recuperações",
+  falsePositiveLabel: "Falso positivo",
+  markFalsePositive: "Marcar como falso positivo",
+  markedFalsePositive: "Aviso marcado como falso positivo.",
 } as const;
 
 export const ALERT_PREF_KEY = {
@@ -404,6 +407,47 @@ export async function markAlertRead(
     where: { id: alert.id },
     data: { readAt: new Date() },
   });
+}
+
+/**
+ * Marca falso positivo no próprio InternalAlert.
+ * Membership + ownership (userId). Idempotente: preserva o horário original.
+ * Não altera readAt / emissão / preferências.
+ */
+export async function markAlertFalsePositive(
+  userId: string,
+  organizationId: string,
+  alertId: string,
+  now = new Date(),
+) {
+  await requireMembership(userId, organizationId);
+  const alert = await prisma.internalAlert.findFirst({
+    where: { id: alertId, organizationId, userId },
+  });
+  if (!alert) throw new Error("ALERT_NOT_FOUND");
+  if (alert.falsePositiveAt) return alert;
+
+  await prisma.internalAlert.updateMany({
+    where: {
+      id: alert.id,
+      organizationId,
+      userId,
+      falsePositiveAt: null,
+    },
+    data: { falsePositiveAt: now },
+  });
+
+  const refreshed = await prisma.internalAlert.findFirst({
+    where: { id: alert.id, organizationId, userId },
+  });
+  if (!refreshed) throw new Error("ALERT_NOT_FOUND");
+  return refreshed;
+}
+
+export function isAlertFalsePositive(alert: {
+  falsePositiveAt: Date | null;
+}): boolean {
+  return alert.falsePositiveAt != null;
 }
 
 export async function getAlertPreferences(
