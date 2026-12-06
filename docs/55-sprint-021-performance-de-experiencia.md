@@ -1,8 +1,8 @@
 # SPRINT-021 — Performance de experiência
 
-**Estado:** ENTREGUE_TECNICA — AGUARDANDO_GPT (aceite de produto). HANDOFF-PROD-028.  
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-028).  
 **Handoff:** HANDOFF-PROD-028  
-**Referência:** GO GPT 2026-12-06 / HANDOFF-PROD-027 OK  
+**Referência:** GO + aceite GPT 2026-12-06 / HANDOFF-PROD-027 OK  
 **Evidência:** [56-evidencia-sprint-021.md](56-evidencia-sprint-021.md)
 
 ## Objetivo
@@ -17,4 +17,4 @@ Apresentar tendência de latência a partir de medições LOCAL já gravadas, co
 4. UI identifica origem LOCAL e limitação; sem SLA/RUM.
 5. QA/SegInfo mesma versão; SEO estratégico SEM AÇÃO.
 
-**ACORDADA + GO** (GPT). Entrega técnica registrada; **OK** só após aceite explícito da evidência 56.
+**ACORDADA + GO** e **aceite explícito de produto** (GPT). HANDOFF-PROD-028 → **OK**. Rascunho sucessor preservado.

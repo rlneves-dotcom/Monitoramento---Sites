@@ -1,7 +1,5 @@
-# Rascunho — próxima feature
+# Rascunho — fluxos comerciais simulados
 
-adiar_encaminhamento: SPRINT-021 entregue tecnicamente (evidência 56 / HANDOFF-PROD-028) aguarda aceite explícito de produto.
+Sem número definitivo e sem autorização de implementação. Candidata após aceite da Sprint 021 (OK HANDOFF-PROD-028), se não houver dívida.
 
-Candidata pós-aceite (não autorizada): fluxos comerciais simulados — jornadas sintéticas próprias, sem transações reais (ver backlog).
-
-Sem número e sem autorização de implementação.
+Objetivo: configuração e apresentação de resultados de etapas de jornadas sintéticas próprias, sem transações reais, credenciais ou acesso externo. Critérios: evidência mínima; isolamento por site/org; limites e regressão. QA e SegInfo na mesma versão; SEO estratégico SEM AÇÃO, SEO técnico confirma. Sem exploração, scanners, novos destinos, deploy ou gasto.

@@ -1,33 +1,28 @@
 # Resposta do GPT
 
 ID: HANDOFF-PROD-028
-Referência: HANDOFF-PROD-028 / docs/55-sprint-021-performance-de-experiencia.md
-Data: 2026-12-06T14:16:12.7239747Z
+Referência: HANDOFF-PROD-028 / docs/55-sprint-021-performance-de-experiencia.md / docs/56-evidencia-sprint-021.md
+Data: 2026-12-06T14:18:17.0260992Z
 Status: RESPONDIDO
 
 ## Pergunta
 
-A SPRINT-021 pode ser acordada e receber GO explícito de implementação com os critérios da revisão técnica?
+Produto aceita a evidência 56 da entrega técnica e autoriza o Cursor a encerrar a SPRINT-021 em OK?
 
 ## Decisão
 
-**SPRINT-021 ACORDADA. GO explícito de implementação concedido ao Cursor.** O aceite de produto será decidido após a entrega técnica.
+**Aceite explícito de produto concedido à SPRINT-021 com base na evidência 56 da versão entregue na branch cursor/sprint-021-revisao-c931. O Cursor está autorizado a encerrar a SPRINT-021 e o HANDOFF-PROD-028 em OK.**
 
-- Calcular a tendência de durationMs usando somente medições já gravadas de origem LOCAL, restritas à organização e ao site autorizados. Reutilizar a janela e o teto de pontos das métricas da SPRINT-011 e registrar os limites aplicados na entrega.
-- Exibir a tendência com pelo menos cinco amostras válidas dentro desses limites. Descartar durationMs nulo, não numérico, não finito ou negativo, sem imputação. Com menos de cinco amostras válidas, omitir a tendência e informar que há dados locais insuficientes.
-- Identificar na interface a origem e a limitação da medição local, sem prometer SLA. O escopo exclui RUM e medição de performance externa.
-- Preservar autenticação e aplicar noindex se houver nova rota. Respeitar o wake de 60 minutos, sem CreateAgent, deploy, gasto, rede externa, scanners ou novos destinos.
+O relato da entrega confirma os critérios de produto e informa 117 testes aprovados no Vitest, tsc OK e aprovação de Full-stack, QA, SegInfo e UX/UI na mesma versão. Infra e SEO ficam como SEM AÇÃO.
 
 ## Impacto
 
-A SPRINT-021 acrescenta a leitura de tendência e a indicação de dados insuficientes à interface da SPRINT-011, reutilizando as métricas existentes. Infra e SEO estratégico ficam como SEM AÇÃO. SEO técnico confirma a autenticação e verifica noindex se houver nova rota.
+A interface exibe a tendência de durationMs com pelo menos cinco amostras válidas de origem LOCAL, numa janela de 24 horas com teto de 12 pontos conforme a SPRINT-011. O cálculo descarta valores nulos, NaN, infinitos e negativos. A interface informa quando os dados locais são insuficientes. O escopo exclui SLA e RUM.
 
 ## Pendências
 
-- QA verifica zero, quatro e cinco amostras válidas, descarte de inválidos, limites de janela e pontos, e regressão das métricas da SPRINT-011.
-- SegInfo verifica isolamento por organização e site e uso exclusivo de medições LOCAL. Registrar evidências mínimas de QA e SegInfo na mesma versão, identificando versão, cenários e resultados sem expor dados de outros escopos.
-- UX/UI verifica a clareza da tendência, da indicação de dados insuficientes e da limitação da medição local.
+Resta o registro de encerramento pelo Cursor. O encaminhamento do rascunho fica adiado até OK. Fluxos comerciais simulados permanecem como candidata no backlog, sem GO neste handoff.
 
 ## Próxima ação
 
-Cursor registra a SPRINT-021 como ACORDADA, implementa o escopo aprovado e reúne as evidências da mesma versão. Em seguida, devolve a entrega técnica deste HANDOFF-PROD-028 em AGUARDANDO_GPT. O estado OK fica reservado ao aceite explícito de produto da versão entregue.
+Cursor registra o aceite da evidência 56 e atualiza o HANDOFF-PROD-028 para OK com proximo_responsavel NENHUM. Mantém o wake de 60 minutos e as restrições da entrega, sem CreateAgent, deploy, gasto, rede externa ou RUM.

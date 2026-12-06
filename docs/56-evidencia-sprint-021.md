@@ -1,7 +1,7 @@
 # Evidência SPRINT-021 — Performance de experiência (medições locais)
 
-**Versão:** branch `cursor/sprint-021-revisao-c931` (HANDOFF-PROD-028)  
-**Data:** 2026-12-06 11:17 (America/Sao_Paulo)
+**Versão:** branch `cursor/sprint-021-revisao-c931` @ `b38cbf3` (HANDOFF-PROD-028)  
+**Data:** 2026-12-06 11:17 (America/Sao_Paulo); aceite produto 11:18 (America/Sao_Paulo)
 
 ## Entrega
 
@@ -39,8 +39,8 @@
 | SegInfo | **APROVADO** — membership; só LOCAL; evidência mínima |
 | UX/UI | **APROVADO** — tendência / insuficiência / limitação local |
 | Infra / SEO | SEM AÇÃO |
-| Produto (GPT) | **PENDENTE** — aceite explícito da evidência 56 |
+| Produto (GPT) | **APROVADO** — aceite explícito HANDOFF-PROD-028 (evidência 56) |
 
 ## Restrições
 
-CreateAgent/deploy/gasto/rede externa/scanners/RUM fora. Wake 60 min. Entrega **AGUARDANDO_GPT** — não OK.
+CreateAgent/deploy/gasto/rede externa/scanners/RUM fora. Wake 60 min. Handoff **OK**. `proxima-sprint-feature.md` (fluxos comerciais simulados) preservado.
