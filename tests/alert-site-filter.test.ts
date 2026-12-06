@@ -3,6 +3,7 @@ import {
   MICROCOPY_ALERTS,
   buildAvisosHref,
   resolveAlertSiteScope,
+  siteListAlertsLinkLabel,
 } from "@/lib/alerts";
 
 describe("SPRINT-043 alert site filter", () => {
@@ -39,5 +40,24 @@ describe("SPRINT-043 alert site filter", () => {
   it("empty state único sem metadados de site", () => {
     expect(MICROCOPY_ALERTS.empty).toBe("Nenhum aviso.");
     expect(MICROCOPY_ALERTS.siteFilterClear).toMatch(/Limpar/i);
+  });
+});
+
+describe("SPRINT-070 atalho Ver avisos", () => {
+  it("rótulo visível e nome acessível começam iguais", () => {
+    expect(MICROCOPY_ALERTS.siteListAlertsLink).toBe("Ver avisos");
+    expect(siteListAlertsLinkLabel("Loja Alpha")).toBe(
+      "Ver avisos de Loja Alpha",
+    );
+    expect(siteListAlertsLinkLabel("")).toBe("Ver avisos de este site");
+  });
+
+  it("atalho da lista usa só siteId na query", () => {
+    expect(buildAvisosHref("org1", { siteId: "site-a" })).toBe(
+      "/org/org1/avisos?siteId=site-a",
+    );
+    expect(buildAvisosHref("org1", { siteId: "site-a" })).not.toMatch(
+      /filtro=/,
+    );
   });
 });

@@ -46,7 +46,12 @@ import {
   type OpenIncidentNotesSummary,
   type OpenIncidentRef,
 } from "@/lib/incident-manual-notes";
-import { listMutedSiteIdsForUser } from "@/lib/alerts";
+import {
+  MICROCOPY_ALERTS,
+  buildAvisosHref,
+  listMutedSiteIdsForUser,
+  siteListAlertsLinkLabel,
+} from "@/lib/alerts";
 import { MICROCOPY_PLAN } from "@/lib/plans";
 import { getOrgSiteStats, listSitesForOrg, MICROCOPY } from "@/lib/sites";
 import { sortSitesByHealthFailureFirst } from "@/lib/sites-health-filter";
@@ -368,6 +373,13 @@ export default async function SitesPage({
                       ) : null}
                     </div>
                     <div className="actions">
+                      <Link
+                        className="btn btn-secondary"
+                        href={buildAvisosHref(orgId, { siteId: site.id })}
+                        aria-label={siteListAlertsLinkLabel(site.name)}
+                      >
+                        {MICROCOPY_ALERTS.siteListAlertsLink}
+                      </Link>
                       <Link
                         className="btn btn-secondary"
                         href={`/org/${orgId}/sites/${site.id}`}

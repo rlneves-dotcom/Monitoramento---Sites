@@ -53,7 +53,15 @@ export const MICROCOPY_ALERTS = {
   siteMuteListBadge: "Avisos silenciados",
   siteMutedOk: "Avisos deste site silenciados.",
   siteUnmutedOk: "Avisos deste site reativados.",
+  /** Atalho no card da lista (SPRINT-070). */
+  siteListAlertsLink: "Ver avisos",
 } as const;
+
+/** Nome acessível: rótulo visível no início + nome do site. */
+export function siteListAlertsLinkLabel(siteName: string): string {
+  const name = String(siteName ?? "").trim() || "este site";
+  return `${MICROCOPY_ALERTS.siteListAlertsLink} de ${name}`;
+}
 
 export const ALERT_PREF_KEY = {
   notifyConfirmed: "notifyConfirmed",
