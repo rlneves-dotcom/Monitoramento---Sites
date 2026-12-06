@@ -1,7 +1,7 @@
 # Evidência SPRINT-056 — Ordenação da lista de sites por saúde
 
-**Versão a aceitar (stamp):** branch `cursor/sprint-056-implementacao-c931` @ `5f091b2`  
-**Handoff:** HANDOFF-PROD-063 — entrega técnica (não OK de produto)
+**Versão aceita:** branch `cursor/sprint-056-implementacao-c931` @ `5f091b2`  
+**Handoff:** HANDOFF-PROD-063 — **OK**
 
 ## Artefatos
 
@@ -24,6 +24,10 @@ Lista mista (CONFIRMED_FAILURE antes; Suspeito no grupo demais); estabilidade no
 
 Ordenação só sobre dados já autorizados via membership; autenticado/`noindex`; sem rede, probes, scanners ou novos endpoints.
 
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para o SHA do stamp da evidência 126 (HANDOFF-PROD-063). Cursor confirmou: stamp = entrega `5f091b2` (`5f091b2796b32126ca89835f5486c58dfa7aa5fb`); SHA é ancestral de HEAD da branch; pareceres QA/SegInfo na mesma versão; código de entrega inalterado após o stamp. Sem divergência.
+
 ## Fila
 
-**4** candidatas (acima do limiar ≤3). Reposição neste ciclo: contagem de sites por estado de saúde no topo da lista. Sucessor condicional: contagem de incidentes abertos no cabeçalho (elegível, **sem GO**).
+**4** candidatas (acima do limiar ≤3). Sucessor condicional: contagem de incidentes abertos no cabeçalho (elegível, **sem GO**).

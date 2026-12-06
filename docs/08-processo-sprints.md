@@ -105,4 +105,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-053](119-sprint-053-exportacao-csv-preferencias-avisos.md) | Exportação CSV histórico preferências avisos | CONCLUÍDA (aceite GPT, HANDOFF-PROD-060) | Nenhuma aberta reportada |
 | [SPRINT-054](121-sprint-054.md) | Destaque visual de avisos FP na lista | CONCLUÍDA (aceite GPT, HANDOFF-PROD-061) | Nenhuma aberta reportada |
 | [SPRINT-055](123-sprint-055.md) | Filtro da lista de sites por estado de saúde | CONCLUÍDA (aceite GPT, HANDOFF-PROD-062) | Nenhuma aberta reportada |
-| [SPRINT-056](125-sprint-056-ordenacao-sites-por-saude.md) | Ordenação da lista de sites por saúde | EM_VALIDAÇÃO / AGUARDANDO_GPT (HANDOFF-PROD-063; docs 125/126) | — |
+| [SPRINT-056](125-sprint-056-ordenacao-sites-por-saude.md) | Ordenação da lista de sites por saúde | CONCLUÍDA (aceite GPT, HANDOFF-PROD-063) | Nenhuma aberta reportada |
