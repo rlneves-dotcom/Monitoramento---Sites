@@ -12,20 +12,20 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Contexto de versão e deploy | **Concluída** SPRINT-024 (HANDOFF-PROD-031 OK). |
 | — | Importação de registros de aplicação | **Concluída** SPRINT-025 (HANDOFF-PROD-032 OK). |
 | — | Painel de diagnóstico | **Concluída** SPRINT-026 (HANDOFF-PROD-033 OK). |
+| — | Confiança do diagnóstico | **Concluída** SPRINT-027 (HANDOFF-PROD-034 OK). |
 
 ## Fila atual — incrementos de produto (condicionados à revisão)
 
 | Ordem | Candidata | Objetivo e limites |
 |---|---|---|
-| — | Confiança do diagnóstico | **Promovida** a SPRINT-027 (HANDOFF-PROD-034, doc 67); EM_REVISÃO. |
-| 1 | Recomendações de manutenção | Registro de recomendações manuais para defeitos de funcionamento, impacto, revisão e acompanhamento, sem execução de alterações. |
-| 2 | Histórico de recuperação | Acompanhar revisão humana e resultados posteriores registrados, distinguir recuperação de resolução comprovada. |
-| 3 | Consumo e franquias | Medição local de utilização por organização e plano, sem cobrança ou excedentes automáticos. |
-| 4 | Preferências de retenção e privacidade | Visualizar e administrar retenção de evidências e observações; política proposta e testes de isolamento. |
-| 5 | Relatório gerencial | Resumir saúde, disponibilidade, integridade e tarefas com dados existentes, sem estimar perdas ou SLA não comprovados. |
-| 6 | Experiência de onboarding | Orientação guiada para cadastro, autorização e configuração, inclusive estados de recursos ainda não disponíveis. |
-| 7 | Administração comercial local | Estado de plano e histórico de consumo para suporte, sem transação real, cobrança ou alteração de preços. |
-| 8 | Validação de piloto | Checklist local de prontidão, qualidade, capacidade e custo; nenhuma publicação ou provisionamento sem aprovação. |
+| — | Recomendações de manutenção | **Promovida** a SPRINT-028 (HANDOFF-PROD-035, doc 69); EM_REVISÃO. |
+| 1 | Histórico de recuperação | Acompanhar revisão humana e resultados posteriores registrados, distinguir recuperação de resolução comprovada. |
+| 2 | Consumo e franquias | Medição local de utilização por organização e plano, sem cobrança ou excedentes automáticos. |
+| 3 | Preferências de retenção e privacidade | Visualizar e administrar retenção de evidências e observações; política proposta e testes de isolamento. |
+| 4 | Relatório gerencial | Resumir saúde, disponibilidade, integridade e tarefas com dados existentes, sem estimar perdas ou SLA não comprovados. |
+| 5 | Experiência de onboarding | Orientação guiada para cadastro, autorização e configuração, inclusive estados de recursos ainda não disponíveis. |
+| 6 | Administração comercial local | Estado de plano e histórico de consumo para suporte, sem transação real, cobrança ou alteração de preços. |
+| 7 | Validação de piloto | Checklist local de prontidão, qualidade, capacidade e custo; nenhuma publicação ou provisionamento sem aprovação. |
 
 ## Reposição antecipada
 
