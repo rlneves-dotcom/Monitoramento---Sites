@@ -23,6 +23,7 @@ export function AppHeader({
             <nav aria-label="Principal">
               <Link href={`/org/${organizationId}/sites`}>Sites</Link>
               <Link href={`/org/${organizationId}/plano`}>Plano</Link>
+              <Link href={`/org/${organizationId}/retencao`}>Retenção</Link>
               <Link href={`/org/${organizationId}/equipe`}>Equipe</Link>
               <Link href={`/org/${organizationId}/avisos`}>
                 Avisos
