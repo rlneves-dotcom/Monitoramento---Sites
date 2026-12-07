@@ -46,11 +46,13 @@ export default async function EquipePage({
       ? MICROCOPY_TEAM.inviteCancelled
       : query.ok === "invite_accepted"
         ? MICROCOPY_TEAM.inviteAccepted
-        : query.ok === "reviewer_assigned"
-          ? MICROCOPY_TEAM.reviewerAssigned
-          : query.ok === "reviewer_revoked"
-            ? MICROCOPY_TEAM.reviewerRevoked
-            : null;
+        : query.ok === "invite_created"
+          ? MICROCOPY_TEAM.inviteCreated
+          : query.ok === "reviewer_assigned"
+            ? MICROCOPY_TEAM.reviewerAssigned
+            : query.ok === "reviewer_revoked"
+              ? MICROCOPY_TEAM.reviewerRevoked
+              : null;
 
   return (
     <>

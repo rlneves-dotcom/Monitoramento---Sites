@@ -6,7 +6,6 @@ import type { ActionResult } from "@/lib/auth-actions";
 import { getCurrentUser } from "@/lib/session";
 import { MICROCOPY } from "@/lib/sites";
 import {
-  MICROCOPY_TEAM,
   acceptInvite,
   cancelInvite,
   createReviewerInvite,
@@ -25,13 +24,16 @@ export async function createInviteAction(
   const user = await getCurrentUser();
   if (!user) return { ok: false, error: MICROCOPY.authError };
   try {
+    const email = String(formData.get("email") || "");
     const { token } = await createReviewerInvite(
       user.id,
       organizationId,
-      String(formData.get("email") || ""),
+      email,
     );
-    revalidatePath(`/org/${organizationId}/equipe`);
-    return { ok: true, token, error: MICROCOPY_TEAM.inviteCreated };
+    // Não colocar mensagem de sucesso em `error` (o form trata error como falha).
+    // revalidatePath fica a cargo do client após exibir o token — evita reexecução
+    // da action com FormData vazio que sobrescrevia o sucesso por TEAM_EMAIL_INVALID.
+    return { ok: true, token };
   } catch (e) {
     const code = e instanceof Error ? e.message : "UNKNOWN";
     return {
