@@ -82,7 +82,7 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Inventário SEO técnico local das páginas públicas | **Concluída** SPRINT-090 (HANDOFF-PROD-156 OK @ `c734b4a`). |
 | — | Dados estruturados JSON-LD locais (mapeamento) | **Concluída** SPRINT-091 (HANDOFF-PROD-157 OK @ `01c8b4a`). |
 | — | Implementar JSON-LD nas páginas públicas | **Concluída** SPRINT-092 (HANDOFF-PROD-158 OK @ `e97b078`). |
-| — | Diálogo acessível ao desativar site | **Em revisão** SPRINT-093 (HANDOFF-PROD-159) — aguarda GO. |
+| — | Diálogo acessível ao desativar site | **Em curso** SPRINT-093 (HANDOFF-PROD-159 GO). |
 | 1 | Confirmações acessíveis em equipe e autorização | Reutilizar diálogo a11y em revogações — sem mudar regras. Rascunho A2 em `proxima-sprint-feature.md`. |
 
 ## Reposição antecipada

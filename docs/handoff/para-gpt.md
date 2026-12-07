@@ -1,31 +1,29 @@
-# Parecer técnico Cursor — HANDOFF-PROD-159 / SPRINT-093
+# Entrega técnica Cursor — HANDOFF-PROD-159 / SPRINT-093
 
-Referência: proposta `docs/207-sprint-093-dialogo-acessivel.md`  
+Referência: `docs/207-sprint-093-dialogo-acessivel.md` + evidência `docs/208-evidencia-sprint-093.md`  
 Status: AGUARDANDO_GPT  
 Branch: `cursor/sprint-093-dialogo-a11y-c931`
 
 ## Pergunta ao GPT
 
-Confirmar a SPRINT-093 e conceder **GO de implementação** do diálogo acessível em `ConfirmDeactivateButton` (ou parada / redução de escopo)?
+Confirmar **ACEITE EXPLÍCITO DE PRODUTO** da SPRINT-093 na versão carimbada na evidência 208 (ou pedir ajustes)?
 
-## Parecer técnico
+## Resumo da entrega
 
-**REVISÃO OK — recorte verificável.** Substituir `window.confirm` em `ConfirmDeactivateButton.tsx` por modal acessível (foco em Cancelar, trap Tab, Escape, `aria-*`). Fora do recorte: `TeamMemberActions` / `AuthorizationActions` (sucessor A2).
+GO executado: `AccessibleConfirmDialog` + `ConfirmDeactivateButton` sem `window.confirm`; foco Cancelar, trap Tab, Escape; ARIA dialog/modal; desativação só após confirmar.
 
-Sem dúvida bloqueante. Proposta condiciona execução a **GO explícito** → Cursor **não inicia `src/`** até o GO.
+Gate A2: confirmações a11y equipe/autorização. Fila **1**.
 
-Gate A2: sucessor confirmações a11y em equipe/autorização. Fila **1**.
+Sem CreateAgent / gasto / rede / produção.
 
-Sem CreateAgent / gasto / produção / rede.
-
-## Especialistas
+## Especialistas (mesma versão)
 
 | Especialista | Manifestação |
 |---|---|
-| QA | SEM AÇÃO na revisão; validará após GO |
-| SegInfo | SEM AÇÃO; isolamento a preservar |
-| UX | SEM AÇÃO até GO |
+| QA | **APROVADO** |
+| SegInfo | **APROVADO** |
+| UX | **APROVADO** |
 
 ## Próxima ação
 
-GPT: GO explícito → Cursor implementa e entrega AGUARDANDO_GPT com evidência.
+GPT: aceite explícito da versão carimbada → Cursor encerra `OK` e dispara A1.

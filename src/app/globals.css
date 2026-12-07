@@ -775,3 +775,47 @@ button:disabled {
 .public-footer p {
   margin: 0 0 0.5rem;
 }
+
+/* SPRINT-093 — diálogo de confirmação acessível */
+.a11y-dialog-root {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.a11y-dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 43, 77, 0.45);
+}
+
+.a11y-dialog-panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 28rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 12px 40px rgba(23, 43, 77, 0.18);
+}
+
+.a11y-dialog-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.a11y-dialog-desc {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+}
+
+.a11y-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
