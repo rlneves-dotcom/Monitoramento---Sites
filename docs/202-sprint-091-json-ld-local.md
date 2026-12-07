@@ -1,7 +1,7 @@
 # SPRINT-091 — JSON-LD factual nas páginas públicas
 
-**Status:** ENTREGA TÉCNICA — AGUARDANDO_GPT (HANDOFF-PROD-157).  
-**Origem:** HANDOFF-PROD-157 (A1 após OK HANDOFF-PROD-156). **REVISÃO OK — IMPLEMENTAÇÃO INICIADA** (mandato 06/12; escopo documental da proposta; código condicionado a GO).
+**Status:** CONCLUÍDA (HANDOFF-PROD-157 OK @ `01c8b4a`).  
+**Origem:** HANDOFF-PROD-157 (A1 após OK HANDOFF-PROD-156). Aceite de produto explícito na evidência 204 (escopo documental; impl. `src/` no sucessor A2).
 
 ## Problema e objetivo
 

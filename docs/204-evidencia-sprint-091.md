@@ -45,3 +45,7 @@ npx vitest run tests/sprint-091-json-ld-map.test.ts  → PASS
 ## Versão carimbada
 
 `01c8b4a0766c378f4b8818f2f63f695811a9d4b6`
+
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `01c8b4a` (`01c8b4a0766c378f4b8818f2f63f695811a9d4b6`) da evidência 204 (HANDOFF-PROD-157). Cursor confirmou: stamp = entrega documental; QA/SegInfo/SEO na mesma versão; tip `2235d3f` só carimba SHA. Implementação em `src/` permanece no sucessor A2. Handoff encerrado em `OK`.

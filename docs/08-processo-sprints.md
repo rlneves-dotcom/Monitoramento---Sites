@@ -140,4 +140,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-088](190-sprint-088-prontidao-comercial-e-implantacao.md) | Prontidão comercial e implantação | CONCLUÍDA (aceite GPT, HANDOFF-PROD-154 OK @ `05ecbaa`) | Matriz 191; R1–R10 |
 | [SPRINT-089](193-sprint-089-politicas-e-termos-locais.md) | Políticas e termos locais | CONCLUÍDA (aceite GPT, HANDOFF-PROD-155 OK @ `61efde7`) | Rascunhos 194–197; não publicar |
 | [SPRINT-090](199-sprint-090-inventario-seo-tecnico-local.md) | Inventário SEO técnico local | CONCLUÍDA (aceite GPT, HANDOFF-PROD-156 OK @ `c734b4a`) | Inventário 200; lacunas R6 |
-| [SPRINT-091](202-sprint-091-json-ld-local.md) | JSON-LD factual (mapeamento) | ENTREGA (PROD-157 AGUARDANDO_GPT) | Mapeamento 203; impl. no A2 |
+| [SPRINT-091](202-sprint-091-json-ld-local.md) | JSON-LD factual (mapeamento) | CONCLUÍDA (aceite GPT, HANDOFF-PROD-157 OK @ `01c8b4a`) | Mapeamento 203; impl. no A2 |
