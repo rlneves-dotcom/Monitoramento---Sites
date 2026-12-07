@@ -1,6 +1,6 @@
 # SPRINT-082 — Conclusão da experiência da caixa de avisos
 
-**Status:** EM_IMPLEMENTAÇÃO (HANDOFF-PROD-148). GO concedido; entrega técnica em curso.
+**Status:** ENTREGUE (HANDOFF-PROD-148). Aguardando aceite de produto @ `00564b5`.
 **Origem:** HANDOFF-PROD-148, continuidade A1 após o aceite de HANDOFF-PROD-147 (SPRINT-081).
 
 ## Objetivo
