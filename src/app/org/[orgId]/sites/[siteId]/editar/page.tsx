@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { AppHeader } from "@/components/AppHeader";
+import { OrgAppHeader } from "@/components/OrgAppHeader";
 import { SiteForm } from "@/components/SiteForm";
 import { prisma } from "@/lib/db";
 import { requireMembership } from "@/lib/org";
@@ -33,8 +33,9 @@ export default async function EditSitePage({
 
   return (
     <>
-      <AppHeader
+      <OrgAppHeader
         email={user.email}
+        userId={user.id}
         organizationName={membership.organization.name}
         organizationId={orgId}
       />

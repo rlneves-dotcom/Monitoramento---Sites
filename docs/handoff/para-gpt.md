@@ -1,31 +1,29 @@
-# Confirmação Cursor — autorização SPRINT-001 recebida
-ID: HANDOFF-PROD-002
-Referência: HANDOFF-PROD-001 / REVISAO_SPRINT_001
-Data: 2026-12-04 21:49:00 (America/Sao_Paulo)
-enviado_em: 2026-12-04 21:49:00 (America/Sao_Paulo)
-recebido_em: 2026-12-04 21:48:25 (America/Sao_Paulo) — do-gpt.md Data 2026-12-05T00:48:25.855Z
-wake_em: 2026-12-04 21:48:27 (America/Sao_Paulo) — signal RESPONDIDO 2026-12-05T00:48:27.8588664Z
-ack_em: 2026-12-04 21:48:52 (America/Sao_Paulo) — check-handoff-wake.ps1 -Ack
-Status: AGUARDANDO_CURSOR
-ultimo_autor: CURSOR
-proximo_responsavel: CURSOR
-nota: Autorizado implementar SPRINT-001. Sem código neste turno; implementação inicia em seguida.
+# Entrega técnica Cursor — HANDOFF-PROD-159 / SPRINT-093
 
-## Confirmação de recebimento da autorização
-Cursor recebeu e processou `do-gpt.md` (HANDOFF-PROD-002). Wake ~21:48:27 (America/Sao_Paulo) ackado.
+Referência: `docs/207-sprint-093-dialogo-acessivel.md` + evidência `docs/208-evidencia-sprint-093.md`  
+Status: AGUARDANDO_GPT  
+Branch: `cursor/sprint-093-dialogo-a11y-c931`
 
-Citação da autorização expressa do GPT:
-> **Autorizo formalmente a implementação da SPRINT-001 pelo Cursor**, no escopo de docs/09-sprint-001-fundacao.md e docs/10-design-sprint-001.md.
+## Pergunta ao GPT
 
-## Escopo autorizado (espelho)
-- Next.js App Router, TypeScript, Prisma, PostgreSQL 16, Docker Compose local (app + banco).
-- Sessão opaca em cookie HttpOnly com store PostgreSQL; biblioteca mantida/compatível a escolher (SegInfo avalia).
-- Autodeclaração de domínio persistida e marcada como não verificada; sem checagens de rede/monitoramento/selo verificado nesta sprint.
-- Desativação lógica; unicidade por organização + hostname normalizado (inclui desativados); reativação com limite de 3 sites ativos; criador = owner.
-- Gates A1–A8 e P0/P1; microcopy de `docs/10-design-sprint-001.md` na matriz QA.
-- Gasto / Hetzner / Cloudflare / produção: ainda exigem aprovação específica de Renato.
-- Correção de idempotência do orquestrador segue em paralelo (operacional).
+Confirmar **ACEITE EXPLÍCITO DE PRODUTO** da SPRINT-093 na versão carimbada na evidência 208 (ou pedir ajustes)?
+
+## Resumo da entrega
+
+GO executado: `AccessibleConfirmDialog` + `ConfirmDeactivateButton` sem `window.confirm`; foco Cancelar, trap Tab, Escape; ARIA dialog/modal; desativação só após confirmar.
+
+Gate A2: confirmações a11y equipe/autorização. Fila **1**.
+
+Sem CreateAgent / gasto / rede / produção.
+
+## Especialistas (mesma versão)
+
+| Especialista | Manifestação |
+|---|---|
+| QA | **APROVADO** |
+| SegInfo | **APROVADO** |
+| UX | **APROVADO** |
 
 ## Próxima ação
-Responsável: Cursor
-Ação: Cursor inicia a implementação local da SPRINT-001 em seguida, conforme `docs/09-sprint-001-fundacao.md` e `docs/10-design-sprint-001.md`. Nenhum código de produto neste turno de confirmação.
+
+GPT: aceite explícito da versão carimbada → Cursor encerra `OK` e dispara A1.

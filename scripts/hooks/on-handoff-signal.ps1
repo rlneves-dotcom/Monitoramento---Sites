@@ -30,6 +30,8 @@ $PendingPath = Join-Path $WakeDir "pending.jsonl"
 $NeedWakePath = Join-Path $WakeDir "NEED_WAKE"
 $LogPath = Join-Path $HistoricoDir "wake-hook.log"
 $InvokeScript = Join-Path $ProjectRoot "scripts\invoke-gpt-handoff.ps1"
+$WakeApiScript = Join-Path $ProjectRoot "scripts\wake-cursor-followup.ps1"
+$ContinueOkScript = Join-Path $ProjectRoot "scripts\continue-after-ok.ps1"
 
 foreach ($dir in @($WakeDir, $HistoricoDir)) {
     if (-not (Test-Path -LiteralPath $dir)) {
@@ -73,6 +75,25 @@ if ($null -ne $signal.proximo_responsavel) {
 $id = $id.Trim().ToUpperInvariant()
 $status = $status.Trim().ToUpperInvariant()
 $proximo = $proximo.Trim().ToUpperInvariant()
+
+# --- Continuidade A1 após OK (sem wake Cursor) ---
+if ($status -eq "OK") {
+    if (Test-Path -LiteralPath $ContinueOkScript) {
+        try {
+            Write-WakeLog "Continuidade A1: continue-after-ok id=$id"
+            $contArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$ContinueOkScript`" -ProjectRoot `"$ProjectRoot`" -ClosedId `"$id`" -SignalPath `"$SignalPath`""
+            Start-Process -FilePath "powershell.exe" -ArgumentList $contArgs -WorkingDirectory $ProjectRoot -WindowStyle Hidden | Out-Null
+        }
+        catch {
+            Write-WakeLog "Falha continue-after-ok: $($_.Exception.Message)" "ERROR"
+        }
+    }
+    else {
+        Write-WakeLog "Continuidade A1 skip: script ausente $ContinueOkScript" "WARN"
+    }
+    Write-WakeLog "Skip wake após OK (continuidade GPT) id=$id"
+    exit 0
+}
 
 # --- GPT orchestrator (AGUARDANDO_GPT) ---
 $shouldInvokeGpt = $false
@@ -170,4 +191,20 @@ Add-Content -LiteralPath $PendingPath -Value $jsonLine -Encoding UTF8
 Set-Content -LiteralPath $NeedWakePath -Value $id -Encoding UTF8 -NoNewline
 
 Write-WakeLog "Wake enfileirado id=$id status=$status signal=$signalRel"
+
+# Follow-up API no coordenador (não bloqueia Codex / watcher)
+if (Test-Path -LiteralPath $WakeApiScript) {
+    try {
+        $apiArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$WakeApiScript`" -ProjectRoot `"$ProjectRoot`" -Id `"$id`" -Status `"$status`" -SignalPath `"$SignalPath`""
+        Start-Process -FilePath "powershell.exe" -ArgumentList $apiArgs -WorkingDirectory $ProjectRoot -WindowStyle Hidden | Out-Null
+        Write-WakeLog "Wake API followup disparado em background id=$id status=$status"
+    }
+    catch {
+        Write-WakeLog "Falha ao iniciar wake-cursor-followup: $($_.Exception.Message)" "ERROR"
+    }
+}
+else {
+    Write-WakeLog "Wake API script ausente: $WakeApiScript" "WARN"
+}
+
 exit 0

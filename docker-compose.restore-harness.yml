@@ -1,0 +1,23 @@
+# Instância Postgres DESCARTÁVEL para validar pg_restore (SPRINT-085).
+# Nunca use -v neste arquivo contra o compose principal (pgdata).
+services:
+  db-restore-harness:
+    image: postgres:16-alpine
+    container_name: monitoramento-sites-db-restore-harness
+    restart: "no"
+    environment:
+      POSTGRES_USER: monitoramento
+      POSTGRES_PASSWORD: monitoramento_local_dev
+      POSTGRES_DB: monitoramento
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata_restore_harness:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U monitoramento -d monitoramento"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata_restore_harness:

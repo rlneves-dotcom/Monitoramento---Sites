@@ -45,6 +45,27 @@ a:hover {
   outline-offset: 2px;
 }
 
+/* SPRINT-087 — skip link (visível no foco) */
+.skip-to-content {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 1000;
+  padding: 0.5rem 0.85rem;
+  background: var(--primary);
+  color: #fff;
+  border-radius: var(--radius);
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform 0.15s ease;
+}
+
+.skip-to-content:focus,
+.skip-to-content:focus-visible {
+  transform: translateY(0);
+  outline-color: #fff;
+}
+
 .container {
   width: min(100% - 2rem, var(--max));
   margin-inline: auto;
@@ -222,6 +243,46 @@ button:disabled {
   flex-wrap: wrap;
 }
 
+.app-nav a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 719px) {
+  .app-header-inner {
+    gap: 0.5rem;
+    padding: 0.65rem 0;
+  }
+
+  .app-nav {
+    gap: 0.55rem 0.75rem;
+  }
+
+  .app-nav-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .page-head {
+    gap: 0.65rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .page-head .actions {
+    gap: 0.4rem;
+  }
+
+  .page-head .actions .btn {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .page {
+    padding: 1rem 0 2.25rem;
+  }
+}
+
 .muted {
   color: var(--text-muted);
 }
@@ -298,6 +359,189 @@ button:disabled {
   background: #98a2b3;
 }
 
+.health-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+}
+
+.health-pill::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #98a2b3;
+}
+
+.health-ok::before {
+  background: var(--success);
+}
+
+.health-warn::before {
+  background: #f5a524;
+}
+
+.health-bad::before {
+  background: var(--danger);
+}
+
+.health-muted::before {
+  background: #98a2b3;
+}
+
+/** Badge de atualidade RECENT/STALE/MISSING (SPRINT-059) — texto + cor */
+.freshness-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.35rem;
+  font-size: 0.875rem;
+  border: 1px solid transparent;
+}
+
+.freshness-recent {
+  background: #ecfdf3;
+  color: #067647;
+  border-color: #abefc6;
+}
+
+.freshness-stale {
+  background: #fffaeb;
+  color: #b54708;
+  border-color: #fedf89;
+}
+
+.freshness-missing {
+  background: #f2f4f7;
+  color: #344054;
+  border-color: #d0d5dd;
+}
+
+/** Selo “Sem classificação” no card (SPRINT-061) — texto + contraste */
+.unclassified-health-seal {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: #eef2ff;
+  color: #3538cd;
+  border: 1px solid #c7d2fe;
+}
+
+/** Selo mute na lista de sites (SPRINT-067) — texto legível; não depende só de cor */
+.site-alert-muted-seal {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: #f2f4f7;
+  color: #344054;
+  border: 1px solid #d0d5dd;
+}
+
+/** Selo FP na lista de avisos (SPRINT-054) — texto legível; não depende só de cor */
+.alert-fp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid #d0d5dd;
+  border-radius: var(--radius);
+  background: #f2f4f7;
+  color: #344054;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.alert-fp::before {
+  content: "FP";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.1rem;
+  padding: 0 0.2rem;
+  border-radius: 4px;
+  background: #344054;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.unread-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  margin-left: 0.35rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.unread-badge-zero {
+  background: #e4e7ec;
+  color: #475467;
+}
+
+.unread-badge-unavailable {
+  background: #f2f4f7;
+  color: #667085;
+  border: 1px solid #d0d5dd;
+}
+
+/* Badge informativo de incidentes (após avisos; sem link). */
+.open-incidents-badge {
+  margin-left: 0.5rem;
+  background: #b42318;
+}
+
+.open-incidents-badge.unread-badge-zero {
+  background: #e4e7ec;
+  color: #475467;
+}
+
+.open-incidents-badge.unread-badge-unavailable {
+  background: #f2f4f7;
+  color: #667085;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.timeline li {
+  border-left: 2px solid var(--border);
+  padding: 0.5rem 0 0.5rem 0.85rem;
+  margin-left: 0.25rem;
+}
+
+.timeline time {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 .actions {
   display: flex;
   gap: 0.5rem;
@@ -355,4 +599,223 @@ button:disabled {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Presença pública local (SPRINT-008) */
+.public-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at top left, rgba(39, 84, 197, 0.07), transparent 42%),
+    radial-gradient(circle at 80% 20%, rgba(6, 118, 71, 0.05), transparent 35%),
+    var(--bg);
+}
+
+.public-banner {
+  margin: 0;
+  padding: 0.55rem 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: var(--warning-bg);
+  border-bottom: 1px solid var(--warning-border);
+  color: #7a4d00;
+}
+
+.public-header {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+}
+
+.public-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  flex-wrap: wrap;
+}
+
+.public-brand {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.public-brand:hover {
+  text-decoration: none;
+  color: var(--primary);
+}
+
+.public-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.1rem;
+  font-size: 0.95rem;
+}
+
+.public-cta {
+  margin-left: 0.25rem;
+}
+
+.public-main {
+  flex: 1;
+  padding: 2rem 0 3rem;
+}
+
+.public-hero {
+  max-width: 40rem;
+  padding: 1.5rem 0 2rem;
+}
+
+.public-kicker {
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+
+.public-hero h1 {
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  line-height: 1.2;
+  margin-bottom: 0.85rem;
+}
+
+.public-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.public-section {
+  max-width: 40rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.public-section h2,
+.public-article h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+}
+
+.public-article {
+  max-width: 44rem;
+}
+
+.public-article section {
+  margin: 1.5rem 0;
+}
+
+.public-plans {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1.5rem 0;
+}
+
+@media (min-width: 720px) {
+  .public-plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.public-plan {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+}
+
+.public-plan h2 {
+  margin: 0;
+}
+
+.public-plan-price {
+  margin: 0.35rem 0 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.public-plan ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--text-muted);
+  font-size: 0.925rem;
+}
+
+.public-consultation {
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+}
+
+.public-faq-item {
+  padding: 1rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.public-faq-item:first-of-type {
+  border-top: none;
+}
+
+.public-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 0 2rem;
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+.public-footer p {
+  margin: 0 0 0.5rem;
+}
+
+/* SPRINT-093 — diálogo de confirmação acessível */
+.a11y-dialog-root {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.a11y-dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 43, 77, 0.45);
+}
+
+.a11y-dialog-panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 28rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 12px 40px rgba(23, 43, 77, 0.18);
+}
+
+.a11y-dialog-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.a11y-dialog-desc {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+}
+
+.a11y-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
 }

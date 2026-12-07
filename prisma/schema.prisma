@@ -14,10 +14,37 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  sessions           Session[]
-  memberships        Membership[]
-  createdOrgs        Organization[] @relation("OrgCreator")
-  siteAuthorizations Site[]         @relation("SiteAuthorizer")
+  sessions              Session[]
+  memberships           Membership[]
+  createdOrgs           Organization[]       @relation("OrgCreator")
+  siteAuthorizations    Site[]               @relation("SiteAuthorizer")
+  siteAuthRequests      Site[]               @relation("SiteAuthRequester")
+  siteAuthDecisions     Site[]               @relation("SiteAuthDecider")
+  authorizationEvents   AuthorizationEvent[]
+  membershipEvents      MembershipEvent[]
+  planChangeEvents      PlanChangeEvent[]
+  invitesSent           OrganizationInvite[] @relation("InviteSender")
+  invitesAccepted       OrganizationInvite[] @relation("InviteAcceptor")
+  loginAttempts         LoginAttempt[]
+  internalAlerts        InternalAlert[]
+  alertPreferences       AlertPreference[]
+  alertEmissions         AlertEmission[]
+  alertPreferenceChanges AlertPreferenceChange[]
+  alertSiteMutes         AlertSiteMute[]
+}
+
+model LoginAttempt {
+  id              String   @id @default(cuid())
+  emailNormalized String
+  ip              String?
+  userId          String?
+  succeeded       Boolean  @default(false)
+  createdAt       DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([emailNormalized, createdAt])
+  @@index([ip, createdAt])
 }
 
 model Session {
@@ -34,22 +61,58 @@ model Session {
 }
 
 model Organization {
-  id        String   @id @default(cuid())
-  name      String
-  maxSites  Int      @default(3)
-  createdBy String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id                         String   @id @default(cuid())
+  name                       String
+  /// Código do catálogo (FREE, ESSENTIAL, …, ENTERPRISE, CUSTOM_LEGACY)
+  planCode                   String   @default("DEVELOPER")
+  maxSites                   Int      @default(3)
+  /// Limite mensal de investigações (catálogo); sem enforcement de consumo nesta sprint
+  maxInvestigationsPerMonth  Int      @default(10)
+  /// true quando o limite efetivo não bate com o catálogo padrão (legado)
+  planLegacyCustom           Boolean  @default(false)
+  createdBy                  String
+  createdAt                  DateTime @default(now())
+  updatedAt                  DateTime @updatedAt
 
-  creator     User         @relation("OrgCreator", fields: [createdBy], references: [id])
-  memberships Membership[]
-  sites       Site[]
+  creator      User                 @relation("OrgCreator", fields: [createdBy], references: [id])
+  memberships  Membership[]
+  sites        Site[]
+  invites      OrganizationInvite[]
+  memberEvents     MembershipEvent[]
+  planEvents       PlanChangeEvent[]
+  internalAlerts   InternalAlert[]
+  alertPreferences       AlertPreference[]
+  alertEmissions         AlertEmission[]
+  alertPreferenceChanges AlertPreferenceChange[]
+  alertSiteMutes         AlertSiteMute[]
+}
+
+model PlanChangeEvent {
+  id             String   @id @default(cuid())
+  organizationId String
+  actorUserId    String
+  /// ASSIGN_PLAN | MIGRATE_PLAN | ENTERPRISE_PARAMS
+  action         String
+  fromPlanCode   String?
+  toPlanCode     String?
+  fromMaxSites   Int?
+  toMaxSites     Int?
+  fromMaxInvestigations Int?
+  toMaxInvestigations   Int?
+  note           String?
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  actor        User         @relation(fields: [actorUserId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, createdAt])
 }
 
 model Membership {
   id             String   @id @default(cuid())
   userId         String
   organizationId String
+  /// owner | member | reviewer
   role           String   @default("owner")
   createdAt      DateTime @default(now())
 
@@ -60,25 +123,634 @@ model Membership {
   @@index([organizationId])
 }
 
-model Site {
-  id                   String    @id @default(cuid())
-  organizationId       String
-  name                 String
-  hostnameNormalized   String
-  urlDisplay           String
-  authorizationScope   String
-  authorizationDeclared Boolean  @default(true)
-  authorizationVerified Boolean  @default(false)
-  declaredByUserId     String
-  declaredAt           DateTime  @default(now())
-  active               Boolean   @default(true)
-  deactivatedAt        DateTime?
-  createdAt            DateTime  @default(now())
-  updatedAt            DateTime  @updatedAt
+model OrganizationInvite {
+  id               String    @id @default(cuid())
+  organizationId   String
+  emailNormalized  String
+  /// reviewer (único papel convidável nesta sprint)
+  role             String    @default("reviewer")
+  tokenHash        String    @unique
+  /// PENDING | ACCEPTED | CANCELLED | EXPIRED
+  status           String    @default("PENDING")
+  invitedByUserId  String
+  expiresAt        DateTime
+  acceptedAt       DateTime?
+  acceptedByUserId String?
+  cancelledAt      DateTime?
+  expiredReconciledAt DateTime?
+  createdAt        DateTime  @default(now())
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  declaredBy   User         @relation("SiteAuthorizer", fields: [declaredByUserId], references: [id])
+  invitedBy    User         @relation("InviteSender", fields: [invitedByUserId], references: [id], onDelete: Cascade)
+  acceptedBy   User?        @relation("InviteAcceptor", fields: [acceptedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, status])
+  @@index([emailNormalized, status])
+}
+
+model MembershipEvent {
+  id             String   @id @default(cuid())
+  organizationId String
+  actorUserId    String
+  targetUserId   String?
+  inviteId       String?
+  /// INVITE_CREATE | INVITE_ACCEPT | INVITE_CANCEL | INVITE_EXPIRE | ASSIGN_REVIEWER | REVOKE_REVIEWER
+  action         String
+  fromRole       String?
+  toRole         String?
+  note           String?
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  actor        User         @relation(fields: [actorUserId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, createdAt])
+}
+
+model Site {
+  id                      String    @id @default(cuid())
+  organizationId          String
+  name                    String
+  hostnameNormalized      String
+  urlDisplay              String
+  authorizationScope      String
+  authorizationDeclared   Boolean   @default(true)
+  /// true somente quando authorizationStatus = APPROVED
+  authorizationVerified   Boolean   @default(false)
+  /// DECLARED | PENDING_REVIEW | APPROVED | REJECTED | REVOKED
+  authorizationStatus     String    @default("DECLARED")
+  declaredByUserId        String
+  declaredAt              DateTime  @default(now())
+  requestedByUserId       String?
+  requestedAt             DateTime?
+  decidedByUserId         String?
+  decidedAt               DateTime?
+  decisionNote            String?
+  evidenceRef             String?
+  revokedAt               DateTime?
+  expiredReconciledAt     DateTime?
+  active                  Boolean   @default(true)
+  deactivatedAt           DateTime?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+
+  organization Organization          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  declaredBy   User                  @relation("SiteAuthorizer", fields: [declaredByUserId], references: [id])
+  requestedBy  User?                 @relation("SiteAuthRequester", fields: [requestedByUserId], references: [id])
+  decidedBy    User?                 @relation("SiteAuthDecider", fields: [decidedByUserId], references: [id])
+  events       AuthorizationEvent[]
+  observations         SiteObservation[]
+  incidents            SiteIncident[]
+  maintenanceWindows   MaintenanceWindow[]
+  localProbeSchedule   LocalProbeSchedule?
+  scheduleTaskSignals  LocalScheduleTaskSignal[]
+  keywordExpectation   SiteKeywordExpectation?
+  contentFixtures      LocalContentFixture[]
+  keywordResults       KeywordIntegrityResult[]
+  syntheticJourneys    SyntheticCommerceJourney[]
+  syntheticSteps       SyntheticCommerceStep[]
+  syntheticStepResults SyntheticCommerceStepResult[]
+  incidentEvidences    IncidentEvidence[]
+  versionDeployContexts SiteVersionDeployContext[]
+  appLogImportBatches  AppLogImportBatch[]
+  appLogImportRecords AppLogImportRecord[]
+  maintenanceRecommendations MaintenanceRecommendation[]
+  pilotHumanVerdicts         PilotHumanVerdict[]
+  incidentManualNotes        IncidentManualNote[]
+  alertSiteMutes             AlertSiteMute[]
 
   @@unique([organizationId, hostnameNormalized])
   @@index([organizationId, active])
+  @@index([organizationId, authorizationStatus])
+}
+
+/// Veredito humano do piloto (SPRINT-041) — append-only; sem efeitos operacionais
+model PilotHumanVerdict {
+  id              String   @id @default(cuid())
+  organizationId  String
+  siteId          String
+  createdByUserId String
+  /// CONTINUE | ADJUST | STOP
+  verdict         String
+  /// Opcional; ≤ 500 chars (aplicação)
+  note            String?
+  createdAt       DateTime @default(now())
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, siteId, createdAt])
+}
+
+/// Metadados locais de versão/deploy do site (SPRINT-024) — sem rede/causalidade
+model SiteVersionDeployContext {
+  id                 String    @id @default(cuid())
+  organizationId     String
+  siteId             String
+  /// ≤ 80 chars (aplicação); vazio após purge de conteúdo
+  versionLabel       String
+  /// ≤ 280 chars (aplicação)
+  notes              String?
+  /// Nesta entrega: sempre "Manual"
+  source             String    @default("Manual")
+  /// Horário do deploy em UTC
+  deployedAt         DateTime
+  /// Fuso informado na entrada (ex. America/Sao_Paulo)
+  deployedAtTimezone String
+  createdByUserId    String?
+  removedAt          DateTime?
+  removedByUserId    String?
+  /// Após 90 dias do deployedAt: conteúdo limpo; metadados de auditoria preservados
+  contentPurgedAt    DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, siteId, removedAt, deployedAt])
+  @@index([siteId, deployedAt])
+}
+
+/// Lote de importação local de registros de aplicação (SPRINT-025) — sem hospedagem/rede
+model AppLogImportBatch {
+  id              String    @id @default(cuid())
+  organizationId  String
+  siteId          String
+  recordCount     Int
+  importedAt      DateTime  @default(now())
+  createdByUserId String?
+  removedAt       DateTime?
+  removedByUserId String?
+  /// Conteúdo (registros) removido; stub de auditoria permanece até metadataExpiresAt
+  contentPurgedAt DateTime?
+  /// Após purge: eliminar stub ao atingir esta data (importedAt/remoção + 30d + 30d pós-purge)
+  metadataExpiresAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  site    Site                @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  records AppLogImportRecord[]
+
+  @@index([organizationId, siteId, removedAt, importedAt])
+  @@index([siteId, importedAt])
+  @@index([contentPurgedAt, metadataExpiresAt])
+}
+
+model AppLogImportRecord {
+  id             String   @id @default(cuid())
+  batchId        String
+  organizationId String
+  siteId         String
+  lineNumber     Int
+  occurredAt     DateTime
+  /// DEBUG | INFO | WARN | ERROR
+  level          String
+  /// 1–500 chars
+  message        String
+  createdAt      DateTime @default(now())
+
+  batch AppLogImportBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  site  Site              @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([batchId, lineNumber])
+  @@index([organizationId, siteId, occurredAt])
+}
+
+/// Jornada comercial sintética por site (SPRINT-022) — sem rede/credenciais
+model SyntheticCommerceJourney {
+  id             String   @id @default(cuid())
+  organizationId String
+  siteId         String
+  /// 1–80 chars (validado na aplicação)
+  label          String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  site  Site                     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  steps SyntheticCommerceStep[]
+
+  @@index([organizationId, siteId])
+}
+
+model SyntheticCommerceStep {
+  id             String   @id @default(cuid())
+  journeyId      String
+  organizationId String
+  siteId         String
+  stepOrder      Int
+  /// 1–80 chars
+  label          String
+  /// Valor sintético esperado (sem URL/segredo)
+  expectedValue  String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  journey SyntheticCommerceJourney @relation(fields: [journeyId], references: [id], onDelete: Cascade)
+  site    Site                     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@unique([journeyId, stepOrder])
+  @@index([organizationId, siteId])
+}
+
+/// Evidência por etapa — expected/observed só valores sintéticos aceitos
+model SyntheticCommerceStepResult {
+  id             String   @id @default(cuid())
+  organizationId String
+  siteId         String
+  journeyId      String
+  stepId         String
+  expected       String
+  observed       String?
+  /// PASSOU | FALHOU | NAO_AVALIADA
+  result         String
+  reason         String
+  /// Agregação da jornada no momento da avaliação
+  journeyResult  String
+  evaluatedAt    DateTime @default(now())
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([siteId, evaluatedAt])
+  @@index([organizationId, journeyId, evaluatedAt])
+}
+
+/// Palavra-chave esperada por site (SPRINT-019) — só fixtures locais
+model SiteKeywordExpectation {
+  id              String   @id @default(cuid())
+  siteId          String   @unique
+  organizationId  String
+  /// UTF-8; limite de bytes validado na aplicação (256)
+  expectedKeyword String
+  updatedByUserId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+}
+
+/// Fixture de conteúdo local por site — nunca URL/fetch
+model LocalContentFixture {
+  id             String   @id @default(cuid())
+  siteId         String
+  organizationId String
+  /// Identificador estável da fixture (sem URL)
+  fixtureKey     String
+  /// UTF-8; limite 256 KiB validado na aplicação
+  body           String
+  /// AVAILABLE | RESTRICTED
+  availability   String   @default("AVAILABLE")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@unique([siteId, fixtureKey])
+  @@index([organizationId, siteId])
+}
+
+/// Resultado de avaliação — evidência mínima (sem corpo da fixture)
+model KeywordIntegrityResult {
+  id             String   @id @default(cuid())
+  siteId         String
+  organizationId String
+  fixtureId      String
+  /// PRESENT | ABSENT | INCONCLUSIVE
+  result         String
+  reason         String
+  evaluatedAt    DateTime @default(now())
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([siteId, evaluatedAt])
+  @@index([organizationId, evaluatedAt])
+}
+
+/// Agendamento de probe local (SPRINT-018) — só sites 127.0.0.1
+model LocalProbeSchedule {
+  id              String    @id @default(cuid())
+  siteId          String    @unique
+  organizationId  String
+  /// ENABLED | PAUSED
+  status          String    @default("PAUSED")
+  /// Momento da última ativação (referência do 1º prazo — SPRINT-020)
+  enabledAt       DateTime?
+  lastObservedAt  DateTime?
+  nextDueAt       DateTime?
+  /// Código operacional curto — nunca corpo de resposta HTTP
+  lastErrorCode   String?
+  updatedByUserId String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, status, nextDueAt])
+}
+
+/// Histórico sintético de execução/atraso da agenda local (SPRINT-020)
+model LocalScheduleTaskSignal {
+  id             String    @id @default(cuid())
+  organizationId String
+  siteId         String
+  /// LocalProbeSchedule.id
+  taskId         String
+  expectedAt     DateTime
+  observedAt     DateTime?
+  /// NO_HISTORY | ON_TIME | LATE
+  result         String
+  periodMs       Int
+  reason         String
+  /// SYNTHETIC
+  source         String    @default("SYNTHETIC")
+  recordedAt     DateTime  @default(now())
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, siteId, taskId, recordedAt])
+  @@index([siteId, recordedAt])
+}
+
+/// Observação de disponibilidade — nesta sprint origem sempre SYNTHETIC
+model SiteObservation {
+  id                 String   @id @default(cuid())
+  siteId             String
+  organizationId     String
+  observedAt         DateTime
+  /// UP | DOWN | RESTRICTED | TIMEOUT_AMBIGUOUS
+  availabilityResult String
+  durationMs         Int?
+  /// SYNTHETIC (obrigatório nesta sprint)
+  source             String   @default("SYNTHETIC")
+  /// HEALTHY | SUSPECT_PENDING | CONFIRMED_FAILURE | INCONCLUSIVE | RECOVERED
+  classification     String
+  note               String?
+  /// true se observedAt caiu em janela de manutenção ativa [start, end)
+  inMaintenance      Boolean  @default(false)
+  createdAt          DateTime @default(now())
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([siteId, observedAt])
+  @@index([organizationId, observedAt])
+}
+
+/// Janela de manutenção planejada (SPRINT-013) — intervalo [startsAt, endsAt)
+model MaintenanceWindow {
+  id               String    @id @default(cuid())
+  siteId           String
+  organizationId   String
+  startsAt         DateTime
+  endsAt           DateTime
+  /// Motivo curto (sem dados sensíveis)
+  reason           String
+  createdByUserId  String
+  updatedByUserId  String?
+  canceledAt       DateTime?
+  canceledByUserId String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([siteId, startsAt, endsAt])
+  @@index([organizationId, startsAt])
+}
+
+model SiteIncident {
+  id             String    @id @default(cuid())
+  siteId         String
+  organizationId String
+  /// AVAILABILITY_FAILURE
+  condition      String    @default("AVAILABILITY_FAILURE")
+  /// OPEN | CONFIRMED | RECOVERED
+  status         String    @default("OPEN")
+  startedAt      DateTime
+  confirmedAt    DateTime?
+  recoveredAt    DateTime?
+  uncertaintyNote String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  site             Site                        @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  evidences        IncidentEvidence[]
+  recommendations  MaintenanceRecommendation[]
+  manualNotes      IncidentManualNote[]
+
+  @@index([siteId, status])
+  @@index([organizationId, startedAt])
+}
+
+/// Anotação manual append-only no incidente (SPRINT-047) — sem causa/rede
+model IncidentManualNote {
+  id              String   @id @default(cuid())
+  organizationId  String
+  siteId          String
+  incidentId      String
+  createdByUserId String
+  /// Texto obrigatório ≤ 500 chars (aplicação)
+  body            String
+  createdAt       DateTime @default(now())
+
+  site     Site         @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  incident SiteIncident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, siteId, incidentId, createdAt])
+  @@index([incidentId, createdAt])
+}
+
+/// Recomendação manual de manutenção (SPRINT-028) — sem execução automática
+model MaintenanceRecommendation {
+  id             String    @id @default(cuid())
+  organizationId String
+  siteId         String
+  incidentId     String
+  /// ≤ 120 chars
+  title          String
+  /// Ação proposta (≤ 2000)
+  proposedAction String
+  /// Fonte do sinal verificável (≤ 200)
+  signalSource   String
+  /// Referência do sinal (≤ 500)
+  signalReference String
+  signalObservedAt DateTime
+  /// Justificativa sinal → ação (≤ 2000)
+  signalJustification String
+  /// BAIXA | MEDIA | ALTA
+  confidence     String
+  /// ≤ 2000
+  confidenceJustification String
+  /// BAIXO | MODERADO | ALTO | INDETERMINADO
+  impact         String
+  /// Alcance em linguagem direta (≤ 500)
+  impactScope    String
+  /// ≤ 2000
+  impactJustification String
+  /// RASCUNHO | EVIDENCIA_INSUFICIENTE | EM_REVISAO | APROVADA | REJEITADA | EM_ACOMPANHAMENTO | ENCERRADA
+  status         String    @default("RASCUNHO")
+  reviewNote     String?
+  reviewedByUserId String?
+  reviewedAt     DateTime?
+  /// JSON array de {at,byUserId,note} — acompanhamento manual
+  followUpLog    String    @default("[]")
+  /// Resultado observado ao encerrar (≤ 2000)
+  outcomeNote    String?
+  createdByUserId String
+  updatedByUserId String?
+  removedAt      DateTime?
+  removedByUserId String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  site     Site         @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  incident SiteIncident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@index([siteId, removedAt, createdAt])
+  @@index([organizationId, siteId, status])
+  @@index([incidentId, removedAt])
+}
+
+/// Evidência local fornecida para diagnóstico (SPRINT-023) — sem rede/IA/anexo
+model IncidentEvidence {
+  id             String    @id @default(cuid())
+  organizationId String
+  siteId         String
+  incidentId     String
+  /// MANUAL_OBSERVATION | VERSION_REF
+  evidenceKind   String
+  /// true = hipótese manual (não é diagnóstico)
+  isHypothesis   Boolean   @default(false)
+  /// CLIENT_PROVIDED | SYNTHETIC
+  source         String    @default("CLIENT_PROVIDED")
+  occurredAt     DateTime
+  /// ≤ 2000 chars (aplicação)
+  description    String
+  /// Só para VERSION_REF — identificador local
+  versionRef     String?
+  createdByUserId String?
+  removedAt      DateTime?
+  removedByUserId String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  incident SiteIncident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  site     Site         @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([incidentId, removedAt, occurredAt])
+  @@index([organizationId, siteId, createdAt])
+}
+
+model AuthorizationEvent {
+  id             String   @id @default(cuid())
+  siteId         String
+  organizationId String
+  actorUserId    String
+  /// REQUEST | APPROVE | REJECT | REVOKE | DOMAIN_CHANGE_RESET | EXPIRE
+  action         String
+  note           String?
+  evidenceRef    String?
+  fromStatus     String?
+  toStatus       String?
+  createdAt      DateTime @default(now())
+
+  site  Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  actor User @relation(fields: [actorUserId], references: [id], onDelete: Cascade)
+
+  @@index([siteId, createdAt])
+  @@index([organizationId, createdAt])
+}
+
+/// Aviso interno in-app (SPRINT-007+) — origem SYNTHETIC/LOCAL; janela SPRINT-036
+model InternalAlert {
+  id             String    @id @default(cuid())
+  organizationId String
+  siteId         String
+  incidentId     String
+  userId         String
+  /// INCIDENT_CONFIRMED | INCIDENT_RECOVERED
+  kind           String
+  /// incidentId|kind
+  dedupeKey      String
+  source         String    @default("SYNTHETIC")
+  /// Ocorrências agrupadas na janela de 60 min (SPRINT-036)
+  groupedCount   Int       @default(1)
+  readAt         DateTime?
+  /// Marcação local de falso positivo (SPRINT-049) — idempotente
+  falsePositiveAt DateTime?
+  createdAt      DateTime  @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, dedupeKey, createdAt])
+  @@index([organizationId, userId, readAt])
+  @@index([userId, createdAt])
+}
+
+model AlertPreference {
+  id              String   @id @default(cuid())
+  organizationId  String
+  userId          String
+  notifyConfirmed Boolean  @default(true)
+  notifyRecovered Boolean  @default(true)
+  updatedAt       DateTime @updatedAt
+  createdAt       DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId])
+}
+
+/// Histórico append-only de preferências de avisos (SPRINT-048/052) — sem canal externo
+model AlertPreferenceChange {
+  id             String   @id @default(cuid())
+  organizationId String
+  userId         String
+  /// notifyConfirmed | notifyRecovered | siteMuted
+  preferenceKey  String
+  previousValue  Boolean
+  newValue       Boolean
+  /// Preenchido quando preferenceKey = siteMuted (SPRINT-052)
+  siteId         String?
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, userId, createdAt])
+}
+
+/// Mute local de avisos por site (SPRINT-052) — presença = silenciado; ausência = ativo
+model AlertSiteMute {
+  id             String   @id @default(cuid())
+  organizationId String
+  userId         String
+  siteId         String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  site         Site         @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId, siteId])
+  @@index([organizationId, siteId])
+}
+
+/// Controle de janela de emissão (SPRINT-036) — 60 min por incidentId|kind
+model AlertEmission {
+  id              String   @id @default(cuid())
+  organizationId  String
+  userId          String
+  dedupeKey       String
+  /// Início da janela atual (não se estende ao agrupar)
+  windowStartedAt DateTime @default(now())
+  createdAt       DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, dedupeKey])
+  @@index([organizationId])
 }

@@ -12,10 +12,15 @@ Não há push nativo **Windows → chat Cursor**. O watcher grava signals em `do
 |---|---|
 | `NEED_WAKE` | Marcador simples. Conteúdo = último `id` enfileirado (ex.: `HANDOFF-001`). Se existir → Cursor deve acordar. |
 | `pending.jsonl` | Uma linha JSON por evento: `id`, `status`, `signal`, `ts` (UTC). |
+| `.cursor-api-key` | User API Key (uma linha). **Fora do git.** Usado por `scripts/wake-cursor-followup.ps1`. |
+| `api-followup-dedup.json` | Anti-duplicata de POSTs API (id\|status → timestamp UTC). |
 | `README.md` | Este arquivo. |
 
 Log curto do hook: `docs/handoff/historico/wake-hook.log`.  
+Log API (sem key): `docs/handoff/historico/wake-api.log`.  
 Acks processados: `docs/handoff/historico/wake-acked-*.jsonl`.
+
+Quando o hook enfileira `NEED_WAKE`, também dispara em background `scripts/wake-cursor-followup.ps1` (POST Cloud Agents API no coordenador). Não bloqueia o Codex.
 
 ## Quando enfileira
 

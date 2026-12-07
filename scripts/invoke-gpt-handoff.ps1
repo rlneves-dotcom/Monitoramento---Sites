@@ -64,6 +64,37 @@ function Write-InvokeLog {
     Write-Host $line
 }
 
+function Release-InvokeGuard {
+    param(
+        [AllowNull()]$Stream,
+        [string]$Path,
+        [string]$Key,
+        [switch]$ClearInProgress
+    )
+    if ($null -ne $Stream) {
+        try { $Stream.Close() } catch { }
+        try { $Stream.Dispose() } catch { }
+    }
+    if (-not [string]::IsNullOrWhiteSpace($Path) -and (Test-Path -LiteralPath $Path)) {
+        Remove-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue
+    }
+    if ($ClearInProgress -and -not [string]::IsNullOrWhiteSpace($Key)) {
+        try {
+            $st = Read-LastInvoke
+            if ($st.processed.ContainsKey($Key)) {
+                $prev = $st.processed[$Key]
+                $r = ""
+                if ($null -ne $prev.result) { $r = [string]$prev.result }
+                if ($r -eq "in_progress") {
+                    $st.processed.Remove($Key)
+                    Save-LastInvoke -State $st
+                }
+            }
+        }
+        catch { }
+    }
+}
+
 function Get-EstadoMeta {
     param([string]$Path)
     $text = ""
@@ -202,7 +233,7 @@ function Build-HandoffPrompt {
     return @"
 Você é o GPT de produto no canal handoff local do projeto Monitoramento - Sites (NÃO Eloevo).
 
-Tarefa: responder o pedido ativo $Id sem inventar código fora do protocolo.
+Tarefa: responder o pedido ativo ${Id} sem inventar código fora do protocolo.
 
 Regras obrigatórias:
 1) Leia docs/handoff/para-gpt.md (conteúdo abaixo) e docs/handoff/README.md.
@@ -210,12 +241,56 @@ Regras obrigatórias:
 3) Atualize docs/handoff/estado.md para status AGUARDANDO_CURSOR, mesmo ID, ultimo_autor GPT, proximo_responsavel CURSOR, atualizado_em em ISO UTC.
 4) Use gravação atômica (arquivo .tmp na mesma pasta + rename/move). Ordem: do-gpt.md depois estado.md.
 5) Não chame API OpenAI cobrada aparte; trabalhe só nestes arquivos do handoff.
-6) Não inicie outro HANDOFF; responda só $Id.
+6) Não inicie outro HANDOFF; responda só ${Id}.
 
 --- estado.md ---
 $estadoTrim
 
 --- para-gpt.md ---
+$paraTrim
+
+--- README (trecho) ---
+$ReadmeSnippet
+"@.Trim()
+}
+
+function Build-ContinuityAdminPrompt {
+    <#
+    .SYNOPSIS
+      Contrato A1: contexto já embutido em para-gpt; permite materializar um docs/NN-sprint-*.md;
+      proposta de revisão no mesmo ID (sem novo HANDOFF; sem GO de execução).
+    #>
+    param(
+        [string]$Id,
+        [string]$EstadoText,
+        [string]$ParaText,
+        [string]$ReadmeSnippet
+    )
+    # Continuidade embute rascunho/dívida/evidência — permitir para-gpt maior
+    $paraTrim = if ($ParaText.Length -gt 9000) { $ParaText.Substring(0, 9000) + "`n...[truncado]" } else { $ParaText }
+    $estadoTrim = if ($EstadoText.Length -gt 1500) { $EstadoText.Substring(0, 1500) + "`n...[truncado]" } else { $EstadoText }
+
+    return @"
+Você é o GPT de produto no canal handoff local do projeto Monitoramento - Sites (NÃO Eloevo).
+
+Tarefa: CONTINUIDADE ADMINISTRATIVA (modo CONTINUIDADE_ADMIN) no ID ${Id} — promover proposta de revisão ou justificar parada.
+
+Regras obrigatórias (contrato A1 — SPRINT-081; distinto do handoff genérico):
+1) Use o contexto mínimo já embutido em para-gpt.md (rascunho, dívida/bloqueio, evidência, fila). Não explore o repositório além do permitido abaixo.
+2) Escreva docs/handoff/do-gpt.md (template: ID, Referência, Data, Status RESPONDIDO, Pergunta, Decisão, Impacto, Pendências, Próxima ação).
+3) Transição de estado autorizada neste ID ${Id}:
+   - Elegível (rascunho válido + sem dívida/bloqueio reais): materializar UMA proposta ``docs/NN-sprint-….md`` (somente documentação de sprint; sem código de produto) e atualizar estado.md → AGUARDANDO_CURSOR (ultimo_autor GPT, proximo_responsavel CURSOR, atualizado_em ISO UTC).
+   - Limiar de três candidatas = aviso de reposição, NÃO veto. Fila baixa com rascunho elegível → promover. Não exigir "Marco Renato"/autorização humana só pelo limiar.
+   - Bloqueio real (sem candidata legítima, dívida, BLOQUEIO, marcador de rascunho): NÃO materializar sprint; estado.md → OK com causa concreta. ERRO só para falha de protocolo/execução. Não repetir avaliação idêntica.
+4) Gravação atômica (.tmp + rename). Ordem: sprint doc (se houver) → do-gpt.md → estado.md.
+5) Não inicie outro HANDOFF. Não reutilize ID antigo. Responda só ${Id}.
+6) Rascunho ≠ GO de execução. Sem CreateAgent, sem deploy, sem editar src/, sem ampliar permissões, sem gasto extra.
+7) Não chame API OpenAI cobrada aparte.
+
+--- estado.md ---
+$estadoTrim
+
+--- para-gpt.md (inclui contexto mínimo) ---
 $paraTrim
 
 --- README (trecho) ---
@@ -266,21 +341,123 @@ if ([string]::IsNullOrWhiteSpace($id)) {
     exit 2
 }
 
-$invokeKey = "$id|AGUARDANDO_GPT"
+function Get-ParaGptFingerprint {
+    param([string]$Path)
+    if (-not (Test-Path -LiteralPath $Path)) { return "nopara" }
+    try {
+        $sha = [System.Security.Cryptography.SHA256]::Create()
+        try {
+            $fs = [System.IO.File]::OpenRead($Path)
+            try {
+                $hash = $sha.ComputeHash($fs)
+            }
+            finally { $fs.Dispose() }
+        }
+        finally { $sha.Dispose() }
+        return ([BitConverter]::ToString($hash) -replace '-', '').Substring(0, 16).ToLowerInvariant()
+    }
+    catch {
+        $item = Get-Item -LiteralPath $Path
+        return ("mtime-" + $item.LastWriteTimeUtc.ToString("yyyyMMddHHmmssfff"))
+    }
+}
+
+# Turno distinto = mesmo ID/status com para-gpt.md diferente (A3).
+# Eventos duplicados do mesmo turno (mesmo fingerprint) continuam idempotentes.
+$paraFp = Get-ParaGptFingerprint -Path $ParaGptPath
+$invokeKey = "$id|AGUARDANDO_GPT|$paraFp"
+Write-InvokeLog "Invoke key turn=$invokeKey"
 $last = Read-LastInvoke
 if (-not $Force -and $last.processed.ContainsKey($invokeKey)) {
     $prev = $last.processed[$invokeKey]
     $prevResult = ""
     if ($null -ne $prev.result) { $prevResult = [string]$prev.result }
     elseif ($null -ne $prev) { $prevResult = [string]$prev }
-    Write-InvokeLog "Idempotente: já processado key=$invokeKey result=$prevResult"
-    exit 0
+    # in_progress recente bloqueia; stale (>45min) permite retentar
+    if ($prevResult -eq "in_progress") {
+        $prevAt = $null
+        if ($null -ne $prev.at) {
+            try { $prevAt = [datetime]::Parse([string]$prev.at, $null, [System.Globalization.DateTimeStyles]::RoundtripKind) } catch { }
+        }
+        if ($null -ne $prevAt -and ((Get-Date).ToUniversalTime() - $prevAt.ToUniversalTime()).TotalMinutes -lt 45) {
+            Write-InvokeLog "Idempotente: in_progress ativo key=$invokeKey at=$($prev.at)"
+            exit 0
+        }
+        Write-InvokeLog "in_progress stale key=$invokeKey — permitindo retry" "WARN"
+        $last.processed.Remove($invokeKey)
+        Save-LastInvoke -State $last
+    }
+    else {
+        Write-InvokeLog "Idempotente: já processado key=$invokeKey result=$prevResult"
+        exit 0
+    }
+}
+
+# Lock exclusivo cedo (antes de auth/Codex) — evita corrida entre dois signals
+$lockName = ($invokeKey -replace '[^\w\-]', '_')
+$lockPath = Join-Path $HistoricoDir "invoke-lock-$lockName.lock"
+$lockStream = $null
+if (-not $Force) {
+    try {
+        $lockStream = [System.IO.File]::Open(
+            $lockPath,
+            [System.IO.FileMode]::CreateNew,
+            [System.IO.FileAccess]::Write,
+            [System.IO.FileShare]::None
+        )
+        $lockBytes = [Text.Encoding]::UTF8.GetBytes("pid=$PID`nat=$((Get-Date).ToUniversalTime().ToString('o'))`nkey=$invokeKey`n")
+        $lockStream.Write($lockBytes, 0, $lockBytes.Length)
+        $lockStream.Flush()
+        Write-InvokeLog "Lock adquirido: $lockPath"
+    }
+    catch {
+        $stale = $false
+        if (Test-Path -LiteralPath $lockPath) {
+            $ageMin = ((Get-Date) - (Get-Item -LiteralPath $lockPath).LastWriteTime).TotalMinutes
+            if ($ageMin -gt 45) { $stale = $true }
+        }
+        if ($stale) {
+            Write-InvokeLog "Lock stale (${ageMin}min) — removendo e retentando" "WARN"
+            Remove-Item -LiteralPath $lockPath -Force -ErrorAction SilentlyContinue
+            try {
+                $lockStream = [System.IO.File]::Open(
+                    $lockPath,
+                    [System.IO.FileMode]::CreateNew,
+                    [System.IO.FileAccess]::Write,
+                    [System.IO.FileShare]::None
+                )
+            }
+            catch {
+                Write-InvokeLog "Idempotente: lock concorrente key=$invokeKey" 
+                exit 0
+            }
+        }
+        else {
+            Write-InvokeLog "Idempotente: lock concorrente key=$invokeKey ($($_.Exception.Message))"
+            exit 0
+        }
+    }
+}
+
+# Marca in_progress imediatamente após lock (antes de auth demorada)
+if (-not $DryRun) {
+    $last = Read-LastInvoke
+    $last.processed[$invokeKey] = [ordered]@{
+        at        = (Get-Date).ToUniversalTime().ToString("o")
+        result    = "in_progress"
+        exit_code = $null
+        codex     = $null
+    }
+    $last.last_id = $id
+    $last.last_key = $invokeKey
+    Save-LastInvoke -State $last
 }
 
 $codex = Find-CodexExe
 if ([string]::IsNullOrWhiteSpace($codex)) {
     Write-InvokeLog "Codex CLI não encontrado no PATH. Instale: winget install OpenAI.Codex  OU  npm i -g @openai/codex" "ERROR"
     Write-InvokeLog "Fallback API cobrada: NÃO usar por padrão. Documentação: docs/handoff/orchestrator-gpt.md" "ERROR"
+    Release-InvokeGuard -Stream $lockStream -Path $lockPath -Key $invokeKey -ClearInProgress
     exit 3
 }
 Write-InvokeLog "Codex: $codex"
@@ -289,6 +466,7 @@ $auth = Test-CodexAuth -CodexPath $codex
 if (-not $auth.Ok) {
     Write-InvokeLog "Codex NÃO autenticado. Rode: codex login   Detalhe: $($auth.Detail)" "ERROR"
     Write-InvokeLog "Não inventando resposta GPT. Abortando." "ERROR"
+    Release-InvokeGuard -Stream $lockStream -Path $lockPath -Key $invokeKey -ClearInProgress
     exit 4
 }
 Write-InvokeLog "Auth OK: $($auth.Detail -replace '\s+', ' ')"
@@ -303,13 +481,26 @@ if (Test-Path -LiteralPath $ReadmePath) {
     $readmeSnippet = if ($rm.Length -gt 1800) { $rm.Substring(0, 1800) + "`n...[truncado]" } else { $rm }
 }
 
-$prompt = Build-HandoffPrompt -Id $id -EstadoText $estado.Text -ParaText $paraText -ReadmeSnippet $readmeSnippet
+$contLibPath = Join-Path $PSScriptRoot "lib\handoff-continuity.ps1"
+if (Test-Path -LiteralPath $contLibPath) { . $contLibPath }
+$isContinuityAdmin = $false
+if (Get-Command Test-IsContinuityAdminPara -ErrorAction SilentlyContinue) {
+    $isContinuityAdmin = Test-IsContinuityAdminPara -ParaText $paraText
+}
+if ($isContinuityAdmin) {
+    $prompt = Build-ContinuityAdminPrompt -Id $id -EstadoText $estado.Text -ParaText $paraText -ReadmeSnippet $readmeSnippet
+    Write-InvokeLog "Prompt modo CONTINUIDADE_ADMIN id=$id"
+}
+else {
+    $prompt = Build-HandoffPrompt -Id $id -EstadoText $estado.Text -ParaText $paraText -ReadmeSnippet $readmeSnippet
+}
 $promptPath = Join-Path $HistoricoDir "codex-prompt-$id.txt"
 Set-Content -LiteralPath $promptPath -Value $prompt -Encoding UTF8
 Write-InvokeLog "Prompt gravado: $promptPath ($($prompt.Length) chars)"
 
 if ($DryRun) {
     Write-InvokeLog "DryRun: não invoca Codex; não altera estado/do-gpt."
+    $last = Read-LastInvoke
     $last.processed[$invokeKey] = [ordered]@{
         at        = (Get-Date).ToUniversalTime().ToString("o")
         result    = "dry-run"
@@ -325,6 +516,7 @@ if ($DryRun) {
     $last.processed.Remove($invokeKey)
     Save-LastInvoke -State $last
     Write-InvokeLog "DryRun OK id=$id"
+    Release-InvokeGuard -Stream $lockStream -Path $lockPath
     exit 0
 }
 
@@ -420,8 +612,10 @@ proximo_responsavel: GPT
     catch {
         Write-InvokeLog "Falha ao reverter estado: $($_.Exception.Message)" "WARN"
     }
+    Release-InvokeGuard -Stream $lockStream -Path $lockPath
     exit $exitCode
 }
 
 Write-InvokeLog "Codex OK id=$id — conferir $DoGptPath e $EstadoPath"
+Release-InvokeGuard -Stream $lockStream -Path $lockPath
 exit 0

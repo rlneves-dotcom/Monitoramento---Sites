@@ -1,6 +1,8 @@
 # SPRINT-001 — Fundação do produto
 
-**Estado:** PROPOSTA para revisão conjunta. **Fase:** 1 (fundação); inclui fechamento das decisões técnicas pendentes da fase 0 na revisão. **Responsável de produto:** GPT. **Responsável técnico:** Cursor.
+**Estado:** CONCLUÍDA (aceite local em 05/12/2026). **Fase:** 1 (fundação). **Responsável de produto:** GPT. **Responsável técnico:** Cursor.
+
+**Aceite de produto:** entrega `bd223ae`, conforme [evidência da Sprint 001](11-evidencia-sprint-001.md), com A1–A8, QA e SegInfo aprovados pelo Cursor. Testes e build reportados aprovados. Dívida técnica registrada no controle de sprints; a próxima sprint será exclusivamente de saneamento, sem exposição pública.
 
 ## Objetivo
 

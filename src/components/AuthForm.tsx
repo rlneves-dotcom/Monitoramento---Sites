@@ -15,6 +15,8 @@ const initial: ActionResult = { ok: false };
 export function AuthForm({ mode, action }: AuthFormProps) {
   const [state, formAction] = useActionState(action, initial);
   const isLogin = mode === "login";
+  const errorId = "auth-error";
+  const hasError = Boolean(state.error);
 
   return (
     <form action={formAction} noValidate>
@@ -25,8 +27,8 @@ export function AuthForm({ mode, action }: AuthFormProps) {
           : "Use um e-mail e uma senha com pelo menos 8 caracteres."}
       </p>
 
-      {state.error ? (
-        <div className="alert alert-error" role="alert">
+      {hasError ? (
+        <div id={errorId} className="alert alert-error" role="alert">
           {state.error}
         </div>
       ) : null}
@@ -39,7 +41,8 @@ export function AuthForm({ mode, action }: AuthFormProps) {
           type="email"
           autoComplete="email"
           required
-          aria-describedby={state.error ? "auth-error" : undefined}
+          aria-invalid={hasError || undefined}
+          aria-describedby={hasError ? errorId : undefined}
         />
       </div>
 
@@ -52,13 +55,13 @@ export function AuthForm({ mode, action }: AuthFormProps) {
           autoComplete={isLogin ? "current-password" : "new-password"}
           required
           minLength={8}
+          aria-invalid={hasError || undefined}
+          aria-describedby={hasError ? errorId : undefined}
         />
         {!isLogin ? (
           <span className="hint">Mínimo de 8 caracteres.</span>
         ) : null}
       </div>
-
-      {state.error ? <span id="auth-error" className="sr-only">{state.error}</span> : null}
 
       <SubmitButton>{isLogin ? "Entrar" : "Criar conta"}</SubmitButton>
 

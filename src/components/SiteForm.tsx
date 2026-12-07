@@ -34,8 +34,8 @@ export function SiteForm({
     <form action={formAction} className="form-panel" noValidate>
       <h1>{isCreate ? "Adicionar site" : "Editar site"}</h1>
       <p className="lead">
-        Cadastre apenas sites que você tem autorização para gerenciar. Nenhuma
-        checagem de rede será iniciada nesta etapa.
+        Cadastre apenas sites que você tem autorização para gerenciar.{" "}
+        {MICROCOPY.validationNeeded}
       </p>
 
       {atLimit && isCreate ? (

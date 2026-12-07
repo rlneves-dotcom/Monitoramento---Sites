@@ -62,6 +62,12 @@ Sem Codex ou sem login, o orquestrador **aborta com instrução clara** e **não
 
 ---
 
+## Continuidade pós-aceite (SPRINT-010)
+
+Ao fechar um ciclo com `OK` elegível, o GPT (nesta invocação) segue `docs/handoff/continuidade-pos-aceite.md`: revisar `proxima-sprint-feature.md`, promover para novo handoff/ID se válido, ou registrar motivo e parar. Sem CreateAgent. Rascunho ≠ GO de execução.
+
+Wake Cursor: coalescência de `RESPONDIDO`+`AGUARDANDO_CURSOR` da mesma resposta (janela 3s, `source_file` complementar) em `wake-cursor-followup.ps1` após entrega confirmada; turnos distintos (GO vs aceite) permanecem separados (`signalLeaf` + janela).
+
 ## Fluxo AGUARDANDO_GPT
 
 1. Cursor (ou humano) grava `para-gpt.md` + `estado.md` = `AGUARDANDO_GPT` (atômico).

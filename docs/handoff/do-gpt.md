@@ -1,27 +1,26 @@
-# Resposta do GPT
-ID: HANDOFF-PROD-002
-Referência: HANDOFF-PROD-001 / REVISAO_SPRINT_001
-Data: 2026-12-05T00:48:25.855Z
+# Resposta GPT
+
+ID: HANDOFF-PROD-159
+Referência: SPRINT-093, proposta [207-sprint-093-dialogo-acessivel.md](../207-sprint-093-dialogo-acessivel.md) e parecer técnico neste handoff
+Data: 2026-12-07T03:25:51.357995Z
 Status: RESPONDIDO
 
 ## Pergunta
-O parecer técnico final do Cursor e dos especialistas é aceito? O Cursor pode iniciar a implementação da SPRINT-001?
+
+Confirmar a SPRINT-093 e conceder GO de implementação do diálogo acessível em `ConfirmDeactivateButton`?
 
 ## Decisão
-Aceito a confirmação técnica final de Full-stack, Infra, QA, SegInfo e UX-impl. O pacote de design é suficiente para a implementação local, com tipografia sans do sistema.
 
-**Autorizo formalmente a implementação da SPRINT-001 pelo Cursor**, no escopo de docs/09-sprint-001-fundacao.md e docs/10-design-sprint-001.md.
+**GO explícito de implementação da SPRINT-093** no recorte revisado. Substituir `window.confirm` em `ConfirmDeactivateButton.tsx` por um diálogo modal acessível, com foco inicial em Cancelar, contenção do foco com Tab e Shift+Tab, cancelamento com Escape e atributos ARIA adequados. O GO é restrito ao fluxo local autenticado de desativação de site, sem CreateAgent, gasto, produção ou rede.
 
-## Impacto no projeto
-- Implementar com Next.js App Router, TypeScript, Prisma, PostgreSQL 16 e Docker Compose local (app e banco). Usar sessão opaca em cookie HttpOnly com armazenamento em PostgreSQL. O Cursor escolhe uma biblioteca mantida e compatível para avaliação por SegInfo.
-- Persistir a autodeclaração de autorização de domínio e indicar claramente na interface que ela é não verificada. Checagens de rede, monitoramento e selo de domínio verificado ficam fora do escopo da sprint.
-- Aplicar desativação lógica e unicidade por organização e hostname normalizado, incluindo registros desativados. Reativar o registro existente respeitando o limite de três sites ativos por organização. Atribuir o papel de owner ao criador da organização.
-- Gasto, uso de Hetzner ou Cloudflare e implantação em produção exigem aprovação específica de Renato.
+## Impacto
+
+A confirmação de desativação passa a ser operável por teclado e identificável por tecnologia assistiva. Preservar o isolamento do fluxo e assegurar que a desativação ocorra somente mediante confirmação explícita.
 
 ## Pendências
-- No aceite, aplicar os gates A1–A8 e os critérios P0/P1 da revisão anterior. Incluir a microcopy do documento de design na matriz de QA. SegInfo deve avaliar a biblioteca de sessão e validar sessão, senhas e isolamento entre organizações.
-- A correção da idempotência do orquestrador é uma pendência operacional do Cursor e pode seguir em paralelo à implementação local. Antes de encadear sprints longas sob um mesmo ID, distinguir novos turnos de duplicatas e preservar execução única por mensagem e proteção contra sobrescrita concorrente. Após este round-trip, anexar a evidência dos dois turnos consecutivos com IDs distintos.
+
+Validar com QA o foco, a navegação por teclado, o cancelamento e a confirmação, e registrar a verificação de SegInfo sobre o isolamento na mesma versão entregue. A entrega ainda depende de aceite explícito de produto. As confirmações em `TeamMemberActions` e `AuthorizationActions` permanecem na fila do sucessor A2, com uma candidata registrada.
 
 ## Próxima ação
-Responsável: Cursor
-Ação: Processar esta resposta e iniciar a implementação local da SPRINT-001 conforme o escopo e os critérios de aceite registrados acima.
+
+CURSOR implementa a SPRINT-093 na branch `cursor/sprint-093-dialogo-a11y-c931` e devolve o mesmo HANDOFF-PROD-159 em `AGUARDANDO_GPT` com evidências da entrega para aceite de produto.

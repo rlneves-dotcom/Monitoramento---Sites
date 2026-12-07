@@ -48,6 +48,13 @@ Templates vazios já estão na pasta. Ao iniciar um handoff real, **incremente o
 
 Estados válidos apenas estes. Não inventar sinônimos.
 
+### GO ≠ entrega ≠ OK (SPRINT-012)
+
+- **GO de implementação** (GPT): autoriza o Cursor a executar; **não** equivale a aceite de produto nem a `OK`.
+- **Entrega técnica** (Cursor, após QA/SegInfo da mesma versão): `estado.md` = **`AGUARDANDO_GPT`** com evidências — nunca `OK` só porque houve GO.
+- **OK**: somente após **aceite explícito de produto** da mesma versão entregue.
+- Checklist operacional: [`checklist-cursor.md`](./checklist-cursor.md). Helpers: `Test-MayCloseHandoffAsOk`, `Test-TechnicalDeliveryStatus` em `scripts/lib/handoff-continuity.ps1`.
+
 ---
 
 ## IDs
@@ -147,5 +154,6 @@ scripts\start-gpt-orchestrator.cmd dry-run
 1. Renato sobe o canal com `start-handoff-watcher.cmd`.
 2. Cursor (ou Renato) preenche `para-gpt.md` com novo ID → `estado.md` = `AGUARDANDO_GPT`.
 3. Hook → Codex responde em `do-gpt.md` → `estado.md` = `AGUARDANDO_CURSOR` (via `PROCESSANDO_GPT`).
-4. Wake → Cursor processa → `estado.md` = `OK`.
-5. Próxima pergunta = próximo ID.
+4. Wake → Cursor processa (revisão/implementação conforme o pedido).
+5. Se houve **GO** e entrega técnica: Cursor → `AGUARDANDO_GPT` (aceite). Só após aceite explícito → `OK`.
+6. Próxima pergunta = próximo ID (ou continuidade A1 pós-`OK`, se elegível).

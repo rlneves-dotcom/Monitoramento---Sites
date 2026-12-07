@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { AppHeader } from "@/components/AppHeader";
+import { OrgAppHeader } from "@/components/OrgAppHeader";
 import { SiteForm } from "@/components/SiteForm";
 import { requireMembership } from "@/lib/org";
 import { getCurrentUser } from "@/lib/session";
@@ -27,8 +27,9 @@ export default async function NewSitePage({
 
   return (
     <>
-      <AppHeader
+      <OrgAppHeader
         email={user.email}
+        userId={user.id}
         organizationName={membership.organization.name}
         organizationId={orgId}
       />

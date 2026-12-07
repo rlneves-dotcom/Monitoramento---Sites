@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { hashPassword, validatePasswordStrength, verifyPassword } from "@/lib/password";
@@ -12,6 +13,11 @@ import {
   setSessionCookie,
 } from "@/lib/session";
 import { MICROCOPY } from "@/lib/sites";
+import {
+  isLoginRateLimited,
+  normalizeLoginEmail,
+  recordLoginAttempt,
+} from "@/lib/login-rate-limit";
 
 const credentialsSchema = z.object({
   email: z.string().email().max(254),
@@ -19,7 +25,18 @@ const credentialsSchema = z.object({
 });
 
 function normalizeEmail(email: string): string {
-  return email.trim().toLowerCase();
+  return normalizeLoginEmail(email);
+}
+
+async function readClientIp(): Promise<string | null> {
+  const h = await headers();
+  const forwarded = h.get("x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded.split(",")[0]?.trim();
+    if (first) return first.slice(0, 64);
+  }
+  const realIp = h.get("x-real-ip")?.trim();
+  return realIp ? realIp.slice(0, 64) : null;
 }
 
 export type ActionResult = {
@@ -73,15 +90,39 @@ export async function loginAction(
   }
 
   const email = normalizeEmail(parsed.data.email);
+  const ip = await readClientIp();
+
+  if (await isLoginRateLimited(email, ip)) {
+    return { ok: false, error: MICROCOPY.authError };
+  }
+
   const user = await prisma.user.findUnique({ where: { email } });
   if (!user) {
+    await recordLoginAttempt({
+      emailNormalized: email,
+      ip,
+      succeeded: false,
+    });
     return { ok: false, error: MICROCOPY.authError };
   }
 
   const valid = await verifyPassword(user.passwordHash, parsed.data.password);
   if (!valid) {
+    await recordLoginAttempt({
+      emailNormalized: email,
+      ip,
+      userId: user.id,
+      succeeded: false,
+    });
     return { ok: false, error: MICROCOPY.authError };
   }
+
+  await recordLoginAttempt({
+    emailNormalized: email,
+    ip,
+    userId: user.id,
+    succeeded: true,
+  });
 
   const token = await createSession(user.id);
   await setSessionCookie(token);

@@ -1,0 +1,20 @@
+# SPRINT-057 — Contagem de incidentes abertos no cabeçalho autenticado
+
+**Estado:** CONCLUÍDA (aceite GPT, HANDOFF-PROD-064 OK @ `9ad4b5c`).  
+**Handoff:** HANDOFF-PROD-064, após OK HANDOFF-PROD-063 / SPRINT-056.  
+**Referência:** evidência `128-evidencia-sprint-057.md`.
+
+## Objetivo
+
+Exibir no cabeçalho autenticado a contagem de incidentes abertos da organização ativa.
+
+## Escopo entregue
+
+- `countOpenIncidents` — `SiteIncident` com `OPEN|CONFIRMED`, membership; view OK|UNAVAILABLE.
+- Badge informativo após avisos (S044), sem link; zero em OK; `99+` com total no aria; UNAVAILABLE ≠ zero.
+- `OrgAppHeader` carrega avisos + incidentes em paralelo; `key={organizationId}`.
+
+## Fila ao encerrar
+
+- Candidatas: **4** (acima do limiar ≤3)
+- Sucessor condicional: busca por nome na lista (`proxima-sprint-feature.md` / backlog #1, sem GO)
