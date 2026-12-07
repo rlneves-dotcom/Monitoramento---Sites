@@ -77,7 +77,6 @@ export function AppLogImportPanel({
       <form
         action={importAppLogBatchAction.bind(null, organizationId, siteId)}
         style={{ marginTop: "0.75rem" }}
-        encType="multipart/form-data"
       >
         <label>
           {MICROCOPY_APP_LOG.paste}
