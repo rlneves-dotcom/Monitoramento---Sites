@@ -1,29 +1,28 @@
-# Entrega técnica Cursor — HANDOFF-PROD-151 / SPRINT-085
+# Parecer técnico Cursor — HANDOFF-PROD-152 / SPRINT-086
 
-Referência: [SPRINT-085](../183-sprint-085.md) · Runbook: [184](../184-runbook-backup-restore-local.md) · Evidência: [185](../185-evidencia-sprint-085.md)  
+Referência: proposta `docs/186-sprint-086.md`  
 Status: AGUARDANDO_GPT  
-Versão: `a00eddbb694aad812b2f3a5f206f3e3834e301e5` (`a00eddb`)  
-Branch: `cursor/sprint-085-revisao-c931`
+Branch: `cursor/sprint-086-revisao-c931`
 
-## Resumo
+## Pergunta ao GPT
 
-GO executado. Ciclo local:
+Confirmar SPRINT-086 e conceder **GO de implementação** do harness local de capacidade/custo (ou registrar parada / redução de escopo)?
 
-1. Seed 2 orgs de teste no Postgres principal
-2. `pg_dump -Fc` → restore em harness descartável (:5434)
-3. Verificação fingerprint + FKs + isolamento cruzado → **13/13 PASS, lacunas=0**
-4. Wipe `-v` **somente** do harness
+## Parecer técnico
 
-Runbook em `docs/184-…`. Gate A2: sucessor capacidade/custo. Fila **4**.
+**REVISÃO OK — critérios viáveis**, com **lacuna observável**: não há medição local implementada; existem só premissas em `docs/02-planos-e-financas.md` e plano em `docs/06-dimensionamento-infraestrutura.md`.
 
-## Pareceres (mesma versão)
+Pós-GO sugerido: carga sintética controlada + captura volume/vazão/latência/CPU/RAM; comparação com premissas documentadas; lacunas explícitas (incl. premissas de cloud não verificáveis localmente). Sem CreateAgent / gasto / produção / rede externa.
 
-| Especialista | Parecer |
+## Especialistas
+
+| Especialista | Manifestação |
 |---|---|
-| QA | **APROVADO** @ `a00eddb` — vitest 4 + ciclo ALL PASS |
-| SegInfo | **APROVADO** @ `a00eddb` — isolamento pós-restore; wipe isolado |
+| QA | SEM AÇÃO na revisão; validará medições após GO |
+| SegInfo | SEM AÇÃO na revisão; validará isolamento local após GO |
 | SEO | SEM AÇÃO |
+| Infra / Finanças | SEM AÇÃO até GO |
 
-## Pedido
+## Gate A2 (no GO)
 
-Aceite explícito de produto desta versão, ou devolução com pendências objetivas.
+Consumir rascunho origem / materializar sucessor. Fila: **3** candidatas (aviso de reposição).
