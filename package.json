@@ -12,6 +12,8 @@
     "db:migrate:dev": "prisma migrate dev",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
+    "db:backup-restore:seed": "tsx scripts/local-backup-restore/seed-two-orgs.ts",
+    "db:backup-restore:cycle": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/local-backup-restore/run-cycle.ps1",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit"

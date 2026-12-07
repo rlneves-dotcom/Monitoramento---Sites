@@ -1,15 +1,15 @@
-# Rascunho — recuperação e continuidade de dados
+# Rascunho — capacidade e custo local
 
-## Proposta (sucessora A2 após GO SPRINT-084)
+## Proposta (sucessora A2 após GO SPRINT-085)
 
-**Problema e público.** Operadores precisam validar backup/restauração local com dados de teste, integridade e isolamento, sem infraestrutura externa.
+**Problema e público.** Operadores e produto precisam medir consumo e desempenho local com registros sintéticos e carga controlada, comparando premissas financeiras sem infra externa.
 
-**Objetivo.** Exercitar procedimentos locais de backup e restauração e confirmar que o isolamento por organização se mantém após o restore.
+**Objetivo.** Obter medições locais de capacidade/custo a partir do próprio sistema.
 
-**Escopo.** Dados de teste locais; sem rede, gasto ou deploy.
+**Escopo.** Carga controlada e registros sintéticos locais; sem rede, gasto ou deploy.
 
-**Critérios de aceite propostos.** Restore recupera estado esperado; integridade verificável; isolamento preservado; lacunas registradas.
+**Critérios de aceite propostos.** Métricas observáveis; comparação com premissas; lacunas registradas; isolamento preservado.
 
-Origem (jornada integrada MVP): consumida como SPRINT-084 (HANDOFF-PROD-150 GO). Este arquivo é a candidata sucessora A2.
+Origem (backup/restore): consumida como SPRINT-085 (HANDOFF-PROD-151 GO). Este arquivo é a candidata sucessora A2.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.

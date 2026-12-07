@@ -45,3 +45,7 @@ next-env.d.ts
 # prisma
 prisma/*.db
 prisma/*.db-journal
+
+# SPRINT-085 local dumps (reports JSON may be committed selectively)
+artifacts/local-backups/*.dump
+artifacts/local-backups/*.tmp

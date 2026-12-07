@@ -1,0 +1,80 @@
+{
+  "summary": "dump=OK; restore=OK; checks=13/13; lacunas=0",
+  "expectedOrgs": [
+    "Backup Restore Org A",
+    "Backup Restore Org B"
+  ],
+  "actualOrgs": [
+    "Backup Restore Org A",
+    "Backup Restore Org B"
+  ],
+  "checks": [
+    {
+      "id": "org-sites:Backup Restore Org A",
+      "pass": true,
+      "detail": "Sites 1/1 em \"Backup Restore Org A\"."
+    },
+    {
+      "id": "org-memberships:Backup Restore Org A",
+      "pass": true,
+      "detail": "Memberships 1/1 em \"Backup Restore Org A\"."
+    },
+    {
+      "id": "org-hosts:Backup Restore Org A",
+      "pass": true,
+      "detail": "Hostnames de teste presentes em \"Backup Restore Org A\"."
+    },
+    {
+      "id": "org-sites:Backup Restore Org B",
+      "pass": true,
+      "detail": "Sites 1/1 em \"Backup Restore Org B\"."
+    },
+    {
+      "id": "org-memberships:Backup Restore Org B",
+      "pass": true,
+      "detail": "Memberships 1/1 em \"Backup Restore Org B\"."
+    },
+    {
+      "id": "org-hosts:Backup Restore Org B",
+      "pass": true,
+      "detail": "Hostnames de teste presentes em \"Backup Restore Org B\"."
+    },
+    {
+      "id": "totals-orgs-min",
+      "pass": true,
+      "detail": "Orgs no restore: 2 (mín. seed 2)."
+    },
+    {
+      "id": "integrity-orphan-sites",
+      "pass": true,
+      "detail": "Sites órfãos: 0"
+    },
+    {
+      "id": "integrity-orphan-memberships",
+      "pass": true,
+      "detail": "Memberships órfãs: 0"
+    },
+    {
+      "id": "integrity-site-org-fk",
+      "pass": true,
+      "detail": "Sites com org válida: 2/2"
+    },
+    {
+      "id": "isolation-a-excludes-b",
+      "pass": true,
+      "detail": "Org A não inclui membership de B."
+    },
+    {
+      "id": "isolation-b-excludes-a",
+      "pass": true,
+      "detail": "Org B não inclui membership de A."
+    },
+    {
+      "id": "isolation-hosts-scoped",
+      "pass": true,
+      "detail": "Hostnames de teste são por organização (unique composto org+host)."
+    }
+  ],
+  "lacunas": [],
+  "pass": true
+}
