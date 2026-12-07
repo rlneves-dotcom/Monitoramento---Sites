@@ -2,10 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import {
-  MICROCOPY_INCIDENT_NOTES,
-  createIncidentManualNote,
-} from "@/lib/incident-manual-notes";
+import { createIncidentManualNote } from "@/lib/incident-manual-notes";
 import { getCurrentUser } from "@/lib/session";
 import { MICROCOPY } from "@/lib/sites";
 
@@ -57,9 +54,4 @@ export async function createIncidentManualNoteAction(
       `/org/${organizationId}/sites/${siteId}?err=${encodeURIComponent(msg)}&incident=${encodeURIComponent(incidentId)}`,
     );
   }
-}
-
-export function incidentNoteFlash(ok: string | undefined): string | null {
-  if (ok === "incident_note_recorded") return MICROCOPY_INCIDENT_NOTES.recordedOk;
-  return null;
 }

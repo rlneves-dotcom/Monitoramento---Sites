@@ -2,10 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import {
-  MICROCOPY_PILOT,
-  recordPilotHumanVerdict,
-} from "@/lib/pilot-validation";
+import { recordPilotHumanVerdict } from "@/lib/pilot-validation";
 import { getCurrentUser } from "@/lib/session";
 import { MICROCOPY } from "@/lib/sites";
 
@@ -57,10 +54,4 @@ export async function recordPilotHumanVerdictAction(
       `/org/${organizationId}/sites/${siteId}?err=${encodeURIComponent(msg)}`,
     );
   }
-}
-
-/** Mensagem de flash para ok=pilot_verdict_recorded */
-export function pilotVerdictFlash(ok: string | undefined): string | null {
-  if (ok === "pilot_verdict_recorded") return MICROCOPY_PILOT.recordedOk;
-  return null;
 }

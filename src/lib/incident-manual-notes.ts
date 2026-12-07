@@ -73,6 +73,12 @@ export function formatIncidentNoteAt(at: Date): string {
   })} (${MICROCOPY_INCIDENT_NOTES.tzLabel})`;
 }
 
+/** Flash de UI para `?ok=incident_note_recorded` (fora de `"use server"`). */
+export function incidentNoteFlash(ok: string | undefined): string | null {
+  if (ok === "incident_note_recorded") return MICROCOPY_INCIDENT_NOTES.recordedOk;
+  return null;
+}
+
 async function requireIncidentInScope(
   organizationId: string,
   siteId: string,

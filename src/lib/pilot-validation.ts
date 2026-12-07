@@ -115,6 +115,12 @@ export function normalizePilotVerdictNote(raw: string): string | null {
   return trimmed;
 }
 
+/** Flash de UI para `?ok=pilot_verdict_recorded` (fora de `"use server"`). */
+export function pilotVerdictFlash(ok: string | undefined): string | null {
+  if (ok === "pilot_verdict_recorded") return MICROCOPY_PILOT.recordedOk;
+  return null;
+}
+
 export function formatPilotVerdictAt(at: Date): string {
   return `${at.toLocaleString("pt-BR", {
     timeZone: PILOT_VERDICT_TZ,

@@ -33,7 +33,7 @@ import {
   isAvisosSiteReturnRequest,
   siteAlertMuteFlash,
 } from "@/lib/alerts";
-import { incidentNoteFlash } from "@/lib/incident-manual-notes-actions";
+import { incidentNoteFlash } from "@/lib/incident-manual-notes";
 import { MaintenanceRecommendationPanel } from "@/components/MaintenanceRecommendationPanel";
 import { MaintenanceWindowsPanel } from "@/components/MaintenanceWindowsPanel";
 import { RecoveryHistoryPanel } from "@/components/RecoveryHistoryPanel";
