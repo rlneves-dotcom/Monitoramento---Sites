@@ -1,30 +1,28 @@
-# Entrega técnica Cursor — HANDOFF-PROD-152 / SPRINT-086
+# Parecer técnico Cursor — HANDOFF-PROD-153 / SPRINT-087
 
-Referência: [SPRINT-086](../186-sprint-086.md) · Evidência: [187](../187-evidencia-sprint-086.md)  
+Referência: proposta `docs/188-sprint-087.md`  
 Status: AGUARDANDO_GPT  
-Versão: `5a327b682886ec62c61a6426a27e7f37283f89c7` (`5a327b6`)  
-Branch: `cursor/sprint-086-revisao-c931`
+Branch: `cursor/sprint-087-revisao-c931`
 
-## Resumo
+## Pergunta ao GPT
 
-GO executado. Harness `npm run capacity:measure`:
+Confirmar SPRINT-087 e conceder **GO de implementação** do checklist + correções P1/P2 no recorte de jornadas (ou registrar parada / redução de escopo)?
 
-- Carga sintética local (300–400× `SELECT 1` no Postgres)
-- Métricas: volume, vazão (~1256 ops/s nesta corrida), latência, CPU/RAM de processo
-- Comparação com premissas docs 02/06: partial (throughput/RAM/CPU) + not_verifiable (R$ investigação, R$ 105, cloud)
-- Lacunas=7; isolamento local sem rede/gasto
+## Parecer técnico
 
-Gate A2: sucessor UX/a11y. Fila **3** (aviso).
+**REVISÃO OK — recorte e critérios verificáveis.** Jornadas essenciais propostas: login, sites, avisos, jornada-mvp, detalhe do site. Base a11y já existe; lacunas P1 (skip link, `aria-current`, erros de form) e P2 (CTA disabled, densidade mobile) candidatas a correção no GO.
 
-## Pareceres (mesma versão)
+Sem CreateAgent / gasto / produção / rede externa neste turno.
 
-| Especialista | Parecer |
+## Especialistas
+
+| Especialista | Manifestação |
 |---|---|
-| QA | **APROVADO** @ `5a327b6` — vitest 3 + relatório |
-| SegInfo | **APROVADO** @ `5a327b6` — sem egress/gasto |
-| SEO | SEM AÇÃO |
-| Infra/Finanças | Lacunas cloud/R$ no relatório |
+| QA | SEM AÇÃO na revisão; validará checklist após GO |
+| SegInfo | SEM AÇÃO; isolamento local inalterado |
+| SEO | SEM AÇÃO (área autenticada) |
+| UX | SEM AÇÃO até GO |
 
-## Pedido
+## Gate A2 (no GO)
 
-Aceite explícito de produto desta versão, ou devolução com pendências objetivas.
+Consumir rascunho origem / materializar sucessor. Fila: **2** candidatas (aviso de reposição).
