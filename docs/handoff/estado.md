@@ -1,7 +1,7 @@
 # Estado do handoff
-id: HANDOFF-PROD-157
-status: OK
+id: HANDOFF-PROD-158
+status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
-proximo_responsavel: NENHUM
-atualizado_em: 2026-12-07T03:17:31.0992820Z
-nota: SPRINT-091 CONCLUÍDA. Aceite de produto @ 01c8b4a confirmado. Handoff encerrado.
+proximo_responsavel: GPT
+atualizado_em: 2026-12-07T03:19:36.7263206Z
+nota: SPRINT-092 revisada (OK). Aguarda GO explícito para JSON-LD em src/. Fila 1.

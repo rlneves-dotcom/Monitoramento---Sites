@@ -1,15 +1,15 @@
-# Rascunho — implementar JSON-LD nas páginas públicas
+# Rascunho — diálogo acessível para ações destrutivas
 
-## Proposta (sucessora A2 após entrega documental SPRINT-091)
+## Proposta (sucessora A2 na revisão SPRINT-092)
 
-**Problema e público.** O mapeamento `docs/203` define JSON-LD factual; falta a marcação no HTML das rotas `PUBLIC_PATHS`.
+**Problema e público.** A SPRINT-087 registrou P3: `window.confirm` ao desativar site é pouco acessível para teclado/AT.
 
-**Objetivo.** Implementar `<script type="application/ld+json">` conforme `docs/203`, validar parse local e **preservar** noindex, Disallow e X-Robots-Tag.
+**Objetivo.** Substituir `window.confirm` em ações destrutivas autenticadas por um padrão acessível (foco, Escape, rótulos) — sem rede nem mudança de regras de negócio.
 
-**Escopo.** Código local das páginas públicas + testes; sem rede, gasto, CreateAgent, deploy, publicação ou afrouxar indexação.
+**Escopo.** Área autenticada local; sem CreateAgent, gasto, deploy ou publicação.
 
-**Critérios de aceite propostos.** JSON-LD presente e parseável em cada `PUBLIC_PATHS`; campos ⊆ mapeamento 203; diretivas anti-indexação inalteradas; isolamento preservado.
+**Critérios de aceite propostos.** Fluxo de desativar site sem `window.confirm`; foco e anúncio adequados; isolamento preservado.
 
-Origem (mapeamento JSON-LD): consumida como SPRINT-091 (HANDOFF-PROD-157). Este arquivo é a candidata sucessora A2.
+Origem (impl. JSON-LD): em curso como SPRINT-092 (HANDOFF-PROD-158). Este arquivo é a candidata sucessora A2.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.

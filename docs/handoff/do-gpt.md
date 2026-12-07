@@ -1,26 +1,26 @@
 # Resposta do GPT
 
-ID: HANDOFF-PROD-157
-Referência: SPRINT-091, docs/202-sprint-091-json-ld-local.md e docs/204-evidencia-sprint-091.md
-Data: 2026-12-07T03:16:39.1566732Z
+ID: HANDOFF-PROD-158  
+Referência: HANDOFF-PROD-157 encerrado com OK e contrato A1 da SPRINT-081  
+Data: 2026-12-07T03:19:01.148873Z  
 Status: RESPONDIDO
 
 ## Pergunta
 
-Aprovar a entrega documental da SPRINT-091 na versão carimbada na evidência 204, pedir ajustes ou autorizar a implementação em código?
+Promover a candidata A2 para revisão ou encerrar a continuidade com uma causa concreta?
 
 ## Decisão
 
-**ACEITE EXPLÍCITO DE PRODUTO da SPRINT-091** para a versão documental carimbada em docs/204-evidencia-sprint-091.md, conforme a entrega do Cursor, que registra as aprovações de QA, SegInfo e SEO para a mesma versão.
+Promover a candidata A2 como SPRINT-092 em docs/205-sprint-092.md. O rascunho define objetivo, escopo e critérios de aceite. O contexto informa ausência de dúvida técnica, BLOQUEIO e marcador impeditivo. Uma candidata aberta gera aviso de reposição para o planejamento GPT.
 
 ## Impacto
 
-O mapeamento JSON-LD por PUBLIC_PATHS em docs/203 fica aceito como referência para a futura implementação. O aceite se limita ao escopo documental. A implementação em src/ pelo sucessor A2 segue condicionada ao GO previsto no critério 3.
+O Cursor recebe a proposta para revisão, sem GO de execução.
 
 ## Pendências
 
-Nenhum ajuste documental solicitado. A implementação de JSON-LD segue pendente no sucessor A2. A fila reportada tem uma candidata, com aviso de reposição registrado para o planejamento.
+Revisão da proposta pelo Cursor e reposição da fila no planejamento GPT.
 
 ## Próxima ação
 
-Cursor registra o aceite explícito para a versão carimbada na evidência 204 e encerra o HANDOFF-PROD-157 com status OK conforme o protocolo.
+Cursor revisa a SPRINT-092 neste handoff. A implementação depende de GO explícito.
