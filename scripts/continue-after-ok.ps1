@@ -143,6 +143,30 @@ if (Test-DraftBlocksContinuity -DraftText $draft) {
     exit 0
 }
 
+# SPRINT-081: limiar de fila NÃO veta continuidade; só avisa reposição no contexto.
+$queueCount = Get-BacklogOpenCandidateCount -ProjectRoot $ProjectRoot
+if (Test-QueueThresholdIsVeto -CandidateCount $queueCount) {
+    Write-ContLog "Skip: limiar tratado como veto (não deveria ocorrer)" "ERROR"
+    Save-ContResult -Result "SKIP_LIMIAR_VETO_BUG" -Detail "count=$queueCount"
+    exit 0
+}
+
+# SPRINT-081: OK/ERRO administrativo sem sprint NÃO reabre A1 (evita loop 088–145).
+# Próximo A1 só após OK de produto real (do-gpt com aceite/promoção), não após parada admin.
+$DoGptPath = Join-Path $HandoffDir "do-gpt.md"
+$doGptText = ""
+if (Test-Path -LiteralPath $DoGptPath) {
+    $doGptText = Get-Content -LiteralPath $DoGptPath -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+}
+$preCtx = Get-ContinuityAdminContext -ProjectRoot $ProjectRoot
+if (Test-DoGptIsAdminStopWithoutSprint -DoGptText $doGptText) {
+    $fp = Get-AdminStopFingerprint -DraftText $draft -DebtStatus $preCtx.DebtStatus -BlockStatus $preCtx.BlockStatus
+    Save-AdminStopFingerprint -ProjectRoot $ProjectRoot -Fingerprint $fp -ClosedId $id -Detail "admin stop; A1 nao reabre"
+    Write-ContLog "Skip: parada administrativa sem sprint — nao reabrir A1 (SPRINT-081) fingerprint=$fp" "WARN"
+    Save-ContResult -Result "SKIP_PARADA_ADMIN" -Detail $fp
+    exit 0
+}
+
 # Novo ciclo = novo ID HANDOFF-* (parsers de invoke/watch rejeitam CONTINUIDADE-*)
 $nextId = Get-NextHandoffId -ClosedId $id
 if (-not (Test-HandoffIdFormat -Id $nextId)) {
@@ -174,17 +198,19 @@ proximo_responsavel: GPT
 ## Pedido
 Sprint anterior ``$id`` encerrou com OK. Sem Renato no chat. Ciclo de continuidade = este ID ``$nextId`` (não abrir outro HANDOFF).
 
-Contrato administrativo (A1):
-1. Avaliar o contexto mínimo embutido abaixo (rascunho, dívida/bloqueio, evidência).
-2. Se elegível: atribuir número de sprint de produto (sugestão SPRINT-$(($ctx.NextSprintNum).ToString('000'))) e prefixo documental livre ≥ $($ctx.NextDocHint) (não reutilizar prefixos de evidência), materializar **apenas** ``docs/NN-sprint-….md`` (proposta), responder neste mesmo ID com ``do-gpt.md`` = proposta de revisão e ``estado.md`` = AGUARDANDO_CURSOR.
-3. Se inválido/bloqueado: justificar em ``do-gpt.md`` e ``estado.md`` = OK (ou ERRO), sem materializar sprint.
-4. Rascunho ≠ GO de execução. Sem CreateAgent, sem editar código de produto, sem gasto, wake 60 min intacto.
+Contrato administrativo (A1) — SPRINT-081:
+1. Avaliar o contexto mínimo embutido abaixo (rascunho, dívida/bloqueio, evidência, fila).
+2. Se elegível (rascunho válido + sem dívida/bloqueio reais): atribuir número de sprint de produto (sugestão SPRINT-$(($ctx.NextSprintNum).ToString('000'))) e prefixo documental livre ≥ $($ctx.NextDocHint) (não reutilizar prefixos de evidência), materializar **apenas** ``docs/NN-sprint-….md`` (proposta), responder neste mesmo ID com ``do-gpt.md`` = proposta de revisão e ``estado.md`` = AGUARDANDO_CURSOR.
+3. Limiar de três candidatas = **aviso de reposição** (planejamento GPT), **não veto**. Fila baixa com candidata/rascunho elegível → promover. Não exigir autorização humana ("Marco Renato") só por causa do limiar.
+4. Bloqueio real (sem candidata legítima, dívida bloqueante, BLOQUEIO, marcador de rascunho): uma única parada com causa concreta em ``do-gpt.md`` e ``estado.md`` = OK. Reservar ``ERRO`` a falha de protocolo/execução. Não repetir a mesma avaliação idêntica.
+5. Rascunho ≠ GO de execução. Sem CreateAgent, sem editar código de produto, sem gasto, wake 60 min intacto.
 
 ## Contexto mínimo verificável
 - BLOQUEIO handoff: $($ctx.BlockStatus)
 - Dívida técnica: $($ctx.DebtStatus)
 - Evidência recente: $($ctx.EvidenceHint)
 - Rascunho bloqueado pelo marcador: $($ctx.DraftBlocked)
+- Candidatas abertas na fila: $queueCount (limiar ≤3 = aviso de reposição, não veto)
 
 ### Rascunho (docs/proxima-sprint-feature.md)
 $($ctx.DraftSnippet)

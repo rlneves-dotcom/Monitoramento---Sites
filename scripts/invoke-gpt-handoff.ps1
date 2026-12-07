@@ -275,12 +275,13 @@ Você é o GPT de produto no canal handoff local do projeto Monitoramento - Site
 
 Tarefa: CONTINUIDADE ADMINISTRATIVA (modo CONTINUIDADE_ADMIN) no ID ${Id} — promover proposta de revisão ou justificar parada.
 
-Regras obrigatórias (contrato A1 — distinto do handoff genérico):
-1) Use o contexto mínimo já embutido em para-gpt.md (rascunho, dívida/bloqueio, evidência). Não explore o repositório além do permitido abaixo.
+Regras obrigatórias (contrato A1 — SPRINT-081; distinto do handoff genérico):
+1) Use o contexto mínimo já embutido em para-gpt.md (rascunho, dívida/bloqueio, evidência, fila). Não explore o repositório além do permitido abaixo.
 2) Escreva docs/handoff/do-gpt.md (template: ID, Referência, Data, Status RESPONDIDO, Pergunta, Decisão, Impacto, Pendências, Próxima ação).
 3) Transição de estado autorizada neste ID ${Id}:
-   - Elegível: materializar UMA proposta ``docs/NN-sprint-….md`` (somente documentação de sprint; sem código de produto) e atualizar estado.md → AGUARDANDO_CURSOR (ultimo_autor GPT, proximo_responsavel CURSOR, atualizado_em ISO UTC).
-   - Bloqueado/inválido: NÃO materializar sprint; estado.md → OK (ou ERRO com relatório).
+   - Elegível (rascunho válido + sem dívida/bloqueio reais): materializar UMA proposta ``docs/NN-sprint-….md`` (somente documentação de sprint; sem código de produto) e atualizar estado.md → AGUARDANDO_CURSOR (ultimo_autor GPT, proximo_responsavel CURSOR, atualizado_em ISO UTC).
+   - Limiar de três candidatas = aviso de reposição, NÃO veto. Fila baixa com rascunho elegível → promover. Não exigir "Marco Renato"/autorização humana só pelo limiar.
+   - Bloqueio real (sem candidata legítima, dívida, BLOQUEIO, marcador de rascunho): NÃO materializar sprint; estado.md → OK com causa concreta. ERRO só para falha de protocolo/execução. Não repetir avaliação idêntica.
 4) Gravação atômica (.tmp + rename). Ordem: sprint doc (se houver) → do-gpt.md → estado.md.
 5) Não inicie outro HANDOFF. Não reutilize ID antigo. Responda só ${Id}.
 6) Rascunho ≠ GO de execução. Sem CreateAgent, sem deploy, sem editar src/, sem ampliar permissões, sem gasto extra.

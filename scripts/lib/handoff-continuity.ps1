@@ -83,6 +83,132 @@ function Test-IsContinuityAdminPara {
     return [bool]($ParaText -match '(?im)modo:\s*CONTINUIDADE_ADMIN|Continuidade pós-aceite \(A1\)')
 }
 
+function Test-QueueThresholdIsVeto {
+    <#
+    .SYNOPSIS
+      SPRINT-081: limiar de três candidatas NÃO é veto de promoção A1.
+      Sempre $false — a contagem só dispara reposição de planejamento pelo GPT.
+    #>
+    param([int]$CandidateCount = 0)
+    return $false
+}
+
+function Get-BacklogOpenCandidateCount {
+    <#
+    .SYNOPSIS
+      Conta linhas de candidatas abertas em docs/backlog-candidatas-feature.md
+      (ordem numérica 1..N na tabela "Fila atual"). Concluídas (—) não entram.
+    #>
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$ProjectRoot
+    )
+    $path = Join-Path $ProjectRoot "docs\backlog-candidatas-feature.md"
+    if (-not (Test-Path -LiteralPath $path)) { return 0 }
+    $raw = Get-Content -LiteralPath $path -Raw -Encoding UTF8
+    $n = 0
+    foreach ($line in ($raw -split "`r?`n")) {
+        if ($line -match '^\|\s*(\d+)\s*\|') { $n++ }
+    }
+    return $n
+}
+
+function Test-DoGptIsAdminStopWithoutSprint {
+    <#
+    .SYNOPSIS
+      Detecta encerramento administrativo A1 sem materializar sprint
+      (OK/ERRO justificado; não promoção). Aceite de produto real NÃO conta.
+    #>
+    param([string]$DoGptText)
+    if ([string]::IsNullOrWhiteSpace($DoGptText)) { return $false }
+    # Aceite de produto da sprint entregue → continuidade A1 deve seguir
+    if ($DoGptText -match '(?i)aceite\s+(expl[ií]cito|de\s+produto)|APROVADO.*mesma\s+vers[aã]o') {
+        return $false
+    }
+    # Proposta materializada / GO neste ciclo → não é parada admin
+    if ($DoGptText -match '(?i)(SPRINT-\d{3}\s+ACORDADA|GO\s+de\s+implementa|docs/\d+-sprint-\d{3})') {
+        return $false
+    }
+    return [bool]($DoGptText -match '(?i)OK\s+administrativ|parada\s+(justificada|administrativ)|Encerrar\s+(a\s+)?(continuidade|ciclo|avalia)|n[aã]o\s+promov|adiar\s+a\s+promo|Marco\s+Renato|sem\s+documento\s+de\s+sprint|fila\s+(tem\s+)?tr[eê]s\s+candidat')
+}
+
+function Get-AdminStopFingerprint {
+    <#
+    .SYNOPSIS
+      Impressão estável do contexto de parada A1 (rascunho + dívida/bloqueio).
+      Mudança no rascunho/dívida/bloqueio libera nova avaliação.
+    #>
+    param(
+        [string]$DraftText,
+        [string]$DebtStatus,
+        [string]$BlockStatus,
+        [string]$StopKind = "ADMIN_STOP"
+    )
+    $normDraft = ""
+    if (-not [string]::IsNullOrWhiteSpace($DraftText)) {
+        $normDraft = (($DraftText -replace '\s+', ' ').Trim().ToLowerInvariant())
+        if ($normDraft.Length -gt 1200) { $normDraft = $normDraft.Substring(0, 1200) }
+    }
+    $payload = "{0}|{1}|{2}|{3}" -f $StopKind, $DebtStatus, $BlockStatus, $normDraft
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $bytes = [System.Text.Encoding]::UTF8.GetBytes($payload)
+        $hash = $sha.ComputeHash($bytes)
+        return ([BitConverter]::ToString($hash) -replace '-', '').ToLowerInvariant()
+    }
+    finally {
+        $sha.Dispose()
+    }
+}
+
+function Test-IdenticalAdminStop {
+    <#
+    .SYNOPSIS
+      True se a impressão atual coincide com wake/last-admin-stop.json
+      (SPRINT-081: não reabrir avaliação idêntica).
+    #>
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$ProjectRoot,
+        [Parameter(Mandatory = $true)]
+        [string]$Fingerprint
+    )
+    $path = Join-Path $ProjectRoot "docs\handoff\wake\last-admin-stop.json"
+    if (-not (Test-Path -LiteralPath $path)) { return $false }
+    try {
+        $prev = Get-Content -LiteralPath $path -Raw -Encoding UTF8 | ConvertFrom-Json
+        return (([string]$prev.fingerprint).ToLowerInvariant() -eq $Fingerprint.ToLowerInvariant())
+    }
+    catch {
+        return $false
+    }
+}
+
+function Save-AdminStopFingerprint {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$ProjectRoot,
+        [Parameter(Mandatory = $true)]
+        [string]$Fingerprint,
+        [string]$ClosedId = "",
+        [string]$Detail = ""
+    )
+    $wakeDir = Join-Path $ProjectRoot "docs\handoff\wake"
+    if (-not (Test-Path -LiteralPath $wakeDir)) {
+        New-Item -ItemType Directory -Force -Path $wakeDir | Out-Null
+    }
+    $path = Join-Path $wakeDir "last-admin-stop.json"
+    $obj = [ordered]@{
+        fingerprint = $Fingerprint
+        closedId    = $ClosedId
+        detail      = $Detail
+        at          = (Get-Date).ToUniversalTime().ToString("o")
+    }
+    $tmp = "$path.tmp"
+    Set-Content -LiteralPath $tmp -Value ($obj | ConvertTo-Json -Compress) -Encoding UTF8
+    Move-Item -LiteralPath $tmp -Destination $path -Force
+}
+
 function Get-ContinuityAdminContext {
     <#
     .SYNOPSIS

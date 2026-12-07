@@ -11,6 +11,7 @@ Disparo automático: quando o watcher vê `status=OK`, o hook chama `scripts/con
 3. Sem `docs/divida-tecnica-aberta.md` marcando dívida que bloqueia feature.
 4. Existe `docs/proxima-sprint-feature.md` **elegível** (ver marcadores abaixo).
 5. Idempotência: `wake/last-continuity.json` evita reprocessar o mesmo ID OK.
+6. **SPRINT-081:** se `do-gpt.md` do OK for **parada administrativa sem sprint** (não aceite de produto), `continue-after-ok.ps1` grava `wake/last-admin-stop.json` e **não reabre** A1 (`SKIP_PARADA_ADMIN`). Limiar de três candidatas **não** veta promoção.
 
 ## Marcadores de rascunho (`proxima-sprint-feature.md`)
 
@@ -27,9 +28,10 @@ Disparo automático: quando o watcher vê `status=OK`, o hook chama `scripts/con
 ## Contrato do GPT (CONTINUIDADE_ADMIN)
 
 1. Usa o contexto embutido em `para-gpt.md`.
-2. Se elegível: materializa **apenas** `docs/NN-sprint-….md` e responde **neste mesmo ID** com `AGUARDANDO_CURSOR`.
-3. Se inválido/bloqueado: justifica e encerra `OK`/`ERRO` sem materializar sprint.
-4. Sem novo HANDOFF paralelo; rascunho ≠ GO; sem CreateAgent / `src/` / gasto.
+2. Se elegível (rascunho válido + sem dívida/bloqueio reais): materializa **apenas** `docs/NN-sprint-….md` e responde **neste mesmo ID** com `AGUARDANDO_CURSOR`.
+3. Limiar de três candidatas = **aviso de reposição**, não veto. Fila baixa com rascunho elegível → promover. Não exigir autorização humana só pelo limiar.
+4. Bloqueio real: justifica e encerra `OK` com causa concreta (sem materializar sprint). `ERRO` só para falha de protocolo/execução. Não repetir a mesma avaliação idêntica.
+5. Sem novo HANDOFF paralelo; rascunho ≠ GO; sem CreateAgent / `src/` / gasto.
 
 ## Rascunho no GO (A2)
 
@@ -42,4 +44,4 @@ Na **entrega técnica**, explicitar encaminhamento da próxima proposta ou `adia
 
 ## Reposição antecipada da fila (produto)
 
-GPT pode editar `docs/backlog-candidatas-feature.md` e o rascunho **como documentação de produto**, dentro do roadmap já autorizado, antes do próximo GO/aceite — sem CreateAgent e sem código. Quando restarem **três candidatas ou menos**, repor com incrementos ainda não entregues do roadmap (dependências e critérios mínimos) ou explicitar que o próximo marco exige autorização de Renato. Não inventar sprints administrativas só para preencher fila. Cursor reporta a contagem no retorno; GO continua exclusivo do GPT.
+GPT pode editar `docs/backlog-candidatas-feature.md` e o rascunho **como documentação de produto**, dentro do roadmap já autorizado, antes do próximo GO/aceite — sem CreateAgent e sem código. Quando restarem **três candidatas ou menos**, repor com incrementos ainda não entregues do roadmap (dependências e critérios mínimos) ou explicitar que o próximo marco exige autorização de Renato **apenas** quando faltar candidata legítima no roadmap (não como veto automático do limiar). Não inventar sprints administrativas só para preencher fila. Cursor reporta a contagem no retorno; GO continua exclusivo do GPT.
