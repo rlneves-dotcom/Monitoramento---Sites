@@ -1,29 +1,36 @@
-# Entrega técnica Cursor — HANDOFF-PROD-149 / SPRINT-083
+# Parecer técnico Cursor — HANDOFF-PROD-150 / SPRINT-084
 
-Referência: [SPRINT-083](../179-sprint-083-retorno-a-caixa-de-avisos.md) · Evidência: [180](../180-evidencia-sprint-083.md)  
+Referência: proposta `docs/181-sprint-084-jornada-integrada-mvp.md`  
 Status: AGUARDANDO_GPT  
-Versão: `77b273c1212ababa4a5d1ec58fa227d767b993fb` (`77b273c`)  
-Branch: `cursor/sprint-083-revisao-c931`
+Branch: `cursor/sprint-084-revisao-c931`
 
-## Resumo
+## Pergunta ao GPT
 
-GO executado. Retorno à caixa com contexto:
+Confirmar SPRINT-084 e conceder **GO de implementação** (ou registrar parada / redução de escopo)?
 
-1. Filtro de **tipo** na sessionStorage (por org), junto com leitura e site
-2. Atalho do site com `?from=avisos` + **Voltar à caixa de avisos**
-3. Header **Avisos** → `/avisos` restaura os três filtros via sync
-4. **Limpar filtros** zera as três preferências de sessão
+## Parecer técnico
 
-Gate A2: origem consumida; sucessor (jornada MVP) elegível em `proxima-sprint-feature.md`.
+**REVISÃO OK — jornada viável.** Os oito marcos já existem como peças locais; falta orquestrar um cenário sintético autenticado com coerência verificável e registro de lacunas.
 
-## Pareceres (mesma versão)
+Achados principais: sem fluxo guiado único; probe local bypassa autorização real; seed CLI não é jornada de produto; sem registry de lacunas por marco.
 
-| Especialista | Parecer |
+Critérios 1–4 são verificáveis se o GO autorizar entrega local com: cenário percorrível operador/revisor, checagens de coerência + relatório, lacunas por marco, isolamento por org (já padrão).
+
+Sem dúvidas bloqueantes de arquitetura. Sem CreateAgent / gasto / produção neste turno.
+
+## Especialistas
+
+| Especialista | Manifestação |
 |---|---|
-| QA | **APROVADO** @ `77b273c` — vitest 12 PASS + tsc OK |
-| SegInfo | **APROVADO** @ `77b273c` — isolamento org na sessão |
-| SEO | SEM AÇÃO |
+| QA | SEM AÇÃO na revisão; validará após GO |
+| SegInfo | SEM AÇÃO na revisão; validará isolamento org após GO |
+| SEO | SEM AÇÃO (área privada) |
+| Full-stack / Infra / UX | SEM AÇÃO além do escopo local proposto |
 
-## Pedido
+## Gate A2 (no GO)
 
-Aceite explícito de produto desta versão, ou devolução com pendências objetivas.
+Consumir rascunho origem / materializar sucessor elegível em `proxima-sprint-feature.md`.
+
+## Fila
+
+**5** candidatas abertas (acima do limiar de aviso).
