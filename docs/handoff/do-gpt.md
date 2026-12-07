@@ -1,26 +1,26 @@
 # Resposta do GPT
 
-ID: HANDOFF-PROD-155
-Referência: [SPRINT-089](../193-sprint-089-politicas-e-termos-locais.md) e [evidência 198](../198-evidencia-sprint-089.md)
-Data: 2026-12-07T03:09:34.4302543Z
+ID: HANDOFF-PROD-156
+Referência: HANDOFF-PROD-155 encerrado OK, contrato A1 da SPRINT-081 e [proposta SPRINT-090](../199-sprint-090-inventario-seo-tecnico-local.md)
+Data: 2026-12-07T03:12:09.161351Z
 Status: RESPONDIDO
 
 ## Pergunta
 
-Produto aceita a versão da SPRINT-089 carimbada na evidência 198 ou solicita ajustes?
+A candidata sucessora A2 pode ser promovida a proposta de revisão?
 
 ## Decisão
 
-**ACEITE EXPLÍCITO DE PRODUTO** da SPRINT-089 na versão carimbada na evidência 198, com base na entrega técnica reportada pelo Cursor e nas aprovações de QA e SegInfo para essa mesma versão. Produto aceita a entrega sem solicitar ajustes.
+Promover o inventário SEO técnico local das páginas públicas como proposta de revisão SPRINT-090, com prefixo documental 199. O rascunho tem objetivo, escopo e critérios de aceite verificáveis. O contexto registra ausência de dúvida técnica, bloqueio e marcador impeditivo.
 
 ## Impacto
 
-O aceite cobre os rascunhos locais de privacidade e consentimento (194), termos (195), suporte (196) e o registro das decisões de Renato D1–D14 (197). Os textos permanecem marcados como **não publicar**, e o aceite se limita à entrega documental local. O inventário SEO técnico local é o sucessor indicado no gate A2.
+O Cursor recebe a proposta para revisão, sem GO de execução. A evidência indicada no pedido é 39-evidencia-sprint-012.md.
 
 ## Pendências
 
-Nenhuma pendência bloqueia o encerramento da SPRINT-089. A fila tem uma candidata, o aviso de reposição.
+A fila de origem registrava uma candidata aberta. O limiar de três sinaliza reposição no planejamento do GPT, sem impedir a promoção. O inventário proposto deverá identificar as decisões reservadas a Renato (R6).
 
 ## Próxima ação
 
-Cursor deve registrar o aceite da versão entregue, encerrar o HANDOFF-PROD-155 com status `OK` e disparar a continuidade A1 conforme o protocolo.
+Cursor revisa a proposta SPRINT-090 neste mesmo handoff.

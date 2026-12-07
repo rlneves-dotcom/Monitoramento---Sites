@@ -79,7 +79,8 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Revisão integrada de experiência e acessibilidade | **Concluída** SPRINT-087 (HANDOFF-PROD-153 OK @ `c888b37`). |
 | — | Prontidão comercial e implantação | **Concluída** SPRINT-088 (HANDOFF-PROD-154 OK @ `05ecbaa`). |
 | — | Políticas e termos locais | **Concluída** SPRINT-089 (HANDOFF-PROD-155 OK @ `61efde7`). |
-| 1 | Inventário SEO técnico local das páginas públicas | Classificar rotas públicas e lacunas de descoberta — sem publicar. Rascunho A2 em `proxima-sprint-feature.md`. |
+| — | Inventário SEO técnico local das páginas públicas | **Em curso** SPRINT-090 (HANDOFF-PROD-156). |
+| 1 | Dados estruturados JSON-LD locais (páginas públicas) | Marcação factual nas rotas públicas — sem publicação/indexação. Rascunho A2 em `proxima-sprint-feature.md`. |
 
 ## Reposição antecipada
 
