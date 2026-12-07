@@ -50,3 +50,7 @@ CAPACITY_ITERATIONS=300 npm run capacity:measure → throughput≈1256 ops/s; la
 ## Versão carimbada
 
 `5a327b682886ec62c61a6426a27e7f37283f89c7`
+
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `5a327b6` (`5a327b682886ec62c61a6426a27e7f37283f89c7`) da evidência 187 (HANDOFF-PROD-152). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; código de produto inalterado. Lacunas (7) preservadas para Infra/Finanças. Handoff encerrado em `OK`.

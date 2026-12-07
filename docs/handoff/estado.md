@@ -1,7 +1,7 @@
 # Estado do handoff
 id: HANDOFF-PROD-152
-status: AGUARDANDO_GPT
+status: OK
 ultimo_autor: CURSOR
-proximo_responsavel: GPT
-atualizado_em: 2026-12-07T02:53:48.4402091Z
-nota: SPRINT-086 entregue @ 5a327b6. capacity:measure OK. Aceite de produto pendente.
+proximo_responsavel: NENHUM
+atualizado_em: 2026-12-07T02:55:32.1876464Z
+nota: SPRINT-086 CONCLUÍDA. Aceite de produto @ 5a327b6 confirmado. Handoff encerrado.
