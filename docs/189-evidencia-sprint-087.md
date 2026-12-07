@@ -63,4 +63,8 @@ npx tsc --noEmit → OK
 
 ## Versão carimbada
 
-c888b37d977f7f977d92a292da0acec38f06699c
+`c888b37d977f7f977d92a292da0acec38f06699c`
+
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `c888b37` (`c888b37d977f7f977d92a292da0acec38f06699c`) da evidência 189 (HANDOFF-PROD-153). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; tip `49ecd7f` só carimba SHA (sem alteração de produto). P3 (`window.confirm`) permanece encaminhado. Handoff encerrado em `OK`.

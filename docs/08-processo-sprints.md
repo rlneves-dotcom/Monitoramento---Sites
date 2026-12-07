@@ -136,4 +136,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-084](181-sprint-084-jornada-integrada-mvp.md) | Jornada integrada de demonstração do MVP | CONCLUÍDA (aceite GPT, HANDOFF-PROD-150 OK @ `22debf0`) | Nenhuma aberta reportada |
 | [SPRINT-085](183-sprint-085.md) | Recuperação e continuidade de dados | CONCLUÍDA (aceite GPT, HANDOFF-PROD-151 OK @ `a00eddb`) | Nenhuma aberta reportada |
 | [SPRINT-086](186-sprint-086.md) | Capacidade e custo local | CONCLUÍDA (aceite GPT, HANDOFF-PROD-152 OK @ `5a327b6`) | Lacunas cloud/R$ preservadas |
-| [SPRINT-087](188-sprint-087.md) | Revisão UX/a11y jornadas autenticadas | EM_REVISÃO (PROD-153) | Recorte OK; aguardando GO |
+| [SPRINT-087](188-sprint-087.md) | Revisão UX/a11y jornadas autenticadas | CONCLUÍDA (aceite GPT, HANDOFF-PROD-153 OK @ `c888b37`) | P3 window.confirm encaminhado |
