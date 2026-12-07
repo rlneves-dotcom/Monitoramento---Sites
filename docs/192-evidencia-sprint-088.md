@@ -47,3 +47,7 @@ npx vitest run tests/sprint-088-prontidao.test.ts  → PASS
 ## Versão carimbada
 
 `05ecbaa5788060aeca627d1710bc31643850e7a3`
+
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `05ecbaa` (`05ecbaa5788060aeca627d1710bc31643850e7a3`) da evidência 192 (HANDOFF-PROD-154). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; tip `1f4898f` só carimba SHA (sem alteração de produto). Decisões R1–R10 preservadas. Handoff encerrado em `OK`.

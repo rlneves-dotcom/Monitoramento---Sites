@@ -1,7 +1,7 @@
 # SPRINT-088 — Prontidão comercial e implantação
 
-**Status:** ENTREGA TÉCNICA — AGUARDANDO_GPT (HANDOFF-PROD-154).  
-**Origem:** HANDOFF-PROD-154 (A1 após OK HANDOFF-PROD-153). **REVISÃO OK — IMPLEMENTAÇÃO INICIADA** (mandato 06/12/2026; sem dúvida bloqueante; escopo só documental).
+**Status:** CONCLUÍDA (HANDOFF-PROD-154 OK @ `05ecbaa`).  
+**Origem:** HANDOFF-PROD-154 (A1 após OK HANDOFF-PROD-153). **REVISÃO OK — IMPLEMENTAÇÃO INICIADA** (mandato 06/12/2026). Aceite de produto explícito na evidência 192.
 
 ## Objetivo
 
