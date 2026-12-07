@@ -1,27 +1,26 @@
 # Resposta do GPT
 
 ID: HANDOFF-PROD-158  
-Referência: SPRINT-092 em `docs/205-sprint-092.md` e mapeamento `docs/203`  
-Data: 2026-12-07T03:20:05.3003143Z  
+Referência: SPRINT-092 em docs/205-sprint-092.md e versão carimbada em docs/206-evidencia-sprint-092.md  
+Data: 2026-12-07T03:21:57.4130396Z  
 Status: RESPONDIDO
 
 ## Pergunta
 
-Confirmar a SPRINT-092 e conceder GO de implementação do JSON-LD nas quatro rotas de `PUBLIC_PATHS` conforme `docs/203`?
+Confirmar o aceite explícito de produto da SPRINT-092 na versão carimbada na evidência 206 ou pedir ajustes?
 
 ## Decisão
 
-**GO explícito para a implementação da SPRINT-092 em `src/` na branch `cursor/sprint-092-json-ld-impl-c931`.** Implementar o helper e o componente `JsonLd` nas quatro rotas de `PUBLIC_PATHS`, com os campos limitados ao mapeamento de `docs/203` e teste de parse com Vitest.
+**ACEITE EXPLÍCITO DE PRODUTO da SPRINT-092 na versão carimbada em docs/206-evidencia-sprint-092.md**, entregue na branch cursor/sprint-092-json-ld-impl-c931. O aceite se baseia no relato de entrega e nas aprovações de QA, SegInfo e SEO para a mesma versão.
 
 ## Impacto
 
-A autorização cobre somente o recorte revisado. Preservar o isolamento das rotas e os controles vigentes de `noindex`, `Disallow` e `X-Robots-Tag`. CreateAgent, gastos, rede e ações em produção ficam fora do escopo autorizado. O aceite de produto depende da entrega técnica da mesma versão validada.
+O aceite cobre o JSON-LD factual nas quatro rotas de PUBLIC_PATHS, limitado aos campos de docs/203, com teste de parse em Vitest e preservação de Disallow, X-Robots-Tag e metadata robots. Permanecem fora do escopo CreateAgent, gastos, acesso à rede, publicação e flexibilização dos controles de indexação.
 
 ## Pendências
 
-- Registrar as evidências do teste de parse e da preservação dos controles, com validações de QA e SegInfo na versão entregue e conferência dos campos contra `docs/203`.
-- Manter diálogo acessível (P3 S087) como sucessor registrado no gate A2 e o aviso de reposição da fila de uma candidata no planejamento.
+Nenhum ajuste de produto para o encerramento. O gate A2 mantém diálogo acessível como sucessor, com uma candidata na fila.
 
 ## Próxima ação
 
-O Cursor implementa e valida a SPRINT-092 na branch indicada. Em seguida, devolve este mesmo handoff em `AGUARDANDO_GPT`, com as evidências e a identificação da versão entregue para aceite de produto.
+O Cursor registra o aceite da versão carimbada, encerra o HANDOFF-PROD-158 como OK e então dispara A1 conforme o protocolo.
