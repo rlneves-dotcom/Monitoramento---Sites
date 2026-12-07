@@ -9,7 +9,9 @@ import { AlertPreferenceHistoryPanel } from "@/components/AlertPreferenceHistory
 import { AlertPreferencesForm } from "@/components/AlertPreferencesForm";
 import { AlertPrefsSectionHeading } from "@/components/AlertPrefsSectionHeading";
 import { AlertReadFilterSessionSync } from "@/components/AlertReadFilterSessionSync";
+import { AlertKindFilterSessionSync } from "@/components/AlertKindFilterSessionSync";
 import {
+  AlertKindFilterClearLink,
   AlertSiteFilterClearLink,
   AlertSiteFilterForm,
   AlertSiteFilterSessionSync,
@@ -227,6 +229,7 @@ export default async function AvisosPage({
             organizationId={orgId}
             allowedSiteIds={sites.map((s) => s.id)}
           />
+          <AlertKindFilterSessionSync organizationId={orgId} />
         </Suspense>
 
         <p className="actions" style={{ marginBottom: "0.5rem" }}>
@@ -304,15 +307,13 @@ export default async function AvisosPage({
           {kindFilter !== "all" ? (
             <>
               {" · "}
-              <Link
-                href={buildAvisosHref(orgId, {
-                  filtro: filter,
-                  siteId: activeSiteId,
-                  tipo: "all",
-                })}
+              <AlertKindFilterClearLink
+                organizationId={orgId}
+                filtro={filter}
+                siteId={activeSiteId}
               >
                 {MICROCOPY_ALERTS.kindFilterClear}
-              </Link>
+              </AlertKindFilterClearLink>
             </>
           ) : null}
           {hasActiveFilters ? (
@@ -322,6 +323,7 @@ export default async function AvisosPage({
                 organizationId={orgId}
                 filtro="all"
                 tipo="all"
+                clearAll
               >
                 {MICROCOPY_ALERTS.clearAllFilters}
               </AlertSiteFilterClearLink>

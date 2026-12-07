@@ -44,7 +44,9 @@ describe("SPRINT-082 filtro de tipo e atalho de site", () => {
         tipo: "confirmed",
       }),
     ).toBe("/org/org1/avisos?filtro=unread&siteId=site-a&tipo=confirmed");
-    expect(buildAvisosHref("org1", { tipo: "all" })).toBe("/org/org1/avisos");
+    expect(buildAvisosHref("org1", { tipo: "all" })).toBe(
+      "/org/org1/avisos?tipo=all",
+    );
     expect(buildAvisosHref("org1", { tipo: "recovered" })).toBe(
       "/org/org1/avisos?tipo=recovered",
     );
@@ -78,7 +80,7 @@ describe("SPRINT-082 filtro de tipo e atalho de site", () => {
       "Abrir contexto do site",
     );
     expect(alertSiteContextHref("org1", "site9")).toBe(
-      "/org/org1/sites/site9",
+      "/org/org1/sites/site9?from=avisos",
     );
   });
 });

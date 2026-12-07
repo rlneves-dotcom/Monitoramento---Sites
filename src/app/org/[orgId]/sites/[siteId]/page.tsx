@@ -27,7 +27,12 @@ import { getLocalConnectorInventoryForSite } from "@/lib/local-connector-invento
 import { VersionDeployContextPanel } from "@/components/VersionDeployContextPanel";
 import { AppLogImportPanel } from "@/components/AppLogImportPanel";
 import { DiagnosticPanel } from "@/components/DiagnosticPanel";
-import { getSiteAlertMute, siteAlertMuteFlash } from "@/lib/alerts";
+import {
+  MICROCOPY_ALERTS,
+  getSiteAlertMute,
+  isAvisosSiteReturnRequest,
+  siteAlertMuteFlash,
+} from "@/lib/alerts";
 import { incidentNoteFlash } from "@/lib/incident-manual-notes-actions";
 import { MaintenanceRecommendationPanel } from "@/components/MaintenanceRecommendationPanel";
 import { MaintenanceWindowsPanel } from "@/components/MaintenanceWindowsPanel";
@@ -91,10 +96,12 @@ export default async function SiteDetailPage({
     err?: string;
     diagIncident?: string;
     recoveryLimit?: string;
+    from?: string;
   }>;
 }) {
   const { orgId, siteId } = await params;
   const sp = await searchParams;
+  const fromAvisos = isAvisosSiteReturnRequest(sp.from);
   const recoveryLimit = parseRecoveryLimit(sp.recoveryLimit);
   const user = await getCurrentUser();
   if (!user) redirect("/login");
@@ -239,6 +246,14 @@ export default async function SiteDetailPage({
             >
               Editar
             </Link>
+            {fromAvisos ? (
+              <Link
+                className="btn btn-secondary"
+                href={`/org/${orgId}/avisos`}
+              >
+                {MICROCOPY_ALERTS.returnToAvisosLabel}
+              </Link>
+            ) : null}
             <Link className="btn btn-secondary" href={`/org/${orgId}/sites`}>
               Voltar
             </Link>

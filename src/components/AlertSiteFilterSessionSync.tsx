@@ -5,8 +5,10 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   buildAvisosHref,
+  clearAlertBoxFiltersFromSession,
   resolveStoredAlertSiteFilter,
   readAlertSiteFilterFromSession,
+  writeAlertKindFilterToSession,
   writeAlertSiteFilterToSession,
   type AlertKindFilter,
   type AlertReadFilter,
@@ -66,20 +68,65 @@ export function AlertSiteFilterClearLink({
   organizationId,
   filtro,
   tipo,
+  clearAll,
   className,
   children,
 }: {
   organizationId: string;
   filtro: AlertReadFilter;
   tipo?: AlertKindFilter | null;
+  /** Se true, limpa leitura/site/tipo da sessão (SPRINT-083). */
+  clearAll?: boolean;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <Link
       className={className}
-      href={buildAvisosHref(organizationId, { filtro, tipo })}
-      onClick={() => writeAlertSiteFilterToSession(organizationId, null)}
+      href={
+        clearAll
+          ? buildAvisosHref(organizationId, {
+              filtro: "all",
+              tipo: "all",
+            })
+          : buildAvisosHref(organizationId, { filtro, tipo })
+      }
+      onClick={() => {
+        if (clearAll) {
+          clearAlertBoxFiltersFromSession(organizationId);
+          return;
+        }
+        writeAlertSiteFilterToSession(organizationId, null);
+      }}
+    >
+      {children}
+    </Link>
+  );
+}
+
+/** Limpa só o filtro de tipo na sessão (preserva leitura/site). */
+export function AlertKindFilterClearLink({
+  organizationId,
+  filtro,
+  siteId,
+  className,
+  children,
+}: {
+  organizationId: string;
+  filtro: AlertReadFilter;
+  siteId?: string | null;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <Link
+      className={className}
+      href={buildAvisosHref(organizationId, {
+        filtro,
+        siteId,
+        tipo: "all",
+      })}
+      onClick={() => writeAlertKindFilterToSession(organizationId, "all")}
     >
       {children}
     </Link>

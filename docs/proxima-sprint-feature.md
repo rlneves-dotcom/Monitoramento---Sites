@@ -1,17 +1,15 @@
-# Rascunho — recuperar contexto da caixa ao voltar do site
+# Rascunho — jornada integrada de demonstração do MVP
 
-## Proposta (sucessora A2 após GO SPRINT-082)
+## Proposta (sucessora A2 após GO SPRINT-083)
 
-**Problema e público.** Após consultar um site pelo atalho de um aviso, operadores que retornam à caixa precisam continuar a triagem com o contexto de filtros que estavam usando.
+**Problema e público.** Operadores e revisores precisam percorrer um cenário local sintético completo para validar o MVP sem depender de ambientes externos.
 
-**Objetivo.** Retomar a mesma seleção de avisos ao voltar do detalhe do site para a caixa.
+**Objetivo.** Consolidar uma jornada integrada: cadastro, autorização, observação, incidente, evidência, revisão, recuperação e relatório — reconciliando estados e apontando lacunas.
 
-**Escopo.** Avaliar a restauração dos filtros de site, leitura e tipo no retorno autenticado dentro da mesma organização, usando o fluxo de navegação existente. O escopo se limita à navegação entre a caixa e o detalhe do site.
+**Escopo.** Cenário local sintético na área autenticada; sem rede externa, gasto ou deploy.
 
-**Critérios de aceite propostos.** Ao voltar, a caixa exibe os filtros anteriores e a lista correspondente, inclusive quando vazia. A ação de limpar retorna ao estado padrão. O contexto permanece isolado por organização e o acesso ao detalhe continua sujeito às permissões existentes. O retorno funciona também por teclado.
+**Critérios de aceite propostos.** A jornada percorre os marcos essenciais; estados reconciliam-se de forma observável; lacunas ficam registradas. Isolamento por organização preservado.
 
-**Dependência.** Após o aceite da SPRINT-082, verificar o comportamento de retorno na versão entregue. Levar à revisão do A1 se houver lacuna observável.
-
-Origem da caixa de avisos: consumida como SPRINT-082 (HANDOFF-PROD-148 GO). Este arquivo é a candidata sucessora A2.
+Origem (recuperar filtros ao voltar à caixa): consumida como SPRINT-083 (HANDOFF-PROD-149 GO). Este arquivo é a candidata sucessora A2.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.

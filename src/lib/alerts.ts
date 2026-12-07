@@ -73,6 +73,8 @@ export const MICROCOPY_ALERTS = {
   exportCsvHint:
     "O CSV inclui os avisos visíveis com os filtros atuais (site, leitura e tipo).",
   clearAllFilters: "Limpar filtros",
+  /** Retorno do detalhe do site à caixa (SPRINT-083). */
+  returnToAvisosLabel: "Voltar à caixa de avisos",
 } as const;
 
 /** Contagem da listagem sob filtros atuais (SPRINT-079) — distinta do badge do header. */
@@ -269,7 +271,10 @@ export function kindFilterActiveLabel(filter: AlertKindFilter): string | null {
   return null;
 }
 
-/** Href autenticado do contexto do site a partir do aviso (SPRINT-082). */
+/**
+ * Href autenticado do contexto do site a partir do aviso (SPRINT-082/083).
+ * `from=avisos` marca retorno explícito à caixa.
+ */
 export function alertSiteContextHref(
   organizationId: string,
   siteId: string,
@@ -277,7 +282,14 @@ export function alertSiteContextHref(
   const org = String(organizationId ?? "").trim();
   const site = String(siteId ?? "").trim();
   if (!org || !site) return `/org/${org}/sites`;
-  return `/org/${org}/sites/${site}`;
+  return `/org/${org}/sites/${site}?from=avisos`;
+}
+
+/** True quando o detalhe do site foi aberto a partir da caixa. */
+export function isAvisosSiteReturnRequest(
+  from: string | null | undefined,
+): boolean {
+  return String(from ?? "").trim().toLowerCase() === "avisos";
 }
 
 export type AlertSiteScope =
@@ -366,6 +378,65 @@ export function alertSiteFilterSessionKey(organizationId: string): string {
   return `${ALERT_SITE_FILTER_SESSION_PREFIX}${organizationId}`;
 }
 
+/** Prefixo sessionStorage do filtro de tipo da caixa (SPRINT-083). */
+export const ALERT_KIND_FILTER_SESSION_PREFIX = "alerts.kindFilter:";
+
+export function alertKindFilterSessionKey(organizationId: string): string {
+  return `${ALERT_KIND_FILTER_SESSION_PREFIX}${organizationId}`;
+}
+
+/** Valida raw de tipo; inválido → null. */
+export function parseStoredAlertKindFilter(
+  raw: string | null | undefined,
+): AlertKindFilter | null {
+  if (raw == null || raw === "") return null;
+  return (ALERT_KIND_FILTER_OPTIONS as readonly string[]).includes(raw)
+    ? (raw as AlertKindFilter)
+    : null;
+}
+
+/** Lê tipo salvo; ausente/inválido/falha → all. */
+export function readAlertKindFilterFromSession(
+  organizationId: string,
+): AlertKindFilter {
+  if (!organizationId) return "all";
+  try {
+    const raw = sessionStorage.getItem(
+      alertKindFilterSessionKey(organizationId),
+    );
+    return parseStoredAlertKindFilter(raw) ?? "all";
+  } catch {
+    return "all";
+  }
+}
+
+/** all remove a chave. Falha engolida. */
+export function writeAlertKindFilterToSession(
+  organizationId: string,
+  filter: AlertKindFilter,
+): void {
+  if (!organizationId) return;
+  try {
+    const key = alertKindFilterSessionKey(organizationId);
+    if (filter === "all") {
+      sessionStorage.removeItem(key);
+    } else {
+      sessionStorage.setItem(key, filter);
+    }
+  } catch {
+    // preferência permanece só em memória / URL
+  }
+}
+
+/** Limpa leitura, site e tipo da sessão da org (SPRINT-083). */
+export function clearAlertBoxFiltersFromSession(
+  organizationId: string,
+): void {
+  writeAlertReadFilterToSession(organizationId, "all");
+  writeAlertSiteFilterToSession(organizationId, null);
+  writeAlertKindFilterToSession(organizationId, "all");
+}
+
 /** Lê siteId salvo; ausente/vazio/falha → null. */
 export function readAlertSiteFilterFromSession(
   organizationId: string,
@@ -434,7 +505,7 @@ export function buildAvisosHref(
   const siteId = String(options?.siteId ?? "").trim();
   if (siteId) params.set("siteId", siteId);
   const tipo = options?.tipo;
-  if (tipo === "confirmed" || tipo === "recovered") {
+  if (tipo === "confirmed" || tipo === "recovered" || tipo === "all") {
     params.set("tipo", tipo);
   }
   const qs = params.toString();
