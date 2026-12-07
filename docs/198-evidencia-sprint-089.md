@@ -49,4 +49,4 @@ npx vitest run tests/sprint-089-politicas.test.ts  → PASS
 
 ## Versão carimbada
 
-_(preenchida no commit de entrega)_
+`61efde7add6ffdd320aecc51dc9ea33981b79654`
