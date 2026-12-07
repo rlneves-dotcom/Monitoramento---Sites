@@ -45,3 +45,7 @@ npx vitest run tests/sprint-090-seo-inventario.test.ts  → PASS
 ## Versão carimbada
 
 `c734b4a8cd9f0d39033ab80800f5e3a4b860ff05`
+
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `c734b4a` (`c734b4a8cd9f0d39033ab80800f5e3a4b860ff05`) da evidência 201 (HANDOFF-PROD-156). Cursor confirmou: stamp = entrega; QA/SegInfo/SEO na mesma versão; tip `cfb91cb` só carimba SHA. Handoff encerrado em `OK`.

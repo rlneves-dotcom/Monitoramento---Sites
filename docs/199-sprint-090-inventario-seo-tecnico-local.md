@@ -1,7 +1,7 @@
 # SPRINT-090 — Inventário SEO técnico local das páginas públicas
 
-**Status:** ENTREGA TÉCNICA — AGUARDANDO_GPT (HANDOFF-PROD-156).  
-**Origem:** HANDOFF-PROD-156 (A1 após OK HANDOFF-PROD-155). **REVISÃO OK — IMPLEMENTAÇÃO INICIADA** (mandato 06/12/2026; inspeção local + docs).
+**Status:** CONCLUÍDA (HANDOFF-PROD-156 OK @ `c734b4a`).  
+**Origem:** HANDOFF-PROD-156 (A1 após OK HANDOFF-PROD-155). **REVISÃO OK — IMPLEMENTAÇÃO INICIADA** (mandato 06/12/2026). Aceite de produto explícito na evidência 201.
 
 ## Problema e objetivo
 
