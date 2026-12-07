@@ -48,4 +48,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/tests/sprint-012-gov
 
 ## Versão carimbada
 
-SHA completo (preencher no commit de entrega): ver `para-gpt.md` / estado.
+`e3225fb19b332ba764e7e1042f01ccbbdf3991b7`
