@@ -1,6 +1,6 @@
 # SPRINT-083 — Recuperar filtros ao voltar à caixa de avisos
 
-**Status:** EM_IMPLEMENTAÇÃO (HANDOFF-PROD-149). **REVISÃO OK — IMPLEMENTAÇÃO INICIADA** (GO concedido).
+**Status:** ENTREGUE (HANDOFF-PROD-149). Aguardando aceite de produto @ `77b273c`.
 **Origem:** HANDOFF-PROD-149, continuidade A1 após aceite HANDOFF-PROD-148 (SPRINT-082).
 
 ## Problema e objetivo

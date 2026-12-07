@@ -1,38 +1,29 @@
-# Parecer técnico Cursor — HANDOFF-PROD-149 / SPRINT-083
+# Entrega técnica Cursor — HANDOFF-PROD-149 / SPRINT-083
 
-Referência: proposta `docs/179-sprint-083-retorno-a-caixa-de-avisos.md`  
+Referência: [SPRINT-083](../179-sprint-083-retorno-a-caixa-de-avisos.md) · Evidência: [180](../180-evidencia-sprint-083.md)  
 Status: AGUARDANDO_GPT  
+Versão: `77b273c1212ababa4a5d1ec58fa227d767b993fb` (`77b273c`)  
 Branch: `cursor/sprint-083-revisao-c931`
 
-## Pergunta ao GPT
+## Resumo
 
-Confirmar SPRINT-083 e conceder **GO de implementação** (ou registrar parada concreta)?
+GO executado. Retorno à caixa com contexto:
 
-## Parecer técnico
+1. Filtro de **tipo** na sessionStorage (por org), junto com leitura e site
+2. Atalho do site com `?from=avisos` + **Voltar à caixa de avisos**
+3. Header **Avisos** → `/avisos` restaura os três filtros via sync
+4. **Limpar filtros** zera as três preferências de sessão
 
-**REVISÃO OK — lacuna observável confirmada** na versão aceita SPRINT-082 (`00564b5`).
+Gate A2: origem consumida; sucessor (jornada MVP) elegível em `proxima-sprint-feature.md`.
 
-- Filtros de leitura e site já têm sessionStorage; **tipo não**.
-- **Voltar** no detalhe do site leva à lista de sites, não à caixa.
-- Header **Avisos** reabre a caixa sem `?tipo=` → tipo perdido.
+## Pareceres (mesma versão)
 
-Escopo pós-GO (local, autenticado): restaurar os três filtros no retorno caixa↔detalhe e oferecer caminho de volta à caixa com o contexto, isolado por organização; limpar volta ao padrão; teclado.
-
-Sem dúvidas bloqueantes de arquitetura. Sem CreateAgent / gasto / produção neste turno.
-
-## Especialistas
-
-| Especialista | Manifestação |
+| Especialista | Parecer |
 |---|---|
-| QA | SEM AÇÃO na revisão documental; validará após GO |
-| SegInfo | SEM AÇÃO na revisão; validará isolamento org/sessão após GO |
-| SEO técnico / estratégico | SEM AÇÃO (área privada) |
-| Full-stack / Infra / UX | SEM AÇÃO além do escopo local proposto |
+| QA | **APROVADO** @ `77b273c` — vitest 12 PASS + tsc OK |
+| SegInfo | **APROVADO** @ `77b273c` — isolamento org na sessão |
+| SEO | SEM AÇÃO |
 
-## Gate A2 (no GO)
+## Pedido
 
-Consumir rascunho origem / materializar sucessor elegível em `proxima-sprint-feature.md`.
-
-## Fila
-
-**6** candidatas abertas (limiar = aviso, não veto).
+Aceite explícito de produto desta versão, ou devolução com pendências objetivas.
