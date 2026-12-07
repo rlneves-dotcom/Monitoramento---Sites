@@ -58,7 +58,7 @@ export default async function MvpDemoJourneyPage({
         organizationName={membership.organization.name}
         organizationId={orgId}
       />
-      <main className="container page">
+      <main id="conteudo-principal" className="container page">
         <div className="page-head">
           <div>
             <h1>{MICROCOPY_MVP_JOURNEY.title}</h1>

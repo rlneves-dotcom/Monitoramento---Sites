@@ -192,7 +192,7 @@ export default async function SitesPage({
         organizationName={membership.organization.name}
         organizationId={orgId}
       />
-      <main className="container page">
+      <main id="conteudo-principal" className="container page">
         <div className="page-head">
           <div>
             <h1>Seus sites</h1>
@@ -237,13 +237,14 @@ export default async function SitesPage({
               Plano
             </Link>
             {stats?.atLimit ? (
-              <span
+              <button
+                type="button"
                 className="btn btn-primary"
-                aria-disabled="true"
-                style={{ opacity: 0.65 }}
+                disabled
+                title="Limite de sites do plano atingido"
               >
                 Adicionar site
-              </span>
+              </button>
             ) : (
               <Link className="btn btn-primary" href={`/org/${orgId}/sites/novo`}>
                 Adicionar site

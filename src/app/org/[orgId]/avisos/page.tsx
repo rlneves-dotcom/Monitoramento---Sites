@@ -128,7 +128,7 @@ export default async function AvisosPage({
         organizationName={membership.organization.name}
         organizationId={orgId}
       />
-      <main className="container page">
+      <main id="conteudo-principal" className="container page">
         <div className="page-head">
           <div>
             <h1>Avisos</h1>

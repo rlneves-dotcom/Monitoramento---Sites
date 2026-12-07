@@ -45,6 +45,27 @@ a:hover {
   outline-offset: 2px;
 }
 
+/* SPRINT-087 — skip link (visível no foco) */
+.skip-to-content {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 1000;
+  padding: 0.5rem 0.85rem;
+  background: var(--primary);
+  color: #fff;
+  border-radius: var(--radius);
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform 0.15s ease;
+}
+
+.skip-to-content:focus,
+.skip-to-content:focus-visible {
+  transform: translateY(0);
+  outline-color: #fff;
+}
+
 .container {
   width: min(100% - 2rem, var(--max));
   margin-inline: auto;
@@ -220,6 +241,46 @@ button:disabled {
   gap: 1rem;
   align-items: center;
   flex-wrap: wrap;
+}
+
+.app-nav a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 719px) {
+  .app-header-inner {
+    gap: 0.5rem;
+    padding: 0.65rem 0;
+  }
+
+  .app-nav {
+    gap: 0.55rem 0.75rem;
+  }
+
+  .app-nav-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .page-head {
+    gap: 0.65rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .page-head .actions {
+    gap: 0.4rem;
+  }
+
+  .page-head .actions .btn {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .page {
+    padding: 1rem 0 2.25rem;
+  }
 }
 
 .muted {

@@ -227,7 +227,7 @@ export default async function SiteDetailPage({
         organizationName={orgName}
         organizationId={orgId}
       />
-      <main className="container page">
+      <main id="conteudo-principal" className="container page">
         <div className="page-head">
           <div>
             <h1>{site.name}</h1>
