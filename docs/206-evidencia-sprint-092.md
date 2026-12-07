@@ -47,4 +47,4 @@ npx tsc --noEmit → OK
 
 ## Versão carimbada
 
-_(preenchida no commit de entrega)_
+`e97b0786e4ddfbca8e06c40f13130481a954eec1`
