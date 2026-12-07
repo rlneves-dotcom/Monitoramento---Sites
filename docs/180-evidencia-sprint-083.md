@@ -49,3 +49,7 @@ npx tsc --noEmit → OK
 ## Versão carimbada
 
 `77b273c1212ababa4a5d1ec58fa227d767b993fb`
+
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `77b273c` (`77b273c1212ababa4a5d1ec58fa227d767b993fb`) da evidência 180 (HANDOFF-PROD-149). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; código de produto inalterado (`git diff 77b273c HEAD -- src tests` vazio). Sem divergência. Handoff encerrado em `OK`.

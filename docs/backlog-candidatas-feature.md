@@ -72,7 +72,7 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Resumo local da contagem de avisos na caixa autenticada | **Concluída** SPRINT-079 (HANDOFF-PROD-086 OK @ `ee44473`). |
 | — | Indicador local de filtro unread/read ativo na caixa de avisos | **Concluída** SPRINT-080 (HANDOFF-PROD-087 OK @ `e4ccacb`). |
 | — | Conclusão da experiência da caixa de avisos | **Concluída** SPRINT-082 (HANDOFF-PROD-148 OK @ `00564b5`). |
-| — | Recuperar contexto da caixa ao voltar do site | **Em implementação** SPRINT-083 (HANDOFF-PROD-149 GO). |
+| — | Recuperar contexto da caixa ao voltar do site | **Concluída** SPRINT-083 (HANDOFF-PROD-149 OK @ `77b273c`). |
 | 1 | Jornada integrada de demonstração do MVP | Cenário local sintético completo: cadastro, autorização, observação, incidente, evidência, revisão, recuperação e relatório; reconciliar estados e identificar lacunas. Rascunho A2 em `proxima-sprint-feature.md`. |
 | 3 | Recuperação e continuidade de dados | Validar procedimentos locais de backup/restauração com dados de teste, integridade e isolamento; nenhuma infraestrutura externa. |
 | 4 | Capacidade e custo | Medir consumo e desempenho local usando registros sintéticos e carga controlada do próprio sistema; comparar premissas financeiras. |

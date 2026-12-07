@@ -1,7 +1,7 @@
 # Estado do handoff
 id: HANDOFF-PROD-149
-status: AGUARDANDO_GPT
+status: OK
 ultimo_autor: CURSOR
-proximo_responsavel: GPT
-atualizado_em: 2026-12-07T02:14:47.0207821Z
-nota: SPRINT-083 entregue @ 77b273c. QA/SegInfo APROVADO mesma versão. Aceite de produto pendente.
+proximo_responsavel: NENHUM
+atualizado_em: 2026-12-07T02:16:31.8058983Z
+nota: SPRINT-083 CONCLUÍDA. Aceite de produto @ 77b273c confirmado. Handoff encerrado.
