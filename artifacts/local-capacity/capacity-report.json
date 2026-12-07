@@ -1,0 +1,129 @@
+{
+  "title": "Capacidade e custo local",
+  "isolationNote": "Medição restrita a processos e Postgres locais; sem rede externa, deploy ou gasto.",
+  "capturedAt": "2026-12-07T02:53:20.777Z",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "win32",
+    "databaseUrlHost": "localhost:5433"
+  },
+  "metrics": {
+    "durationMs": 238.8029,
+    "operations": 300,
+    "throughputOpsPerSec": 1256.2661508717022,
+    "latencyMs": {
+      "min": 0.6327,
+      "p50": 0.7231,
+      "p95": 1.1178,
+      "max": 2.089,
+      "mean": 0.794322333333333
+    },
+    "cpu": {
+      "userMs": 172,
+      "systemMs": 63,
+      "totalMs": 235
+    },
+    "memory": {
+      "rssBytes": 99176448,
+      "heapUsedBytes": 12955600,
+      "heapTotalBytes": 21311488,
+      "externalBytes": 5062088
+    },
+    "conditions": {
+      "iterations": 300,
+      "workPerOp": "db_select1",
+      "isolatedLocal": true,
+      "networkExternal": false,
+      "spend": false
+    }
+  },
+  "comparisons": [
+    {
+      "premiseId": "theoreticalChecksPerSec_100payers_base",
+      "premiseValue": 1.65,
+      "premiseUnit": "checks/s (média teórica)",
+      "measuredNote": "1256.27 ops/s (SELECT 1 local)",
+      "status": "partial",
+      "deltaNote": "Throughput local 1256.27 ops/s ≥ 1.65 checks/s teórica."
+    },
+    {
+      "premiseId": "theoreticalChecksPerSec_100payers_stress",
+      "premiseValue": 16.5,
+      "premiseUnit": "checks/s (média teórica)",
+      "measuredNote": "1256.27 ops/s",
+      "status": "partial",
+      "deltaNote": "Throughput local acima da média teórica de estresse (ainda não é prova de CX23 sob carga real)."
+    },
+    {
+      "premiseId": "cx23RamGb",
+      "premiseValue": 4,
+      "premiseUnit": "GB",
+      "measuredNote": "RSS processo 0.092 GB",
+      "status": "partial",
+      "deltaNote": "Uso do processo de medição << 4 GB do CX23; não mede RAM do host completo."
+    },
+    {
+      "premiseId": "cx23Vcpu",
+      "premiseValue": 2,
+      "premiseUnit": "vCPU",
+      "measuredNote": "CPU processo user+system 235.0 ms na janela",
+      "status": "partial",
+      "deltaNote": "CPU de processo Node, não saturação das 2 vCPU do CX23."
+    },
+    {
+      "premiseId": "investigationCostBrlHypothesis",
+      "premiseValue": 2,
+      "premiseUnit": "R$/investigação",
+      "measuredNote": "não aplicável — sem IA/cloud nesta medição",
+      "status": "not_verifiable_local",
+      "deltaNote": "Premissa R$ 2/investigação depende de tokens/provedores externos."
+    },
+    {
+      "premiseId": "mvpFixedBudgetBrl",
+      "premiseValue": 105,
+      "premiseUnit": "R$/mês",
+      "measuredNote": "não aplicável — sem fatura Hetzner/Cloudflare nesta medição",
+      "status": "not_verifiable_local",
+      "deltaNote": "Orçamento R$ 105/mês e custos cloud não são verificáveis sem gasto externo."
+    }
+  ],
+  "lacunas": [
+    {
+      "id": "partial:theoreticalChecksPerSec_100payers_base",
+      "observed": "Throughput local 1256.27 ops/s ≥ 1.65 checks/s teórica.",
+      "impact": "Validação parcial — não substitui teste de capacidade no CX23 de produção."
+    },
+    {
+      "id": "partial:theoreticalChecksPerSec_100payers_stress",
+      "observed": "Throughput local acima da média teórica de estresse (ainda não é prova de CX23 sob carga real).",
+      "impact": "Validação parcial — não substitui teste de capacidade no CX23 de produção."
+    },
+    {
+      "id": "partial:cx23RamGb",
+      "observed": "Uso do processo de medição << 4 GB do CX23; não mede RAM do host completo.",
+      "impact": "Validação parcial — não substitui teste de capacidade no CX23 de produção."
+    },
+    {
+      "id": "partial:cx23Vcpu",
+      "observed": "CPU de processo Node, não saturação das 2 vCPU do CX23.",
+      "impact": "Validação parcial — não substitui teste de capacidade no CX23 de produção."
+    },
+    {
+      "id": "premise:investigationCostBrlHypothesis",
+      "observed": "Premissa R$ 2/investigação depende de tokens/provedores externos.",
+      "impact": "Premissa permanece hipótese documental até medição com dados reais/cloud."
+    },
+    {
+      "id": "premise:mvpFixedBudgetBrl",
+      "observed": "Orçamento R$ 105/mês e custos cloud não são verificáveis sem gasto externo.",
+      "impact": "Premissa permanece hipótese documental até medição com dados reais/cloud."
+    },
+    {
+      "id": "scope:cloudflare-hetzner",
+      "observed": "Workers, Browser Run, R2 e preços Hetzner não foram exercitados (escopo exclui rede/gasto).",
+      "impact": "Perguntas 4–7 do parecer em docs/06 §9 seguem abertas."
+    }
+  ],
+  "summary": "throughput=1256.27ops/s; premissas verified=0 partial=4 not_verifiable=2; lacunas=7",
+  "passIsolation": true
+}
