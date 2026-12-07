@@ -1,15 +1,15 @@
-# Rascunho — jornada integrada de demonstração do MVP
+# Rascunho — recuperação e continuidade de dados
 
-## Proposta (sucessora A2 após GO SPRINT-083)
+## Proposta (sucessora A2 após GO SPRINT-084)
 
-**Problema e público.** Operadores e revisores precisam percorrer um cenário local sintético completo para validar o MVP sem depender de ambientes externos.
+**Problema e público.** Operadores precisam validar backup/restauração local com dados de teste, integridade e isolamento, sem infraestrutura externa.
 
-**Objetivo.** Consolidar uma jornada integrada: cadastro, autorização, observação, incidente, evidência, revisão, recuperação e relatório — reconciliando estados e apontando lacunas.
+**Objetivo.** Exercitar procedimentos locais de backup e restauração e confirmar que o isolamento por organização se mantém após o restore.
 
-**Escopo.** Cenário local sintético na área autenticada; sem rede externa, gasto ou deploy.
+**Escopo.** Dados de teste locais; sem rede, gasto ou deploy.
 
-**Critérios de aceite propostos.** A jornada percorre os marcos essenciais; estados reconciliam-se de forma observável; lacunas ficam registradas. Isolamento por organização preservado.
+**Critérios de aceite propostos.** Restore recupera estado esperado; integridade verificável; isolamento preservado; lacunas registradas.
 
-Origem (recuperar filtros ao voltar à caixa): consumida como SPRINT-083 (HANDOFF-PROD-149 GO). Este arquivo é a candidata sucessora A2.
+Origem (jornada integrada MVP): consumida como SPRINT-084 (HANDOFF-PROD-150 GO). Este arquivo é a candidata sucessora A2.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.

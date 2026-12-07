@@ -227,6 +227,12 @@ export default async function SitesPage({
             >
               Relatório CSV
             </Link>
+            <Link
+              className="btn btn-secondary"
+              href={`/org/${orgId}/jornada-mvp`}
+            >
+              Jornada MVP
+            </Link>
             <Link className="btn btn-secondary" href={`/org/${orgId}/plano`}>
               Plano
             </Link>
