@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import type { ActionResult } from "@/lib/auth-actions";
 import { getCurrentUser } from "@/lib/session";
 import { MICROCOPY } from "@/lib/sites";
+import { setActiveOrganization } from "@/lib/org-actions";
 import {
   acceptInvite,
   cancelInvite,
@@ -74,6 +75,8 @@ export async function acceptInviteAction(
       user.id,
       String(formData.get("token") || ""),
     );
+    // Cookie no Server Action (antes do redirect) — EquipePage não pode setar no render.
+    await setActiveOrganization(result.organizationId);
     revalidatePath(`/org/${result.organizationId}/equipe`);
     revalidatePath("/organizacao");
     redirect(`/org/${result.organizationId}/equipe?ok=invite_accepted`);

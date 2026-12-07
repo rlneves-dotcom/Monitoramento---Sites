@@ -14,18 +14,27 @@ export async function setActiveOrganization(organizationId: string): Promise<voi
   if (store.get(ACTIVE_ORG_COOKIE)?.value === organizationId) {
     return;
   }
-  store.set(ACTIVE_ORG_COOKIE, organizationId, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 30,
-  });
+  try {
+    store.set(ACTIVE_ORG_COOKIE, organizationId, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 30,
+    });
+  } catch {
+    // Render de Server Component: mutação só em Server Action / Route Handler.
+    // Chamadores em action (accept/select/create) devem setar antes do redirect.
+  }
 }
 
 export async function clearActiveOrganization(): Promise<void> {
   const store = await cookies();
-  store.delete(ACTIVE_ORG_COOKIE);
+  try {
+    store.delete(ACTIVE_ORG_COOKIE);
+  } catch {
+    // Idem: delete também é mutação — no-op em RSC.
+  }
 }
 
 export async function getActiveOrganizationId(): Promise<string | null> {
