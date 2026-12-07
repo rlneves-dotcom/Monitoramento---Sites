@@ -50,3 +50,7 @@ npx vitest run tests/sprint-089-politicas.test.ts  → PASS
 ## Versão carimbada
 
 `61efde7add6ffdd320aecc51dc9ea33981b79654`
+
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `61efde7` (`61efde7add6ffdd320aecc51dc9ea33981b79654`) da evidência 198 (HANDOFF-PROD-155). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; tip `89a6198` só carimba SHA. Textos permanecem **não publicar**. Handoff encerrado em `OK`.

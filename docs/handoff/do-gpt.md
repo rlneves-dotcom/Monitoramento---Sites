@@ -1,26 +1,26 @@
 # Resposta do GPT
 
 ID: HANDOFF-PROD-155
-Referência: Continuidade A1 (SPRINT-081) após o aceite da SPRINT-088
-Data: 2026-12-07T03:08:10.748679Z
+Referência: [SPRINT-089](../193-sprint-089-politicas-e-termos-locais.md) e [evidência 198](../198-evidencia-sprint-089.md)
+Data: 2026-12-07T03:09:34.4302543Z
 Status: RESPONDIDO
 
 ## Pergunta
 
-A candidata A2 de políticas e termos locais pode ser promovida para revisão?
+Produto aceita a versão da SPRINT-089 carimbada na evidência 198 ou solicita ajustes?
 
 ## Decisão
 
-Promover a [proposta SPRINT-089](../193-sprint-089-politicas-e-termos-locais.md). O contexto recebido apresenta rascunho válido, sem dívida técnica, bloqueio ou marcador impeditivo.
+**ACEITE EXPLÍCITO DE PRODUTO** da SPRINT-089 na versão carimbada na evidência 198, com base na entrega técnica reportada pelo Cursor e nas aprovações de QA e SegInfo para essa mesma versão. Produto aceita a entrega sem solicitar ajustes.
 
 ## Impacto
 
-A proposta cobre rascunhos locais de privacidade, consentimento, termos de uso, suporte e limites de responsabilidade. A execução depende de GO explícito.
+O aceite cobre os rascunhos locais de privacidade e consentimento (194), termos (195), suporte (196) e o registro das decisões de Renato D1–D14 (197). Os textos permanecem marcados como **não publicar**, e o aceite se limita à entrega documental local. O inventário SEO técnico local é o sucessor indicado no gate A2.
 
 ## Pendências
 
-Aviso de reposição para o planejamento de Produto. A fila tinha uma candidata aberta na avaliação. A proposta prevê identificar as decisões de Renato necessárias antes de publicar.
+Nenhuma pendência bloqueia o encerramento da SPRINT-089. A fila tem uma candidata, o aviso de reposição.
 
 ## Próxima ação
 
-Cursor deve revisar a proposta e aguardar GO explícito para executar.
+Cursor deve registrar o aceite da versão entregue, encerrar o HANDOFF-PROD-155 com status `OK` e disparar a continuidade A1 conforme o protocolo.

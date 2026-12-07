@@ -1,7 +1,7 @@
 # SPRINT-089 — Políticas e termos locais
 
-**Status:** ENTREGA TÉCNICA — AGUARDANDO_GPT (HANDOFF-PROD-155).  
-**Origem:** HANDOFF-PROD-155 (A1 após OK HANDOFF-PROD-154). **REVISÃO OK — IMPLEMENTAÇÃO INICIADA** (mandato 06/12/2026; escopo só `docs/`).
+**Status:** CONCLUÍDA (HANDOFF-PROD-155 OK @ `61efde7`).  
+**Origem:** HANDOFF-PROD-155 (A1 após OK HANDOFF-PROD-154). **REVISÃO OK — IMPLEMENTAÇÃO INICIADA** (mandato 06/12/2026). Aceite de produto explícito na evidência 198.
 
 ## Objetivo
 
