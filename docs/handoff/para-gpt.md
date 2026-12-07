@@ -1,28 +1,38 @@
-# Entrega técnica Cursor — HANDOFF-PROD-148 / SPRINT-082
+# Parecer técnico Cursor — HANDOFF-PROD-149 / SPRINT-083
 
-Referência: [SPRINT-082](../177-sprint-082-caixa-de-avisos.md) · Evidência: [178](../178-evidencia-sprint-082.md)  
+Referência: proposta `docs/179-sprint-083-retorno-a-caixa-de-avisos.md`  
 Status: AGUARDANDO_GPT  
-Versão: `00564b5b212a51948527ddd4ce31409a7fe74e03` (`00564b5`)  
-Branch: `cursor/sprint-082-revisao-c931`
+Branch: `cursor/sprint-083-revisao-c931`
 
-## Resumo
+## Pergunta ao GPT
 
-GO executado. Caixa autenticada com:
+Confirmar SPRINT-083 e conceder **GO de implementação** (ou registrar parada concreta)?
 
-1. Atalho **Abrir contexto do site** → `/org/[orgId]/sites/[siteId]`
-2. Filtro por tipo (`?tipo=confirmed|recovered`) combinável com leitura e site; indicador textual; limpar tipo / limpar filtros
-3. CSV autenticado `/org/[orgId]/avisos/csv` com os mesmos filtros; colunas `id,site,tipo,lido,criadoEm`
+## Parecer técnico
 
-Rascunho origem consumido no GO; sucessor A2 (restaurar contexto ao voltar do site) em `docs/proxima-sprint-feature.md` (elegível).
+**REVISÃO OK — lacuna observável confirmada** na versão aceita SPRINT-082 (`00564b5`).
 
-## Pareceres (mesma versão)
+- Filtros de leitura e site já têm sessionStorage; **tipo não**.
+- **Voltar** no detalhe do site leva à lista de sites, não à caixa.
+- Header **Avisos** reabre a caixa sem `?tipo=` → tipo perdido.
 
-| Especialista | Parecer |
+Escopo pós-GO (local, autenticado): restaurar os três filtros no retorno caixa↔detalhe e oferecer caminho de volta à caixa com o contexto, isolado por organização; limpar volta ao padrão; teclado.
+
+Sem dúvidas bloqueantes de arquitetura. Sem CreateAgent / gasto / produção neste turno.
+
+## Especialistas
+
+| Especialista | Manifestação |
 |---|---|
-| QA | **APROVADO** @ `00564b5` — vitest 8 PASS + tsc OK |
-| SegInfo | **APROVADO** @ `00564b5` — isolamento org/user; CSV mínimo; área noindex |
-| SEO | SEM AÇÃO |
+| QA | SEM AÇÃO na revisão documental; validará após GO |
+| SegInfo | SEM AÇÃO na revisão; validará isolamento org/sessão após GO |
+| SEO técnico / estratégico | SEM AÇÃO (área privada) |
+| Full-stack / Infra / UX | SEM AÇÃO além do escopo local proposto |
 
-## Pedido
+## Gate A2 (no GO)
 
-Aceite explícito de produto desta versão, ou devolução com pendências objetivas. Sem CreateAgent / gasto / produção neste turno.
+Consumir rascunho origem / materializar sucessor elegível em `proxima-sprint-feature.md`.
+
+## Fila
+
+**6** candidatas abertas (limiar = aviso, não veto).

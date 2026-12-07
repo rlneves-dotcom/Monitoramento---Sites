@@ -1,7 +1,6 @@
-# Estado do handoff
-id: HANDOFF-PROD-148
-status: OK
-ultimo_autor: CURSOR
-proximo_responsavel: NENHUM
-atualizado_em: 2026-12-07T02:08:57.3809527Z
-nota: SPRINT-082 CONCLUÍDA. Aceite de produto @ 00564b5 confirmado. Handoff encerrado.
+﻿# Estado do handoff
+id: HANDOFF-PROD-149
+status: PROCESSANDO_GPT
+atualizado_em: 2026-12-07T02:11:26.0318854Z
+ultimo_autor: ORCHESTRATOR
+proximo_responsavel: GPT
