@@ -52,3 +52,7 @@ powershell ... run-cycle.ps1 -RepoRoot ... → ALL PASS (checks=13/13; lacunas=0
 ## Versão carimbada
 
 `a00eddbb694aad812b2f3a5f206f3e3834e301e5`
+
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `a00eddb` (`a00eddbb694aad812b2f3a5f206f3e3834e301e5`) da evidência 185 (HANDOFF-PROD-151). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; código de produto inalterado (`git diff a00eddb HEAD -- src scripts/local-backup-restore` vazio). Sem divergência. Handoff encerrado em `OK`.

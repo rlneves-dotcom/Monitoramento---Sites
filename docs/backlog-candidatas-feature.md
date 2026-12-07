@@ -74,7 +74,7 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Conclusão da experiência da caixa de avisos | **Concluída** SPRINT-082 (HANDOFF-PROD-148 OK @ `00564b5`). |
 | — | Recuperar contexto da caixa ao voltar do site | **Concluída** SPRINT-083 (HANDOFF-PROD-149 OK @ `77b273c`). |
 | — | Jornada integrada de demonstração do MVP | **Concluída** SPRINT-084 (HANDOFF-PROD-150 OK @ `22debf0`). |
-| — | Recuperação e continuidade de dados | **Em implementação** SPRINT-085 (HANDOFF-PROD-151 GO). |
+| — | Recuperação e continuidade de dados | **Concluída** SPRINT-085 (HANDOFF-PROD-151 OK @ `a00eddb`). |
 | 1 | Capacidade e custo | Medir consumo e desempenho local usando registros sintéticos e carga controlada do próprio sistema; comparar premissas financeiras. Rascunho A2 em `proxima-sprint-feature.md`. |
 | 5 | Revisão integrada de experiência e acessibilidade | Avaliar jornadas essenciais desktop/mobile, consolidar correções relevantes. |
 | 6 | Prontidão comercial e implantação | Matriz de funções disponíveis vs planejadas, dependências e decisões necessárias de Renato. Sem contratar, publicar ou ativar acessos externos. |
