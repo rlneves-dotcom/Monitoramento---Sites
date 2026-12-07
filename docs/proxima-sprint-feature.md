@@ -1,15 +1,15 @@
-# Rascunho — prontidão comercial e implantação
+# Rascunho — políticas e termos locais
 
-## Proposta (sucessora A2 após GO SPRINT-087)
+## Proposta (sucessora A2 após GO/início SPRINT-088)
 
-**Problema e público.** Produto e operadores precisam de uma matriz clara do que já está disponível localmente versus o que ainda depende de decisão de Renato antes de qualquer implantação comercial.
+**Problema e público.** Antes de qualquer publicação, Produto precisa de textos-base locais de privacidade, termos de uso, suporte e limites de responsabilidade alinhados ao que o MVP já faz.
 
-**Objetivo.** Consolidar prontidão comercial e implantação: funções disponíveis vs planejadas, dependências e decisões humanas necessárias — sem contratar, publicar ou ativar acessos externos.
+**Objetivo.** Redigir rascunhos documentais locais (sem publicar) cobrindo privacidade, consentimento, termos de uso, suporte e limites — marcando o que ainda exige decisão de Renato.
 
-**Escopo.** Documentação e inventário local no repositório; sem rede, gasto, CreateAgent ou deploy.
+**Escopo.** Somente `docs/`; sem rede, gasto, CreateAgent, deploy ou publicação.
 
-**Critérios de aceite propostos.** Matriz funções disponíveis/planejadas; lista de dependências e decisões de Renato; isolamento preservado; sem efeito externo.
+**Critérios de aceite propostos.** Conjunto de rascunhos com seções mínimas; lista do que falta decisão humana; isolamento preservado.
 
-Origem (UX/a11y): consumida como SPRINT-087 (HANDOFF-PROD-153 GO). Este arquivo é a candidata sucessora A2.
+Origem (prontidão comercial): consumida como SPRINT-088 (HANDOFF-PROD-154). Este arquivo é a candidata sucessora A2.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
