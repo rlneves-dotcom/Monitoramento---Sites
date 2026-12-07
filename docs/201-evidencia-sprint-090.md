@@ -44,4 +44,4 @@ npx vitest run tests/sprint-090-seo-inventario.test.ts  → PASS
 
 ## Versão carimbada
 
-_(preenchida no commit de entrega)_
+`c734b4a8cd9f0d39033ab80800f5e3a4b860ff05`
