@@ -19,12 +19,17 @@ import {
   MICROCOPY_ALERTS,
   alertKindLabel,
   alertPrefsSectionHref,
+  alertSiteContextHref,
+  buildAvisosCsvHref,
   buildAvisosHref,
   formatAvisosFilterCount,
   getAlertPreferences,
   isAlertFalsePositive,
+  kindFilterActiveLabel,
+  kindFilterActiveLinkProps,
   listAlertPreferenceHistory,
   listAlertsForUser,
+  parseAlertKindFilter,
   readFilterActiveLinkProps,
   resolveAlertSiteScope,
   siteFilterActiveLabel,
@@ -44,7 +49,12 @@ export default async function AvisosPage({
   searchParams,
 }: {
   params: Promise<{ orgId: string }>;
-  searchParams: Promise<{ ok?: string; filtro?: string; siteId?: string }>;
+  searchParams: Promise<{
+    ok?: string;
+    filtro?: string;
+    siteId?: string;
+    tipo?: string;
+  }>;
 }) {
   const { orgId } = await params;
   const query = await searchParams;
@@ -63,6 +73,7 @@ export default async function AvisosPage({
     query.filtro === "unread" || query.filtro === "read"
       ? query.filtro
       : "all";
+  const kindFilter = parseAlertKindFilter(query.tipo);
 
   const sites = await listSitesForOrg(user.id, orgId);
   const siteScope = resolveAlertSiteScope(query.siteId, sites);
@@ -74,6 +85,7 @@ export default async function AvisosPage({
       ? Promise.resolve([])
       : listAlertsForUser(user.id, orgId, filter, {
           siteId: activeSiteId,
+          kind: kindFilter,
         }),
     getAlertPreferences(user.id, orgId),
     listAlertPreferenceHistory(user.id, orgId),
@@ -97,6 +109,14 @@ export default async function AvisosPage({
             : null;
         })()
       : null;
+  const activeKindFilterLabel = kindFilterActiveLabel(kindFilter);
+  const hasActiveFilters =
+    filter !== "all" || activeSiteId != null || kindFilter !== "all";
+  const csvHref = buildAvisosCsvHref(orgId, {
+    filtro: filter,
+    siteId: activeSiteId,
+    tipo: kindFilter,
+  });
 
   return (
     <>
@@ -116,6 +136,9 @@ export default async function AvisosPage({
             <a className="btn btn-secondary" href={alertPrefsSectionHref()}>
               {MICROCOPY_ALERTS.prefsShortcutLabel}
             </a>
+            <a className="btn btn-secondary" href={csvHref}>
+              {MICROCOPY_ALERTS.exportCsvLabel}
+            </a>
             <Link className="btn btn-secondary" href={`/org/${orgId}/sites`}>
               Sites
             </Link>
@@ -130,6 +153,9 @@ export default async function AvisosPage({
         <p className="hint" role="note">
           <strong>{MICROCOPY_ALERTS.groupedTitle}.</strong>{" "}
           {MICROCOPY_ALERTS.groupedHint}
+        </p>
+        <p className="hint" role="note">
+          {MICROCOPY_ALERTS.exportCsvHint}
         </p>
 
         {success ? (
@@ -146,6 +172,9 @@ export default async function AvisosPage({
         >
           {filter !== "all" ? (
             <input type="hidden" name="filtro" value={filter} />
+          ) : null}
+          {kindFilter !== "all" ? (
+            <input type="hidden" name="tipo" value={kindFilter} />
           ) : null}
           <label className="hint" htmlFor="avisos-siteId">
             {MICROCOPY_ALERTS.siteFilterLabel}
@@ -173,6 +202,7 @@ export default async function AvisosPage({
               <AlertSiteFilterClearLink
                 organizationId={orgId}
                 filtro={filter}
+                tipo={kindFilter}
                 className="btn btn-secondary"
               >
                 {MICROCOPY_ALERTS.siteFilterClear}
@@ -199,11 +229,12 @@ export default async function AvisosPage({
           />
         </Suspense>
 
-        <p className="actions" style={{ marginBottom: "1rem" }}>
+        <p className="actions" style={{ marginBottom: "0.5rem" }}>
           <Link
             href={buildAvisosHref(orgId, {
               filtro: "all",
               siteId: activeSiteId,
+              tipo: kindFilter,
             })}
             {...readFilterActiveLinkProps(filter, "all")}
           >
@@ -214,6 +245,7 @@ export default async function AvisosPage({
             href={buildAvisosHref(orgId, {
               filtro: "unread",
               siteId: activeSiteId,
+              tipo: kindFilter,
             })}
             {...readFilterActiveLinkProps(filter, "unread")}
           >
@@ -224,12 +256,89 @@ export default async function AvisosPage({
             href={buildAvisosHref(orgId, {
               filtro: "read",
               siteId: activeSiteId,
+              tipo: kindFilter,
             })}
             {...readFilterActiveLinkProps(filter, "read")}
           >
             Lidos
           </Link>
         </p>
+
+        <p
+          className="actions"
+          style={{ marginBottom: "1rem" }}
+          aria-label={MICROCOPY_ALERTS.kindFilterLabel}
+        >
+          <Link
+            href={buildAvisosHref(orgId, {
+              filtro: filter,
+              siteId: activeSiteId,
+              tipo: "all",
+            })}
+            {...kindFilterActiveLinkProps(kindFilter, "all")}
+          >
+            {MICROCOPY_ALERTS.kindFilterAll}
+          </Link>
+          {" · "}
+          <Link
+            href={buildAvisosHref(orgId, {
+              filtro: filter,
+              siteId: activeSiteId,
+              tipo: "confirmed",
+            })}
+            {...kindFilterActiveLinkProps(kindFilter, "confirmed")}
+          >
+            {MICROCOPY_ALERTS.kindFilterConfirmed}
+          </Link>
+          {" · "}
+          <Link
+            href={buildAvisosHref(orgId, {
+              filtro: filter,
+              siteId: activeSiteId,
+              tipo: "recovered",
+            })}
+            {...kindFilterActiveLinkProps(kindFilter, "recovered")}
+          >
+            {MICROCOPY_ALERTS.kindFilterRecovered}
+          </Link>
+          {kindFilter !== "all" ? (
+            <>
+              {" · "}
+              <Link
+                href={buildAvisosHref(orgId, {
+                  filtro: filter,
+                  siteId: activeSiteId,
+                  tipo: "all",
+                })}
+              >
+                {MICROCOPY_ALERTS.kindFilterClear}
+              </Link>
+            </>
+          ) : null}
+          {hasActiveFilters ? (
+            <>
+              {" · "}
+              <AlertSiteFilterClearLink
+                organizationId={orgId}
+                filtro="all"
+                tipo="all"
+              >
+                {MICROCOPY_ALERTS.clearAllFilters}
+              </AlertSiteFilterClearLink>
+            </>
+          ) : null}
+        </p>
+
+        {activeKindFilterLabel ? (
+          <p
+            className="hint"
+            role="status"
+            aria-live="polite"
+            style={{ marginBottom: "0.5rem" }}
+          >
+            {activeKindFilterLabel}
+          </p>
+        ) : null}
 
         <p className="hint" role="status" style={{ marginBottom: "1rem" }}>
           {formatAvisosFilterCount(alerts.length)}
@@ -263,12 +372,14 @@ export default async function AvisosPage({
                   ) : null}
                 </div>
                 <div className="actions">
-                  <Link
-                    className="btn btn-secondary"
-                    href={`/org/${orgId}/sites/${a.siteId}`}
-                  >
-                    Ver site
-                  </Link>
+                  {a.siteId ? (
+                    <Link
+                      className="btn btn-secondary"
+                      href={alertSiteContextHref(orgId, a.siteId)}
+                    >
+                      {MICROCOPY_ALERTS.siteContextShortcutLabel}
+                    </Link>
+                  ) : null}
                   {!a.readAt ? (
                     <AlertMarkReadButton
                       organizationId={orgId}

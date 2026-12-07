@@ -71,10 +71,16 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Atalho local para preferências de avisos a partir da caixa autenticada | **Concluída** SPRINT-078 (HANDOFF-PROD-085 OK @ `d93e3cc`). |
 | — | Resumo local da contagem de avisos na caixa autenticada | **Concluída** SPRINT-079 (HANDOFF-PROD-086 OK @ `ee44473`). |
 | — | Indicador local de filtro unread/read ativo na caixa de avisos | **Concluída** SPRINT-080 (HANDOFF-PROD-087 OK @ `e4ccacb`). |
-| 1 | Atalho local para o site a partir do aviso na caixa autenticada | Link local do aviso ao contexto do site; sem rede nem novos probes. (Reposição GO SPRINT-077) |
-| 2 | Filtro local por tipo de aviso (confirmado/recuperado) na caixa autenticada | Filtrar a lista da caixa por tipo já disponível localmente; sem rede nem novos probes. (Reposição GO SPRINT-078) |
-| 3 | Exportação CSV local da lista filtrada de avisos na caixa autenticada | Exportar a listagem já filtrada da caixa; sem rede nem novos probes. (Reposição GO SPRINT-079) |
+| — | Conclusão da experiência da caixa de avisos | **Em implementação** SPRINT-082 (HANDOFF-PROD-148 GO). |
+| 1 | Recuperar contexto da caixa ao voltar do site | Restaurar filtros de site/leitura/tipo no retorno autenticado caixa↔detalhe do site; rascunho A2 em `proxima-sprint-feature.md`. |
+| 2 | Jornada integrada de demonstração do MVP | Cenário local sintético completo: cadastro, autorização, observação, incidente, evidência, revisão, recuperação e relatório; reconciliar estados e identificar lacunas. |
+| 3 | Recuperação e continuidade de dados | Validar procedimentos locais de backup/restauração com dados de teste, integridade e isolamento; nenhuma infraestrutura externa. |
+| 4 | Capacidade e custo | Medir consumo e desempenho local usando registros sintéticos e carga controlada do próprio sistema; comparar premissas financeiras. |
+| 5 | Revisão integrada de experiência e acessibilidade | Avaliar jornadas essenciais desktop/mobile, consolidar correções relevantes. |
+| 6 | Prontidão comercial e implantação | Matriz de funções disponíveis vs planejadas, dependências e decisões necessárias de Renato. Sem contratar, publicar ou ativar acessos externos. |
 
 ## Reposição antecipada
+
+**Decisão 06/12/2026:** limiar de três é gatilho de planejamento pelo GPT, não autorização de Renato nem veto à promoção válida. Se faltar candidata legítima, parar uma única vez com motivo explícito; não criar ciclos administrativos idênticos. Priorizar marcos de MVP, agrupar refinamentos e não fabricar funcionalidades. Planejamento local delegado; autorização humana apenas para mudanças materiais, gasto, acesso, publicação ou efeito externo.
 
 Antes de cada GO e aceite, GPT verifica a fila. Quando restarem três candidatas ou menos, repor com incrementos ainda não entregues do roadmap já aprovado, com dependências e critérios mínimos, ou explicitar que o próximo marco exige autorização de Renato. Não aguardar esgotamento; não criar sprints administrativas repetidas para preencher fila. O Cursor verifica a existência de sucessora válida e informa a contagem no retorno. A decisão de GO permanece exclusiva do GPT e QA/SegInfo continuam obrigatórios. Diante de dívida, suspensão legítima, limite ou falta de autorização, preservar a fila e parar corretamente; não inventar funcionalidades ou ampliar permissões apenas para manter atividade.

@@ -60,6 +60,19 @@ export const MICROCOPY_ALERTS = {
   siteListAlertsLink: "Ver avisos",
   /** Atalho no cabeçalho da caixa → seção de preferências (SPRINT-078). */
   prefsShortcutLabel: "Preferências de avisos",
+  /** Atalho aviso → contexto do site (SPRINT-082). */
+  siteContextShortcutLabel: "Abrir contexto do site",
+  /** Filtro por tipo (SPRINT-082). */
+  kindFilterLabel: "Filtrar por tipo",
+  kindFilterAll: "Todos os tipos",
+  kindFilterConfirmed: "Confirmados",
+  kindFilterRecovered: "Recuperados",
+  kindFilterClear: "Limpar filtro de tipo",
+  kindFilterActivePrefix: "Tipo:",
+  exportCsvLabel: "Exportar CSV",
+  exportCsvHint:
+    "O CSV inclui os avisos visíveis com os filtros atuais (site, leitura e tipo).",
+  clearAllFilters: "Limpar filtros",
 } as const;
 
 /** Contagem da listagem sob filtros atuais (SPRINT-079) — distinta do badge do header. */
@@ -210,6 +223,63 @@ export function formatUnreadBadgeCount(count: number): string {
 
 export type AlertReadFilter = "all" | "unread" | "read";
 
+/** Filtro por tipo de aviso na caixa (SPRINT-082). */
+export type AlertKindFilter = "all" | "confirmed" | "recovered";
+
+export const ALERT_KIND_FILTER_OPTIONS: AlertKindFilter[] = [
+  "all",
+  "confirmed",
+  "recovered",
+];
+
+export function parseAlertKindFilter(
+  raw: string | null | undefined,
+): AlertKindFilter {
+  if (raw === "confirmed" || raw === "recovered") return raw;
+  return "all";
+}
+
+export function alertKindFilterToDbKind(
+  filter: AlertKindFilter,
+): AlertKind | null {
+  if (filter === "confirmed") return ALERT_KIND.INCIDENT_CONFIRMED;
+  if (filter === "recovered") return ALERT_KIND.INCIDENT_RECOVERED;
+  return null;
+}
+
+/**
+ * Props do link de filtro de tipo ativo (SPRINT-082).
+ * Mesmo padrão tipográfico do filtro de leitura (não só cor).
+ */
+export function kindFilterActiveLinkProps(
+  active: AlertKindFilter,
+  option: AlertKindFilter,
+): { "aria-current": "true"; style: { fontWeight: 700 } } | Record<string, never> {
+  if (active !== option) return {};
+  return { "aria-current": "true", style: { fontWeight: 700 } };
+}
+
+export function kindFilterActiveLabel(filter: AlertKindFilter): string | null {
+  if (filter === "confirmed") {
+    return `${MICROCOPY_ALERTS.kindFilterActivePrefix} ${MICROCOPY_ALERTS.kindFilterConfirmed}`;
+  }
+  if (filter === "recovered") {
+    return `${MICROCOPY_ALERTS.kindFilterActivePrefix} ${MICROCOPY_ALERTS.kindFilterRecovered}`;
+  }
+  return null;
+}
+
+/** Href autenticado do contexto do site a partir do aviso (SPRINT-082). */
+export function alertSiteContextHref(
+  organizationId: string,
+  siteId: string,
+): string {
+  const org = String(organizationId ?? "").trim();
+  const site = String(siteId ?? "").trim();
+  if (!org || !site) return `/org/${org}/sites`;
+  return `/org/${org}/sites/${site}`;
+}
+
 export type AlertSiteScope =
   | { kind: "all" }
   | { kind: "site"; siteId: string }
@@ -347,12 +417,13 @@ export function resolveStoredAlertSiteFilter(
   return allowed.has(id) ? id : null;
 }
 
-/** Monta href da caixa preservando filtro de leitura e site. */
+/** Monta href da caixa preservando filtros de leitura, site e tipo. */
 export function buildAvisosHref(
   organizationId: string,
   options?: {
     filtro?: AlertReadFilter;
     siteId?: string | null;
+    tipo?: AlertKindFilter | null;
   },
 ): string {
   const params = new URLSearchParams();
@@ -362,10 +433,29 @@ export function buildAvisosHref(
   }
   const siteId = String(options?.siteId ?? "").trim();
   if (siteId) params.set("siteId", siteId);
+  const tipo = options?.tipo;
+  if (tipo === "confirmed" || tipo === "recovered") {
+    params.set("tipo", tipo);
+  }
   const qs = params.toString();
   return qs
     ? `/org/${organizationId}/avisos?${qs}`
     : `/org/${organizationId}/avisos`;
+}
+
+/** Href do CSV da lista filtrada (mesmos query params da caixa). */
+export function buildAvisosCsvHref(
+  organizationId: string,
+  options?: {
+    filtro?: AlertReadFilter;
+    siteId?: string | null;
+    tipo?: AlertKindFilter | null;
+  },
+): string {
+  const listHref = buildAvisosHref(organizationId, options);
+  const qIndex = listHref.indexOf("?");
+  const qs = qIndex >= 0 ? listHref.slice(qIndex) : "";
+  return `/org/${organizationId}/avisos/csv${qs}`;
 }
 
 export function alertDedupeKey(incidentId: string, kind: AlertKind): string {
@@ -576,7 +666,7 @@ export async function listAlertsForUser(
   userId: string,
   organizationId: string,
   filter: AlertReadFilter = "all",
-  options?: { siteId?: string | null },
+  options?: { siteId?: string | null; kind?: AlertKindFilter | null },
 ) {
   await requireMembership(userId, organizationId);
   await purgeExpiredReadAlerts(organizationId, userId);
@@ -600,6 +690,10 @@ export async function listAlertsForUser(
   if (filter === "unread") where.readAt = null;
   if (filter === "read") where.readAt = { not: null };
   if (requested) where.siteId = requested;
+  const dbKind = alertKindFilterToDbKind(
+    parseAlertKindFilter(options?.kind ?? "all"),
+  );
+  if (dbKind) where.kind = dbKind;
 
   return prisma.internalAlert.findMany({
     where,

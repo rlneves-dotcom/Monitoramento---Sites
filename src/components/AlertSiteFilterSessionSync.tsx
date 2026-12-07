@@ -8,6 +8,7 @@ import {
   resolveStoredAlertSiteFilter,
   readAlertSiteFilterFromSession,
   writeAlertSiteFilterToSession,
+  type AlertKindFilter,
   type AlertReadFilter,
 } from "@/lib/alerts";
 
@@ -60,22 +61,24 @@ export function AlertSiteFilterSessionSync({
   return null;
 }
 
-/** Limpa siteId na sessão e navega sem o parâmetro (preserva filtro). */
+/** Limpa siteId na sessão e navega sem o parâmetro (preserva filtros). */
 export function AlertSiteFilterClearLink({
   organizationId,
   filtro,
+  tipo,
   className,
   children,
 }: {
   organizationId: string;
   filtro: AlertReadFilter;
+  tipo?: AlertKindFilter | null;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <Link
       className={className}
-      href={buildAvisosHref(organizationId, { filtro })}
+      href={buildAvisosHref(organizationId, { filtro, tipo })}
       onClick={() => writeAlertSiteFilterToSession(organizationId, null)}
     >
       {children}
