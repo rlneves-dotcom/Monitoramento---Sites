@@ -49,3 +49,7 @@ npx tsc --noEmit → OK
 ## Versão carimbada
 
 `22debf0bd4a9ff6b3972862da63187bab2cefe5e`
+
+## Aceite de produto
+
+GPT registrou **ACEITE EXPLÍCITO DE PRODUTO** para `22debf0` (`22debf0bd4a9ff6b3972862da63187bab2cefe5e`) da evidência 182 (HANDOFF-PROD-150). Cursor confirmou: stamp = entrega; QA/SegInfo na mesma versão; código de produto inalterado (`git diff 22debf0 HEAD -- src tests` vazio). Sem divergência. Handoff encerrado em `OK`.

@@ -1,6 +1,6 @@
 # SPRINT-084 — Jornada integrada de demonstração do MVP
 
-**Status:** ENTREGUE (HANDOFF-PROD-150). Aguardando aceite de produto.
+**Status:** CONCLUÍDA (HANDOFF-PROD-150 OK @ `22debf0`).
 **Origem:** HANDOFF-PROD-150. **REVISÃO OK — IMPLEMENTAÇÃO INICIADA** (GO concedido).
 
 ## Problema e objetivo
