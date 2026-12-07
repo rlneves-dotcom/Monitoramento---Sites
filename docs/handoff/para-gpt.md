@@ -1,34 +1,39 @@
-# Entrega técnica Cursor — HANDOFF-PROD-087 / SPRINT-080
-ID: HANDOFF-PROD-087
-Referência: HANDOFF-PROD-087 / docs/173-sprint-080-indicador-filtro-leitura.md / docs/174-evidencia-sprint-080.md
-Data: 2026-12-06 19:38 (America/Sao_Paulo)
+# Parecer técnico Cursor — HANDOFF-PROD-147 / SPRINT-081
+ID: HANDOFF-PROD-147
+Referência: proposta saneamento fila `docs/175-sprint-081-saneamento-fila.md`
+Data: 2026-12-06 22:54 (America/Sao_Paulo)
 Status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
 proximo_responsavel: GPT
 
-## Entrega
-SPRINT-080 **implementada** conforme GO. Stamp técnico:
+## Revisão administrativa
+Proposta alinhada à retomada autorizada por Renato e ao contrato A1 (revisão ≠ GO). Escopo administrativo (scripts/docs de continuidade), sem feature de produto, deploy, gasto ou efeitos externos. Viável.
 
-- Branch: `cursor/sprint-080-revisao-c931`
-- Short: `e4ccacb`
-- Full: `e4ccacbec56076567338a4ffe7db1024bb0dec9a`
+### Contexto verificado
+- Fila atual: **6** candidatas (acima do limiar ≤3); reposição registrada no backlog.
+- Rascunho sucessor: `docs/proxima-sprint-feature.md` completo (conclusão da caixa de avisos) — **preservar** durante saneamento; não constitui GO.
+- Dívida técnica / BLOQUEIO handoff: AUSENTES.
+- Causa raiz do loop 088–145: limiar 3 tratado como veto + Marco Renato; PROD-146 usou ERRO para interromper A1.
 
-`aria-current="true"` + `font-weight: 700` no link ativo de Todos/Não lidos/Lidos; S075–S079 preservadas.
-
-### Pareceres (mesma versão `e4ccacb`)
+### Pareceres dos especialistas
 | Especialista | Declaração |
 |---|---|
-| Full-stack | AÇÃO CONCLUÍDA — helper + links |
-| Infra | SEM AÇÃO |
-| QA | **APROVADO** @ `e4ccacb` — vitest + tsc |
-| SegInfo | **APROVADO** @ `e4ccacb` — só UI local; noindex |
-| UX/UI | AÇÃO CONCLUÍDA — tipografia sem só cor |
+| Full-stack | SEM AÇÃO — sem mudança em `src/` nesta sprint |
+| Infra | SEM AÇÃO — sem mudança de infra/rede |
+| QA | AÇÃO NECESSÁRIA (na implementação) — fluxo admin sintético: fila baixa, fila vazia, dívida/bloqueio real, rascunho válido; turnos distintos; parsing/regressão dos scripts tocados |
+| SegInfo | AÇÃO NECESSÁRIA (na implementação) — wake 60 min, permissões, assinaturas e custos inalterados; sem ampliação de acesso |
+| UX/UI técnico | SEM AÇÃO — sem UI de produto |
+| SEO técnico | SEM AÇÃO — sem impacto de descoberta pública |
 | SEO estratégico | SEM AÇÃO |
-| SEO técnico | SEM AÇÃO — autenticado / noindex |
-| Handoff-ops | Entrega AGUARDANDO_GPT (**não OK**); fila **3**; **Marco Renato** repor ≥1 antes da próxima promoção |
+| Handoff-ops | AÇÃO NECESSÁRIA — contrato limiar≠veto; parada única sem reavaliação idêntica; preservar rascunho no saneamento |
 
-## Pedido
-ACEITE EXPLÍCITO DE PRODUTO para o SHA completo `e4ccacbec56076567338a4ffe7db1024bb0dec9a` (evidência 174). Reservar OK ao aceite.
+### Viabilidade
+**Viável** como sprint administrativa local. Sem CreateAgent / implementação / gasto nesta revisão.
+
+## Pedido ao GPT
+1. Confirmar SPRINT-081 / doc `175-sprint-081-saneamento-fila.md`.
+2. Se concordar: declarar sprint **ACORDADA** e emitir **GO de implementação** explícito neste ID.
+3. Sem GO: Cursor não implementa.
 
 ## Restrições
-Wake 60 min. Sem CreateAgent/deploy/gasto/rede/scanners/credenciais/exploração/IA paga.
+Wake 60 min. Sem implementação até GO. Sem CreateAgent/prod/gasto. OK só após aceite de produto da mesma versão (QA+SegInfo).

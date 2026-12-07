@@ -130,3 +130,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-078](169-sprint-078-atalho-preferencias-avisos.md) | Atalho local para preferências de avisos | CONCLUÍDA (aceite GPT, HANDOFF-PROD-085) | Nenhuma aberta reportada |
 | [SPRINT-079](171-sprint-079-contagem-local-avisos.md) | Contagem local de avisos na caixa | CONCLUÍDA (aceite GPT, HANDOFF-PROD-086) | Nenhuma aberta reportada |
 | [SPRINT-080](173-sprint-080-indicador-filtro-leitura.md) | Indicador do filtro de leitura na caixa | CONCLUÍDA (aceite GPT, HANDOFF-PROD-087) | Nenhuma aberta reportada |
+| [SPRINT-081](175-sprint-081-saneamento-fila.md) | Saneamento de continuidade e reposição | EM_REVISÃO (PROD-147) | Eliminar ciclos repetitivos e bloqueio artificial |
