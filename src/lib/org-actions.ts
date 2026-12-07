@@ -10,6 +10,10 @@ import { ACTIVE_ORG_COOKIE } from "@/lib/org-constants";
 
 export async function setActiveOrganization(organizationId: string): Promise<void> {
   const store = await cookies();
+  // Em RSC, cookies().set falha; se já estiver correto, não mutar.
+  if (store.get(ACTIVE_ORG_COOKIE)?.value === organizationId) {
+    return;
+  }
   store.set(ACTIVE_ORG_COOKIE, organizationId, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",

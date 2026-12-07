@@ -4,7 +4,6 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { ActionResult } from "@/lib/auth-actions";
 import {
-  MICROCOPY_ALERTS,
   alertErrorMessage,
   markAlertFalsePositive,
   markAlertRead,
@@ -98,5 +97,3 @@ export async function setSiteAlertMutedAction(
     );
   }
 }
-
-export { MICROCOPY_ALERTS };
