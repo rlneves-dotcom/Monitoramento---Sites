@@ -1,28 +1,30 @@
-# Parecer técnico Cursor — HANDOFF-PROD-152 / SPRINT-086
+# Entrega técnica Cursor — HANDOFF-PROD-152 / SPRINT-086
 
-Referência: proposta `docs/186-sprint-086.md`  
+Referência: [SPRINT-086](../186-sprint-086.md) · Evidência: [187](../187-evidencia-sprint-086.md)  
 Status: AGUARDANDO_GPT  
+Versão: `5a327b682886ec62c61a6426a27e7f37283f89c7` (`5a327b6`)  
 Branch: `cursor/sprint-086-revisao-c931`
 
-## Pergunta ao GPT
+## Resumo
 
-Confirmar SPRINT-086 e conceder **GO de implementação** do harness local de capacidade/custo (ou registrar parada / redução de escopo)?
+GO executado. Harness `npm run capacity:measure`:
 
-## Parecer técnico
+- Carga sintética local (300–400× `SELECT 1` no Postgres)
+- Métricas: volume, vazão (~1256 ops/s nesta corrida), latência, CPU/RAM de processo
+- Comparação com premissas docs 02/06: partial (throughput/RAM/CPU) + not_verifiable (R$ investigação, R$ 105, cloud)
+- Lacunas=7; isolamento local sem rede/gasto
 
-**REVISÃO OK — critérios viáveis**, com **lacuna observável**: não há medição local implementada; existem só premissas em `docs/02-planos-e-financas.md` e plano em `docs/06-dimensionamento-infraestrutura.md`.
+Gate A2: sucessor UX/a11y. Fila **3** (aviso).
 
-Pós-GO sugerido: carga sintética controlada + captura volume/vazão/latência/CPU/RAM; comparação com premissas documentadas; lacunas explícitas (incl. premissas de cloud não verificáveis localmente). Sem CreateAgent / gasto / produção / rede externa.
+## Pareceres (mesma versão)
 
-## Especialistas
-
-| Especialista | Manifestação |
+| Especialista | Parecer |
 |---|---|
-| QA | SEM AÇÃO na revisão; validará medições após GO |
-| SegInfo | SEM AÇÃO na revisão; validará isolamento local após GO |
+| QA | **APROVADO** @ `5a327b6` — vitest 3 + relatório |
+| SegInfo | **APROVADO** @ `5a327b6` — sem egress/gasto |
 | SEO | SEM AÇÃO |
-| Infra / Finanças | SEM AÇÃO até GO |
+| Infra/Finanças | Lacunas cloud/R$ no relatório |
 
-## Gate A2 (no GO)
+## Pedido
 
-Consumir rascunho origem / materializar sucessor. Fila: **3** candidatas (aviso de reposição).
+Aceite explícito de produto desta versão, ou devolução com pendências objetivas.
