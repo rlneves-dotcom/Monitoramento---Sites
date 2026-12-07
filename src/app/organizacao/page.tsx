@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
+import { AcceptInviteForm } from "@/components/AcceptInviteForm";
 import { AppHeader } from "@/components/AppHeader";
 import { OnboardingChecklist } from "@/components/OnboardingChecklist";
 import { OrgCreateForm } from "@/components/OrgCreateForm";
@@ -16,6 +18,7 @@ import {
 } from "@/lib/org-actions";
 import { getCurrentUser } from "@/lib/session";
 import { listSitesForOrg } from "@/lib/sites";
+import { MICROCOPY_TEAM } from "@/lib/team";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -77,8 +80,16 @@ export default async function OrganizationPage() {
         {onboarding.loaded && memberships.length === 0 ? (
           <div className="empty-state" role="status">
             <p>{MICROCOPY_ONBOARDING.emptyNoOrg}</p>
+            <p className="hint">{MICROCOPY_TEAM.inviteAcceptHint}</p>
+            <p>
+              <Link className="btn btn-primary" href="/convite">
+                {MICROCOPY_TEAM.inviteAcceptCta}
+              </Link>
+            </p>
           </div>
         ) : null}
+
+        <AcceptInviteForm />
 
         {memberships.length > 0 ? (
           <div className="org-list" aria-label="Organizações acessíveis">

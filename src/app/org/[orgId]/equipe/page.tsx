@@ -142,6 +142,11 @@ export default async function EquipePage({
           </>
         ) : null}
 
+        <p className="hint">
+          Convidados sem membership devem usar{" "}
+          <Link href="/convite">{MICROCOPY_TEAM.inviteAcceptCta}</Link> — esta
+          página exige acesso à organização.
+        </p>
         <AcceptInviteForm />
       </main>
     </>

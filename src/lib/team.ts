@@ -35,6 +35,9 @@ export const MICROCOPY_TEAM = {
   inviteExpired: "Este convite expirou.",
   inviteInvalid: "Convite inválido ou já utilizado.",
   emailMismatch: "O e-mail da conta não corresponde ao convite.",
+  inviteAcceptHint:
+    "Se você recebeu um código de convite, aceite em /convite — não é preciso criar organização nem abrir /equipe antes.",
+  inviteAcceptCta: "Aceitar convite com código",
 } as const;
 
 type Tx = Prisma.TransactionClient;
