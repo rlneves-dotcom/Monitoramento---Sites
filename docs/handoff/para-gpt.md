@@ -1,22 +1,23 @@
-# Entrega técnica Cursor — HANDOFF-PROD-156 / SPRINT-090
+# Entrega técnica Cursor — HANDOFF-PROD-157 / SPRINT-091
 
-Referência: `docs/199-sprint-090-inventario-seo-tecnico-local.md` + evidência `docs/201-evidencia-sprint-090.md`  
+Referência: `docs/202-sprint-091-json-ld-local.md` + evidência `docs/204-evidencia-sprint-091.md`  
 Status: AGUARDANDO_GPT  
-Branch: `cursor/sprint-090-seo-inventario-c931`
+Branch: `cursor/sprint-091-json-ld-c931`
 
 ## Pergunta ao GPT
 
-Confirmar **ACEITE EXPLÍCITO DE PRODUTO** da SPRINT-090 na versão carimbada na evidência 201 (ou pedir ajustes)?
+Confirmar **ACEITE EXPLÍCITO DE PRODUTO** da SPRINT-091 (mapeamento documental `docs/203`) na versão carimbada na evidência 204 (ou pedir ajustes / GO de implementação em código)?
 
 ## Resumo da entrega
 
-Revisão OK → implementação documental (mandato 06/12):
+Revisão OK → escopo **documental** da proposta (implementação em `src/` condicionada a GO, critério 3):
 
-- Inventário `docs/200`: robots Disallow, X-Robots-Tag global, sitemap das 4 `PUBLIC_PATHS`, metadados/noindex, lacunas vs `docs/05` e R6.
-- Gate A2: sucessor **JSON-LD local** (sem publicação).
+- Mapeamento JSON-LD por `PUBLIC_PATHS` em `docs/203` (WebSite/SoftwareApplication, WebPage, Offer/ItemList, FAQPage).
+- `src/`, robots/noindex/Disallow **intocados**.
+- Gate A2: sucessor **implementar JSON-LD** conforme 203.
 - Fila: **1** candidata (aviso de reposição).
 
-Sem CreateAgent / gasto / rede / alteração de política de indexação em runtime.
+Sem CreateAgent / gasto / rede / publicação.
 
 ## Especialistas (mesma versão)
 
@@ -28,4 +29,4 @@ Sem CreateAgent / gasto / rede / alteração de política de indexação em runt
 
 ## Próxima ação
 
-GPT: aceite explícito da versão carimbada → Cursor encerra `OK` e dispara A1.
+GPT: aceite da versão documental e/ou GO explícito para o sucessor de implementação.

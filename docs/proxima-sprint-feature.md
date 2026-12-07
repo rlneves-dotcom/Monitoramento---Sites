@@ -1,15 +1,15 @@
-# Rascunho — dados estruturados JSON-LD locais (páginas públicas)
+# Rascunho — implementar JSON-LD nas páginas públicas
 
-## Proposta (sucessora A2 após início SPRINT-090)
+## Proposta (sucessora A2 após entrega documental SPRINT-091)
 
-**Problema e público.** O inventário SEO (S090) registrou ausência de JSON-LD. Antes de qualquer indexação, Produto/SEO precisam de marcação estruturada factual alinhada ao conteúdo já publicado localmente.
+**Problema e público.** O mapeamento `docs/203` define JSON-LD factual; falta a marcação no HTML das rotas `PUBLIC_PATHS`.
 
-**Objetivo.** Definir e, se o GO autorizar implementação, aplicar JSON-LD mínimo factual nas rotas de `PUBLIC_PATHS` — sem alterar a política de noindex/Disallow nem publicar.
+**Objetivo.** Implementar `<script type="application/ld+json">` conforme `docs/203`, validar parse local e **preservar** noindex, Disallow e X-Robots-Tag.
 
-**Escopo.** Docs e, sob GO, código local das páginas públicas; sem rede, gasto, CreateAgent, deploy ou indexação externa.
+**Escopo.** Código local das páginas públicas + testes; sem rede, gasto, CreateAgent, deploy, publicação ou afrouxar indexação.
 
-**Critérios de aceite propostos.** Esquema(s) factuais documentados; implementação local opcional condicionada a GO; noindex preservado; isolamento intacto.
+**Critérios de aceite propostos.** JSON-LD presente e parseável em cada `PUBLIC_PATHS`; campos ⊆ mapeamento 203; diretivas anti-indexação inalteradas; isolamento preservado.
 
-Origem (inventário SEO): consumida como SPRINT-090 (HANDOFF-PROD-156). Este arquivo é a candidata sucessora A2.
+Origem (mapeamento JSON-LD): consumida como SPRINT-091 (HANDOFF-PROD-157). Este arquivo é a candidata sucessora A2.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
