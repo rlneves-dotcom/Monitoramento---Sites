@@ -1,15 +1,15 @@
-# Rascunho — políticas e termos locais
+# Rascunho — inventário SEO técnico local das páginas públicas
 
-## Proposta (sucessora A2 após GO/início SPRINT-088)
+## Proposta (sucessora A2 após início SPRINT-089)
 
-**Problema e público.** Antes de qualquer publicação, Produto precisa de textos-base locais de privacidade, termos de uso, suporte e limites de responsabilidade alinhados ao que o MVP já faz.
+**Problema e público.** Antes de qualquer indexação externa, Produto e SEO precisam de um inventário local do que as páginas públicas já expõem (metadados, noindex, sitemap, conteúdo factual) versus lacunas do `docs/05`.
 
-**Objetivo.** Redigir rascunhos documentais locais (sem publicar) cobrindo privacidade, consentimento, termos de uso, suporte e limites — marcando o que ainda exige decisão de Renato.
+**Objetivo.** Inventariar tecnicamente as rotas públicas existentes no repositório, classificar prontidão de descoberta e listar o que ainda exige decisão de Renato (R6) — sem publicar nem ativar indexação.
 
-**Escopo.** Somente `docs/`; sem rede, gasto, CreateAgent, deploy ou publicação.
+**Escopo.** Consulta local a `src/app` público + docs; sem rede, gasto, CreateAgent, deploy ou publicação.
 
-**Critérios de aceite propostos.** Conjunto de rascunhos com seções mínimas; lista do que falta decisão humana; isolamento preservado.
+**Critérios de aceite propostos.** Tabela de rotas públicas com sinais SEO observados; lacunas explícitas; isolamento preservado.
 
-Origem (prontidão comercial): consumida como SPRINT-088 (HANDOFF-PROD-154). Este arquivo é a candidata sucessora A2.
+Origem (políticas/termos): consumida como SPRINT-089 (HANDOFF-PROD-155). Este arquivo é a candidata sucessora A2.
 
 Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.

@@ -78,7 +78,8 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Capacidade e custo | **Concluída** SPRINT-086 (HANDOFF-PROD-152 OK @ `5a327b6`). |
 | — | Revisão integrada de experiência e acessibilidade | **Concluída** SPRINT-087 (HANDOFF-PROD-153 OK @ `c888b37`). |
 | — | Prontidão comercial e implantação | **Concluída** SPRINT-088 (HANDOFF-PROD-154 OK @ `05ecbaa`). |
-| 1 | Políticas e termos locais | Rascunhos documentais de privacidade, uso, suporte e responsabilidade — sem publicar. Rascunho A2 em `proxima-sprint-feature.md`. |
+| — | Políticas e termos locais | **Em curso** SPRINT-089 (HANDOFF-PROD-155). |
+| 1 | Inventário SEO técnico local das páginas públicas | Classificar rotas públicas e lacunas de descoberta — sem publicar. Rascunho A2 em `proxima-sprint-feature.md`. |
 
 ## Reposição antecipada
 
