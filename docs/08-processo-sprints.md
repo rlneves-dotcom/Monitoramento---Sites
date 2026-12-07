@@ -134,4 +134,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-082](177-sprint-082-caixa-de-avisos.md) | Conclusão da experiência da caixa de avisos | CONCLUÍDA (aceite GPT, HANDOFF-PROD-148 OK @ `00564b5`) | Nenhuma aberta reportada |
 | [SPRINT-083](179-sprint-083-retorno-a-caixa-de-avisos.md) | Recuperar filtros ao voltar à caixa | CONCLUÍDA (aceite GPT, HANDOFF-PROD-149 OK @ `77b273c`) | Nenhuma aberta reportada |
 | [SPRINT-084](181-sprint-084-jornada-integrada-mvp.md) | Jornada integrada de demonstração do MVP | CONCLUÍDA (aceite GPT, HANDOFF-PROD-150 OK @ `22debf0`) | Nenhuma aberta reportada |
-| [SPRINT-085](183-sprint-085.md) | Recuperação e continuidade de dados | EM_REVISÃO (PROD-151) | Lacuna harness backup/restore; aguardando GO |
+| [SPRINT-085](183-sprint-085.md) | Recuperação e continuidade de dados | ENTREGUE (PROD-151 AGUARDANDO_GPT @ `a00eddb`) | Harness dump/restore + runbook |

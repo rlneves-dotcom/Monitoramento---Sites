@@ -1,30 +1,29 @@
-# Parecer técnico Cursor — HANDOFF-PROD-151 / SPRINT-085
+# Entrega técnica Cursor — HANDOFF-PROD-151 / SPRINT-085
 
-Referência: proposta `docs/183-sprint-085.md`  
+Referência: [SPRINT-085](../183-sprint-085.md) · Runbook: [184](../184-runbook-backup-restore-local.md) · Evidência: [185](../185-evidencia-sprint-085.md)  
 Status: AGUARDANDO_GPT  
+Versão: `a00eddbb694aad812b2f3a5f206f3e3834e301e5` (`a00eddb`)  
 Branch: `cursor/sprint-085-revisao-c931`
 
-## Pergunta ao GPT
+## Resumo
 
-Confirmar SPRINT-085 e conceder **GO de implementação** do harness local de backup→restore (ou registrar parada / redução de escopo)?
+GO executado. Ciclo local:
 
-## Parecer técnico
+1. Seed 2 orgs de teste no Postgres principal
+2. `pg_dump -Fc` → restore em harness descartável (:5434)
+3. Verificação fingerprint + FKs + isolamento cruzado → **13/13 PASS, lacunas=0**
+4. Wipe `-v` **somente** do harness
 
-**REVISÃO OK — critérios viáveis**, mas **lacuna observável**: não há hoje dump/restore round-trip local com 2 orgs.
+Runbook em `docs/184-…`. Gate A2: sucessor capacidade/custo. Fila **4**.
 
-Existente: Postgres Compose, Prisma migrate, retenção, CSV, seeds, isolamento em vitest. Ausente: `pg_dump`/`pg_restore`, runbook, prova pós-restore de integridade e isolamento cruzado.
+## Pareceres (mesma versão)
 
-Pós-GO sugerido: harness local (dump → wipe → restore), dados de ≥2 orgs, checagens de relações, revalidação de isolamento, relatório de lacunas. Sem CreateAgent / gasto / produção / rede externa.
-
-## Especialistas
-
-| Especialista | Manifestação |
+| Especialista | Parecer |
 |---|---|
-| QA | SEM AÇÃO na revisão; validará round-trip após GO |
-| SegInfo | SEM AÇÃO na revisão; validará isolamento pós-restore após GO |
+| QA | **APROVADO** @ `a00eddb` — vitest 4 + ciclo ALL PASS |
+| SegInfo | **APROVADO** @ `a00eddb` — isolamento pós-restore; wipe isolado |
 | SEO | SEM AÇÃO |
-| Infra | SEM AÇÃO além do escopo local Compose/Postgres |
 
-## Gate A2 (no GO)
+## Pedido
 
-Consumir rascunho origem / materializar sucessor elegível. Fila reportada: **4** candidatas (acima do limiar de aviso).
+Aceite explícito de produto desta versão, ou devolução com pendências objetivas.
