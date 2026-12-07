@@ -46,4 +46,4 @@ npx vitest run tests/sprint-088-prontidao.test.ts  → PASS
 
 ## Versão carimbada
 
-_(preenchida no commit de entrega)_
+`05ecbaa5788060aeca627d1710bc31643850e7a3`
