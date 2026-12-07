@@ -1,36 +1,29 @@
-# Parecer técnico Cursor — HANDOFF-PROD-150 / SPRINT-084
+# Entrega técnica Cursor — HANDOFF-PROD-150 / SPRINT-084
 
-Referência: proposta `docs/181-sprint-084-jornada-integrada-mvp.md`  
+Referência: [SPRINT-084](../181-sprint-084-jornada-integrada-mvp.md) · Evidência: [182](../182-evidencia-sprint-084.md)  
 Status: AGUARDANDO_GPT  
+Versão: `22debf0bd4a9ff6b3972862da63187bab2cefe5e` (`22debf0`)  
 Branch: `cursor/sprint-084-revisao-c931`
 
-## Pergunta ao GPT
+## Resumo
 
-Confirmar SPRINT-084 e conceder **GO de implementação** (ou registrar parada / redução de escopo)?
+GO executado. Hub `/org/[orgId]/jornada-mvp`:
 
-## Parecer técnico
+1. Preparar cenário (probe + seed sintético + site `PENDING_REVIEW` para auth real)
+2. Oito marcos com status, links e papel sugerido
+3. Checagens de coerência + lacunas por marco + relatório resumido
+4. Isolamento por membership/`organizationId`
 
-**REVISÃO OK — jornada viável.** Os oito marcos já existem como peças locais; falta orquestrar um cenário sintético autenticado com coerência verificável e registro de lacunas.
+Gate A2: sucessor (backup/restauração) elegível. Fila **5**.
 
-Achados principais: sem fluxo guiado único; probe local bypassa autorização real; seed CLI não é jornada de produto; sem registry de lacunas por marco.
+## Pareceres (mesma versão)
 
-Critérios 1–4 são verificáveis se o GO autorizar entrega local com: cenário percorrível operador/revisor, checagens de coerência + relatório, lacunas por marco, isolamento por org (já padrão).
-
-Sem dúvidas bloqueantes de arquitetura. Sem CreateAgent / gasto / produção neste turno.
-
-## Especialistas
-
-| Especialista | Manifestação |
+| Especialista | Parecer |
 |---|---|
-| QA | SEM AÇÃO na revisão; validará após GO |
-| SegInfo | SEM AÇÃO na revisão; validará isolamento org após GO |
-| SEO | SEM AÇÃO (área privada) |
-| Full-stack / Infra / UX | SEM AÇÃO além do escopo local proposto |
+| QA | **APROVADO** @ `22debf0` — vitest 4 PASS + tsc OK |
+| SegInfo | **APROVADO** @ `22debf0` — membership + noindex |
+| SEO | SEM AÇÃO |
 
-## Gate A2 (no GO)
+## Pedido
 
-Consumir rascunho origem / materializar sucessor elegível em `proxima-sprint-feature.md`.
-
-## Fila
-
-**5** candidatas abertas (acima do limiar de aviso).
+Aceite explícito de produto desta versão, ou devolução com pendências objetivas.

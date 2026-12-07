@@ -133,4 +133,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-081](175-sprint-081-saneamento-fila.md) | Saneamento de continuidade e reposição | CONCLUÍDA (PROD-147 OK @ `e3225fb`) | Eliminar ciclos repetitivos e bloqueio artificial |
 | [SPRINT-082](177-sprint-082-caixa-de-avisos.md) | Conclusão da experiência da caixa de avisos | CONCLUÍDA (aceite GPT, HANDOFF-PROD-148 OK @ `00564b5`) | Nenhuma aberta reportada |
 | [SPRINT-083](179-sprint-083-retorno-a-caixa-de-avisos.md) | Recuperar filtros ao voltar à caixa | CONCLUÍDA (aceite GPT, HANDOFF-PROD-149 OK @ `77b273c`) | Nenhuma aberta reportada |
-| [SPRINT-084](181-sprint-084-jornada-integrada-mvp.md) | Jornada integrada de demonstração do MVP | EM_REVISÃO (PROD-150) | Orquestrar 8 marcos locais; aguardando GO |
+| [SPRINT-084](181-sprint-084-jornada-integrada-mvp.md) | Jornada integrada de demonstração do MVP | ENTREGUE (PROD-150 AGUARDANDO_GPT @ `22debf0`) | Hub /jornada-mvp + lacunas |
