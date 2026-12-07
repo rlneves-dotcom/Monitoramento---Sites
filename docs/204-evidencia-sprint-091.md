@@ -44,4 +44,4 @@ npx vitest run tests/sprint-091-json-ld-map.test.ts  → PASS
 
 ## Versão carimbada
 
-_(preenchida no commit de entrega)_
+`01c8b4a0766c378f4b8818f2f63f695811a9d4b6`
