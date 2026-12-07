@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { PublicChrome } from "@/components/PublicChrome";
+import { buildFaqJsonLd } from "@/lib/public-json-ld";
 import { FAQ_ITEMS, PRODUCT_NAME } from "@/lib/public-site";
 
 export const metadata: Metadata = {
@@ -13,6 +15,7 @@ export const metadata: Metadata = {
 export default function FaqPage() {
   return (
     <PublicChrome>
+      <JsonLd data={buildFaqJsonLd()} />
       <article className="public-article">
         <h1>Perguntas frequentes</h1>
         <p className="lead">

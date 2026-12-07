@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { PublicChrome } from "@/components/PublicChrome";
+import { buildAvailabilityJsonLd } from "@/lib/public-json-ld";
 import { PRODUCT_NAME } from "@/lib/public-site";
 
 export const metadata: Metadata = {
@@ -13,6 +15,7 @@ export const metadata: Metadata = {
 export default function AvailabilityIntegrityPage() {
   return (
     <PublicChrome>
+      <JsonLd data={buildAvailabilityJsonLd()} />
       <article className="public-article">
         <h1>Disponibilidade e integridade</h1>
         <p className="lead">

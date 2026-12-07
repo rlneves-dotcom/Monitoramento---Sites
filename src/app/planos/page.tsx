@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { PublicChrome } from "@/components/PublicChrome";
+import { buildPlanosJsonLd } from "@/lib/public-json-ld";
 import {
   CONSULTATION_NOTE,
   ENTRY_PLANS,
@@ -17,6 +19,7 @@ export const metadata: Metadata = {
 export default function PlansPage() {
   return (
     <PublicChrome>
+      <JsonLd data={buildPlanosJsonLd()} />
       <article className="public-article">
         <h1>Planos</h1>
         <p className="lead">

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { PublicChrome } from "@/components/PublicChrome";
+import { buildHomeJsonLd } from "@/lib/public-json-ld";
 import { PRODUCT_NAME } from "@/lib/public-site";
 
 export const metadata: Metadata = {
@@ -13,6 +15,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <PublicChrome>
+      <JsonLd data={buildHomeJsonLd()} />
       <section className="public-hero">
         <p className="public-kicker">{PRODUCT_NAME}</p>
         <h1>Seu site está funcionando como deveria?</h1>

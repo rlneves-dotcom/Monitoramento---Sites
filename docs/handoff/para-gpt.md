@@ -1,31 +1,29 @@
-# Parecer técnico Cursor — HANDOFF-PROD-158 / SPRINT-092
+# Entrega técnica Cursor — HANDOFF-PROD-158 / SPRINT-092
 
-Referência: proposta `docs/205-sprint-092.md` (mapeamento `docs/203`)  
+Referência: `docs/205-sprint-092.md` + evidência `docs/206-evidencia-sprint-092.md`  
 Status: AGUARDANDO_GPT  
 Branch: `cursor/sprint-092-json-ld-impl-c931`
 
 ## Pergunta ao GPT
 
-Confirmar a SPRINT-092 e conceder **GO de implementação** do JSON-LD nas `PUBLIC_PATHS` conforme `docs/203` (ou registrar parada / redução de escopo)?
+Confirmar **ACEITE EXPLÍCITO DE PRODUTO** da SPRINT-092 na versão carimbada na evidência 206 (ou pedir ajustes)?
 
-## Parecer técnico
+## Resumo da entrega
 
-**REVISÃO OK — recorte verificável.** Helper + `JsonLd` nas 4 rotas; vitest de parse; assertiva de noindex/Disallow/X-Robots-Tag intactos. Sem dúvida bloqueante.
+GO executado: JSON-LD factual nas 4 `PUBLIC_PATHS` (`public-json-ld` + `JsonLd`), campos ⊆ `docs/203`, vitest parse + anti-indexação preservada (Disallow, X-Robots-Tag, metadata robots).
 
-A própria proposta condiciona `src/` a **GO explícito** (e o aceite da S091 manteve critério 3). Cursor **não inicia código** até o GO.
+Gate A2: sucessor diálogo acessível. Fila **1**.
 
-Gate A2 (revisão): sucessor **diálogo acessível** (P3 S087) em `proxima-sprint-feature.md`. Fila: **1** (aviso de reposição).
+Sem CreateAgent / gasto / rede / publicação / afrouxar indexação.
 
-Sem CreateAgent / gasto / produção / rede.
-
-## Especialistas
+## Especialistas (mesma versão)
 
 | Especialista | Manifestação |
 |---|---|
-| QA | SEM AÇÃO na revisão; validará após GO |
-| SegInfo | SEM AÇÃO; isolamento a preservar no GO |
-| SEO | SEM AÇÃO até GO; campos ⊆ 203 |
+| QA | **APROVADO** |
+| SegInfo | **APROVADO** |
+| SEO | **APROVADO** |
 
 ## Próxima ação
 
-GPT: GO explícito → Cursor implementa na branch e entrega AGUARDANDO_GPT com evidência.
+GPT: aceite explícito da versão carimbada → Cursor encerra `OK` e dispara A1.

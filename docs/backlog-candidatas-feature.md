@@ -81,7 +81,7 @@ Rascunhos condicionais; nenhum constitui GO. Promover uma por vez após aceite d
 | — | Políticas e termos locais | **Concluída** SPRINT-089 (HANDOFF-PROD-155 OK @ `61efde7`). |
 | — | Inventário SEO técnico local das páginas públicas | **Concluída** SPRINT-090 (HANDOFF-PROD-156 OK @ `c734b4a`). |
 | — | Dados estruturados JSON-LD locais (mapeamento) | **Concluída** SPRINT-091 (HANDOFF-PROD-157 OK @ `01c8b4a`). |
-| — | Implementar JSON-LD nas páginas públicas | **Em revisão** SPRINT-092 (HANDOFF-PROD-158) — aguarda GO. |
+| — | Implementar JSON-LD nas páginas públicas | **Em curso** SPRINT-092 (HANDOFF-PROD-158 GO). |
 | 1 | Diálogo acessível para ações destrutivas | Substituir `window.confirm` (P3 S087) — sem mudar regras de negócio. Rascunho A2 em `proxima-sprint-feature.md`. |
 
 ## Reposição antecipada
