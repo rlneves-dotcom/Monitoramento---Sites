@@ -1,15 +1,15 @@
-# Rascunho — diálogo acessível para ações destrutivas
+# Rascunho — confirmações acessíveis em equipe e autorização
 
-## Proposta (sucessora A2 na revisão SPRINT-092)
+## Proposta (sucessora A2 na revisão SPRINT-093)
 
-**Problema e público.** A SPRINT-087 registrou P3: `window.confirm` ao desativar site é pouco acessível para teclado/AT.
+**Problema e público.** Além de desativar site, `window.confirm` ainda aparece em ações de equipe e autorização (`TeamMemberActions`, `AuthorizationActions`).
 
-**Objetivo.** Substituir `window.confirm` em ações destrutivas autenticadas por um padrão acessível (foco, Escape, rótulos) — sem rede nem mudança de regras de negócio.
+**Objetivo.** Reutilizar o padrão de diálogo acessível da S093 nos fluxos de revogação de membro/autorização — sem mudar regras de negócio.
 
 **Escopo.** Área autenticada local; sem CreateAgent, gasto, deploy ou publicação.
 
-**Critérios de aceite propostos.** Fluxo de desativar site sem `window.confirm`; foco e anúncio adequados; isolamento preservado.
+**Critérios de aceite propostos.** Fluxos alvo sem `window.confirm`; mesmo contrato de foco/Escape/rótulos da S093; isolamento preservado.
 
-Origem (impl. JSON-LD): em curso como SPRINT-092 (HANDOFF-PROD-158). Este arquivo é a candidata sucessora A2.
+Origem (diálogo desativar site): em revisão como SPRINT-093 (HANDOFF-PROD-159). Este arquivo é a candidata sucessora A2.
 
-Sem número definitivo; **não constitui GO**. Aguardar promoção/revisão GPT no próximo ciclo.
+Sem número definitivo; **não constitui GO**.

@@ -142,3 +142,4 @@ A política permanente de eficiência no uso de IA (`12-politica-uso-ia.md`) é 
 | [SPRINT-090](199-sprint-090-inventario-seo-tecnico-local.md) | Inventário SEO técnico local | CONCLUÍDA (aceite GPT, HANDOFF-PROD-156 OK @ `c734b4a`) | Inventário 200; lacunas R6 |
 | [SPRINT-091](202-sprint-091-json-ld-local.md) | JSON-LD factual (mapeamento) | CONCLUÍDA (aceite GPT, HANDOFF-PROD-157 OK @ `01c8b4a`) | Mapeamento 203; impl. no A2 |
 | [SPRINT-092](205-sprint-092.md) | JSON-LD nas páginas públicas | CONCLUÍDA (aceite GPT, HANDOFF-PROD-158 OK @ `e97b078`) | JsonLd nas 4 PUBLIC_PATHS |
+| [SPRINT-093](207-sprint-093-dialogo-acessivel.md) | Diálogo acessível ao desativar site | EM_REVISÃO (PROD-159; aguarda GO) | ConfirmDeactivateButton |

@@ -1,7 +1,7 @@
 # Estado do handoff
-id: HANDOFF-PROD-158
-status: OK
+id: HANDOFF-PROD-159
+status: AGUARDANDO_GPT
 ultimo_autor: CURSOR
-proximo_responsavel: NENHUM
-atualizado_em: 2026-12-07T03:22:53.7806911Z
-nota: SPRINT-092 CONCLUÍDA. Aceite de produto @ e97b078 confirmado. Handoff encerrado.
+proximo_responsavel: GPT
+atualizado_em: 2026-12-07T03:24:48.9449096Z
+nota: SPRINT-093 revisada (OK). Aguarda GO explícito para diálogo a11y em ConfirmDeactivateButton. Fila 1.
